@@ -1,10 +1,6 @@
-# Stagecraft v4.0 — Dual-System Open-Code UI Library, Workbench & Local MCP
+# Stagecraft v5.0 — UI Taste, Design Contracts & Motion for Coding Agents
 
-**Stagecraft v4.0** is an open-code React 19 + Tailwind v4 UI library and AI-agent skill built around two strictly separated craft systems:
-
-1. **System 1 — Growth & Funnel Kit:** 12 Landing & Scroll Worlds × 10 WebGL Style Packs (120 live worlds), 7 MotionSites Advanced Scroll Engines, 3 Auth Screens (Split Cinema OTP, Floating Glass SSO/Passkey, Developer CLI), 4-Step Interactive Onboarding with Live Preview, Pricing + ROI Calculator + FAQ, Viral Waitlist, Changelog, and Cinematic 404.
-2. **System 2 — High-Craft Admin & AI Workspace Kit:** 5 bespoke Admin Style Systems (*Linear Graphite*, *Attio Paper*, *Stripe Elevated*, *Fey OLED*, *Arc Frosted*), 3 App Shells (`LinearSidebarShell` + `⌘K`, `SplitAiArtifactShell`, `VercelTopNavShell`), Analytics KPI + Hover-Crosshair Chart, Power Data Table + Floating Bulk Bar + Slide-Over Drawer + Kanban, AI Copilot with MCP Tool Traces & Human Approval Gate, and API Keys / RBAC / Billing Spend Caps.
-3. **Interactive Docs Workbench & Kit Builder:** Opens directly on a 4-tab Workbench (`Preview` | `Code (.tsx)` | `Props & Tokens` | `CLI & AI Prompt`), bilingual `EN | VI` toggle, `shadcn/ui` CSS token bridge, 134 verbatim upstream components across 6 registries, and a zero-dependency local **MCP Server** (`stagecraft mcp`).
+Give Claude Code, Cursor, Codex, and Antigravity **16 measured real-product `DESIGN.md` contracts**, **7 five-state task-first screen blueprints**, **7 MotionSites sticky-runway scroll engines**, a **quantitative anti-UI-slop finish gate** (`stagecraft check`), and a **4-tool local MCP server** (`stagecraft mcp`).
 
 ## Quick Start
 
@@ -13,21 +9,24 @@ npm install
 npm run dev
 ```
 
-## CLI & Local MCP Commands
+## CLI & Agent Commands
 
 ```bash
-# List System 1, System 2, and 134 upstream components
-node bin/stagecraft.mjs list
+# Write a measured real-product DESIGN.md contract into your repo
+node bin/stagecraft.mjs contract attio --write DESIGN.md
 
-# Copy open-code Admin + Funnel + Scroll kits (auto-rewrites relative imports)
-node bin/stagecraft.mjs add admin:all funnel:all scroll:all --dir src/components/stagecraft
+# Count UI slop defects in your frontend code (0 dependencies)
+node bin/stagecraft.mjs check src/ --radius 8,12,24,9999 --fail-on warning
 
-# Install the Stagecraft v4.0 skill globally for Claude Code, Cursor, Codex & Antigravity
+# Install open-code task blueprints, contracts, or MotionSites scroll engines
+node bin/stagecraft.mjs add blueprint:all contracts scroll:all --dir src/components/stagecraft
+
+# Install Stagecraft skills globally for Claude Code, Cursor, Codex & Antigravity
 node bin/stagecraft.mjs init --global
 
-# Start the zero-dependency local stdio JSON-RPC 2.0 MCP server
+# Start the zero-dependency 4-tool local MCP server
 node bin/stagecraft.mjs mcp
 
-# Run Playwright anti-slop & layout visual audit
+# Run Playwright visual verification + SHA-256 visual-evidence.json receipt
 node bin/stagecraft.mjs audit http://127.0.0.1:5173 .verify/audit
 ```

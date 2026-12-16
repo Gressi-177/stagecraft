@@ -101,12 +101,24 @@
   }
 }
 
+:root {
+  --ui-bg: #fafaf8;
+  --ui-card: #ffffff;
+  --ui-muted-bg: #f3f3f0;
+  --ui-fg: #141413;
+  --ui-muted-fg: #63635e;
+  --ui-border: #e6e5e0;
+  --ui-border-strong: #d0cfc8;
+  --ui-accent: #1d4ed8;
+  --ui-accent-soft: #eef2ff;
+}
+
 @layer base {
   html,
   body {
-    background: var(--sc-bg, #06070a);
-    color: var(--sc-ink, #f4f6fb);
-    font-family: var(--sc-font-body, "Inter", "Be Vietnam Pro", system-ui, sans-serif);
+    background: var(--sc-bg, var(--ui-bg, #fafaf8));
+    color: var(--sc-ink, var(--ui-fg, #141413));
+    font-family: var(--sc-font-body, "Figtree", "Inter", "Be Vietnam Pro", system-ui, sans-serif);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -114,8 +126,8 @@
   }
 
   ::selection {
-    background: var(--sc-accent, #7dd3fc);
-    color: var(--sc-accent-ink, #05131d);
+    background: var(--sc-accent, var(--ui-accent, #1d4ed8));
+    color: var(--sc-accent-ink, #ffffff);
   }
 }
 

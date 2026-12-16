@@ -1,6 +1,24 @@
 {
   "name": "stagecraft",
-  "version": "4.0.0",
+  "version": "5.0.0",
+  "designContracts": [
+    "attio",
+    "linear",
+    "stripe",
+    "vercel",
+    "claude",
+    "cursor",
+    "raycast",
+    "fey",
+    "notion",
+    "clerk",
+    "supabase",
+    "polar",
+    "flighty",
+    "a24",
+    "teenage-eng",
+    "motionsites"
+  ],
   "stylePacks": [
     "linear-obsidian",
     "botanical-atelier",
@@ -486,6 +504,18 @@
       "title": "System 2 Admin — Master SaaS & AI Workspace (5 Styles · 3 Shells · 6 Pages)",
       "description": "Complete drop-in SaaS & AI Admin workspace uniting all 5 Admin Styles, 3 App Shells, ⌘K palette, and 6 interactive pages.",
       "file": "/r/admin-full-admin-template.json"
+    },
+    {
+      "name": "design-contracts",
+      "title": "16 Measured Real-Product DESIGN.md Contracts",
+      "description": "Measured semantic tokens, typography, radius scales, and DESIGN.md generators for 16 real benchmark products (Attio, Linear, Stripe, Vercel, Claude, Fey, etc.).",
+      "file": "/r/design-contracts.json"
+    },
+    {
+      "name": "blueprint:task-blueprints",
+      "title": "7 Five-State Task-First Screen Blueprints",
+      "description": "Task-first screens (Exception Queue, Spend Control, AI Approval Inbox, CRM Renewals, Auth OTP, First-Event Onboarding, Seat Pricing) covering default, loading, empty, error, and success states.",
+      "file": "/r/blueprint-task-blueprints.json"
     }
   ],
   "upstream": [

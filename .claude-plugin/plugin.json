@@ -1,7 +1,12 @@
 {
   "name": "stagecraft",
-  "version": "0.1.0",
-  "description": "Multi-agent frontend craft skill with 6 cohesive Style Packs, MIT WebGL & Motion React primitives, and automated Playwright anti-slop auditing.",
+  "version": "5.0.0",
+  "description": "UI taste, 16 measured DESIGN.md contracts, 5-state task-first blueprints, MotionSites scroll choreography, and quantitative anti-UI-slop finish gate for coding agents.",
   "license": "MIT",
-  "skills": ["."]
+  "skills": [
+    "skills/stagecraft-ui",
+    "skills/anti-ui-slop",
+    "skills/motion-choreography",
+    "skills/image-to-ui"
+  ]
 }

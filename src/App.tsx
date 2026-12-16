@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowUpRight, Copy, Droplets, LayoutGrid, Layers, Package, X } from "lucide-react";
-import { ADMIN_STYLES, type AdminStyleId } from "@registry/admin-styles";
-import { DocsPortalShell } from "@/portal/DocsPortalShell";
-import type { PortalDocId } from "@/portal/catalog-manifest";
+import { DESIGN_CONTRACTS, type DesignContractId } from "@registry/design-contracts";
+import type { TaskBlueprintId } from "@registry/blueprints/task-blueprints";
+import { EditorialPortal, type PortalTabId } from "@/portal/EditorialPortal";
 import {
   STYLE_PACKS,
   STYLE_PACK_LIST,
@@ -57,20 +57,28 @@ function readInitialLang(): Lang {
   return new URLSearchParams(window.location.search).get("lang") === "vi" ? "vi" : "en";
 }
 
-function readInitialDoc(): PortalDocId {
-  const param = new URLSearchParams(window.location.search).get("doc") as PortalDocId | null;
-  return param || "overview";
+function readInitialTab(): PortalTabId {
+  const param = new URLSearchParams(window.location.search).get("tab") as PortalTabId | null;
+  if (param && ["explore", "systems", "motion", "slop-gate", "connect", "vault"].includes(param)) {
+    return param;
+  }
+  return "explore";
 }
 
-function readInitialAdminStyle(): AdminStyleId {
-  const param = new URLSearchParams(window.location.search).get("adminStyle") as AdminStyleId | null;
-  if (param && param in ADMIN_STYLES) return param;
-  return "linear-graphite";
+function readInitialContract(): DesignContractId {
+  const param = new URLSearchParams(window.location.search).get("contract") as DesignContractId | null;
+  if (param && param in DESIGN_CONTRACTS) return param;
+  return "attio";
+}
+
+function readInitialBlueprint(): TaskBlueprintId {
+  const param = new URLSearchParams(window.location.search).get("bp") as TaskBlueprintId | null;
+  return param || "ops-exception-queue";
 }
 
 function readInitialSurface(): "portal" | "world" {
   const sp = new URLSearchParams(window.location.search);
-  if (sp.has("doc")) return "portal";
+  if (sp.has("tab")) return "portal";
   if (sp.has("layout") || sp.get("view") === "vault") return "world";
   return "portal";
 }
@@ -81,8 +89,9 @@ function readInitialFluid(): boolean {
 
 export function App() {
   const [surface, setSurface] = useState<"portal" | "world">(readInitialSurface);
-  const [docId, setDocId] = useState<PortalDocId>(readInitialDoc);
-  const [adminStyleId, setAdminStyleId] = useState<AdminStyleId>(readInitialAdminStyle);
+  const [tab, setTab] = useState<PortalTabId>(readInitialTab);
+  const [contractId, setContractId] = useState<DesignContractId>(readInitialContract);
+  const [blueprintId, setBlueprintId] = useState<TaskBlueprintId>(readInitialBlueprint);
   const [view, setView] = useState<StudioView>(readInitialView);
   const [packId, setPackId] = useState<StylePackId>(readInitialPack);
   const [layoutId, setLayoutId] = useState<LayoutArchetypeId>(readInitialLayout);
@@ -99,8 +108,8 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    const bgColor = surface === "portal" ? "#06080c" : pack.tokens.bg;
-    const inkColor = surface === "portal" ? "#f1f5f9" : pack.tokens.ink;
+    const bgColor = surface === "portal" ? "#fafaf8" : pack.tokens.bg;
+    const inkColor = surface === "portal" ? "#141413" : pack.tokens.ink;
     document.body.style.background = bgColor;
     document.body.style.color = inkColor;
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -108,15 +117,20 @@ export function App() {
 
     const url = new URL(window.location.href);
     if (surface === "portal") {
-      url.searchParams.set("doc", docId);
-      url.searchParams.set("adminStyle", adminStyleId);
-      url.searchParams.set("style", packId);
+      url.searchParams.set("tab", tab);
+      url.searchParams.set("contract", contractId);
+      url.searchParams.set("bp", blueprintId);
       url.searchParams.set("lang", lang);
       url.searchParams.delete("layout");
       url.searchParams.delete("view");
+      url.searchParams.delete("style");
       url.searchParams.delete("fluid");
-    } else {
       url.searchParams.delete("doc");
+      url.searchParams.delete("adminStyle");
+    } else {
+      url.searchParams.delete("tab");
+      url.searchParams.delete("contract");
+      url.searchParams.delete("bp");
       url.searchParams.set("view", view);
       url.searchParams.set("layout", layoutId);
       url.searchParams.set("style", packId);
@@ -125,7 +139,7 @@ export function App() {
       else url.searchParams.delete("fluid");
     }
     window.history.replaceState({}, "", url.toString());
-  }, [surface, docId, adminStyleId, view, pack, packId, layoutId, lang, fluidOn]);
+  }, [surface, tab, contractId, blueprintId, view, pack, packId, layoutId, lang, fluidOn]);
 
   // Keyboard shortcuts: 1-9, 0 switch Style Pack; A/S/D/F/G/H/J/K/L switch Layout Archetype
   useEffect(() => {
@@ -176,15 +190,16 @@ export function App() {
 
   if (surface === "portal") {
     return (
-      <DocsPortalShell
-        docId={docId}
-        onSelectDoc={(id) => setDocId(id)}
+      <EditorialPortal
+        tab={tab}
+        onSelectTab={(nextTab) => setTab(nextTab)}
+        contractId={contractId}
+        onSelectContract={(id) => setContractId(id)}
+        blueprintId={blueprintId}
+        onSelectBlueprint={(id) => setBlueprintId(id)}
         lang={lang}
         onToggleLang={() => setLang((prev) => (prev === "en" ? "vi" : "en"))}
         funnelStyleId={packId}
-        onFunnelStyleChange={(id) => setPackId(id)}
-        adminStyleId={adminStyleId}
-        onAdminStyleChange={(id) => setAdminStyleId(id)}
         onLaunchWorld={(nextLayout) => {
           setLayoutId(nextLayout);
           setView("pages");

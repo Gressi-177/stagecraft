@@ -1,7 +1,7 @@
 {
   "name": "stagecraft-ui",
-  "version": "4.0.0",
-  "description": "Stagecraft v4.0 — Dual-System Open-Code UI Library (12 Landing/Scroll Worlds + Funnel Kit + 5-Style High-Craft SaaS & AI Admin Kit), Docs Workbench Portal, shadcn/ui Token Bridge, 134 Verbatim Upstream Components, and Local MCP Server.",
+  "version": "5.0.0",
+  "description": "Stagecraft v5.0 — UI taste, 16 measured real-product DESIGN.md contracts, 5-state task-first screen blueprints, MotionSites scroll choreography, quantitative anti-UI-slop finish gate, and 4-tool local MCP server for coding agents.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -12,9 +12,12 @@
     "registry/",
     "references/",
     "scripts/",
+    "skills/",
     "public/r/",
+    "DESIGN.md",
     "SKILL.md",
     ".claude-plugin/",
+    ".cursor-plugin/",
     "LICENSE",
     "README.md"
   ],

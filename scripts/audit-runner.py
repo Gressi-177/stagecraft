@@ -3,6 +3,7 @@
 Usage:
   python3 scripts/audit-runner.py <url-or-html> [out_dir] [--wait 2.2]
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -200,6 +201,24 @@ def run():
     report["score"] = max(0, score)
     report["screenshots"] = [str(p) for p in sorted(out.glob("*.png"))]
     (out / "audit-report.json").write_text(json.dumps(report, indent=2) + "\n")
+
+    artifacts = []
+    for img_name in ("desktop.png", "desktop-mid-scroll.png", "mobile.png"):
+        img_path = out / img_name
+        if img_path.exists():
+            digest = hashlib.sha256(img_path.read_bytes()).hexdigest()
+            artifacts.append({"path": img_name, "kind": "image", "sha256": digest})
+    receipt = {
+        "schemaVersion": "stagecraft.visual-evidence.v1",
+        "target": url,
+        "browser": report.get("browser", "chromium"),
+        "score": report["score"],
+        "blocking": report["blocking"],
+        "warnings": report["warnings"],
+        "artifacts": artifacts,
+    }
+    (out / "visual-evidence.json").write_text(json.dumps(receipt, indent=2) + "\n")
+
     print(json.dumps(report, indent=2))
     if report["blocking"]:
         sys.exit(1)

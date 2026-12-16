@@ -1,44 +1,41 @@
 ---
 name: stagecraft
 description: >-
-  Build complete SaaS & AI web apps with Stagecraft v4.0's Dual-System Open-Code
-  UI Library: System 1 (12 Landing & Scroll Worlds, 7 MotionSites Scroll Engines,
-  10 WebGL Style Packs, 3 Auth screens, 4-Step Live Onboarding, ROI Pricing &
-  Funnel pages) + System 2 (5 High-Craft Admin Styles: Linear Graphite, Attio
-  Paper, Stripe Elevated, Fey OLED, Arc Frosted; 3 App Shells + ⌘K; Analytics;
-  Power Data Table + Slide-Over; AI Copilot + MCP Human Approval Gate; Settings
-  & Billing), shadcn/ui token bridge, 134 verbatim upstream components, local
-  `stagecraft mcp` server, and `stagecraft audit`.
+  UI taste, 16 measured real-product DESIGN.md contracts (Attio, Linear, Stripe,
+  Vercel, Claude, Cursor, Raycast, Fey, Notion, Clerk, Supabase, Polar, Flighty,
+  A24, Teenage Engineering, MotionSites), 7 five-state task-first screen
+  blueprints, 7 MotionSites sticky-runway scroll engines, quantitative
+  `stagecraft check` anti-UI-slop counter, 4-tool local MCP server, and
+  Playwright visual verification (`stagecraft audit`).
 ---
 
-# Stagecraft v4.0 — Dual-System Open-Code UI Library
+# Stagecraft v5.0 — UI Taste, Design Contracts & Motion for Coding Agents
 
-Stagecraft v4.0 enforces a strict **Dual-System Separation** so marketing sites stay cinematic while inside-the-app SaaS workspaces stay fast, tactile, and high-craft:
-- **System 1 — Growth & Funnel (`data-stagecraft="funnel"`):** 12 Landing & Scroll Worlds × 10 WebGL Style Packs (120 worlds), 7 MotionSites Scroll Engines (`registry/scroll/`), and Conversion Funnel Screens (`registry/funnel/`: Auth, 4-Step Live Onboarding, Pricing ROI, Waitlist, Changelog, 404).
-- **System 2 — Admin & AI Workspace (`data-stagecraft="admin"`):** 5 bespoke Admin Style Systems (`registry/admin-styles.ts`), 3 App Shells + `⌘K`, Analytics Hover Chart, Power Data Table + Slide-Over + Kanban, AI Copilot with MCP Tool Traces & Human Approval Gate, and API Keys/RBAC/Billing (`registry/admin/`).
+Stop coding agents from shipping generic dark-neon dashboards, `<Sparkles>` clichés, and happy-path-only screens.
 
-## Multi-Pass Workflow
+## Core Workflow
 
-### Pass 1: Choose Dual-System Stack (CLI or Local MCP)
-1. Use `node bin/stagecraft.mjs recommend "<product brief>"` or call `stagecraft_recommend_kit` via `node bin/stagecraft.mjs mcp`.
-2. Pick **System 1** (one of 12 archetypes + one of 10 Funnel Style Packs) and **System 2** (one of 5 Admin Styles: `linear-graphite`, `attio-paper`, `stripe-elevated`, `fey-oled`, `arc-frosted`).
+1. **Inspect the project first:** Read existing components, tokens, and `DESIGN.md`. Identify the user's primary decision on the target screen.
+2. **Lock a `DESIGN.md` contract:** Generate a measured real-product contract if none exists:
+   ```bash
+   npx stagecraft-ui contract attio --write DESIGN.md
+   ```
+   Keep daily-use product UI calm and flat; reserve MotionSites scroll runways (`npx stagecraft-ui add scroll:all`) strictly for marketing/launch routes.
+3. **Cover all 5 real states:** Every data-driven screen must visibly handle `default`, `loading`, `empty`, `error` (with retry), and `success`.
+4. **Run the quantitative finish gate & visual audit:**
+   ```bash
+   npx stagecraft-ui check src/ --radius 8,12,24,9999 --fail-on warning
+   npx stagecraft-ui audit http://127.0.0.1:3000 .verify/audit
+   ```
 
-### Pass 2: Install Open Code with Automatic Import Rewriting
-```bash
-node bin/stagecraft.mjs add admin:all funnel:all scroll:all --dir src/components/stagecraft
-node bin/stagecraft.mjs add archetype:portal --dir src/components/stagecraft
-```
-- All components ship with `"use client";`, typed Props, neutral defaults, and clean relative imports (zero `tsconfig` alias setup required).
-- Generate Tailwind v4 + `shadcn/ui` `globals.css` via `registry/tokens.ts` (`generateDualSystemGlobalsCss`).
-- **Sticky Scroll Rule:** Never put `overflow: hidden` on an ancestor of a `position: sticky` runway (`h-[280vh]`); clip strictly on the inner `sticky top-0 h-screen` viewport.
+## Modular Skills (`skills/`)
+- `skills/stagecraft-ui/SKILL.md`: End-to-end product-first UI workflow.
+- `skills/anti-ui-slop/SKILL.md`: Quantitative finish-gate rules & defect counter.
+- `skills/motion-choreography/SKILL.md`: MotionSites 7 sticky-runway scroll engines & 12 launch worlds.
+- `skills/image-to-ui/SKILL.md`: 1:1 screenshot/target image implementation workflow.
 
-### Pass 3: Hard Visual Audit Gate (`stagecraft audit`)
-1. Run `node bin/stagecraft.mjs audit http://127.0.0.1:<port> .verify/audit`.
-2. Inspect `desktop.png`, `desktop-mid-scroll.png`, `desktop-full.png`, and `mobile.png`; require `score >= 95`, `0` console errors, `0` failed requests, and `horizontalOverflow: false` on both `1440px` and `390px`.
-
-## Reference Index
-- [references/admin-system.md](./references/admin-system.md): System 2 — 5 Admin Styles, 3 Shells, AI Ops & `shadcn/ui` bridge.
-- [references/layout-archetypes.md](./references/layout-archetypes.md): System 1 — All 12 Landing & Scroll Archetypes.
-- [references/style-packs.md](./references/style-packs.md): System 1 — All 10 Funnel WebGL Style Packs.
-- [references/craft-rules.md](./references/craft-rules.md): Typography, contrast, sticky-scroll rules, and WebGL budget.
-- [references/anti-slop-rubric.md](./references/anti-slop-rubric.md): Automated linter rules and visual polish checklist.
+## 4-Tool Local MCP Server (`npx stagecraft-ui mcp`)
+- `find_ui_references` — Task-first 5-state blueprints & MotionSites launch worlds.
+- `find_design_contract` — 16 measured real-product `DESIGN.md` contracts + CSS tokens.
+- `check_ui_slop` — Quantitative source counter (inert controls, sparkles/gradients, generic dashboards, missing states, radius drift, accent hues).
+- `get_ui_material` — Verbatim `.tsx`/`.ts` open-code retrieval.

@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { analyzeSource, countFinishOnPaths } from "../scripts/count-finish.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -34,6 +35,63 @@ const ADMIN_STYLE_IDS = [
   "fey-oled",
   "arc-frosted",
 ];
+
+const DESIGN_CONTRACT_SUMMARIES = [
+  { id: "attio", name: "Attio", category: "B2B SaaS", mode: "light", bg: "#faf9f6", fg: "#14161a", card: "#ffffff", border: "#e5e3dc", accent: "#2563eb", radii: [8, 12, 9999], summary: "Warm Swiss relational CRM with 1px hairline tables and single cobalt accent." },
+  { id: "linear", name: "Linear", category: "B2B SaaS", mode: "dark", bg: "#090a0d", fg: "#f3f5f8", card: "#111319", border: "#232734", accent: "#5e6ad2", radii: [8, 12, 9999], summary: "Low-glare graphite issue tracker with dense 13px keyboard-first rows." },
+  { id: "stripe", name: "Stripe", category: "Fintech", mode: "light", bg: "#f6f9fc", fg: "#0a2540", card: "#ffffff", border: "#dce4ec", accent: "#635bff", radii: [8, 12, 9999], summary: "Tactile pearl fintech ledger with deep navy ink and tabular figures." },
+  { id: "vercel", name: "Vercel", category: "DevTools", mode: "light", bg: "#ffffff", fg: "#171717", card: "#ffffff", border: "#eaeaea", accent: "#0070f3", radii: [8, 12, 9999], summary: "High-contrast monochrome infra console with solid black primary CTAs." },
+  { id: "claude", name: "Claude", category: "AI Product", mode: "light", bg: "#f5f4ef", fg: "#1c1b18", card: "#ffffff", border: "#dfddd3", accent: "#c96442", radii: [8, 12, 24, 9999], summary: "Calm warm parchment AI workspace with Newsreader serif headings and terracotta accent." },
+  { id: "cursor", name: "Cursor", category: "DevTools", mode: "dark", bg: "#0c0c0c", fg: "#ededed", card: "#141414", border: "#262626", accent: "#22c55e", radii: [8, 12, 9999], summary: "Neutral carbon code studio with diff-green accept controls and zero chrome." },
+  { id: "raycast", name: "Raycast", category: "DevTools", mode: "dark", bg: "#0e0f11", fg: "#f4f4f6", card: "#16181d", border: "#2a2d37", accent: "#ff6363", radii: [8, 12, 9999], summary: "Tactile command launcher with keycap hints and single coral-red accent." },
+  { id: "fey", name: "Fey", category: "Fintech", mode: "dark", bg: "#000000", fg: "#f8fafc", card: "#0a0b0e", border: "#1f232d", accent: "#d4ff33", radii: [8, 12, 9999], summary: "Pure #000000 OLED financial telemetry with strict tabular numerals." },
+  { id: "notion", name: "Notion", category: "B2B SaaS", mode: "light", bg: "#ffffff", fg: "#37352f", card: "#ffffff", border: "#e9e9e7", accent: "#2383e2", radii: [8, 12, 9999], summary: "Calm document workspace with warm charcoal ink and generous line-height." },
+  { id: "clerk", name: "Clerk", category: "DevTools", mode: "light", bg: "#fafafa", fg: "#131316", card: "#ffffff", border: "#e4e4e9", accent: "#6c47ff", radii: [8, 12, 9999], summary: "Tactile identity and auth studio with explicit field-validation recovery." },
+  { id: "supabase", name: "Supabase", category: "DevTools", mode: "dark", bg: "#121212", fg: "#ededed", card: "#1a1a1a", border: "#2e2e2e", accent: "#3ecf8e", radii: [8, 12, 9999], summary: "Matte dark Postgres studio with grounded emerald actions." },
+  { id: "polar", name: "Polar", category: "Fintech", mode: "light", bg: "#f8fafc", fg: "#0f172a", card: "#ffffff", border: "#e2e8f0", accent: "#0062ff", radii: [8, 12, 9999], summary: "Developer monetization & billing with unambiguous tabular pricing math." },
+  { id: "flighty", name: "Flighty", category: "AI Product", mode: "dark", bg: "#0b0d12", fg: "#f4f6fa", card: "#141720", border: "#262c3b", accent: "#f59e0b", radii: [8, 12, 24, 9999], summary: "High-urgency operations telemetry surfacing delayed exceptions first." },
+  { id: "a24", name: "A24", category: "Editorial & Hardware", mode: "light", bg: "#f4f1ea", fg: "#111111", card: "#fbf9f4", border: "#dad4c7", accent: "#111111", radii: [8, 12, 9999], summary: "Warm newsprint editorial serif and tracked monospace captions." },
+  { id: "teenage-eng", name: "Teenage Engineering", category: "Editorial & Hardware", mode: "light", bg: "#e8e6e1", fg: "#141413", card: "#f4f3ef", border: "#c8c5bc", accent: "#ff4d00", radii: [8, 12, 9999], summary: "Anodized industrial hardware grid with single safety-orange actuator." },
+  { id: "motionsites", name: "MotionSites", category: "Motion Launch", mode: "dark", bg: "#07080c", fg: "#f4f7fc", card: "#10131c", border: "#252c3f", accent: "#38bdf8", radii: [8, 12, 24, 9999], summary: "280vh sticky-runway scroll choreography — strictly for marketing/launch routes." },
+];
+
+const TASK_BLUEPRINT_REFS = [
+  { id: "ops-exception-queue", title: "Delayed Shipment Exception Queue", category: "Operations & Triage", primaryTask: "Find urgent delayed shipments and assign an owner in under 10 seconds.", states: ["default", "loading", "empty", "error", "success"], file: "registry/blueprints/task-blueprints.tsx" },
+  { id: "billing-spend-control", title: "Spend Cap & Declined Payment Recovery", category: "Billing & Settings", primaryTask: "Set a hard monthly spend limit with inline validation and recover a declined invoice.", states: ["default", "loading", "empty", "error", "success"], file: "registry/blueprints/task-blueprints.tsx" },
+  { id: "ai-approval-inbox", title: "AI Agent Tool Mutation Approval Gate", category: "AI Approval", primaryTask: "Inspect paused SQL/Stripe MCP mutation diff and approve or reject with blast-radius context.", states: ["default", "loading", "empty", "error", "success"], file: "registry/blueprints/task-blueprints.tsx" },
+  { id: "crm-renewal-table", title: "Renewals at Risk Relational Table", category: "CRM Table", primaryTask: "Filter renewals due in 14 days, sort by ARR, and log follow-up inline.", states: ["default", "loading", "empty", "error", "success"], file: "registry/blueprints/task-blueprints.tsx" },
+  { id: "auth-otp-recovery", title: "Work Email SSO & 6-Digit OTP Entry", category: "Auth & OTP", primaryTask: "Authenticate via SSO or 6-digit code with clear invalid-code recovery.", states: ["default", "loading", "empty", "error", "success"], file: "registry/blueprints/task-blueprints.tsx" },
+  { id: "onboarding-first-event", title: "First Live Webhook Event Onboarding", category: "Onboarding", primaryTask: "Copy one curl test command and verify live workspace event ingestion.", states: ["default", "loading", "empty", "error", "success"], file: "registry/blueprints/task-blueprints.tsx" },
+  { id: "pricing-decision", title: "Seat Estimator & Unambiguous Plan Picker", category: "Pricing", primaryTask: "Compute exact monthly seat cost with one consistent primary CTA wording.", states: ["default", "loading", "empty", "error", "success"], file: "registry/blueprints/task-blueprints.tsx" },
+];
+
+function renderContractMarkdown(c) {
+  return [
+    `# DESIGN.md — ${c.name} (${c.category})`,
+    ``,
+    `> Generated by Stagecraft v5.0. Treat this file as the project's agent-readable visual contract.`,
+    `> Mode: \`${c.mode}\` · Allowed radii: \`[${c.radii.join(", ")}]\` px`,
+    ``,
+    `## Visual direction`,
+    ``,
+    c.summary,
+    ``,
+    `## Semantic color tokens`,
+    ``,
+    `| Token | Value | Role |`,
+    `| --- | --- | --- |`,
+    `| \`--background\` | \`${c.bg}\` | Page canvas |`,
+    `| \`--foreground\` | \`${c.fg}\` | Primary ink |`,
+    `| \`--card\` | \`${c.card}\` | Raised surface |`,
+    `| \`--border\` | \`${c.border}\` | 1px structural divider |`,
+    `| \`--accent\` | \`${c.accent}\` | Single focus/selection accent |`,
+    ``,
+    `## Required finish gate`,
+    ``,
+    `- Implement \`default\`, \`loading\`, \`empty\`, \`error\` (with retry), and \`success\` states.`,
+    `- Verify with \`npx stagecraft-ui check src/ --radius ${c.radii.join(",")} --fail-on warning\`.`,
+  ].join("\n");
+}
 
 const LAYOUT_ARCHETYPES = [
   {
@@ -584,6 +642,20 @@ const REGISTRY_ITEMS = [
       "admin:settings-billing",
     ],
   },
+  {
+    name: "design-contracts",
+    title: "16 Measured Real-Product DESIGN.md Contracts",
+    description: "Measured semantic tokens, typography, radius scales, and DESIGN.md generators for 16 real benchmark products (Attio, Linear, Stripe, Vercel, Claude, Fey, etc.).",
+    file: "registry/design-contracts.ts",
+    dependencies: [],
+  },
+  {
+    name: "blueprint:task-blueprints",
+    title: "7 Five-State Task-First Screen Blueprints",
+    description: "Task-first screens (Exception Queue, Spend Control, AI Approval Inbox, CRM Renewals, Auth OTP, First-Event Onboarding, Seat Pricing) covering default, loading, empty, error, and success states.",
+    file: "registry/blueprints/task-blueprints.tsx",
+    dependencies: ["lucide-react"],
+  },
 ];
 
 function recommendFromQuery(query) {
@@ -785,7 +857,8 @@ function cmdBuildRegistry() {
     JSON.stringify(
       {
         name: "stagecraft",
-        version: "4.0.0",
+        version: "5.0.0",
+        designContracts: DESIGN_CONTRACT_SUMMARIES.map((c) => c.id),
         stylePacks: STYLE_PACK_IDS,
         adminStyles: ADMIN_STYLE_IDS,
         layoutArchetypes: LAYOUT_ARCHETYPES.map((a) => ({
@@ -896,6 +969,12 @@ function cmdAdd(args) {
       REGISTRY_ITEMS.filter((it) => it.name.startsWith("admin:") || it.name === "admin-styles" || it.name === "tokens").forEach((it) =>
         addLocalWithDeps(it, localSet),
       );
+    } else if (token === "blueprint:all" || token === "blueprints") {
+      REGISTRY_ITEMS.filter((it) => it.name.startsWith("blueprint:")).forEach((it) =>
+        addLocalWithDeps(it, localSet),
+      );
+    } else if (token === "contracts") {
+      addLocalWithDeps(REGISTRY_ITEMS.find((it) => it.name === "design-contracts"), localSet);
     } else if (token === "upstream") {
       UPSTREAM_CATALOG.items.forEach((u) => upstreamSet.set(u.id, u));
     } else if (token.startsWith("archetype:")) {
@@ -1034,51 +1113,87 @@ function cmdAudit(args) {
   process.exit(res.status ?? 1);
 }
 
+function cmdContract(args) {
+  const id = args[0];
+  if (!id || id === "--list") {
+    console.log("Stagecraft v5.0 — 16 Measured Real-Product DESIGN.md Contracts:");
+    for (const c of DESIGN_CONTRACT_SUMMARIES) {
+      console.log(`  - ${c.id.padEnd(14)} [${c.mode.padEnd(5)}] ${c.name} (${c.category}) — ${c.summary}`);
+    }
+    return;
+  }
+  const found = DESIGN_CONTRACT_SUMMARIES.find((c) => c.id === id.toLowerCase());
+  if (!found) {
+    console.error(`Unknown design contract "${id}". Run \`stagecraft contract --list\`.`);
+    process.exit(1);
+  }
+  const md = renderContractMarkdown(found);
+  const writeIdx = args.indexOf("--write");
+  if (writeIdx >= 0) {
+    const outPath = path.resolve(process.cwd(), args[writeIdx + 1] || "DESIGN.md");
+    fs.writeFileSync(outPath, md + "\n", "utf8");
+    console.log(`Wrote ${found.name} design contract -> ${outPath}`);
+  } else {
+    console.log(md);
+  }
+}
+
+function cmdCheck(args) {
+  const script = path.join(REPO_ROOT, "scripts", "count-finish.mjs");
+  const res = spawnSync(process.execPath, [script, ...args], { stdio: "inherit" });
+  process.exit(res.status ?? 1);
+}
+
 function cmdMcp() {
   const TOOLS = [
     {
-      name: "stagecraft_list_systems",
+      name: "find_ui_references",
       description:
-        "List Stagecraft v4.0 Dual-System architecture: System 1 (12 Landing Archetypes, 10 Funnel Style Packs, 7 Scroll Engines, Funnel Screens) and System 2 (5 Admin Styles, 6 Admin Workspace Modules).",
-      inputSchema: { type: "object", properties: {} },
-    },
-    {
-      name: "stagecraft_search",
-      description: "Search Stagecraft local blocks, funnel modules, scroll engines, admin modules, and 134 upstream components.",
+        "Find up to 3 focused task-first 5-state screen blueprints or MotionSites scroll launch worlds matching a product task or UI question.",
       inputSchema: {
         type: "object",
-        properties: { query: { type: "string", description: "Keyword to search" } },
+        properties: {
+          query: { type: "string", description: "Concrete UI task or pattern (e.g. 'billing spend cap', 'delayed shipment queue', 'scroll portal')" },
+          category: { type: "string", description: "Optional category filter" },
+        },
         required: ["query"],
       },
     },
     {
-      name: "stagecraft_recommend_kit",
-      description: "Recommend a complete Dual-System kit (System 1 Funnel + System 2 Admin Style + CLI command) from a product brief.",
-      inputSchema: {
-        type: "object",
-        properties: { brief: { type: "string", description: "Product or SaaS description" } },
-        required: ["brief"],
-      },
-    },
-    {
-      name: "stagecraft_get_component",
-      description: "Return the verbatim open-code `.tsx` or `.ts` source file for any Stagecraft registry item or upstream component ID.",
-      inputSchema: {
-        type: "object",
-        properties: { id: { type: "string", description: "Registry item name (e.g. admin:ai-agent-ops, funnel:auth-screens) or upstream ID" } },
-        required: ["id"],
-      },
-    },
-    {
-      name: "stagecraft_get_theme_css",
-      description: "Return Tailwind v4 + shadcn/ui CSS token bridge snippet for a given Stagecraft Admin Style or Funnel Style Pack.",
+      name: "find_design_contract",
+      description:
+        "Search Stagecraft's 16 measured real-product design systems (Attio, Linear, Stripe, Vercel, Claude, Cursor, Fey, etc.) and return a ready-to-save DESIGN.md contract.",
       inputSchema: {
         type: "object",
         properties: {
-          system: { type: "string", enum: ["funnel", "admin"], description: "Target system" },
-          styleId: { type: "string", description: "Style ID (e.g. linear-graphite, attio-paper, linear-obsidian)" },
+          query: { type: "string", description: "Product name, category, or mode (e.g. 'attio', 'fintech light', 'linear dark')" },
         },
-        required: ["system", "styleId"],
+        required: ["query"],
+      },
+    },
+    {
+      name: "check_ui_slop",
+      description:
+        "Run Stagecraft's quantitative anti-UI-slop finish gate on source files or a code snippet. Counts inert controls, sparkles/purple gradients, generic 4-card dashboards, missing states, off-scale radii, and accent hues.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          files: { type: "array", items: { type: "string" }, description: "Paths to frontend files or directories" },
+          code: { type: "string", description: "Optional raw TSX/CSS snippet to inspect directly" },
+          radiusScale: { type: "array", items: { type: "number" }, description: "Optional allowed radius scale in px (e.g. [8, 12, 24, 9999])" },
+        },
+      },
+    },
+    {
+      name: "get_ui_material",
+      description:
+        "Retrieve verbatim open-code `.tsx` or `.ts` source for a Task Blueprint, Design Contract, MotionSites Scroll Engine, or any of the 134 Upstream Vault components.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          id: { type: "string", description: "Registry item ID (e.g. blueprint:task-blueprints, design-contracts, scroll:portal-mask) or upstream ID" },
+        },
+        required: ["id"],
       },
     },
   ];
@@ -1088,54 +1203,80 @@ function cmdMcp() {
   };
 
   const handleToolCall = (name, args = {}) => {
-    if (name === "stagecraft_list_systems") {
-      return {
-        version: "4.0.0",
-        system1_funnel: {
-          stylePacks: STYLE_PACK_IDS,
-          archetypes: LAYOUT_ARCHETYPES.map((a) => ({ id: a.id, name: a.name })),
-          scrollEngines: REGISTRY_ITEMS.filter((i) => i.name.startsWith("scroll:")).map((i) => i.name),
-          funnelModules: REGISTRY_ITEMS.filter((i) => i.name.startsWith("funnel:")).map((i) => i.name),
-        },
-        system2_admin: {
-          adminStyles: ADMIN_STYLE_IDS,
-          adminModules: REGISTRY_ITEMS.filter((i) => i.name.startsWith("admin:")).map((i) => i.name),
-        },
-        upstreamCount: UPSTREAM_CATALOG.items.length,
-      };
-    }
-
-    if (name === "stagecraft_search") {
+    if (name === "find_ui_references") {
       const q = String(args.query ?? "").toLowerCase();
-      const local = REGISTRY_ITEMS.filter(
-        (i) => i.name.toLowerCase().includes(q) || i.title.toLowerCase().includes(q) || i.description.toLowerCase().includes(q),
-      ).map((i) => ({ id: i.name, title: i.title, file: i.file }));
-      const upstream = UPSTREAM_CATALOG.items.filter(
-        (u) => u.id.toLowerCase().includes(q) || u.title.toLowerCase().includes(q) || u.provider.toLowerCase().includes(q),
-      )
-        .slice(0, 20)
-        .map((u) => ({ id: u.id, provider: u.provider, title: u.title }));
-      return { query: q, local, upstream };
-    }
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const scoreText = (text) =>
+        tokens.reduce((acc, tk) => (text.toLowerCase().includes(tk) ? acc + 1 : acc), 0);
 
-    if (name === "stagecraft_recommend_kit") {
-      const brief = String(args.brief ?? "AI SaaS");
-      const { archetype, styleId } = recommendFromQuery(brief);
-      const q = brief.toLowerCase();
-      let adminStyle = "linear-graphite";
-      if (/(light|paper|notion|crm|attio|editorial)/.test(q)) adminStyle = "attio-paper";
-      else if (/(stripe|finance|billing|fintech|pearl)/.test(q)) adminStyle = "stripe-elevated";
-      else if (/(oled|telemetry|trading|fey|terminal|crypto)/.test(q)) adminStyle = "fey-oled";
-      else if (/(arc|glass|macos|spatial|studio)/.test(q)) adminStyle = "arc-frosted";
+      const bpMatches = TASK_BLUEPRINT_REFS.map((b) => ({
+        kind: "task-blueprint",
+        ...b,
+        _score: scoreText(`${b.id} ${b.title} ${b.category} ${b.primaryTask}`),
+      }))
+        .filter((x) => x._score > 0)
+        .sort((a, b) => b._score - a._score);
+
+      const worldMatches = LAYOUT_ARCHETYPES.map((w) => ({
+        kind: "motion-launch-world",
+        id: `archetype:${w.id}`,
+        title: w.name,
+        category: "Motion Launch",
+        primaryTask: w.tagline,
+        recommendedStyle: w.recommendedStyle,
+        _score: scoreText(`${w.id} ${w.name} ${w.tagline} ${w.keywords.join(" ")}`),
+      }))
+        .filter((x) => x._score > 0)
+        .sort((a, b) => b._score - a._score);
+
+      const combined = [...bpMatches, ...worldMatches].slice(0, 3).map(({ _score, ...rest }) => rest);
       return {
-        brief,
-        system1: { archetype: archetype.id, stylePack: styleId },
-        system2: { adminStyle, shell: "linear" },
-        cliCommand: `npx stagecraft-ui add archetype:${archetype.id} funnel:all admin:all --dir src/components/stagecraft`,
+        query: q,
+        matchQuality: combined.length > 0 ? "direct" : "absent",
+        results: combined,
       };
     }
 
-    if (name === "stagecraft_get_component") {
+    if (name === "find_design_contract") {
+      const q = String(args.query ?? "").toLowerCase();
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const matches = DESIGN_CONTRACT_SUMMARIES.filter((c) => {
+        const hay = `${c.id} ${c.name} ${c.category} ${c.mode} ${c.summary}`.toLowerCase();
+        return tokens.length === 0 || tokens.some((t) => hay.includes(t));
+      }).slice(0, 3);
+
+      return {
+        query: q,
+        contracts: matches.map((c) => ({
+          ...c,
+          designMd: renderContractMarkdown(c),
+        })),
+      };
+    }
+
+    if (name === "check_ui_slop") {
+      const radiusScale = Array.isArray(args.radiusScale) ? args.radiusScale : [];
+      if (typeof args.code === "string" && args.code.trim()) {
+        const res = analyzeSource("inline.tsx", args.code, { includeFixtures: true });
+        const offScale = radiusScale.length
+          ? res.radii.filter((r) => !radiusScale.includes(r))
+          : [];
+        return {
+          findings: res.findings,
+          counts: {
+            errors: res.findings.filter((f) => f.severity === "error").length,
+            warnings: res.findings.filter((f) => f.severity === "warning").length + (offScale.length ? 1 : 0),
+            accentHues: res.hues,
+            radii: res.radii,
+            offScaleRadii: offScale,
+          },
+        };
+      }
+      const files = Array.isArray(args.files) && args.files.length ? args.files : ["src"];
+      return countFinishOnPaths(files, { radiusScale });
+    }
+
+    if (name === "get_ui_material") {
       const id = String(args.id ?? "");
       const local = REGISTRY_ITEMS.find((i) => i.name === id);
       if (local) {
@@ -1154,19 +1295,7 @@ function cmdMcp() {
           content: fs.readFileSync(path.join(REPO_ROOT, up.dest), "utf8"),
         };
       }
-      return { error: `Component not found: ${id}` };
-    }
-
-    if (name === "stagecraft_get_theme_css") {
-      const system = args.system === "funnel" ? "funnel" : "admin";
-      const styleId = String(args.styleId ?? (system === "admin" ? "linear-graphite" : "linear-obsidian"));
-      return {
-        system,
-        styleId,
-        note: "Import `adminStyleToShadcnCss` or `stylePackToShadcnCss` from `registry/tokens.ts` or copy directly from the Stagecraft Workbench.",
-        tokensFile: "registry/tokens.ts",
-        adminStylesFile: "registry/admin-styles.ts",
-      };
+      return { error: `Material not found: ${id}` };
     }
 
     return { error: `Unknown tool: ${name}` };
@@ -1195,7 +1324,7 @@ function cmdMcp() {
           result: {
             protocolVersion: "2024-11-05",
             capabilities: { tools: {} },
-            serverInfo: { name: "stagecraft-mcp", version: "4.0.0" },
+            serverInfo: { name: "stagecraft-mcp", version: "5.0.0" },
           },
         });
       } else if (method === "notifications/initialized") {
@@ -1223,22 +1352,29 @@ function cmdMcp() {
 }
 
 function printHelp() {
-  console.log(`Stagecraft v4.0 CLI — Dual-System Open-Code UI Library & Local MCP Server
+  console.log(`Stagecraft v5.0 CLI — UI Taste, 16 DESIGN.md Contracts, Motion & Quantitative Anti-Slop Gate
 
 Commands:
-  stagecraft list                                  List System 1 (12 Worlds, 10 Styles, Funnel) & System 2 (5 Admin Styles)
-  stagecraft search <keyword>                      Search all local, funnel, scroll, admin & 134 upstream components
-  stagecraft recommend "<product description>"     Match the best Layout Archetype × Style Pack & output CLI + Prompt
-  stagecraft add <admin:all|funnel:all|scroll:all> Copy open-code components with automatic relative import rewriting
-  stagecraft mcp                                   Start zero-dependency stdio JSON-RPC 2.0 MCP server for AI agents
-  stagecraft sync-upstream                         Fetch all 134 verbatim components from 6 official registries
-  stagecraft init [--global | --dir <path>]        Install Stagecraft skill for AI coding agents
+  stagecraft contract [<id> --write DESIGN.md]     List or write any of 16 measured real-product DESIGN.md contracts
+  stagecraft check [paths...] [--radius ...]       Run quantitative anti-UI-slop finish gate on frontend source
+  stagecraft mcp                                   Start zero-dependency 4-tool stdio JSON-RPC 2.0 MCP server
+  stagecraft list                                  List Design Contracts, Blueprints, Scroll Engines & 134 Upstream
+  stagecraft search <keyword>                      Search all local, blueprint, scroll, and upstream components
+  stagecraft recommend "<product description>"     Match layout archetype & style pack
+  stagecraft add <blueprint:all|contracts|scroll>  Copy open-code files with automatic relative import rewriting
+  stagecraft init [--global | --dir <path>]        Install Stagecraft skill for Claude Code, Cursor, Codex & Antigravity
   stagecraft build-registry                        Build shadcn-compatible public/r/*.json files
-  stagecraft audit <url|html> [outDir]             Capture screenshots & run anti-slop + layout-rhythm visual linter`);
+  stagecraft audit <url|html> [outDir]             Run Playwright visual audit + SHA-256 visual-evidence.json receipt`);
 }
 
 const [cmd, ...rest] = process.argv.slice(2);
 switch (cmd) {
+  case "contract":
+    cmdContract(rest);
+    break;
+  case "check":
+    cmdCheck(rest);
+    break;
   case "list":
     cmdList();
     break;

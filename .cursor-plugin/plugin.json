@@ -1,0 +1,12 @@
+{
+  "name": "stagecraft",
+  "version": "5.0.0",
+  "description": "UI taste, 16 measured DESIGN.md contracts, 5-state task-first blueprints, MotionSites scroll choreography, and quantitative anti-UI-slop finish gate.",
+  "license": "MIT",
+  "skills": [
+    "skills/stagecraft-ui",
+    "skills/anti-ui-slop",
+    "skills/motion-choreography",
+    "skills/image-to-ui"
+  ]
+}
