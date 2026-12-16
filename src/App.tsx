@@ -24,6 +24,9 @@ import { HeroSpatialCore } from "@registry/blocks/hero-spatial-core";
 import { HeroKineticBrutalist } from "@registry/blocks/hero-kinetic-brutalist";
 import { HeroPhysicsBallpit } from "@registry/blocks/hero-physics-ballpit";
 import { HeroCyberdeckFerro } from "@registry/blocks/hero-cyberdeck-ferro";
+import { HeroScrollPortal } from "@registry/blocks/hero-scroll-portal";
+import { HeroScrollScrubber } from "@registry/blocks/hero-scroll-scrubber";
+import { HeroScrollDive } from "@registry/blocks/hero-scroll-dive";
 import { UpstreamBentoGrid } from "@/components/UpstreamBentoGrid";
 import { VaultExplorer } from "@/components/VaultExplorer";
 import SplashCursor from "@/components/upstream/reactbits/splash-cursor";
@@ -40,7 +43,7 @@ function readInitialPack(): StylePackId {
 function readInitialLayout(): LayoutArchetypeId {
   const param = new URLSearchParams(window.location.search).get("layout") as LayoutArchetypeId | null;
   if (param && param in LAYOUT_ARCHETYPES) return param;
-  return "spatial";
+  return "portal";
 }
 
 function readInitialView(): StudioView {
@@ -223,8 +226,8 @@ export function App() {
               }}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">90 Worlds</span>
-              <span className="sm:hidden">90</span>
+              <span className="hidden sm:inline">120 Worlds</span>
+              <span className="sm:hidden">120</span>
             </button>
             <button
               type="button"
@@ -308,9 +311,43 @@ export function App() {
       {/* MAIN CANVAS: 134-Component Vault OR 9 Layout Archetypes */}
       <main key={`${view}-${layoutId}`}>
         {view === "vault" ? (
-          <VaultExplorer pack={pack} lang={lang} onBackToPages={() => setView("pages")} />
+          <VaultExplorer
+            pack={pack}
+            lang={lang}
+            onBackToPages={() => setView("pages")}
+            onLaunchScrollWorld={(id) => {
+              setLayoutId(id);
+              setView("pages");
+              window.scrollTo({ top: 0, behavior: "instant" });
+            }}
+          />
         ) : (
           <>
+            {layoutId === "portal" && (
+              <HeroScrollPortal
+                pack={pack}
+                lang={lang}
+                onOpenInstall={() => setDrawerOpen(true)}
+                onOpenVault={openVault}
+              />
+            )}
+
+            {layoutId === "scrub" && (
+              <HeroScrollScrubber
+                pack={pack}
+                lang={lang}
+                onOpenInstall={() => setDrawerOpen(true)}
+              />
+            )}
+
+            {layoutId === "dive" && (
+              <HeroScrollDive
+                pack={pack}
+                lang={lang}
+                onOpenInstall={() => setDrawerOpen(true)}
+              />
+            )}
+
             {layoutId === "spatial" && (
               <HeroSpatialCore
                 pack={pack}

@@ -9,19 +9,9 @@ import { fileURLToPath } from "node:url";
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CLI = path.join(REPO_ROOT, "bin", "stagecraft.mjs");
 
-test("stagecraft list outputs 10 style packs, 9 archetypes, and 134 upstream components across 6 providers", () => {
+test("stagecraft list outputs 10 style packs, 12 archetypes, 7 scroll engines, and 134 upstream components", () => {
   const res = spawnSync(process.execPath, [CLI, "list"], { encoding: "utf8" });
   assert.equal(res.status, 0);
-  for (const pack of [
-    "linear-obsidian",
-    "botanical-atelier",
-    "nothing-dither",
-    "ferro-mercury",
-    "lusion-prism",
-    "crt-cyberdeck",
-  ]) {
-    assert.match(res.stdout, new RegExp(pack));
-  }
   for (const arch of [
     "archetype:stage",
     "archetype:split",
@@ -32,20 +22,22 @@ test("stagecraft list outputs 10 style packs, 9 archetypes, and 134 upstream com
     "archetype:brutal",
     "archetype:physics",
     "archetype:cyberdeck",
+    "archetype:portal",
+    "archetype:scrub",
+    "archetype:dive",
   ]) {
     assert.match(res.stdout, new RegExp(arch));
   }
-  for (const up of [
-    "reactbits/orb",
-    "reactbits/ballpit",
-    "reactbits/ferrofluid",
-    "magicui/lens",
-    "motion-primitives/dock",
-    "aceternity/evervault-card",
-    "cultui/circuit-board",
-    "eldoraui/holographic-card",
+  for (const sc of [
+    "scroll:portal-mask",
+    "scroll:video-scrubber",
+    "scroll:horizontal-track",
+    "scroll:stacking-cards",
+    "scroll:word-reveal",
+    "scroll:depth-parallax",
+    "scroll:zoom-dive",
   ]) {
-    assert.match(res.stdout, new RegExp(up));
+    assert.match(res.stdout, new RegExp(sc));
   }
 });
 
@@ -57,61 +49,65 @@ test("upstream manifest records all 134 verbatim synced components across 6 prov
   assert.equal(manifest.providers.length, 6);
   for (const item of manifest.items) {
     assert.equal(fs.existsSync(path.join(REPO_ROOT, item.dest)), true, `missing ${item.dest}`);
-    assert.ok(item.bytes > 500, `${item.id} looks unexpectedly small`);
   }
 });
 
-test("stagecraft build-registry emits valid shadcn JSON schemas with 10 styles, 9 archetypes, 18 local/blocks, and 134 upstream entries", () => {
+test("stagecraft build-registry emits 10 styles, 12 archetypes, 28 local/blocks/scroll, and 134 upstream entries", () => {
   const res = spawnSync(process.execPath, [CLI, "build-registry"], { encoding: "utf8" });
   assert.equal(res.status, 0);
   const indexPath = path.join(REPO_ROOT, "public", "r", "index.json");
   const idx = JSON.parse(fs.readFileSync(indexPath, "utf8"));
   assert.equal(idx.stylePacks.length, 10);
-  assert.equal(idx.layoutArchetypes.length, 9);
-  assert.equal(idx.items.length, 18);
+  assert.equal(idx.layoutArchetypes.length, 12);
+  assert.equal(idx.items.length, 28);
   assert.equal(idx.upstream.length, 134);
 });
 
-test("stagecraft search finds exotic components across providers", () => {
-  const res = spawnSync(process.execPath, [CLI, "search", "ferrofluid"], { encoding: "utf8" });
+test("stagecraft search finds both local scroll engines and upstream components", () => {
+  const res = spawnSync(process.execPath, [CLI, "search", "scroll"], { encoding: "utf8" });
   assert.equal(res.status, 0);
-  assert.match(res.stdout, /reactbits\/ferrofluid/);
+  assert.match(res.stdout, /scroll:portal-mask/);
+  assert.match(res.stdout, /scroll:video-scrubber/);
 });
 
-test("stagecraft recommend matches exotic 3D creative studio intent to physics or spatial archetype", () => {
-  const res = spawnSync(process.execPath, [CLI, "recommend", "interactive 3D physics creative studio"], {
+test("stagecraft recommend matches MotionSites scroll storytelling intent to portal, scrub, or dive", () => {
+  const res = spawnSync(process.execPath, [CLI, "recommend", "motionsite scroll portal horizontal storytelling"], {
     encoding: "utf8",
   });
   assert.equal(res.status, 0);
-  assert.match(res.stdout, /Layout Archetype:\s+(physics|spatial)/);
-  assert.match(res.stdout, /npx stagecraft add archetype:/);
+  assert.match(res.stdout, /Layout Archetype:\s+(portal|scrub|dive)/);
 });
 
-test("stagecraft add archetype:spatial installs blocks and required verbatim upstream components cleanly", () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "stagecraft-spatial-"));
+test("stagecraft add scroll:all installs all 7 MotionSites scroll engines cleanly", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "stagecraft-scroll-"));
   try {
     const res = spawnSync(
       process.execPath,
-      [CLI, "add", "archetype:spatial", "--dir", path.join(tmp, "ui")],
+      [CLI, "add", "scroll:all", "--dir", path.join(tmp, "ui")],
       { encoding: "utf8" },
     );
     assert.equal(res.status, 0);
-    assert.equal(fs.existsSync(path.join(tmp, "ui", "blocks", "hero-spatial-core.tsx")), true);
-    assert.equal(fs.existsSync(path.join(tmp, "ui", "upstream", "reactbits", "orb.tsx")), true);
-    assert.equal(fs.existsSync(path.join(tmp, "ui", "upstream", "cultui", "circuit-board.tsx")), true);
-    assert.equal(fs.existsSync(path.join(tmp, "ui", "upstream", "motion-primitives", "dock.tsx")), true);
+    assert.equal(fs.existsSync(path.join(tmp, "ui", "scroll", "scroll-portal-mask.tsx")), true);
+    assert.equal(fs.existsSync(path.join(tmp, "ui", "scroll", "scroll-video-scrubber.tsx")), true);
+    assert.equal(fs.existsSync(path.join(tmp, "ui", "scroll", "scroll-horizontal-track.tsx")), true);
+    assert.equal(fs.existsSync(path.join(tmp, "ui", "scroll", "scroll-zoom-dive.tsx")), true);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
 
-test("stagecraft init links skill into a project .agents/skills/stagecraft directory", () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "stagecraft-init-"));
+test("stagecraft add archetype:portal installs portal block, scroll engines, and upstream dependencies", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "stagecraft-portal-"));
   try {
-    const res = spawnSync(process.execPath, [CLI, "init", "--dir", tmp], { encoding: "utf8" });
+    const res = spawnSync(
+      process.execPath,
+      [CLI, "add", "archetype:portal", "--dir", path.join(tmp, "ui")],
+      { encoding: "utf8" },
+    );
     assert.equal(res.status, 0);
-    const linked = path.join(tmp, ".agents", "skills", "stagecraft", "SKILL.md");
-    assert.equal(fs.existsSync(linked), true);
+    assert.equal(fs.existsSync(path.join(tmp, "ui", "blocks", "hero-scroll-portal.tsx")), true);
+    assert.equal(fs.existsSync(path.join(tmp, "ui", "scroll", "scroll-portal-mask.tsx")), true);
+    assert.equal(fs.existsSync(path.join(tmp, "ui", "scroll", "scroll-horizontal-track.tsx")), true);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

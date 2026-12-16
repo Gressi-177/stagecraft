@@ -1,6 +1,13 @@
-# Stagecraft v2.0 — 9 Structural Layout Archetypes
+# Stagecraft v3.0 — 12 Structural Layout Archetypes
 
-Choose the **Layout Archetype** that matches the product's soul, then pair it with any of the **10 WebGL Style Packs** (`9 × 10 = 90` distinct live worlds).
+Choose the **Layout Archetype** that matches the product's interaction model, then pair it with any of the **10 WebGL Style Packs** (`12 × 10 = 120` distinct live worlds).
+
+## MotionSites Advanced Scroll Choreography Worlds (3)
+| Key | ID | Reference Craft | Signature Scroll Engines (`registry/scroll/`) |
+|---|---|---|---|
+| `M` | `portal` | Wild Pill / Gateway Portal / Capitala / Viraclip | `ScrollPortalMask` (280vh expanding 3D video clip-path) → `ScrollWordReveal` → `ScrollOpposingRows` → `ScrollHorizontalTrack` (300vh) → `ScrollStackingCards` |
+| `N` | `scrub` | Freight Scroll / AutoAI / Moss Island | `ScrollVideoScrubber` (340vh damped rAF `video.currentTime` scrubbing across 3 live 3D clips) → `ScrollDepthStage` (260vh transparent alpha cutout + parting curtains ±48vw) → `ScrollWordReveal` |
+| `P` | `dive` | Haldoren Laptop Dive / 3D Film Crawl | `ScrollZoomDive` (280vh 1×→2.12× zoom through hardware bezel into live cases) → `ScrollPerspectiveCrawl` (overdamped spring `rotateX(22deg)` over 3D Prism) → `ScrollStackingCards` |
 
 ## Avant-Garde & Exotic Awwwards Archetypes (4)
 | Key | ID | Aesthetic Reference | Signature Verbatim Upstream Stack |

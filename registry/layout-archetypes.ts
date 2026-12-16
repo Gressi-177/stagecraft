@@ -9,7 +9,10 @@ export type LayoutArchetypeId =
   | "spatial"
   | "brutal"
   | "physics"
-  | "cyberdeck";
+  | "cyberdeck"
+  | "portal"
+  | "scrub"
+  | "dive";
 
 export interface LayoutArchetype {
   id: LayoutArchetypeId;
@@ -238,6 +241,45 @@ export const LAYOUT_ARCHETYPE_LIST: LayoutArchetype[] = [
       "magicui/lens",
       "eldoraui/clerk-otp",
     ],
+  },
+  {
+    id: "portal",
+    keyHint: "M",
+    shortLabel: "Portal",
+    name: "MotionSites Portal Mask & Horizontal Rail",
+    tagline: "Wild Pill / Gateway Portal — Expanding 3D Video Clip-Path Portal + Word-Opacity Scrub + Pinned Horizontal Track + Stacking Deck",
+    rhythmSignature: "280vh Expanding Video Portal → Scroll-Lit Word Manifesto → Opposing Rows → 300vh Horizontal Cinema Rail → Sticky Stacking Deck",
+    bestFor: ["MotionSites Flagship", "Brand Storytelling", "Creative Agency Showcase", "Interactive Product Reveal"],
+    keywords: ["portal", "motionsite", "motionsites", "scroll", "scrolling", "horizontal", "showreel", "clip-path", "pill", "stacking", "storytelling", "reveal"],
+    recommendedStyles: ["lusion-prism", "botanical-atelier", "linear-obsidian"],
+    blocks: ["block:hero-scroll-portal"],
+    upstreamUsed: ["reactbits/prism", "motion-primitives/magnetic", "magicui/shimmer-button"],
+  },
+  {
+    id: "scrub",
+    keyHint: "N",
+    shortLabel: "Scrub",
+    name: "Frame-Scrubbed 3D Video & Depth Planes",
+    tagline: "Freight Scroll / Moss Island — True video.currentTime Scroll Scrubber + Transparent Alpha 3D Cutout + Parting Curtains",
+    rhythmSignature: "340vh Keyframe-Scrubbed 3D Video (3 Switchable Clips) → 260vh Multi-Plane Moss Cutout & Curtain Parting → Scroll Word Reveal",
+    bestFor: ["Aerial / Logistics / Mobility", "Climate & Botanical Tech", "Hardware Camera Reveal", "Scroll-Scrubbed Cinema"],
+    keywords: ["scrub", "video", "freight", "moss", "island", "parallax", "depth", "cutout", "curtain", "camera", "aerial", "3d video", "frame"],
+    recommendedStyles: ["nothing-dither", "botanical-atelier", "raycast-glass"],
+    blocks: ["block:hero-scroll-scrubber"],
+    upstreamUsed: ["reactbits/dither", "reactbits/silk"],
+  },
+  {
+    id: "dive",
+    keyHint: "P",
+    shortLabel: "Dive",
+    name: "Screen Zoom-Dive & 3D Film Crawl",
+    tagline: "Haldoren Laptop Dive — Scroll Zoom Straight Into Hardware Display + Heavy-Spring 3D Perspective Crawl + Stacking Cases",
+    rhythmSignature: "280vh Laptop Bezel Zoom-Dive (1x → 2.12x) → Heavy-Spring 3D Perspective Opening Crawl → Sticky Scale-Down Case Deck",
+    bestFor: ["Designer / Studio Portfolio", "OS / App Launch", "Interactive Case Study", "Film-Style Manifesto"],
+    keywords: ["dive", "zoom", "laptop", "macbook", "crawl", "portfolio", "case study", "infinity", "screen", "film", "haldoren"],
+    recommendedStyles: ["botanical-atelier", "stripe-editorial", "linear-obsidian"],
+    blocks: ["block:hero-scroll-dive"],
+    upstreamUsed: ["reactbits/silk", "reactbits/iridescence"],
   },
 ];
 

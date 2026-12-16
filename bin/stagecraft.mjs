@@ -233,6 +233,62 @@ const LAYOUT_ARCHETYPES = [
       "eldoraui/clerk-otp",
     ],
   },
+  {
+    id: "portal",
+    keyHint: "M",
+    name: "MotionSites Portal Mask & Horizontal Rail",
+    tagline: "Wild Pill / Gateway Portal — 280vh Expanding 3D Video Portal + Word Scrub + Horizontal Rail + Stacking Deck",
+    bestFor: ["MotionSites Flagship", "Brand Storytelling", "Creative Agency Showcase"],
+    keywords: ["portal", "motionsite", "motionsites", "scroll", "scrolling", "horizontal", "showreel", "clip-path", "pill", "stacking", "storytelling"],
+    recommendedStyle: "lusion-prism",
+    blocks: ["block:hero-scroll-portal"],
+    localDeps: [
+      "style-packs",
+      "layout-archetypes",
+      "scroll:portal-mask",
+      "scroll:word-reveal",
+      "scroll:depth-parallax",
+      "scroll:horizontal-track",
+      "scroll:stacking-cards",
+    ],
+    upstream: ["reactbits/prism", "motion-primitives/magnetic", "magicui/shimmer-button"],
+  },
+  {
+    id: "scrub",
+    keyHint: "N",
+    name: "Frame-Scrubbed 3D Video & Depth Planes",
+    tagline: "Freight Scroll / Moss Island — True video.currentTime Scroll Scrubber + 3D Alpha Cutout + Parting Curtains",
+    bestFor: ["Aerial / Logistics / Mobility", "Climate & Botanical Tech", "Hardware Camera Reveal"],
+    keywords: ["scrub", "video", "freight", "moss", "island", "parallax", "depth", "cutout", "curtain", "camera", "aerial", "frame"],
+    recommendedStyle: "nothing-dither",
+    blocks: ["block:hero-scroll-scrubber"],
+    localDeps: [
+      "style-packs",
+      "layout-archetypes",
+      "scroll:video-scrubber",
+      "scroll:depth-parallax",
+      "scroll:word-reveal",
+    ],
+    upstream: ["reactbits/dither", "reactbits/silk"],
+  },
+  {
+    id: "dive",
+    keyHint: "P",
+    name: "Screen Zoom-Dive & 3D Film Crawl",
+    tagline: "Haldoren Laptop Dive — Scroll Zoom Straight Into Display Bezel + Heavy-Spring 3D Perspective Crawl + Stacking Cases",
+    bestFor: ["Designer / Studio Portfolio", "OS / App Launch", "Interactive Case Study"],
+    keywords: ["dive", "zoom", "laptop", "macbook", "crawl", "portfolio", "case study", "infinity", "screen", "film", "haldoren"],
+    recommendedStyle: "botanical-atelier",
+    blocks: ["block:hero-scroll-dive"],
+    localDeps: [
+      "style-packs",
+      "layout-archetypes",
+      "scroll:zoom-dive",
+      "scroll:word-reveal",
+      "scroll:stacking-cards",
+    ],
+    upstream: ["reactbits/silk", "reactbits/iridescence"],
+  },
 ];
 
 const REGISTRY_ITEMS = [
@@ -364,6 +420,76 @@ const REGISTRY_ITEMS = [
     file: "registry/blocks/hero-cyberdeck-ferro.tsx",
     dependencies: ["motion", "lucide-react"],
   },
+  {
+    name: "scroll:portal-mask",
+    title: "Scroll Engine — Expanding 3D Video Portal Mask",
+    description: "280vh sticky stadium clip-path expansion pushing split display words apart (MotionSites Wild Pill / Gateway).",
+    file: "registry/scroll/scroll-portal-mask.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "scroll:video-scrubber",
+    title: "Scroll Engine — Frame-by-Frame Video currentTime Scrubber",
+    description: "340vh damped rAF lerp scrubber driving video.currentTime directly with scroll wheel (Freight Scroll / AutoAI).",
+    file: "registry/scroll/scroll-video-scrubber.tsx",
+    dependencies: ["lucide-react"],
+  },
+  {
+    name: "scroll:horizontal-track",
+    title: "Scroll Engine — Pinned Horizontal Showreel Rail",
+    description: "300vh vertical-to-horizontal spring-damped widescreen cinema rail (Capitala / Orrin).",
+    file: "registry/scroll/scroll-horizontal-track.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "scroll:stacking-cards",
+    title: "Scroll Engine — Sticky Scale-Down Card Deck",
+    description: "Sticky full-width showcase cards scaling down progressively as subsequent cards deal over them (Viraclip / Benjamen).",
+    file: "registry/scroll/scroll-stacking-cards.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "scroll:word-reveal",
+    title: "Scroll Engine — Word-Opacity Scrub & 3D Perspective Crawl",
+    description: "Scroll-linked word-by-word opacity fill (Orvante) plus heavy-spring rotateX(22deg) 3D cinema opening crawl.",
+    file: "registry/scroll/scroll-word-reveal.tsx",
+    dependencies: ["motion"],
+  },
+  {
+    name: "scroll:depth-parallax",
+    title: "Scroll Engine — Multi-Plane Depth & Opposing Rows",
+    description: "260vh Moss Island alpha cutout + parting curtains ±48vw + depth-of-field blur + scroll-linked opposing showreel rows.",
+    file: "registry/scroll/scroll-depth-parallax.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "scroll:zoom-dive",
+    title: "Scroll Engine — Laptop Screen Zoom-Dive",
+    description: "280vh camera dive scaling 1x -> 2.12x straight through a studio hardware bezel into a live multi-case stage (Haldoren).",
+    file: "registry/scroll/scroll-zoom-dive.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "block:hero-scroll-portal",
+    title: "Section Block — MotionSites Portal Mask & Horizontal Rail World",
+    description: "Full 4-stage scroll world: Expanding Portal → Word Scrub → Opposing Rows → Horizontal Rail → Stacking Deck.",
+    file: "registry/blocks/hero-scroll-portal.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "block:hero-scroll-scrubber",
+    title: "Section Block — Frame-Scrubbed 3D Video & Depth Planes World",
+    description: "Full 3-stage scroll world: 3-clip Frame-Scrubbed Video → Moss Island Alpha Cutout & Curtains → Word Reveal.",
+    file: "registry/blocks/hero-scroll-scrubber.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "block:hero-scroll-dive",
+    title: "Section Block — Screen Zoom-Dive & 3D Film Crawl World",
+    description: "Full 3-stage scroll world: Laptop Bezel Zoom-Dive → Heavy-Spring 3D Perspective Crawl → Stacking Case Deck.",
+    file: "registry/blocks/hero-scroll-dive.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
 ];
 
 function recommendFromQuery(query) {
@@ -425,19 +551,28 @@ function cmdList() {
 function cmdSearch(args) {
   const q = args.join(" ").trim().toLowerCase();
   if (!q) {
-    console.error("Usage: stagecraft search <keyword>  (e.g. stagecraft search ferrofluid)");
+    console.error("Usage: stagecraft search <keyword>  (e.g. stagecraft search scroll)");
     process.exit(1);
   }
-  const matches = UPSTREAM_CATALOG.items.filter(
+  const localMatches = REGISTRY_ITEMS.filter(
+    (it) =>
+      it.name.toLowerCase().includes(q) ||
+      it.title.toLowerCase().includes(q) ||
+      it.description.toLowerCase().includes(q),
+  );
+  const upMatches = UPSTREAM_CATALOG.items.filter(
     (u) =>
       u.id.toLowerCase().includes(q) ||
       u.title.toLowerCase().includes(q) ||
       u.provider.toLowerCase().includes(q) ||
       (u.category ?? "").toLowerCase().includes(q),
   );
-  console.log(`Found ${matches.length} verbatim upstream component(s) matching "${q}":`);
-  for (const m of matches) {
-    console.log(`  - ${m.id.padEnd(40)} [${m.provider}] (${m.category})  -> npx stagecraft add ${m.id}`);
+  console.log(`Found ${localMatches.length} local/scroll/block + ${upMatches.length} upstream component(s) matching "${q}":`);
+  for (const m of localMatches) {
+    console.log(`  - ${m.name.padEnd(36)} [Stagecraft Local]  -> npx stagecraft add ${m.name}`);
+  }
+  for (const m of upMatches) {
+    console.log(`  - ${m.id.padEnd(36)} [${m.provider}] (${m.category})  -> npx stagecraft add ${m.id}`);
   }
 }
 
@@ -601,6 +736,8 @@ function cmdAdd(args) {
       REGISTRY_ITEMS.forEach((it) => localSet.set(it.name, it));
     } else if (token === "blocks") {
       REGISTRY_ITEMS.filter((it) => it.name.startsWith("block:")).forEach((it) => localSet.set(it.name, it));
+    } else if (token === "scroll:all" || token === "scroll") {
+      REGISTRY_ITEMS.filter((it) => it.name.startsWith("scroll:")).forEach((it) => localSet.set(it.name, it));
     } else if (token === "upstream") {
       UPSTREAM_CATALOG.items.forEach((u) => upstreamSet.set(u.id, u));
     } else if (token.startsWith("archetype:")) {

@@ -203,6 +203,46 @@
         "magicui/lens",
         "eldoraui/clerk-otp"
       ]
+    },
+    {
+      "id": "portal",
+      "name": "MotionSites Portal Mask & Horizontal Rail",
+      "tagline": "Wild Pill / Gateway Portal — 280vh Expanding 3D Video Portal + Word Scrub + Horizontal Rail + Stacking Deck",
+      "recommendedStyle": "lusion-prism",
+      "blocks": [
+        "block:hero-scroll-portal"
+      ],
+      "upstream": [
+        "reactbits/prism",
+        "motion-primitives/magnetic",
+        "magicui/shimmer-button"
+      ]
+    },
+    {
+      "id": "scrub",
+      "name": "Frame-Scrubbed 3D Video & Depth Planes",
+      "tagline": "Freight Scroll / Moss Island — True video.currentTime Scroll Scrubber + 3D Alpha Cutout + Parting Curtains",
+      "recommendedStyle": "nothing-dither",
+      "blocks": [
+        "block:hero-scroll-scrubber"
+      ],
+      "upstream": [
+        "reactbits/dither",
+        "reactbits/silk"
+      ]
+    },
+    {
+      "id": "dive",
+      "name": "Screen Zoom-Dive & 3D Film Crawl",
+      "tagline": "Haldoren Laptop Dive — Scroll Zoom Straight Into Display Bezel + Heavy-Spring 3D Perspective Crawl + Stacking Cases",
+      "recommendedStyle": "botanical-atelier",
+      "blocks": [
+        "block:hero-scroll-dive"
+      ],
+      "upstream": [
+        "reactbits/silk",
+        "reactbits/iridescence"
+      ]
     }
   ],
   "items": [
@@ -313,6 +353,66 @@
       "title": "Section Block — Retro CRT & Magnetic Ferrofluid Cyberdeck",
       "description": "FaultyTerminal CRT backdrop, magnetic Ferrofluid spike reactor, Cult UI LED LightBoard, Magic UI Lens & Eldora ClerkOTP.",
       "file": "/r/block-hero-cyberdeck-ferro.json"
+    },
+    {
+      "name": "scroll:portal-mask",
+      "title": "Scroll Engine — Expanding 3D Video Portal Mask",
+      "description": "280vh sticky stadium clip-path expansion pushing split display words apart (MotionSites Wild Pill / Gateway).",
+      "file": "/r/scroll-portal-mask.json"
+    },
+    {
+      "name": "scroll:video-scrubber",
+      "title": "Scroll Engine — Frame-by-Frame Video currentTime Scrubber",
+      "description": "340vh damped rAF lerp scrubber driving video.currentTime directly with scroll wheel (Freight Scroll / AutoAI).",
+      "file": "/r/scroll-video-scrubber.json"
+    },
+    {
+      "name": "scroll:horizontal-track",
+      "title": "Scroll Engine — Pinned Horizontal Showreel Rail",
+      "description": "300vh vertical-to-horizontal spring-damped widescreen cinema rail (Capitala / Orrin).",
+      "file": "/r/scroll-horizontal-track.json"
+    },
+    {
+      "name": "scroll:stacking-cards",
+      "title": "Scroll Engine — Sticky Scale-Down Card Deck",
+      "description": "Sticky full-width showcase cards scaling down progressively as subsequent cards deal over them (Viraclip / Benjamen).",
+      "file": "/r/scroll-stacking-cards.json"
+    },
+    {
+      "name": "scroll:word-reveal",
+      "title": "Scroll Engine — Word-Opacity Scrub & 3D Perspective Crawl",
+      "description": "Scroll-linked word-by-word opacity fill (Orvante) plus heavy-spring rotateX(22deg) 3D cinema opening crawl.",
+      "file": "/r/scroll-word-reveal.json"
+    },
+    {
+      "name": "scroll:depth-parallax",
+      "title": "Scroll Engine — Multi-Plane Depth & Opposing Rows",
+      "description": "260vh Moss Island alpha cutout + parting curtains ±48vw + depth-of-field blur + scroll-linked opposing showreel rows.",
+      "file": "/r/scroll-depth-parallax.json"
+    },
+    {
+      "name": "scroll:zoom-dive",
+      "title": "Scroll Engine — Laptop Screen Zoom-Dive",
+      "description": "280vh camera dive scaling 1x -> 2.12x straight through a studio hardware bezel into a live multi-case stage (Haldoren).",
+      "file": "/r/scroll-zoom-dive.json"
+    },
+    {
+      "name": "block:hero-scroll-portal",
+      "title": "Section Block — MotionSites Portal Mask & Horizontal Rail World",
+      "description": "Full 4-stage scroll world: Expanding Portal → Word Scrub → Opposing Rows → Horizontal Rail → Stacking Deck.",
+      "file": "/r/block-hero-scroll-portal.json"
+    },
+    {
+      "name": "block:hero-scroll-scrubber",
+      "title": "Section Block — Frame-Scrubbed 3D Video & Depth Planes World",
+      "description": "Full 3-stage scroll world: 3-clip Frame-Scrubbed Video → Moss Island Alpha Cutout & Curtains → Word Reveal.",
+      "file": "/r/block-hero-scroll-scrubber.json"
+    },
+    {
+      "name": "block:hero-scroll-dive",
+      "title": "Section Block — Screen Zoom-Dive & 3D Film Crawl World",
+      "description": "Full 3-stage scroll world: Laptop Bezel Zoom-Dive → Heavy-Spring 3D Perspective Crawl → Stacking Case Deck.",
+      "file": "/r/block-hero-scroll-dive.json"
     }
   ],
   "upstream": [

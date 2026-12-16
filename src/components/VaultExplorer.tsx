@@ -69,9 +69,20 @@ export interface VaultExplorerProps {
   pack: StylePack;
   lang: Lang;
   onBackToPages: () => void;
+  onLaunchScrollWorld?: (layout: "portal" | "scrub" | "dive") => void;
 }
 
-export function VaultExplorer({ pack, lang }: VaultExplorerProps) {
+const SCROLL_ENGINES = [
+  { id: "scroll:portal-mask", title: "ScrollPortalMask", demo: "portal" as const, note: "280vh expanding 3D video clip-path portal (Wild Pill / Gateway)" },
+  { id: "scroll:video-scrubber", title: "ScrollVideoScrubber", demo: "scrub" as const, note: "340vh frame-by-frame video.currentTime rAF scrubber (Freight / AutoAI)" },
+  { id: "scroll:horizontal-track", title: "ScrollHorizontalTrack", demo: "portal" as const, note: "300vh vertical-to-horizontal pinned cinema rail (Capitala)" },
+  { id: "scroll:stacking-cards", title: "ScrollStackingCards", demo: "portal" as const, note: "Sticky scale-down 3D card deck (Viraclip / Benjamen)" },
+  { id: "scroll:word-reveal", title: "ScrollWordReveal + Crawl", demo: "dive" as const, note: "Word-by-word opacity fill (Orvante) + heavy-spring 3D crawl" },
+  { id: "scroll:depth-parallax", title: "ScrollDepthStage", demo: "scrub" as const, note: "260vh Moss Island alpha cutout + parting curtains ±48vw" },
+  { id: "scroll:zoom-dive", title: "ScrollZoomDive", demo: "dive" as const, note: "280vh laptop bezel zoom-dive 1× → 2.12× (Haldoren)" },
+];
+
+export function VaultExplorer({ pack, lang, onLaunchScrollWorld }: VaultExplorerProps) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [provider, setProvider] = useState("All Providers");
@@ -293,6 +304,82 @@ export function VaultExplorer({ pack, lang }: VaultExplorerProps) {
           )}
         </div>
       </section>
+
+      {/* MOTIONSITES ADVANCED SCROLL ENGINES (7 READY-TO-INSTALL PRIMITIVES) */}
+      <div
+        className="mb-10 rounded-2xl p-5 sm:p-6"
+        style={{
+          background: "var(--sc-bg-elev)",
+          border: `1px solid ${pack.tokens.lineStrong}`,
+        }}
+      >
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="font-mono text-[10.5px] font-semibold tracking-[0.14em] uppercase" style={{ color: "var(--sc-accent)" }}>
+              MOTIONSITES SCROLL CHOREOGRAPHY · 7 ENGINES
+            </span>
+            <h2 className="mt-1 text-lg font-semibold" style={{ color: "var(--sc-ink)" }}>
+              {isVi ? "7 Bộ máy Cuộn nâng cao (Cài 1 lệnh hoặc mở Demo trực tiếp)" : "7 Advanced Scroll Choreography Engines (1-Click CLI or Live Demo)"}
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => handleCopy("scroll-all", "npx stagecraft add scroll:all --dir src/components/stagecraft")}
+            className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold"
+            style={{ background: "var(--sc-accent)", color: "var(--sc-accent-ink)" }}
+          >
+            {copiedId === "scroll-all" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+            <span>{copiedId === "scroll-all" ? "Copied!" : "npx stagecraft add scroll:all"}</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {SCROLL_ENGINES.map((eng) => {
+            const cmd = `npx stagecraft add ${eng.id}`;
+            const isCopied = copiedId === eng.id;
+            return (
+              <article
+                key={eng.id}
+                className="flex flex-col justify-between gap-3 rounded-xl p-3.5"
+                style={{ background: "var(--sc-surface)", border: "1px solid var(--sc-line)" }}
+              >
+                <div>
+                  <div className="font-mono text-[10px]" style={{ color: "var(--sc-accent)" }}>
+                    {eng.id}
+                  </div>
+                  <h3 className="mt-1 text-sm font-semibold" style={{ color: "var(--sc-ink)" }}>
+                    {eng.title}
+                  </h3>
+                  <p className="mt-1 text-[11.5px] leading-relaxed" style={{ color: "var(--sc-muted)" }}>
+                    {eng.note}
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(eng.id, cmd)}
+                    className="inline-flex items-center gap-1 rounded px-2 py-1 font-mono text-[10px]"
+                    style={{ background: "var(--sc-bg-elev)", color: "var(--sc-ink)", border: "1px solid var(--sc-line)" }}
+                  >
+                    {isCopied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                    <span>{isCopied ? "Copied" : "Copy"}</span>
+                  </button>
+                  {onLaunchScrollWorld && (
+                    <button
+                      type="button"
+                      onClick={() => onLaunchScrollWorld(eng.demo)}
+                      className="rounded px-2 py-1 font-mono text-[10px] font-semibold"
+                      style={{ background: "var(--sc-accent)", color: "var(--sc-accent-ink)" }}
+                    >
+                      Live Demo →
+                    </button>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
 
       {/* SEARCH & MULTI-FACET FILTER BAR */}
       <div className="mb-8 grid gap-4">

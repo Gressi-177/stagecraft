@@ -143,11 +143,13 @@ def run():
             page.screenshot(path=str(out / f"{name}.png"))
 
             if name == "desktop":
-                # Scroll down in steps so IntersectionObserver / useInView animations (NumberTicker, DecryptedText) hydrate naturally before full_page screenshot
+                # Scroll down in steps so IntersectionObserver / useInView animations hydrate naturally AND capture mid-scroll choreography at 25%
                 total_h = page.evaluate("() => document.documentElement.scrollHeight")
                 for frac in (0.25, 0.5, 0.75, 1.0):
                     page.evaluate(f"() => window.scrollTo(0, {int(total_h * frac)})")
-                    page.wait_for_timeout(240)
+                    page.wait_for_timeout(450 if frac == 0.25 else 240)
+                    if frac == 0.25:
+                        page.screenshot(path=str(out / "desktop-mid-scroll.png"))
                 page.evaluate("() => window.scrollTo(0, 0)")
                 page.wait_for_timeout(450)
                 page.screenshot(path=str(out / "desktop-full.png"), full_page=True)
