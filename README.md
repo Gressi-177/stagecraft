@@ -1,43 +1,40 @@
-# Stagecraft
+# Stagecraft v1.0
 
-**Federated Upstream Motion Registry + Multi-Agent Frontend Craft Skill + Automated Playwright Anti-Slop Linter (MIT).**
-
-Instead of asking an AI to hallucinate shaders and generic cards from scratch, **Stagecraft** pulls **18 verbatim, human-engineered upstream components** directly from the official public `shadcn` registries of:
-
-- **[React Bits](https://reactbits.dev)** (`LightRays`, `Silk`, `Iridescence`, `LiquidChrome`, `Aurora`, `Particles`, `BlurText`, `SpotlightCard`)
-- **[Magic UI](https://magicui.design)** (`BorderBeam`, `AnimatedBeam`, `Globe` 3D via `cobe`, `OrbitingCircles`, `Marquee`, `NumberTicker`, `ShimmerButton`)
-- **[Aceternity UI](https://ui.aceternity.com)** (`Spotlight`, `3D Card`, `ContainerScroll`)
-
-…and coordinates them under **6 cohesive Style Packs** (`Linear Obsidian`, `Botanical Atelier`, `Stripe Editorial`, `Raycast Chrome`, `Aurora Cosmos`, `Cyber Particles`) with a **Playwright + Chrome Anti-Slop Visual Linter** (`stagecraft audit`).
-
----
+**Open-source multi-agent frontend architecture**: **5 Structural Layout Archetypes** × **6 WebGL Style Packs** × **8 Composable Section Blocks** × **36 Verbatim Upstream Components** (**React Bits**, **Magic UI**, **Motion Primitives**, **Aceternity UI**) + automated Playwright **Anti-Slop & Layout-Rhythm Visual Linter** (`stagecraft audit`).
 
 ## Quick Start
 
 ```bash
 npm install
-node bin/stagecraft.mjs sync-upstream   # Fetch all 18 verbatim upstream components
-npm run dev                             # Open live 6-engine showcase (press keys 1-6!)
+npm run dev
 ```
 
-### Install as a Global Skill (Antigravity, Claude Code, Codex, Cursor)
-```bash
-node bin/stagecraft.mjs init --global
-```
+Inside the live Studio:
+- Press **`A` / `S` / `D` / `F` / `G`** to switch between **5 completely different Layout Archetypes** (*Centered Stage*, *Asymmetric Split + Sticky Story*, *Swiss 1px Blueprint*, *Interactive Playground-First*, *Scroll-Scrubbed Cinema*).
+- Press **`1` – `6`** to switch between **6 real React Bits WebGL Hero Engines** (*LightRays*, *Silk*, *Iridescence*, *LiquidChrome*, *Aurora*, *Particles*).
+- Deep-link any of the **30 combinations** via URL: `?layout=swiss&style=stripe-editorial&lang=vi`.
 
-### Copy Real Upstream Components into Any React / Next.js / Vite Repo
+## CLI Commands
+
 ```bash
+# List all 6 Style Packs, 5 Archetypes, 8 Blocks & 36 Upstream Components
 node bin/stagecraft.mjs list
-node bin/stagecraft.mjs add upstream --dir src/components/stagecraft
+
+# Intent → Layout × Style Recommender
+node bin/stagecraft.mjs recommend "AI CLI developer copilot with MCP"
+
+# Sync all 36 verbatim upstream components (with SHA-256 manifest)
+node bin/stagecraft.mjs sync-upstream
+
+# Install a complete Layout Archetype (blocks + exact upstream dependencies)
+node bin/stagecraft.mjs add archetype:split --dir src/components/stagecraft
+
+# Install Stagecraft skill globally for Antigravity, Claude Code, Codex & .agents
+node bin/stagecraft.mjs init --global
+
+# Run automated Playwright + Chrome anti-slop & layout-rhythm visual audit
+node bin/stagecraft.mjs audit http://127.0.0.1:5173 .verify/audit
 ```
 
-### Run Automated Anti-Slop Visual Audit
-```bash
-node bin/stagecraft.mjs audit http://127.0.0.1:4188 .verify/audit
-```
-
----
-
-## Upstream Attribution & License
-- Stagecraft CLI, Skill, Style Packs, choreography harness, and visual linter are released under the **[MIT License](./LICENSE)**.
-- Upstream components in `src/components/upstream/` are fetched verbatim from the official public registries of **React Bits**, **Magic UI**, and **Aceternity UI** (see `registry/upstream-catalog.json` and `src/components/upstream/manifest.json` for exact URLs and SHA-256 hashes).
+## License
+MIT — upstream components retain their respective open-source licenses and verbatim provenance headers recorded in `src/components/upstream/manifest.json`.

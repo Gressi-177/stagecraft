@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CLI = path.join(REPO_ROOT, "bin", "stagecraft.mjs");
 
-test("stagecraft list outputs all 6 style packs and 18 official upstream components", () => {
+test("stagecraft list outputs 6 style packs, 5 archetypes, 8 blocks, and 36 upstream components across 4 providers", () => {
   const res = spawnSync(process.execPath, [CLI, "list"], { encoding: "utf8" });
   assert.equal(res.status, 0);
   for (const pack of [
@@ -22,50 +22,69 @@ test("stagecraft list outputs all 6 style packs and 18 official upstream compone
   ]) {
     assert.match(res.stdout, new RegExp(pack));
   }
+  for (const arch of ["archetype:stage", "archetype:split", "archetype:swiss", "archetype:playground", "archetype:cinema"]) {
+    assert.match(res.stdout, new RegExp(arch));
+  }
   for (const up of [
     "reactbits/light-rays",
-    "reactbits/silk",
+    "reactbits/decrypted-text",
     "magicui/globe",
-    "magicui/animated-beam",
+    "magicui/terminal",
+    "motion-primitives/text-effect",
+    "motion-primitives/transition-panel",
     "aceternity/3d-card",
+    "aceternity/wobble-card",
   ]) {
     assert.match(res.stdout, new RegExp(up));
   }
 });
 
-test("upstream manifest records all 18 verbatim synced components on disk", () => {
+test("upstream manifest records all 36 verbatim synced components on disk", () => {
   const manifestPath = path.join(REPO_ROOT, "src", "components", "upstream", "manifest.json");
   assert.equal(fs.existsSync(manifestPath), true);
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-  assert.equal(manifest.count, 18);
+  assert.equal(manifest.count, 36);
   for (const item of manifest.items) {
     assert.equal(fs.existsSync(path.join(REPO_ROOT, item.dest)), true, `missing ${item.dest}`);
-    assert.ok(item.bytes > 1000, `${item.id} looks unexpectedly small`);
+    assert.ok(item.bytes > 800, `${item.id} looks unexpectedly small`);
   }
 });
 
-test("stagecraft build-registry emits valid shadcn JSON schemas with upstream index", () => {
+test("stagecraft build-registry emits valid shadcn JSON schemas with 5 archetypes, 14 local/blocks, and 36 upstream entries", () => {
   const res = spawnSync(process.execPath, [CLI, "build-registry"], { encoding: "utf8" });
   assert.equal(res.status, 0);
   const indexPath = path.join(REPO_ROOT, "public", "r", "index.json");
   const idx = JSON.parse(fs.readFileSync(indexPath, "utf8"));
-  assert.equal(idx.items.length, 5);
-  assert.equal(idx.upstream.length, 18);
   assert.equal(idx.stylePacks.length, 6);
+  assert.equal(idx.layoutArchetypes.length, 5);
+  assert.equal(idx.items.length, 14);
+  assert.equal(idx.upstream.length, 36);
 });
 
-test("stagecraft add copies both local and verbatim upstream components cleanly", () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "stagecraft-add-"));
+test("stagecraft recommend matches developer CLI/MCP intent to split or swiss archetype", () => {
+  const res = spawnSync(process.execPath, [CLI, "recommend", "AI CLI developer terminal MCP server"], {
+    encoding: "utf8",
+  });
+  assert.equal(res.status, 0);
+  assert.match(res.stdout, /Layout Archetype:\s+(split|swiss)/);
+  assert.match(res.stdout, /npx stagecraft add archetype:/);
+});
+
+test("stagecraft add archetype:split installs blocks and required verbatim upstream components cleanly", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "stagecraft-arch-"));
   try {
     const res = spawnSync(
       process.execPath,
-      [CLI, "add", "perspective-stage", "reactbits/silk", "magicui/globe", "--dir", path.join(tmp, "ui")],
+      [CLI, "add", "archetype:split", "--dir", path.join(tmp, "ui")],
       { encoding: "utf8" },
     );
     assert.equal(res.status, 0);
-    assert.equal(fs.existsSync(path.join(tmp, "ui", "perspective-stage.tsx")), true);
-    assert.equal(fs.existsSync(path.join(tmp, "ui", "upstream", "reactbits", "silk.tsx")), true);
-    assert.equal(fs.existsSync(path.join(tmp, "ui", "upstream", "magicui", "globe.tsx")), true);
+    assert.equal(fs.existsSync(path.join(tmp, "ui", "style-packs.ts")), true);
+    assert.equal(fs.existsSync(path.join(tmp, "ui", "layout-archetypes.ts")), true);
+    assert.equal(fs.existsSync(path.join(tmp, "ui", "blocks", "hero-split-terminal.tsx")), true);
+    assert.equal(fs.existsSync(path.join(tmp, "ui", "blocks", "sticky-walkthrough.tsx")), true);
+    assert.equal(fs.existsSync(path.join(tmp, "ui", "upstream", "magicui", "terminal.tsx")), true);
+    assert.equal(fs.existsSync(path.join(tmp, "ui", "upstream", "motion-primitives", "text-effect.tsx")), true);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

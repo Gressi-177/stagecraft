@@ -1,7 +1,7 @@
 {
   "name": "stagecraft-ui",
-  "version": "0.1.0",
-  "description": "Open-source multi-agent frontend craft skill, shadcn-compatible WebGL & Motion registry, and automated anti-slop visual linter.",
+  "version": "1.0.0",
+  "description": "Open-source multi-agent frontend craft skill, 5 structural layout archetypes, 8 composable section blocks, 36 verbatim upstream motion components, and automated anti-slop visual linter.",
   "license": "MIT",
   "type": "module",
   "bin": {

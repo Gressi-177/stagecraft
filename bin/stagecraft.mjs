@@ -14,6 +14,142 @@ const UPSTREAM_CATALOG = JSON.parse(
   fs.readFileSync(path.join(REPO_ROOT, "registry", "upstream-catalog.json"), "utf8"),
 );
 
+const STYLE_PACK_IDS = [
+  "linear-obsidian",
+  "botanical-atelier",
+  "stripe-editorial",
+  "raycast-glass",
+  "aurora-cosmos",
+  "cyber-topographic",
+];
+
+const LAYOUT_ARCHETYPES = [
+  {
+    id: "stage",
+    keyHint: "A",
+    name: "Centered Stage",
+    tagline: "Linear / Raycast Flagship — Centered WebGL Hero + 3D Stage + Bento + Ledger",
+    bestFor: ["Productivity SaaS", "B2B Operator Workspace", "Multi-Agent Dashboard"],
+    keywords: ["saas", "dashboard", "workspace", "b2b", "crm", "productivity", "workflow", "linear", "raycast", "bento"],
+    recommendedStyle: "linear-obsidian",
+    blocks: ["block:hero-centered-stage", "block:pricing-ledger"],
+    localDeps: ["style-packs", "layout-archetypes", "perspective-stage", "agent-streamer", "bento-scenes"],
+    upstream: [
+      "reactbits/light-rays",
+      "reactbits/blur-text",
+      "reactbits/shiny-text",
+      "reactbits/spotlight-card",
+      "magicui/border-beam",
+      "magicui/animated-beam",
+      "magicui/globe",
+      "magicui/orbiting-circles",
+      "magicui/marquee",
+      "magicui/number-ticker",
+      "magicui/shimmer-button",
+      "motion-primitives/magnetic",
+      "aceternity/3d-card",
+    ],
+  },
+  {
+    id: "split",
+    keyHint: "S",
+    name: "Asymmetric Split & Sticky Story",
+    tagline: "Cursor / Stripe / Warp — 12-Col Terminal Hero + Sticky Scroll Walkthrough + Tilt Comparison",
+    bestFor: ["AI Copilot", "CLI & DevTools", "Developer API Platform", "SDK & MCP Server"],
+    keywords: ["cli", "terminal", "developer", "devtools", "copilot", "sdk", "api", "cursor", "stripe", "warp", "code", "mcp", "coding"],
+    recommendedStyle: "raycast-glass",
+    blocks: ["block:hero-split-terminal", "block:sticky-walkthrough", "block:comparison-matrix"],
+    localDeps: ["style-packs", "layout-archetypes"],
+    upstream: [
+      "reactbits/liquid-chrome",
+      "magicui/terminal",
+      "magicui/animated-list",
+      "magicui/safari",
+      "magicui/animated-beam",
+      "magicui/border-beam",
+      "magicui/shimmer-button",
+      "motion-primitives/text-effect",
+      "motion-primitives/border-trail",
+      "motion-primitives/magnetic",
+      "motion-primitives/transition-panel",
+      "motion-primitives/tilt",
+    ],
+  },
+  {
+    id: "swiss",
+    keyHint: "D",
+    name: "Swiss Hairline Blueprint",
+    tagline: "Vercel / Factory.ai / Supabase — 1px Crosshair Drafting Grid + Interactive Grid + Spec Table",
+    bestFor: ["Infrastructure & Cloud", "Security & Compliance", "Protocol Engine", "Enterprise Data"],
+    keywords: ["infra", "infrastructure", "security", "protocol", "vercel", "supabase", "factory", "enterprise", "data", "database", "cloud", "swiss", "blueprint", "grid"],
+    recommendedStyle: "stripe-editorial",
+    blocks: ["block:hero-swiss-blueprint"],
+    localDeps: ["style-packs", "layout-archetypes"],
+    upstream: [
+      "reactbits/iridescence",
+      "reactbits/decrypted-text",
+      "magicui/interactive-grid-pattern",
+      "magicui/flickering-grid",
+      "magicui/ripple",
+      "magicui/globe",
+      "magicui/animated-beam",
+      "magicui/number-ticker",
+      "motion-primitives/border-trail",
+    ],
+  },
+  {
+    id: "playground",
+    keyHint: "F",
+    name: "Interactive Playground-First",
+    tagline: "v0 / ElevenLabs / Midjourney — Live Prompt Sandbox Above the Fold + Wobble Gallery",
+    bestFor: ["Generative AI Tool", "Consumer AI App", "Voice / Image / Copy Generator", "Creative Studio"],
+    keywords: ["playground", "generator", "generate", "prompt", "ai tool", "consumer", "voice", "image", "video", "creative", "v0", "elevenlabs", "midjourney", "sandbox", "demo"],
+    recommendedStyle: "aurora-cosmos",
+    blocks: ["block:hero-playground-first"],
+    localDeps: ["style-packs", "layout-archetypes"],
+    upstream: [
+      "reactbits/aurora",
+      "reactbits/star-border",
+      "motion-primitives/text-effect",
+      "motion-primitives/glow-effect",
+      "motion-primitives/animated-background",
+      "motion-primitives/transition-panel",
+      "motion-primitives/animated-group",
+      "motion-primitives/tilt",
+      "magicui/border-beam",
+      "magicui/shimmer-button",
+      "magicui/number-ticker",
+      "aceternity/wobble-card",
+    ],
+  },
+  {
+    id: "cinema",
+    keyHint: "G",
+    name: "Scroll-Scrubbed Cinema",
+    tagline: "Apple / Clerk / MotionSites — ContainerScroll 3D Unfold + Editorial Manifesto + Filmstrip",
+    bestFor: ["Flagship Product Launch", "Brand Manifesto & Waitlist", "Design-Led Startup", "Luxury / Botanical Brand"],
+    keywords: ["launch", "brand", "manifesto", "story", "storytelling", "cinema", "apple", "clerk", "motionsites", "waitlist", "luxury", "botanical", "skincare", "editorial", "flagship", "3d"],
+    recommendedStyle: "botanical-atelier",
+    blocks: ["block:hero-scroll-cinema"],
+    localDeps: ["style-packs", "layout-archetypes", "agent-streamer"],
+    upstream: [
+      "reactbits/silk",
+      "reactbits/spotlight-card",
+      "reactbits/star-border",
+      "aceternity/container-scroll-animation",
+      "aceternity/spotlight-new",
+      "aceternity/3d-card",
+      "magicui/orbiting-circles",
+      "magicui/ripple",
+      "magicui/globe",
+      "magicui/animated-beam",
+      "magicui/number-ticker",
+      "magicui/shimmer-button",
+      "motion-primitives/magnetic",
+    ],
+  },
+];
+
 const REGISTRY_ITEMS = [
   {
     name: "style-packs",
@@ -21,6 +157,14 @@ const REGISTRY_ITEMS = [
     description: "6 cohesive design systems wired to real React Bits WebGL shaders and Vietnamese + Latin typography.",
     file: "registry/style-packs.ts",
     dependencies: [],
+  },
+  {
+    name: "layout-archetypes",
+    title: "Stagecraft Layout Archetypes & Intent Router",
+    description: "5 structural page archetypes (Stage, Split, Swiss, Playground, Cinema) + deterministic recommender.",
+    file: "registry/layout-archetypes.ts",
+    dependencies: [],
+    registryDependencies: ["style-packs"],
   },
   {
     name: "shader-backdrop",
@@ -51,37 +195,143 @@ const REGISTRY_ITEMS = [
     file: "registry/bento-scenes.tsx",
     dependencies: ["motion", "lucide-react"],
   },
+  {
+    name: "block:hero-centered-stage",
+    title: "Section Block — Centered Stage Hero",
+    description: "Centered WebGL hero with React Bits BlurText, ShinyText, Magnetic ShimmerButton, BorderBeam stage, and Marquee.",
+    file: "registry/blocks/hero-centered-stage.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "block:hero-split-terminal",
+    title: "Section Block — Asymmetric Split Terminal Hero",
+    description: "12-column DevTools/AI Copilot hero with TextEffect, BorderTrail CLI bar, Magic UI Terminal & AnimatedList.",
+    file: "registry/blocks/hero-split-terminal.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "block:sticky-walkthrough",
+    title: "Section Block — Sticky Scroll Walkthrough",
+    description: "Two-column sticky narrative stage using Motion Primitives TransitionPanel, Magic UI Safari & AnimatedBeam.",
+    file: "registry/blocks/sticky-walkthrough.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "block:comparison-matrix",
+    title: "Section Block — Architectural Comparison & Split Pricing",
+    description: "Before/After comparison using Motion Primitives Tilt cards paired with a 2-zone horizontal pricing ledger.",
+    file: "registry/blocks/comparison-matrix.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "block:hero-swiss-blueprint",
+    title: "Section Block — Swiss 1px Hairline Blueprint",
+    description: "Full architectural 1px grid with InteractiveGridPattern, DecryptedText, Ripple+Globe, FlickeringGrid, and spec table.",
+    file: "registry/blocks/hero-swiss-blueprint.tsx",
+    dependencies: ["motion", "cobe@0.6.5", "lucide-react"],
+  },
+  {
+    name: "block:hero-playground-first",
+    title: "Section Block — Interactive AI Playground-First",
+    description: "Live prompt-to-output sandbox above the fold using GlowEffect, AnimatedBackground, TransitionPanel, WobbleCard & StarBorder.",
+    file: "registry/blocks/hero-playground-first.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "block:hero-scroll-cinema",
+    title: "Section Block — Scroll-Scrubbed Cinema",
+    description: "Aceternity ContainerScroll 3D unfold, Spotlight, editorial manifesto, OrbitingCircles + Ripple, and 3-act filmstrip.",
+    file: "registry/blocks/hero-scroll-cinema.tsx",
+    dependencies: ["motion", "cobe@0.6.5", "lucide-react"],
+  },
+  {
+    name: "block:pricing-ledger",
+    title: "Section Block — Evidence & 4-Tier Pricing Ledger",
+    description: "Magic UI NumberTicker metrics ledger paired with a 4-tier BorderBeam architectural pricing grid.",
+    file: "registry/blocks/pricing-ledger.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
 ];
 
-const STYLE_PACK_IDS = [
-  "linear-obsidian",
-  "botanical-atelier",
-  "stripe-editorial",
-  "raycast-glass",
-  "aurora-cosmos",
-  "cyber-topographic",
-];
+function recommendFromQuery(query) {
+  const q = query.toLowerCase();
+  let best = LAYOUT_ARCHETYPES[0];
+  let bestScore = -1;
+  for (const arch of LAYOUT_ARCHETYPES) {
+    let score = 0;
+    for (const kw of arch.keywords) {
+      if (q.includes(kw)) score += kw.length > 4 ? 3 : 2;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = arch;
+    }
+  }
+  let styleId = best.recommendedStyle;
+  if (/(botanical|organic|wellness|cafe|coffee|skincare|food|nature|light)/.test(q)) {
+    styleId = "botanical-atelier";
+  } else if (/(fintech|stripe|editorial|finance|bank|clean|minimal|white)/.test(q)) {
+    styleId = "stripe-editorial";
+  } else if (/(cyber|topo|security|matrix|hacker|telemetry|ops)/.test(q)) {
+    styleId = "cyber-topographic";
+  } else if (/(aurora|cosmos|voice|audio|music|creative|ai gen)/.test(q)) {
+    styleId = "aurora-cosmos";
+  } else if (/(raycast|chrome|mac|desktop|launcher|crimson)/.test(q)) {
+    styleId = "raycast-glass";
+  }
+  return { archetype: best, styleId };
+}
 
 function cmdList() {
-  console.log("Stagecraft — 6 Cohesive Style Packs (Real Upstream WebGL Engines):");
+  console.log("Stagecraft v1.0 — 6 Cohesive Style Packs (Real Upstream WebGL Engines):");
   STYLE_PACK_IDS.forEach((id, i) => console.log(`  ${i + 1}. ${id}`));
-  console.log("\nStagecraft — Local Choreography & Token Primitives:");
-  REGISTRY_ITEMS.forEach((item) => console.log(`  - ${item.name.padEnd(22)} ${item.description}`));
-  console.log(`\nStagecraft — ${UPSTREAM_CATALOG.items.length} Official Upstream Components (React Bits / Magic UI / Aceternity UI):`);
-  for (const u of UPSTREAM_CATALOG.items) {
-    console.log(`  - ${u.id.padEnd(36)} [${u.provider}] ${u.url}`);
+
+  console.log("\nStagecraft v1.0 — 5 Structural Layout Archetypes (5 × 6 = 30 Compositions):");
+  for (const arch of LAYOUT_ARCHETYPES) {
+    console.log(`  [${arch.keyHint}] archetype:${arch.id.padEnd(11)} ${arch.name} — ${arch.tagline}`);
   }
+
+  console.log(`\nStagecraft v1.0 — ${REGISTRY_ITEMS.length} Local Primitives & Composable Section Blocks:`);
+  for (const item of REGISTRY_ITEMS) {
+    console.log(`  - ${item.name.padEnd(28)} ${item.description}`);
+  }
+
+  console.log(`\nStagecraft v1.0 — ${UPSTREAM_CATALOG.items.length} Official Verbatim Upstream Components (4 Providers):`);
+  for (const u of UPSTREAM_CATALOG.items) {
+    console.log(`  - ${u.id.padEnd(38)} [${u.provider}] ${u.url}`);
+  }
+}
+
+function cmdRecommend(args) {
+  const query = args.join(" ").trim();
+  if (!query) {
+    console.error('Usage: stagecraft recommend "<describe your product or SaaS>"');
+    process.exit(1);
+  }
+  const { archetype, styleId } = recommendFromQuery(query);
+  const installCmd = `npx stagecraft add archetype:${archetype.id} --dir src/components/stagecraft`;
+  const prompt = `Use the stagecraft skill with Layout Archetype "${archetype.id}" (${archetype.name}) and Style Pack "${styleId}" for: ${query}. Install verbatim blocks (${archetype.blocks.join(", ")}) and upstream components via \`${installCmd}\`, then run \`stagecraft audit\` until score >= 95.`;
+
+  console.log(`Query:              ${query}`);
+  console.log(`Layout Archetype:   ${archetype.id} (${archetype.name})`);
+  console.log(`Recommended Style:  ${styleId}`);
+  console.log(`Best For:           ${archetype.bestFor.join(", ")}`);
+  console.log(`Blocks:             ${archetype.blocks.join(", ")}`);
+  console.log(`Upstream Stack:     ${archetype.upstream.join(", ")}`);
+  console.log(`\nInstall Command:\n  ${installCmd}`);
+  console.log(`\nAI Agent Prompt:\n  ${prompt}`);
 }
 
 async function cmdSyncUpstream() {
   const manifest = {
     syncedAt: new Date().toISOString(),
     count: 0,
+    providers: [...new Set(UPSTREAM_CATALOG.items.map((i) => i.provider))],
     items: [],
   };
 
   for (const item of UPSTREAM_CATALOG.items) {
-    const res = await fetch(item.url, { headers: { "User-Agent": "stagecraft-cli/0.2" } });
+    const res = await fetch(item.url, { headers: { "User-Agent": "stagecraft-cli/1.0" } });
     if (!res.ok) {
       throw new Error(`Failed to fetch ${item.id} (${item.url}): HTTP ${res.status}`);
     }
@@ -93,7 +343,6 @@ async function cmdSyncUpstream() {
 
     const destPath = path.join(REPO_ROOT, item.dest);
     fs.mkdirSync(path.dirname(destPath), { recursive: true });
-    // Keep upstream code 100% verbatim; prepend @ts-nocheck + provenance comment so strict consumer TS configs never choke on upstream internals
     const finalContent = `// @ts-nocheck\n// Verbatim upstream component from ${item.provider}: ${item.url}\n${rawContent}`;
     fs.writeFileSync(destPath, finalContent, "utf8");
 
@@ -108,7 +357,7 @@ async function cmdSyncUpstream() {
       sha256,
       dependencies: item.dependencies,
     });
-    console.log(`  ✓ ${item.id.padEnd(38)} ${(rawContent.length / 1024).toFixed(1).padStart(5)} KB  [${item.provider}]`);
+    console.log(`  ✓ ${item.id.padEnd(40)} ${(rawContent.length / 1024).toFixed(1).padStart(5)} KB  [${item.provider}]`);
   }
 
   manifest.count = manifest.items.length;
@@ -125,11 +374,12 @@ function cmdBuildRegistry() {
   for (const item of REGISTRY_ITEMS) {
     const srcPath = path.join(REPO_ROOT, item.file);
     const content = fs.readFileSync(srcPath, "utf8");
-    const targetFile = `components/stagecraft/${path.basename(item.file)}`;
+    const relTarget = path.relative("registry", item.file).replace(/\\/g, "/");
+    const safeFilename = `${item.name.replace(/:/g, "-")}.json`;
     const payload = {
       $schema: "https://ui.shadcn.com/schema/registry-item.json",
       name: item.name,
-      type: "registry:component",
+      type: item.name.startsWith("block:") ? "registry:block" : "registry:component",
       title: item.title,
       description: item.description,
       dependencies: item.dependencies,
@@ -137,14 +387,14 @@ function cmdBuildRegistry() {
       files: [
         {
           path: item.file,
-          type: "registry:component",
-          target: targetFile,
+          type: item.name.startsWith("block:") ? "registry:block" : "registry:component",
+          target: `components/stagecraft/${relTarget}`,
           content,
         },
       ],
     };
-    fs.writeFileSync(path.join(outDir, `${item.name}.json`), JSON.stringify(payload, null, 2) + "\n");
-    index.push({ name: item.name, title: item.title, description: item.description, file: `/r/${item.name}.json` });
+    fs.writeFileSync(path.join(outDir, safeFilename), JSON.stringify(payload, null, 2) + "\n");
+    index.push({ name: item.name, title: item.title, description: item.description, file: `/r/${safeFilename}` });
   }
 
   fs.writeFileSync(
@@ -152,7 +402,16 @@ function cmdBuildRegistry() {
     JSON.stringify(
       {
         name: "stagecraft",
+        version: "1.0.0",
         stylePacks: STYLE_PACK_IDS,
+        layoutArchetypes: LAYOUT_ARCHETYPES.map((a) => ({
+          id: a.id,
+          name: a.name,
+          tagline: a.tagline,
+          recommendedStyle: a.recommendedStyle,
+          blocks: a.blocks,
+          upstream: a.upstream,
+        })),
         items: index,
         upstream: UPSTREAM_CATALOG.items.map((u) => ({
           id: u.id,
@@ -166,7 +425,9 @@ function cmdBuildRegistry() {
       2,
     ) + "\n",
   );
-  console.log(`Built ${index.length} local + ${UPSTREAM_CATALOG.items.length} federated upstream entries in ${outDir}`);
+  console.log(
+    `Built ${index.length} local/block + ${LAYOUT_ARCHETYPES.length} archetypes + ${UPSTREAM_CATALOG.items.length} federated upstream entries in ${outDir}`,
+  );
 }
 
 function cmdAdd(args) {
@@ -178,31 +439,56 @@ function cmdAdd(args) {
   const requested = args.filter(
     (a, i) => a !== "--dir" && (dirFlagIdx < 0 || i !== dirFlagIdx + 1),
   );
-  const itemArg = requested[0] ?? "all";
+  const itemsToRequest = requested.length ? requested : ["all"];
 
-  const selectedLocal =
-    itemArg === "all"
-      ? REGISTRY_ITEMS
-      : REGISTRY_ITEMS.filter((it) => requested.includes(it.name));
+  const localSet = new Map();
+  const upstreamSet = new Map();
 
-  const selectedUpstream =
-    itemArg === "upstream"
-      ? UPSTREAM_CATALOG.items
-      : UPSTREAM_CATALOG.items.filter((u) => requested.includes(u.id));
+  for (const token of itemsToRequest) {
+    if (token === "all") {
+      REGISTRY_ITEMS.forEach((it) => localSet.set(it.name, it));
+    } else if (token === "blocks") {
+      REGISTRY_ITEMS.filter((it) => it.name.startsWith("block:")).forEach((it) => localSet.set(it.name, it));
+    } else if (token === "upstream") {
+      UPSTREAM_CATALOG.items.forEach((u) => upstreamSet.set(u.id, u));
+    } else if (token.startsWith("archetype:")) {
+      const archId = token.slice("archetype:".length);
+      const arch = LAYOUT_ARCHETYPES.find((a) => a.id === archId);
+      if (!arch) {
+        console.error(`Unknown archetype "${archId}". Available: ${LAYOUT_ARCHETYPES.map((a) => a.id).join(", ")}`);
+        process.exit(1);
+      }
+      for (const name of [...arch.localDeps, ...arch.blocks]) {
+        const found = REGISTRY_ITEMS.find((it) => it.name === name);
+        if (found) localSet.set(found.name, found);
+      }
+      for (const upId of arch.upstream) {
+        const found = UPSTREAM_CATALOG.items.find((u) => u.id === upId);
+        if (found) upstreamSet.set(found.id, found);
+      }
+    } else {
+      const localMatch = REGISTRY_ITEMS.find((it) => it.name === token);
+      const upMatch = UPSTREAM_CATALOG.items.find((u) => u.id === token);
+      if (localMatch) localSet.set(localMatch.name, localMatch);
+      if (upMatch) upstreamSet.set(upMatch.id, upMatch);
+    }
+  }
 
-  if (selectedLocal.length === 0 && selectedUpstream.length === 0) {
-    console.error(`Unknown component "${itemArg}". Run \`stagecraft list\` to see available items.`);
+  if (localSet.size === 0 && upstreamSet.size === 0) {
+    console.error(`Unknown component "${itemsToRequest.join(", ")}". Run \`stagecraft list\` to see available items.`);
     process.exit(1);
   }
 
   fs.mkdirSync(targetDir, { recursive: true });
-  for (const item of selectedLocal) {
+  for (const item of localSet.values()) {
     const src = path.join(REPO_ROOT, item.file);
-    const dest = path.join(targetDir, path.basename(item.file));
+    const rel = path.relative("registry", item.file);
+    const dest = path.join(targetDir, rel);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(src, dest);
     console.log(`  + ${path.relative(process.cwd(), dest)}`);
   }
-  for (const u of selectedUpstream) {
+  for (const u of upstreamSet.values()) {
     const src = path.join(REPO_ROOT, u.dest);
     if (!fs.existsSync(src)) {
       console.error(`Upstream file not synced yet: ${u.dest}. Run \`stagecraft sync-upstream\` first.`);
@@ -213,7 +499,7 @@ function cmdAdd(args) {
     fs.copyFileSync(src, dest);
     console.log(`  + ${path.relative(process.cwd(), dest)} [${u.provider}]`);
   }
-  console.log(`\nInstalled ${selectedLocal.length + selectedUpstream.length} component(s) into ${targetDir}`);
+  console.log(`\nInstalled ${localSet.size + upstreamSet.size} file(s) into ${targetDir}`);
 }
 
 function safeSymlink(target, linkPath) {
@@ -247,7 +533,7 @@ function cmdInit(args) {
       safeSymlink(REPO_ROOT, linkPath);
       console.log(`  linked -> ${linkPath}`);
     }
-    console.log("\nStagecraft skill installed globally for Antigravity, Claude Code, Codex & .agents.");
+    console.log("\nStagecraft v1.0 skill installed globally for Antigravity, Claude Code, Codex & .agents.");
     return;
   }
 
@@ -257,7 +543,7 @@ function cmdInit(args) {
   );
   const dest = path.join(projectRoot, ".agents", "skills", "stagecraft");
   safeSymlink(REPO_ROOT, dest);
-  console.log(`Linked Stagecraft skill into ${dest}`);
+  console.log(`Linked Stagecraft v1.0 skill into ${dest}`);
 }
 
 function cmdAudit(args) {
@@ -282,21 +568,25 @@ function cmdAudit(args) {
 }
 
 function printHelp() {
-  console.log(`Stagecraft CLI (Federated Upstream Motion Registry + Anti-Slop Linter)
+  console.log(`Stagecraft v1.0 CLI (5 Layout Archetypes × 6 Style Packs × 36 Verbatim Upstream Components)
 
 Commands:
-  stagecraft list                                List 6 Style Packs + 18 official upstream components
-  stagecraft sync-upstream                       Fetch verbatim source from React Bits, Magic UI & Aceternity UI
-  stagecraft init [--global | --dir <path>]      Install Stagecraft skill for AI coding agents
-  stagecraft add <name|all|upstream> [--dir p]   Copy components into your React/Next.js/Vite repo
-  stagecraft build-registry                      Build shadcn-compatible public/r/*.json files
-  stagecraft audit <url|html> [outDir]           Capture screenshots & run anti-slop visual linter`);
+  stagecraft list                                  List 6 Style Packs, 5 Archetypes, 8 Blocks & 36 Upstream Components
+  stagecraft recommend "<product description>"     Match the best Layout Archetype × Style Pack & output CLI + Prompt
+  stagecraft sync-upstream                         Fetch verbatim source from React Bits, Magic UI, Motion Primitives & Aceternity
+  stagecraft init [--global | --dir <path>]        Install Stagecraft skill for AI coding agents
+  stagecraft add <archetype:id|block:id|upstream>  Copy blocks & verbatim upstream components into your React/Tailwind repo
+  stagecraft build-registry                        Build shadcn-compatible public/r/*.json files
+  stagecraft audit <url|html> [outDir]             Capture screenshots & run anti-slop + layout-rhythm visual linter`);
 }
 
 const [cmd, ...rest] = process.argv.slice(2);
 switch (cmd) {
   case "list":
     cmdList();
+    break;
+  case "recommend":
+    cmdRecommend(rest);
     break;
   case "sync-upstream":
     await cmdSyncUpstream();

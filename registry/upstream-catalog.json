@@ -1,6 +1,6 @@
 {
   "name": "stagecraft-upstream-catalog",
-  "description": "18 verified official upstream components fetched verbatim from React Bits, Magic UI, and Aceternity UI public shadcn registries.",
+  "description": "36 verified official upstream components fetched verbatim from React Bits, Magic UI, Motion Primitives, and Aceternity UI public shadcn registries.",
   "items": [
     {
       "id": "reactbits/light-rays",
@@ -67,6 +67,30 @@
       "dependencies": []
     },
     {
+      "id": "reactbits/decrypted-text",
+      "provider": "React Bits",
+      "title": "DecryptedText",
+      "url": "https://reactbits.dev/r/DecryptedText-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/decrypted-text.tsx",
+      "dependencies": ["motion"]
+    },
+    {
+      "id": "reactbits/shiny-text",
+      "provider": "React Bits",
+      "title": "ShinyText",
+      "url": "https://reactbits.dev/r/ShinyText-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/shiny-text.tsx",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/star-border",
+      "provider": "React Bits",
+      "title": "StarBorder",
+      "url": "https://reactbits.dev/r/StarBorder-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/star-border.tsx",
+      "dependencies": []
+    },
+    {
       "id": "magicui/border-beam",
       "provider": "Magic UI",
       "title": "BorderBeam",
@@ -123,6 +147,118 @@
       "dependencies": []
     },
     {
+      "id": "magicui/terminal",
+      "provider": "Magic UI",
+      "title": "Terminal",
+      "url": "https://magicui.design/r/terminal.json",
+      "dest": "src/components/upstream/magicui/terminal.tsx",
+      "dependencies": ["motion"]
+    },
+    {
+      "id": "magicui/animated-list",
+      "provider": "Magic UI",
+      "title": "AnimatedList",
+      "url": "https://magicui.design/r/animated-list.json",
+      "dest": "src/components/upstream/magicui/animated-list.tsx",
+      "dependencies": ["motion"]
+    },
+    {
+      "id": "magicui/interactive-grid-pattern",
+      "provider": "Magic UI",
+      "title": "InteractiveGridPattern",
+      "url": "https://magicui.design/r/interactive-grid-pattern.json",
+      "dest": "src/components/upstream/magicui/interactive-grid-pattern.tsx",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/flickering-grid",
+      "provider": "Magic UI",
+      "title": "FlickeringGrid",
+      "url": "https://magicui.design/r/flickering-grid.json",
+      "dest": "src/components/upstream/magicui/flickering-grid.tsx",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/ripple",
+      "provider": "Magic UI",
+      "title": "Ripple",
+      "url": "https://magicui.design/r/ripple.json",
+      "dest": "src/components/upstream/magicui/ripple.tsx",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/safari",
+      "provider": "Magic UI",
+      "title": "Safari",
+      "url": "https://magicui.design/r/safari.json",
+      "dest": "src/components/upstream/magicui/safari.tsx",
+      "dependencies": []
+    },
+    {
+      "id": "motion-primitives/text-effect",
+      "provider": "Motion Primitives",
+      "title": "TextEffect",
+      "url": "https://motion-primitives.com/c/text-effect.json",
+      "dest": "src/components/upstream/motion-primitives/text-effect.tsx",
+      "dependencies": ["motion"]
+    },
+    {
+      "id": "motion-primitives/animated-group",
+      "provider": "Motion Primitives",
+      "title": "AnimatedGroup",
+      "url": "https://motion-primitives.com/c/animated-group.json",
+      "dest": "src/components/upstream/motion-primitives/animated-group.tsx",
+      "dependencies": ["motion"]
+    },
+    {
+      "id": "motion-primitives/tilt",
+      "provider": "Motion Primitives",
+      "title": "Tilt",
+      "url": "https://motion-primitives.com/c/tilt.json",
+      "dest": "src/components/upstream/motion-primitives/tilt.tsx",
+      "dependencies": ["motion"]
+    },
+    {
+      "id": "motion-primitives/magnetic",
+      "provider": "Motion Primitives",
+      "title": "Magnetic",
+      "url": "https://motion-primitives.com/c/magnetic.json",
+      "dest": "src/components/upstream/motion-primitives/magnetic.tsx",
+      "dependencies": ["motion"]
+    },
+    {
+      "id": "motion-primitives/border-trail",
+      "provider": "Motion Primitives",
+      "title": "BorderTrail",
+      "url": "https://motion-primitives.com/c/border-trail.json",
+      "dest": "src/components/upstream/motion-primitives/border-trail.tsx",
+      "dependencies": ["motion"]
+    },
+    {
+      "id": "motion-primitives/glow-effect",
+      "provider": "Motion Primitives",
+      "title": "GlowEffect",
+      "url": "https://motion-primitives.com/c/glow-effect.json",
+      "dest": "src/components/upstream/motion-primitives/glow-effect.tsx",
+      "dependencies": ["motion"]
+    },
+    {
+      "id": "motion-primitives/animated-background",
+      "provider": "Motion Primitives",
+      "title": "AnimatedBackground",
+      "url": "https://motion-primitives.com/c/animated-background.json",
+      "dest": "src/components/upstream/motion-primitives/animated-background.tsx",
+      "dependencies": ["motion"]
+    },
+    {
+      "id": "motion-primitives/transition-panel",
+      "provider": "Motion Primitives",
+      "title": "TransitionPanel",
+      "url": "https://motion-primitives.com/c/transition-panel.json",
+      "dest": "src/components/upstream/motion-primitives/transition-panel.tsx",
+      "dependencies": ["motion"]
+    },
+    {
       "id": "aceternity/spotlight-new",
       "provider": "Aceternity UI",
       "title": "Spotlight",
@@ -144,6 +280,14 @@
       "title": "ContainerScroll",
       "url": "https://ui.aceternity.com/registry/container-scroll-animation.json",
       "dest": "src/components/upstream/aceternity/container-scroll-animation.tsx",
+      "dependencies": ["motion"]
+    },
+    {
+      "id": "aceternity/wobble-card",
+      "provider": "Aceternity UI",
+      "title": "WobbleCard",
+      "url": "https://ui.aceternity.com/registry/wobble-card.json",
+      "dest": "src/components/upstream/aceternity/wobble-card.tsx",
       "dependencies": ["motion"]
     }
   ]

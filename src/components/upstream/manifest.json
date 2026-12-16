@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026-12-16T17:30:45.562Z",
-  "count": 18,
+  "syncedAt": "2026-12-16T18:01:53.765Z",
+  "count": 36,
   "items": [
     {
       "id": "reactbits/light-rays",
@@ -85,6 +85,38 @@
       "dependencies": []
     },
     {
+      "id": "reactbits/decrypted-text",
+      "provider": "React Bits",
+      "title": "DecryptedText",
+      "url": "https://reactbits.dev/r/DecryptedText-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/decrypted-text.tsx",
+      "bytes": 20297,
+      "sha256": "6fc26c92b5ef1b42",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "reactbits/shiny-text",
+      "provider": "React Bits",
+      "title": "ShinyText",
+      "url": "https://reactbits.dev/r/ShinyText-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/shiny-text.tsx",
+      "bytes": 12963,
+      "sha256": "0d9c96b1b2c231a5",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/star-border",
+      "provider": "React Bits",
+      "title": "StarBorder",
+      "url": "https://reactbits.dev/r/StarBorder-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/star-border.tsx",
+      "bytes": 23676,
+      "sha256": "205bbdaeb388d8db",
+      "dependencies": []
+    },
+    {
       "id": "magicui/border-beam",
       "provider": "Magic UI",
       "title": "BorderBeam",
@@ -164,6 +196,166 @@
       "dependencies": []
     },
     {
+      "id": "magicui/terminal",
+      "provider": "Magic UI",
+      "title": "Terminal",
+      "url": "https://magicui.design/r/terminal.json",
+      "dest": "src/components/upstream/magicui/terminal.tsx",
+      "bytes": 7791,
+      "sha256": "de075d5ead37111b",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/animated-list",
+      "provider": "Magic UI",
+      "title": "AnimatedList",
+      "url": "https://magicui.design/r/animated-list.json",
+      "dest": "src/components/upstream/magicui/animated-list.tsx",
+      "bytes": 2036,
+      "sha256": "9363c5afa61d7aab",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/interactive-grid-pattern",
+      "provider": "Magic UI",
+      "title": "InteractiveGridPattern",
+      "url": "https://magicui.design/r/interactive-grid-pattern.json",
+      "dest": "src/components/upstream/magicui/interactive-grid-pattern.tsx",
+      "bytes": 2184,
+      "sha256": "953385a7fae475da",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/flickering-grid",
+      "provider": "Magic UI",
+      "title": "FlickeringGrid",
+      "url": "https://magicui.design/r/flickering-grid.json",
+      "dest": "src/components/upstream/magicui/flickering-grid.tsx",
+      "bytes": 5463,
+      "sha256": "16e5ee59fda4298a",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/ripple",
+      "provider": "Magic UI",
+      "title": "Ripple",
+      "url": "https://magicui.design/r/ripple.json",
+      "dest": "src/components/upstream/magicui/ripple.tsx",
+      "bytes": 1591,
+      "sha256": "92a5fbeb96732732",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/safari",
+      "provider": "Magic UI",
+      "title": "Safari",
+      "url": "https://magicui.design/r/safari.json",
+      "dest": "src/components/upstream/magicui/safari.tsx",
+      "bytes": 13124,
+      "sha256": "2cb6ce69def86020",
+      "dependencies": []
+    },
+    {
+      "id": "motion-primitives/text-effect",
+      "provider": "Motion Primitives",
+      "title": "TextEffect",
+      "url": "https://motion-primitives.com/c/text-effect.json",
+      "dest": "src/components/upstream/motion-primitives/text-effect.tsx",
+      "bytes": 7271,
+      "sha256": "4b93c0ea6b9d747d",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/animated-group",
+      "provider": "Motion Primitives",
+      "title": "AnimatedGroup",
+      "url": "https://motion-primitives.com/c/animated-group.json",
+      "dest": "src/components/upstream/motion-primitives/animated-group.tsx",
+      "bytes": 3110,
+      "sha256": "0c162bbdd3c332e7",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/tilt",
+      "provider": "Motion Primitives",
+      "title": "Tilt",
+      "url": "https://motion-primitives.com/c/tilt.json",
+      "dest": "src/components/upstream/motion-primitives/tilt.tsx",
+      "bytes": 1937,
+      "sha256": "a572d002cf82f396",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/magnetic",
+      "provider": "Motion Primitives",
+      "title": "Magnetic",
+      "url": "https://motion-primitives.com/c/magnetic.json",
+      "dest": "src/components/upstream/motion-primitives/magnetic.tsx",
+      "bytes": 2937,
+      "sha256": "3fd95392d2c79293",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/border-trail",
+      "provider": "Motion Primitives",
+      "title": "BorderTrail",
+      "url": "https://motion-primitives.com/c/border-trail.json",
+      "dest": "src/components/upstream/motion-primitives/border-trail.tsx",
+      "bytes": 1183,
+      "sha256": "6b6334b83c97304c",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/glow-effect",
+      "provider": "Motion Primitives",
+      "title": "GlowEffect",
+      "url": "https://motion-primitives.com/c/glow-effect.json",
+      "dest": "src/components/upstream/motion-primitives/glow-effect.tsx",
+      "bytes": 3535,
+      "sha256": "cd9f31a6d7cf2618",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/animated-background",
+      "provider": "Motion Primitives",
+      "title": "AnimatedBackground",
+      "url": "https://motion-primitives.com/c/animated-background.json",
+      "dest": "src/components/upstream/motion-primitives/animated-background.tsx",
+      "bytes": 2190,
+      "sha256": "fa592713c408eaf5",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/transition-panel",
+      "provider": "Motion Primitives",
+      "title": "TransitionPanel",
+      "url": "https://motion-primitives.com/c/transition-panel.json",
+      "dest": "src/components/upstream/motion-primitives/transition-panel.tsx",
+      "bytes": 1015,
+      "sha256": "1b3c67058a09a560",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "id": "aceternity/spotlight-new",
       "provider": "Aceternity UI",
       "title": "Spotlight",
@@ -193,6 +385,18 @@
       "dest": "src/components/upstream/aceternity/container-scroll-animation.tsx",
       "bytes": 2555,
       "sha256": "dfcc37dc475073f2",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/wobble-card",
+      "provider": "Aceternity UI",
+      "title": "WobbleCard",
+      "url": "https://ui.aceternity.com/registry/wobble-card.json",
+      "dest": "src/components/upstream/aceternity/wobble-card.tsx",
+      "bytes": 2572,
+      "sha256": "e044c7bc93275222",
       "dependencies": [
         "motion"
       ]

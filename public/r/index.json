@@ -1,5 +1,6 @@
 {
   "name": "stagecraft",
+  "version": "1.0.0",
   "stylePacks": [
     "linear-obsidian",
     "botanical-atelier",
@@ -8,12 +9,137 @@
     "aurora-cosmos",
     "cyber-topographic"
   ],
+  "layoutArchetypes": [
+    {
+      "id": "stage",
+      "name": "Centered Stage",
+      "tagline": "Linear / Raycast Flagship — Centered WebGL Hero + 3D Stage + Bento + Ledger",
+      "recommendedStyle": "linear-obsidian",
+      "blocks": [
+        "block:hero-centered-stage",
+        "block:pricing-ledger"
+      ],
+      "upstream": [
+        "reactbits/light-rays",
+        "reactbits/blur-text",
+        "reactbits/shiny-text",
+        "reactbits/spotlight-card",
+        "magicui/border-beam",
+        "magicui/animated-beam",
+        "magicui/globe",
+        "magicui/orbiting-circles",
+        "magicui/marquee",
+        "magicui/number-ticker",
+        "magicui/shimmer-button",
+        "motion-primitives/magnetic",
+        "aceternity/3d-card"
+      ]
+    },
+    {
+      "id": "split",
+      "name": "Asymmetric Split & Sticky Story",
+      "tagline": "Cursor / Stripe / Warp — 12-Col Terminal Hero + Sticky Scroll Walkthrough + Tilt Comparison",
+      "recommendedStyle": "raycast-glass",
+      "blocks": [
+        "block:hero-split-terminal",
+        "block:sticky-walkthrough",
+        "block:comparison-matrix"
+      ],
+      "upstream": [
+        "reactbits/liquid-chrome",
+        "magicui/terminal",
+        "magicui/animated-list",
+        "magicui/safari",
+        "magicui/animated-beam",
+        "magicui/border-beam",
+        "magicui/shimmer-button",
+        "motion-primitives/text-effect",
+        "motion-primitives/border-trail",
+        "motion-primitives/magnetic",
+        "motion-primitives/transition-panel",
+        "motion-primitives/tilt"
+      ]
+    },
+    {
+      "id": "swiss",
+      "name": "Swiss Hairline Blueprint",
+      "tagline": "Vercel / Factory.ai / Supabase — 1px Crosshair Drafting Grid + Interactive Grid + Spec Table",
+      "recommendedStyle": "stripe-editorial",
+      "blocks": [
+        "block:hero-swiss-blueprint"
+      ],
+      "upstream": [
+        "reactbits/iridescence",
+        "reactbits/decrypted-text",
+        "magicui/interactive-grid-pattern",
+        "magicui/flickering-grid",
+        "magicui/ripple",
+        "magicui/globe",
+        "magicui/animated-beam",
+        "magicui/number-ticker",
+        "motion-primitives/border-trail"
+      ]
+    },
+    {
+      "id": "playground",
+      "name": "Interactive Playground-First",
+      "tagline": "v0 / ElevenLabs / Midjourney — Live Prompt Sandbox Above the Fold + Wobble Gallery",
+      "recommendedStyle": "aurora-cosmos",
+      "blocks": [
+        "block:hero-playground-first"
+      ],
+      "upstream": [
+        "reactbits/aurora",
+        "reactbits/star-border",
+        "motion-primitives/text-effect",
+        "motion-primitives/glow-effect",
+        "motion-primitives/animated-background",
+        "motion-primitives/transition-panel",
+        "motion-primitives/animated-group",
+        "motion-primitives/tilt",
+        "magicui/border-beam",
+        "magicui/shimmer-button",
+        "magicui/number-ticker",
+        "aceternity/wobble-card"
+      ]
+    },
+    {
+      "id": "cinema",
+      "name": "Scroll-Scrubbed Cinema",
+      "tagline": "Apple / Clerk / MotionSites — ContainerScroll 3D Unfold + Editorial Manifesto + Filmstrip",
+      "recommendedStyle": "botanical-atelier",
+      "blocks": [
+        "block:hero-scroll-cinema"
+      ],
+      "upstream": [
+        "reactbits/silk",
+        "reactbits/spotlight-card",
+        "reactbits/star-border",
+        "aceternity/container-scroll-animation",
+        "aceternity/spotlight-new",
+        "aceternity/3d-card",
+        "magicui/orbiting-circles",
+        "magicui/ripple",
+        "magicui/globe",
+        "magicui/animated-beam",
+        "magicui/number-ticker",
+        "magicui/shimmer-button",
+        "motion-primitives/magnetic"
+      ]
+    }
+  ],
   "items": [
     {
       "name": "style-packs",
       "title": "Stagecraft Style Packs",
       "description": "6 cohesive design systems wired to real React Bits WebGL shaders and Vietnamese + Latin typography.",
       "file": "/r/style-packs.json"
+    },
+    {
+      "name": "layout-archetypes",
+      "title": "Stagecraft Layout Archetypes & Intent Router",
+      "description": "5 structural page archetypes (Stage, Split, Swiss, Playground, Cinema) + deterministic recommender.",
+      "file": "/r/layout-archetypes.json"
     },
     {
       "name": "shader-backdrop",
@@ -38,6 +164,54 @@
       "title": "Interactive Bento Micro-Scenes",
       "description": "Interactive Bento micro-scenes (Beam Router, Catalog Guard, Command Palette, Hover-Scrubbed Telemetry).",
       "file": "/r/bento-scenes.json"
+    },
+    {
+      "name": "block:hero-centered-stage",
+      "title": "Section Block — Centered Stage Hero",
+      "description": "Centered WebGL hero with React Bits BlurText, ShinyText, Magnetic ShimmerButton, BorderBeam stage, and Marquee.",
+      "file": "/r/block-hero-centered-stage.json"
+    },
+    {
+      "name": "block:hero-split-terminal",
+      "title": "Section Block — Asymmetric Split Terminal Hero",
+      "description": "12-column DevTools/AI Copilot hero with TextEffect, BorderTrail CLI bar, Magic UI Terminal & AnimatedList.",
+      "file": "/r/block-hero-split-terminal.json"
+    },
+    {
+      "name": "block:sticky-walkthrough",
+      "title": "Section Block — Sticky Scroll Walkthrough",
+      "description": "Two-column sticky narrative stage using Motion Primitives TransitionPanel, Magic UI Safari & AnimatedBeam.",
+      "file": "/r/block-sticky-walkthrough.json"
+    },
+    {
+      "name": "block:comparison-matrix",
+      "title": "Section Block — Architectural Comparison & Split Pricing",
+      "description": "Before/After comparison using Motion Primitives Tilt cards paired with a 2-zone horizontal pricing ledger.",
+      "file": "/r/block-comparison-matrix.json"
+    },
+    {
+      "name": "block:hero-swiss-blueprint",
+      "title": "Section Block — Swiss 1px Hairline Blueprint",
+      "description": "Full architectural 1px grid with InteractiveGridPattern, DecryptedText, Ripple+Globe, FlickeringGrid, and spec table.",
+      "file": "/r/block-hero-swiss-blueprint.json"
+    },
+    {
+      "name": "block:hero-playground-first",
+      "title": "Section Block — Interactive AI Playground-First",
+      "description": "Live prompt-to-output sandbox above the fold using GlowEffect, AnimatedBackground, TransitionPanel, WobbleCard & StarBorder.",
+      "file": "/r/block-hero-playground-first.json"
+    },
+    {
+      "name": "block:hero-scroll-cinema",
+      "title": "Section Block — Scroll-Scrubbed Cinema",
+      "description": "Aceternity ContainerScroll 3D unfold, Spotlight, editorial manifesto, OrbitingCircles + Ripple, and 3-act filmstrip.",
+      "file": "/r/block-hero-scroll-cinema.json"
+    },
+    {
+      "name": "block:pricing-ledger",
+      "title": "Section Block — Evidence & 4-Tier Pricing Ledger",
+      "description": "Magic UI NumberTicker metrics ledger paired with a 4-tier BorderBeam architectural pricing grid.",
+      "file": "/r/block-pricing-ledger.json"
     }
   ],
   "upstream": [
@@ -100,6 +274,29 @@
       "dependencies": []
     },
     {
+      "id": "reactbits/decrypted-text",
+      "provider": "React Bits",
+      "title": "DecryptedText",
+      "url": "https://reactbits.dev/r/DecryptedText-TS-TW.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "reactbits/shiny-text",
+      "provider": "React Bits",
+      "title": "ShinyText",
+      "url": "https://reactbits.dev/r/ShinyText-TS-TW.json",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/star-border",
+      "provider": "React Bits",
+      "title": "StarBorder",
+      "url": "https://reactbits.dev/r/StarBorder-TS-TW.json",
+      "dependencies": []
+    },
+    {
       "id": "magicui/border-beam",
       "provider": "Magic UI",
       "title": "BorderBeam",
@@ -158,6 +355,124 @@
       "dependencies": []
     },
     {
+      "id": "magicui/terminal",
+      "provider": "Magic UI",
+      "title": "Terminal",
+      "url": "https://magicui.design/r/terminal.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/animated-list",
+      "provider": "Magic UI",
+      "title": "AnimatedList",
+      "url": "https://magicui.design/r/animated-list.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/interactive-grid-pattern",
+      "provider": "Magic UI",
+      "title": "InteractiveGridPattern",
+      "url": "https://magicui.design/r/interactive-grid-pattern.json",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/flickering-grid",
+      "provider": "Magic UI",
+      "title": "FlickeringGrid",
+      "url": "https://magicui.design/r/flickering-grid.json",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/ripple",
+      "provider": "Magic UI",
+      "title": "Ripple",
+      "url": "https://magicui.design/r/ripple.json",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/safari",
+      "provider": "Magic UI",
+      "title": "Safari",
+      "url": "https://magicui.design/r/safari.json",
+      "dependencies": []
+    },
+    {
+      "id": "motion-primitives/text-effect",
+      "provider": "Motion Primitives",
+      "title": "TextEffect",
+      "url": "https://motion-primitives.com/c/text-effect.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/animated-group",
+      "provider": "Motion Primitives",
+      "title": "AnimatedGroup",
+      "url": "https://motion-primitives.com/c/animated-group.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/tilt",
+      "provider": "Motion Primitives",
+      "title": "Tilt",
+      "url": "https://motion-primitives.com/c/tilt.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/magnetic",
+      "provider": "Motion Primitives",
+      "title": "Magnetic",
+      "url": "https://motion-primitives.com/c/magnetic.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/border-trail",
+      "provider": "Motion Primitives",
+      "title": "BorderTrail",
+      "url": "https://motion-primitives.com/c/border-trail.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/glow-effect",
+      "provider": "Motion Primitives",
+      "title": "GlowEffect",
+      "url": "https://motion-primitives.com/c/glow-effect.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/animated-background",
+      "provider": "Motion Primitives",
+      "title": "AnimatedBackground",
+      "url": "https://motion-primitives.com/c/animated-background.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/transition-panel",
+      "provider": "Motion Primitives",
+      "title": "TransitionPanel",
+      "url": "https://motion-primitives.com/c/transition-panel.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "id": "aceternity/spotlight-new",
       "provider": "Aceternity UI",
       "title": "Spotlight",
@@ -178,6 +493,15 @@
       "provider": "Aceternity UI",
       "title": "ContainerScroll",
       "url": "https://ui.aceternity.com/registry/container-scroll-animation.json",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/wobble-card",
+      "provider": "Aceternity UI",
+      "title": "WobbleCard",
+      "url": "https://ui.aceternity.com/registry/wobble-card.json",
       "dependencies": [
         "motion"
       ]

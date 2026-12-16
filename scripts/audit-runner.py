@@ -1,4 +1,4 @@
-"""Stagecraft Automated Visual QA & Anti-Slop Design Linter.
+"""Stagecraft v1.0 Automated Visual QA, Layout Rhythm & Anti-Slop Design Linter.
 
 Usage:
   python3 scripts/audit-runner.py <url-or-html> [out_dir] [--wait 2.2]
@@ -52,6 +52,28 @@ AUDIT_JS = """() => {
     if (!hasPrimitive) deadCards++;
   }
 
+  // Layout Rhythm Telemetry: check consecutive top-level sections for monotonous repetition
+  const sections = [...document.querySelectorAll('main > section, main > div > section')];
+  let maxStreak = 1;
+  let curStreak = 1;
+  let prevSig = '';
+  for (const sec of sections) {
+    const align = getComputedStyle(sec).textAlign;
+    const grid = sec.querySelector('[class*="grid-cols-"]');
+    const sig = `${align}:${grid ? grid.className.match(/grid-cols-\\d+/g)?.join(',') || 'grid' : 'block'}`;
+    if (sig === prevSig) {
+      curStreak++;
+      maxStreak = Math.max(maxStreak, curStreak);
+    } else {
+      curStreak = 1;
+      prevSig = sig;
+    }
+  }
+
+  const root = document.querySelector('[data-stagecraft-layout]');
+  const activeLayout = root ? root.getAttribute('data-stagecraft-layout') : null;
+  const activeStyle = root ? root.getAttribute('data-stagecraft-style') : null;
+
   const brokenImages = [...document.images]
     .filter(i => i.complete && i.naturalWidth === 0)
     .map(i => i.src.slice(0, 90));
@@ -60,6 +82,8 @@ AUDIT_JS = """() => {
 
   return {
     title: document.title,
+    activeLayout,
+    activeStyle,
     viewport: vw,
     scrollWidth,
     horizontalOverflow: scrollWidth > vw + 1,
@@ -69,6 +93,10 @@ AUDIT_JS = """() => {
     canvases,
     brokenImages,
     fontsLoaded,
+    layoutRhythm: {
+      sectionCount: sections.length,
+      monotonousSections: maxStreak,
+    },
     antiSlop: {
       emojiIcons: emojiNodes,
       purpleBlueSlop,
@@ -113,7 +141,15 @@ def run():
                 pass
             page.wait_for_timeout(int(wait * 1000))
             page.screenshot(path=str(out / f"{name}.png"))
+
             if name == "desktop":
+                # Scroll down in steps so IntersectionObserver / useInView animations (NumberTicker, DecryptedText) hydrate naturally before full_page screenshot
+                total_h = page.evaluate("() => document.documentElement.scrollHeight")
+                for frac in (0.25, 0.5, 0.75, 1.0):
+                    page.evaluate(f"() => window.scrollTo(0, {int(total_h * frac)})")
+                    page.wait_for_timeout(240)
+                page.evaluate("() => window.scrollTo(0, 0)")
+                page.wait_for_timeout(450)
                 page.screenshot(path=str(out / "desktop-full.png"), full_page=True)
 
             qa = page.evaluate(AUDIT_JS)
@@ -151,6 +187,12 @@ def run():
 
     if report["desktop"]["h1Size"] < 38:
         report["warnings"].append(f"desktop H1 too small ({report['desktop']['h1Size']}px < 38px)")
+        score -= 8
+
+    if report["desktop"]["layoutRhythm"]["monotonousSections"] >= 4:
+        report["warnings"].append(
+            f"desktop layout monotony ({report['desktop']['layoutRhythm']['monotonousSections']} consecutive identical sections)"
+        )
         score -= 8
 
     report["score"] = max(0, score)
