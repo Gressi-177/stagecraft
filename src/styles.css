@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    background: var(--sc-bg, #06070a);
+    color: var(--sc-ink, #f4f6fb);
+    font-family: var(--sc-font-body, "Inter", "Be Vietnam Pro", system-ui, sans-serif);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: var(--sc-accent, #7dd3fc);
+    color: var(--sc-accent-ink, #05131d);
+  }
+}
+
+/* Subtle film grain layer that unifies WebGL shaders and UI surfaces */
+.sc-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.sc-serif-accent {
+  font-family: var(--sc-font-serif, "Newsreader", Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sc-serif-accent);
+}
+
+.sc-no-scrollbar {
+  scrollbar-width: none;
+}
+.sc-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

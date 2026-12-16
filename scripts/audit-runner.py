@@ -1,0 +1,165 @@
+"""Stagecraft Automated Visual QA & Anti-Slop Design Linter.
+
+Usage:
+  python3 scripts/audit-runner.py <url-or-html> [out_dir] [--wait 2.2]
+"""
+import json
+import sys
+from pathlib import Path
+
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+flags = sys.argv[1:]
+if not args:
+    sys.exit(__doc__)
+
+target = args[0]
+out = Path(args[1] if len(args) > 1 else ".verify/audit")
+out.mkdir(parents=True, exist_ok=True)
+wait = float(flags[flags.index("--wait") + 1]) if "--wait" in flags else 2.2
+url = target if "://" in target else Path(target).resolve().as_uri()
+
+AUDIT_JS = """() => {
+  const vw = document.documentElement.clientWidth;
+  const scrollWidth = document.documentElement.scrollWidth;
+  const h1 = document.querySelector('h1');
+  const bodySize = parseFloat(getComputedStyle(document.body).fontSize) || 16;
+  const h1Size = h1 ? parseFloat(getComputedStyle(h1).fontSize) : 0;
+
+  // Check WebGL / Canvas readiness
+  const canvases = [...document.querySelectorAll('canvas')].map(c => ({
+    w: c.width, h: c.height, visible: c.getBoundingClientRect().width > 0
+  }));
+
+  // Anti-slop 1: banned emoji-as-icons in headings or cards
+  const emojiRe = /[\\u{1F680}\\u{2728}\\u{26A1}\\u{1F525}\\u{1F4A1}\\u{1F3AF}]/u;
+  const emojiNodes = [...document.querySelectorAll('h1,h2,h3,h4,article,button')].filter(
+    el => emojiRe.test(el.textContent || '')
+  ).length;
+
+  // Anti-slop 2: cliche AI purple-to-blue gradient detection
+  let purpleBlueSlop = 0;
+  for (const el of document.querySelectorAll('*')) {
+    const bg = getComputedStyle(el).backgroundImage || '';
+    if (bg.includes('gradient') && /(139, 92, 246|147, 51, 234|168, 85, 247)/.test(bg) && /(59, 130, 246|37, 99, 235|99, 102, 241)/.test(bg)) {
+      purpleBlueSlop++;
+    }
+  }
+
+  // Anti-slop 3: dead card grids (3+ sibling articles with zero visual/interactive primitives)
+  let deadCards = 0;
+  for (const art of document.querySelectorAll('article')) {
+    const hasPrimitive = art.querySelector('svg,canvas,video,img,button,input');
+    if (!hasPrimitive) deadCards++;
+  }
+
+  const brokenImages = [...document.images]
+    .filter(i => i.complete && i.naturalWidth === 0)
+    .map(i => i.src.slice(0, 90));
+
+  const fontsLoaded = [...new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, '')))];
+
+  return {
+    title: document.title,
+    viewport: vw,
+    scrollWidth,
+    horizontalOverflow: scrollWidth > vw + 1,
+    pageHeight: document.documentElement.scrollHeight,
+    h1Size,
+    h1ScaleRatio: Number((h1Size / bodySize).toFixed(2)),
+    canvases,
+    brokenImages,
+    fontsLoaded,
+    antiSlop: {
+      emojiIcons: emojiNodes,
+      purpleBlueSlop,
+      deadCards,
+    },
+  };
+}"""
+
+
+def run():
+    from playwright.sync_api import sync_playwright
+
+    report = {"target": url, "blocking": [], "warnings": []}
+    with sync_playwright() as p:
+        try:
+            browser, engine = p.chromium.launch(channel="chrome"), "chrome"
+        except Exception:
+            browser, engine = p.chromium.launch(), "chromium"
+        report["browser"] = engine
+
+        for name, w, h in [("desktop", 1440, 900), ("mobile", 390, 844)]:
+            ctx = browser.new_context(
+                viewport={"width": w, "height": h},
+                device_scale_factor=1,
+                is_mobile=(name == "mobile"),
+                has_touch=(name == "mobile"),
+            )
+            page = ctx.new_page()
+            errors, failed = [], []
+            page.on("console", lambda m: errors.append(m.text[:200]) if m.type == "error" else None)
+            page.on("pageerror", lambda e: errors.append(str(e)[:200]))
+            page.on("requestfailed", lambda r: failed.append(f"{r.url[:90]} ({r.failure})"))
+            page.on("response", lambda r: failed.append(f"{r.url[:90]} (HTTP {r.status})") if r.status >= 400 else None)
+
+            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            if name == "desktop":
+                page.wait_for_timeout(350)
+                page.screenshot(path=str(out / "desktop-early.png"))
+            try:
+                page.wait_for_load_state("networkidle", timeout=12000)
+            except Exception:
+                pass
+            page.wait_for_timeout(int(wait * 1000))
+            page.screenshot(path=str(out / f"{name}.png"))
+            if name == "desktop":
+                page.screenshot(path=str(out / "desktop-full.png"), full_page=True)
+
+            qa = page.evaluate(AUDIT_JS)
+            qa["consoleErrors"] = errors[:10]
+            qa["failedRequests"] = [f for f in failed if "ERR_ABORTED" not in f][:10]
+            report[name] = qa
+            ctx.close()
+        browser.close()
+
+    # Compute Stagecraft Score (0-100)
+    score = 100
+    for vp in ("desktop", "mobile"):
+        d = report[vp]
+        if d["consoleErrors"]:
+            report["blocking"].append(f"{vp}: {len(d['consoleErrors'])} console errors")
+            score -= 25
+        if d["failedRequests"]:
+            report["blocking"].append(f"{vp}: {len(d['failedRequests'])} failed requests")
+            score -= 20
+        if d["brokenImages"]:
+            report["blocking"].append(f"{vp}: {len(d['brokenImages'])} broken images")
+            score -= 20
+        if d["horizontalOverflow"]:
+            report["blocking"].append(f"{vp}: horizontal overflow ({d['scrollWidth']}px > {d['viewport']}px)")
+            score -= 20
+        if d["antiSlop"]["emojiIcons"] > 0:
+            report["warnings"].append(f"{vp}: detected {d['antiSlop']['emojiIcons']} slop emoji icon(s)")
+            score -= 8
+        if d["antiSlop"]["purpleBlueSlop"] > 0:
+            report["warnings"].append(f"{vp}: detected cliche purple-blue AI gradient")
+            score -= 10
+        if d["antiSlop"]["deadCards"] >= 3:
+            report["warnings"].append(f"{vp}: detected {d['antiSlop']['deadCards']} dead text-only cards")
+            score -= 10
+
+    if report["desktop"]["h1Size"] < 38:
+        report["warnings"].append(f"desktop H1 too small ({report['desktop']['h1Size']}px < 38px)")
+        score -= 8
+
+    report["score"] = max(0, score)
+    report["screenshots"] = [str(p) for p in sorted(out.glob("*.png"))]
+    (out / "audit-report.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps(report, indent=2))
+    if report["blocking"]:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    run()

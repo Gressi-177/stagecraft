@@ -1,0 +1,43 @@
+{
+  "name": "stagecraft",
+  "stylePacks": [
+    "linear-obsidian",
+    "botanical-atelier",
+    "stripe-editorial",
+    "raycast-glass",
+    "swiss-architectural",
+    "cyber-topographic"
+  ],
+  "items": [
+    {
+      "name": "style-packs",
+      "title": "Stagecraft Style Packs",
+      "description": "6 cohesive design systems with Vietnamese + Latin typography, CSS custom properties, and shader presets.",
+      "file": "/r/style-packs.json"
+    },
+    {
+      "name": "shader-backdrop",
+      "title": "WebGL Procedural Shader Backdrop",
+      "description": "Zero-dependency WebGL1 GPU fragment shader backdrop driven by brand hex tokens (4 presets, auto-pause offscreen).",
+      "file": "/r/shader-backdrop.json"
+    },
+    {
+      "name": "perspective-stage",
+      "title": "3D Perspective Product Stage",
+      "description": "Scroll-reactive 3D perspective app frame with specular rim beam and dark/light studio chrome.",
+      "file": "/r/perspective-stage.json"
+    },
+    {
+      "name": "agent-streamer",
+      "title": "Choreographed AI Agent Streamer",
+      "description": "Auto-playing and interactive AI/MCP workflow choreography stage with live typing, tool traces, and binding approval gate.",
+      "file": "/r/agent-streamer.json"
+    },
+    {
+      "name": "bento-scenes",
+      "title": "Interactive Bento Micro-Scenes",
+      "description": "4 live interactive Bento micro-scenes (Beam Router, Catalog Guard, Command Palette, Hover-Scrubbed Telemetry).",
+      "file": "/r/bento-scenes.json"
+    }
+  ]
+}

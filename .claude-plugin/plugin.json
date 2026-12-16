@@ -1,0 +1,7 @@
+{
+  "name": "stagecraft",
+  "version": "0.1.0",
+  "description": "Multi-agent frontend craft skill with 6 cohesive Style Packs, MIT WebGL & Motion React primitives, and automated Playwright anti-slop auditing.",
+  "license": "MIT",
+  "skills": ["."]
+}
