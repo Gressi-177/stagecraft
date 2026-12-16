@@ -27,6 +27,14 @@ const STYLE_PACK_IDS = [
   "crt-cyberdeck",
 ];
 
+const ADMIN_STYLE_IDS = [
+  "linear-graphite",
+  "attio-paper",
+  "stripe-elevated",
+  "fey-oled",
+  "arc-frosted",
+];
+
 const LAYOUT_ARCHETYPES = [
   {
     id: "stage",
@@ -490,6 +498,92 @@ const REGISTRY_ITEMS = [
     file: "registry/blocks/hero-scroll-dive.tsx",
     dependencies: ["motion", "lucide-react"],
   },
+  {
+    name: "admin-styles",
+    title: "System 2 — 5 High-Craft Admin Style Systems",
+    description: "5 purpose-built SaaS/AI Admin themes (Linear Graphite, Attio Paper, Stripe Elevated, Fey OLED, Arc Frosted) with shadcn/ui CSS variable bridge.",
+    file: "registry/admin-styles.ts",
+    dependencies: [],
+  },
+  {
+    name: "tokens",
+    title: "Unified Tailwind v4 & shadcn/ui Token Bridge",
+    description: "Generates copy-paste Tailwind v4 globals.css for both System 1 Funnel Style Packs and System 2 Admin Styles.",
+    file: "registry/tokens.ts",
+    dependencies: [],
+    registryDependencies: ["style-packs", "admin-styles"],
+  },
+  {
+    name: "funnel:auth-screens",
+    title: "System 1 Funnel — 3 Auth Screens (Split Cinema OTP · Floating Glass SSO · CLI Device)",
+    description: "OAuth + 6-digit OTP, auto SAML SSO domain detection + Passkey, and Developer CLI Device-Code Auth.",
+    file: "registry/funnel/auth-screens.tsx",
+    dependencies: ["lucide-react"],
+  },
+  {
+    name: "funnel:onboarding-flow",
+    title: "System 1 Funnel — 4-Step Interactive Onboarding with Live Workspace Preview",
+    description: "Guided SaaS onboarding wizard whose right-hand live workspace preview updates on every keystroke and toggle.",
+    file: "registry/funnel/onboarding-flow.tsx",
+    dependencies: ["lucide-react"],
+  },
+  {
+    name: "funnel:funnel-pages",
+    title: "System 1 Funnel — Pricing ROI, Viral Waitlist, Changelog & Cinematic 404",
+    description: "4 high-converting funnel modules: Pricing + interactive ROI calculator + FAQ, Viral Waitlist, filterable Changelog, and 404 recovery.",
+    file: "registry/funnel/funnel-pages.tsx",
+    dependencies: ["lucide-react"],
+  },
+  {
+    name: "admin:admin-shells",
+    title: "System 2 Admin — 3 App Shells & ⌘K Command Palette",
+    description: "Linear collapsible sidebar shell, Claude/v0 Split AI Artifact shell, Vercel TopNav shell, and global ⌘K Command Palette.",
+    file: "registry/admin/admin-shells.tsx",
+    dependencies: ["lucide-react"],
+  },
+  {
+    name: "admin:analytics-overview",
+    title: "System 2 Admin — Analytics KPI Sparklines & Interactive Hover Chart",
+    description: "4 tabular-numeral KPI cards, interactive SVG hover-crosshair area chart (7D/30D/90D + series), and live audit stream.",
+    file: "registry/admin/analytics-overview.tsx",
+    dependencies: ["lucide-react"],
+  },
+  {
+    name: "admin:power-data-table",
+    title: "System 2 Admin — Power Data Table, Slide-Over Drawer & Kanban Board",
+    description: "Search, filter, sort, multi-select floating Bulk Action Bar, click-row Slide-Over Detail Drawer, and 4-column interactive Kanban.",
+    file: "registry/admin/power-data-table.tsx",
+    dependencies: ["lucide-react"],
+  },
+  {
+    name: "admin:ai-agent-ops",
+    title: "System 2 Admin — AI Copilot, MCP Tool Traces & Human Approval Gate",
+    description: "AI Incident Copilot with model switcher, collapsible MCP tool-call traces, live Approve/Reject gate, and LLM Cost Ledger.",
+    file: "registry/admin/ai-agent-ops.tsx",
+    dependencies: ["lucide-react"],
+  },
+  {
+    name: "admin:settings-billing",
+    title: "System 2 Admin — API Keys, Webhook Ping, Team RBAC & Spend Caps",
+    description: "Create/copy/revoke API keys, send test webhook pings, manage Team RBAC roles, and adjust monthly spend caps.",
+    file: "registry/admin/settings-billing.tsx",
+    dependencies: ["lucide-react"],
+  },
+  {
+    name: "admin:full-admin-template",
+    title: "System 2 Admin — Master SaaS & AI Workspace (5 Styles · 3 Shells · 6 Pages)",
+    description: "Complete drop-in SaaS & AI Admin workspace uniting all 5 Admin Styles, 3 App Shells, ⌘K palette, and 6 interactive pages.",
+    file: "registry/admin/full-admin-template.tsx",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "admin-styles",
+      "admin:admin-shells",
+      "admin:analytics-overview",
+      "admin:power-data-table",
+      "admin:ai-agent-ops",
+      "admin:settings-billing",
+    ],
+  },
 ];
 
 function recommendFromQuery(query) {
@@ -528,21 +622,24 @@ function recommendFromQuery(query) {
 }
 
 function cmdList() {
-  console.log(`Stagecraft v2.0 — ${STYLE_PACK_IDS.length} Cohesive Style Packs (Real Upstream WebGL Engines):`);
+  console.log(`Stagecraft v4.0 — System 1: ${STYLE_PACK_IDS.length} Funnel Style Packs × ${LAYOUT_ARCHETYPES.length} Layout Archetypes (120 Worlds):`);
   STYLE_PACK_IDS.forEach((id, i) => console.log(`  ${(i + 1) % 10}. ${id}`));
 
-  console.log(`\nStagecraft v2.0 — ${LAYOUT_ARCHETYPES.length} Structural Layout Archetypes (9 × 10 = 90 Worlds):`);
+  console.log(`\nStagecraft v4.0 — System 2: ${ADMIN_STYLE_IDS.length} High-Craft Admin Style Systems:`);
+  ADMIN_STYLE_IDS.forEach((id, i) => console.log(`  ${i + 1}. ${id}`));
+
+  console.log(`\nStagecraft v4.0 — ${LAYOUT_ARCHETYPES.length} Structural Layout Archetypes:`);
   for (const arch of LAYOUT_ARCHETYPES) {
     console.log(`  [${arch.keyHint}] archetype:${arch.id.padEnd(11)} ${arch.name} — ${arch.tagline}`);
   }
 
-  console.log(`\nStagecraft v2.0 — ${REGISTRY_ITEMS.length} Local Primitives & Composable Section Blocks:`);
+  console.log(`\nStagecraft v4.0 — ${REGISTRY_ITEMS.length} Open-Code Primitives, Funnel, Scroll & Admin Modules:`);
   for (const item of REGISTRY_ITEMS) {
     console.log(`  - ${item.name.padEnd(30)} ${item.description}`);
   }
 
   const providers = [...new Set(UPSTREAM_CATALOG.items.map((u) => u.provider))];
-  console.log(`\nStagecraft v2.0 — ${UPSTREAM_CATALOG.items.length} Official Verbatim Upstream Components (${providers.length} Providers):`);
+  console.log(`\nStagecraft v4.0 — ${UPSTREAM_CATALOG.items.length} Official Verbatim Upstream Components (${providers.length} Providers):`);
   for (const u of UPSTREAM_CATALOG.items) {
     console.log(`  - ${u.id.padEnd(40)} [${u.provider}] (${u.category ?? "micro-ui"})`);
   }
@@ -688,8 +785,9 @@ function cmdBuildRegistry() {
     JSON.stringify(
       {
         name: "stagecraft",
-        version: "2.0.0",
+        version: "4.0.0",
         stylePacks: STYLE_PACK_IDS,
+        adminStyles: ADMIN_STYLE_IDS,
         layoutArchetypes: LAYOUT_ARCHETYPES.map((a) => ({
           id: a.id,
           name: a.name,
@@ -717,6 +815,53 @@ function cmdBuildRegistry() {
   );
 }
 
+function toPosixRelative(fromDir, toPath) {
+  let rel = path.relative(fromDir, toPath).replace(/\\/g, "/");
+  if (!rel.startsWith(".")) rel = `./${rel}`;
+  return rel;
+}
+
+function rewriteImportsForConsumer(content, destPath, targetDir) {
+  const fromDir = path.dirname(destPath);
+  let needsUtils = false;
+
+  let rewritten = content.replace(
+    /(from\s+["'])@registry\/([^"']+)(["'])/g,
+    (_, p1, subpath, p3) => {
+      const target = path.join(targetDir, subpath);
+      return `${p1}${toPosixRelative(fromDir, target)}${p3}`;
+    },
+  );
+
+  rewritten = rewritten.replace(
+    /(from\s+["'])@\/lib\/utils(["'])/g,
+    (_, p1, p2) => {
+      needsUtils = true;
+      const target = path.join(targetDir, "lib", "utils");
+      return `${p1}${toPosixRelative(fromDir, target)}${p2}`;
+    },
+  );
+
+  rewritten = rewritten.replace(
+    /(from\s+["'])@\/components\/upstream\/([^"']+)(["'])/g,
+    (_, p1, subpath, p3) => {
+      const target = path.join(targetDir, "upstream", subpath);
+      return `${p1}${toPosixRelative(fromDir, target)}${p3}`;
+    },
+  );
+
+  return { rewritten, needsUtils };
+}
+
+function addLocalWithDeps(item, localSet) {
+  if (!item || localSet.has(item.name)) return;
+  localSet.set(item.name, item);
+  for (const depName of item.registryDependencies ?? []) {
+    const dep = REGISTRY_ITEMS.find((it) => it.name === depName);
+    if (dep) addLocalWithDeps(dep, localSet);
+  }
+}
+
 function cmdAdd(args) {
   const dirFlagIdx = args.indexOf("--dir");
   const targetDir = path.resolve(
@@ -733,11 +878,24 @@ function cmdAdd(args) {
 
   for (const token of itemsToRequest) {
     if (token === "all") {
-      REGISTRY_ITEMS.forEach((it) => localSet.set(it.name, it));
+      REGISTRY_ITEMS.forEach((it) => addLocalWithDeps(it, localSet));
     } else if (token === "blocks") {
-      REGISTRY_ITEMS.filter((it) => it.name.startsWith("block:")).forEach((it) => localSet.set(it.name, it));
+      REGISTRY_ITEMS.filter((it) => it.name.startsWith("block:")).forEach((it) =>
+        addLocalWithDeps(it, localSet),
+      );
     } else if (token === "scroll:all" || token === "scroll") {
-      REGISTRY_ITEMS.filter((it) => it.name.startsWith("scroll:")).forEach((it) => localSet.set(it.name, it));
+      REGISTRY_ITEMS.filter((it) => it.name.startsWith("scroll:")).forEach((it) =>
+        addLocalWithDeps(it, localSet),
+      );
+    } else if (token === "funnel:all" || token === "funnel") {
+      REGISTRY_ITEMS.filter((it) => it.name.startsWith("funnel:")).forEach((it) =>
+        addLocalWithDeps(it, localSet),
+      );
+      addLocalWithDeps(REGISTRY_ITEMS.find((it) => it.name === "tokens"), localSet);
+    } else if (token === "admin:all" || token === "admin") {
+      REGISTRY_ITEMS.filter((it) => it.name.startsWith("admin:") || it.name === "admin-styles" || it.name === "tokens").forEach((it) =>
+        addLocalWithDeps(it, localSet),
+      );
     } else if (token === "upstream") {
       UPSTREAM_CATALOG.items.forEach((u) => upstreamSet.set(u.id, u));
     } else if (token.startsWith("archetype:")) {
@@ -749,7 +907,7 @@ function cmdAdd(args) {
       }
       for (const name of [...arch.localDeps, ...arch.blocks]) {
         const found = REGISTRY_ITEMS.find((it) => it.name === name);
-        if (found) localSet.set(found.name, found);
+        if (found) addLocalWithDeps(found, localSet);
       }
       for (const upId of arch.upstream) {
         const found = UPSTREAM_CATALOG.items.find((u) => u.id === upId);
@@ -758,7 +916,7 @@ function cmdAdd(args) {
     } else {
       const localMatch = REGISTRY_ITEMS.find((it) => it.name === token);
       const upMatch = UPSTREAM_CATALOG.items.find((u) => u.id === token);
-      if (localMatch) localSet.set(localMatch.name, localMatch);
+      if (localMatch) addLocalWithDeps(localMatch, localSet);
       if (upMatch) upstreamSet.set(upMatch.id, upMatch);
     }
   }
@@ -769,14 +927,20 @@ function cmdAdd(args) {
   }
 
   fs.mkdirSync(targetDir, { recursive: true });
+  let copyUtils = false;
+
   for (const item of localSet.values()) {
     const src = path.join(REPO_ROOT, item.file);
     const rel = path.relative("registry", item.file);
     const dest = path.join(targetDir, rel);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.copyFileSync(src, dest);
+    const raw = fs.readFileSync(src, "utf8");
+    const { rewritten, needsUtils } = rewriteImportsForConsumer(raw, dest, targetDir);
+    if (needsUtils) copyUtils = true;
+    fs.writeFileSync(dest, rewritten, "utf8");
     console.log(`  + ${path.relative(process.cwd(), dest)}`);
   }
+
   for (const u of upstreamSet.values()) {
     const src = path.join(REPO_ROOT, u.dest);
     if (!fs.existsSync(src)) {
@@ -785,10 +949,24 @@ function cmdAdd(args) {
     }
     const dest = path.join(targetDir, "upstream", u.id + ".tsx");
     fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.copyFileSync(src, dest);
+    const raw = fs.readFileSync(src, "utf8");
+    const { rewritten, needsUtils } = rewriteImportsForConsumer(raw, dest, targetDir);
+    if (needsUtils) copyUtils = true;
+    fs.writeFileSync(dest, rewritten, "utf8");
     console.log(`  + ${path.relative(process.cwd(), dest)} [${u.provider}]`);
   }
-  console.log(`\nInstalled ${localSet.size + upstreamSet.size} file(s) into ${targetDir}`);
+
+  if (copyUtils) {
+    const utilsSrc = path.join(REPO_ROOT, "src", "lib", "utils.ts");
+    const utilsDest = path.join(targetDir, "lib", "utils.ts");
+    if (fs.existsSync(utilsSrc)) {
+      fs.mkdirSync(path.dirname(utilsDest), { recursive: true });
+      fs.copyFileSync(utilsSrc, utilsDest);
+      console.log(`  + ${path.relative(process.cwd(), utilsDest)} [helper]`);
+    }
+  }
+
+  console.log(`\nInstalled ${localSet.size + upstreamSet.size + (copyUtils ? 1 : 0)} file(s) into ${targetDir}`);
 }
 
 function safeSymlink(target, linkPath) {
@@ -856,16 +1034,205 @@ function cmdAudit(args) {
   process.exit(res.status ?? 1);
 }
 
+function cmdMcp() {
+  const TOOLS = [
+    {
+      name: "stagecraft_list_systems",
+      description:
+        "List Stagecraft v4.0 Dual-System architecture: System 1 (12 Landing Archetypes, 10 Funnel Style Packs, 7 Scroll Engines, Funnel Screens) and System 2 (5 Admin Styles, 6 Admin Workspace Modules).",
+      inputSchema: { type: "object", properties: {} },
+    },
+    {
+      name: "stagecraft_search",
+      description: "Search Stagecraft local blocks, funnel modules, scroll engines, admin modules, and 134 upstream components.",
+      inputSchema: {
+        type: "object",
+        properties: { query: { type: "string", description: "Keyword to search" } },
+        required: ["query"],
+      },
+    },
+    {
+      name: "stagecraft_recommend_kit",
+      description: "Recommend a complete Dual-System kit (System 1 Funnel + System 2 Admin Style + CLI command) from a product brief.",
+      inputSchema: {
+        type: "object",
+        properties: { brief: { type: "string", description: "Product or SaaS description" } },
+        required: ["brief"],
+      },
+    },
+    {
+      name: "stagecraft_get_component",
+      description: "Return the verbatim open-code `.tsx` or `.ts` source file for any Stagecraft registry item or upstream component ID.",
+      inputSchema: {
+        type: "object",
+        properties: { id: { type: "string", description: "Registry item name (e.g. admin:ai-agent-ops, funnel:auth-screens) or upstream ID" } },
+        required: ["id"],
+      },
+    },
+    {
+      name: "stagecraft_get_theme_css",
+      description: "Return Tailwind v4 + shadcn/ui CSS token bridge snippet for a given Stagecraft Admin Style or Funnel Style Pack.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          system: { type: "string", enum: ["funnel", "admin"], description: "Target system" },
+          styleId: { type: "string", description: "Style ID (e.g. linear-graphite, attio-paper, linear-obsidian)" },
+        },
+        required: ["system", "styleId"],
+      },
+    },
+  ];
+
+  const writeResponse = (msg) => {
+    process.stdout.write(JSON.stringify(msg) + "\n");
+  };
+
+  const handleToolCall = (name, args = {}) => {
+    if (name === "stagecraft_list_systems") {
+      return {
+        version: "4.0.0",
+        system1_funnel: {
+          stylePacks: STYLE_PACK_IDS,
+          archetypes: LAYOUT_ARCHETYPES.map((a) => ({ id: a.id, name: a.name })),
+          scrollEngines: REGISTRY_ITEMS.filter((i) => i.name.startsWith("scroll:")).map((i) => i.name),
+          funnelModules: REGISTRY_ITEMS.filter((i) => i.name.startsWith("funnel:")).map((i) => i.name),
+        },
+        system2_admin: {
+          adminStyles: ADMIN_STYLE_IDS,
+          adminModules: REGISTRY_ITEMS.filter((i) => i.name.startsWith("admin:")).map((i) => i.name),
+        },
+        upstreamCount: UPSTREAM_CATALOG.items.length,
+      };
+    }
+
+    if (name === "stagecraft_search") {
+      const q = String(args.query ?? "").toLowerCase();
+      const local = REGISTRY_ITEMS.filter(
+        (i) => i.name.toLowerCase().includes(q) || i.title.toLowerCase().includes(q) || i.description.toLowerCase().includes(q),
+      ).map((i) => ({ id: i.name, title: i.title, file: i.file }));
+      const upstream = UPSTREAM_CATALOG.items.filter(
+        (u) => u.id.toLowerCase().includes(q) || u.title.toLowerCase().includes(q) || u.provider.toLowerCase().includes(q),
+      )
+        .slice(0, 20)
+        .map((u) => ({ id: u.id, provider: u.provider, title: u.title }));
+      return { query: q, local, upstream };
+    }
+
+    if (name === "stagecraft_recommend_kit") {
+      const brief = String(args.brief ?? "AI SaaS");
+      const { archetype, styleId } = recommendFromQuery(brief);
+      const q = brief.toLowerCase();
+      let adminStyle = "linear-graphite";
+      if (/(light|paper|notion|crm|attio|editorial)/.test(q)) adminStyle = "attio-paper";
+      else if (/(stripe|finance|billing|fintech|pearl)/.test(q)) adminStyle = "stripe-elevated";
+      else if (/(oled|telemetry|trading|fey|terminal|crypto)/.test(q)) adminStyle = "fey-oled";
+      else if (/(arc|glass|macos|spatial|studio)/.test(q)) adminStyle = "arc-frosted";
+      return {
+        brief,
+        system1: { archetype: archetype.id, stylePack: styleId },
+        system2: { adminStyle, shell: "linear" },
+        cliCommand: `npx stagecraft-ui add archetype:${archetype.id} funnel:all admin:all --dir src/components/stagecraft`,
+      };
+    }
+
+    if (name === "stagecraft_get_component") {
+      const id = String(args.id ?? "");
+      const local = REGISTRY_ITEMS.find((i) => i.name === id);
+      if (local) {
+        return {
+          id: local.name,
+          file: local.file,
+          content: fs.readFileSync(path.join(REPO_ROOT, local.file), "utf8"),
+        };
+      }
+      const up = UPSTREAM_CATALOG.items.find((u) => u.id === id);
+      if (up && fs.existsSync(path.join(REPO_ROOT, up.dest))) {
+        return {
+          id: up.id,
+          provider: up.provider,
+          file: up.dest,
+          content: fs.readFileSync(path.join(REPO_ROOT, up.dest), "utf8"),
+        };
+      }
+      return { error: `Component not found: ${id}` };
+    }
+
+    if (name === "stagecraft_get_theme_css") {
+      const system = args.system === "funnel" ? "funnel" : "admin";
+      const styleId = String(args.styleId ?? (system === "admin" ? "linear-graphite" : "linear-obsidian"));
+      return {
+        system,
+        styleId,
+        note: "Import `adminStyleToShadcnCss` or `stylePackToShadcnCss` from `registry/tokens.ts` or copy directly from the Stagecraft Workbench.",
+        tokensFile: "registry/tokens.ts",
+        adminStylesFile: "registry/admin-styles.ts",
+      };
+    }
+
+    return { error: `Unknown tool: ${name}` };
+  };
+
+  let buffer = "";
+  process.stdin.setEncoding("utf8");
+  process.stdin.on("data", (chunk) => {
+    buffer += chunk;
+    const lines = buffer.split("\n");
+    buffer = lines.pop() ?? "";
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("Content-Length:")) continue;
+      let req;
+      try {
+        req = JSON.parse(line);
+      } catch {
+        continue;
+      }
+      const { id, method, params } = req;
+      if (method === "initialize") {
+        writeResponse({
+          jsonrpc: "2.0",
+          id,
+          result: {
+            protocolVersion: "2024-11-05",
+            capabilities: { tools: {} },
+            serverInfo: { name: "stagecraft-mcp", version: "4.0.0" },
+          },
+        });
+      } else if (method === "notifications/initialized") {
+        // notification — no response
+      } else if (method === "ping") {
+        writeResponse({ jsonrpc: "2.0", id, result: {} });
+      } else if (method === "tools/list") {
+        writeResponse({ jsonrpc: "2.0", id, result: { tools: TOOLS } });
+      } else if (method === "tools/call") {
+        const out = handleToolCall(params?.name, params?.arguments);
+        writeResponse({
+          jsonrpc: "2.0",
+          id,
+          result: { content: [{ type: "text", text: JSON.stringify(out, null, 2) }] },
+        });
+      } else if (id !== undefined) {
+        writeResponse({
+          jsonrpc: "2.0",
+          id,
+          error: { code: -32601, message: `Method not found: ${method}` },
+        });
+      }
+    }
+  });
+}
+
 function printHelp() {
-  console.log(`Stagecraft v2.0 CLI (9 Layout Archetypes × 10 Style Packs × 134 Verbatim Upstream Components)
+  console.log(`Stagecraft v4.0 CLI — Dual-System Open-Code UI Library & Local MCP Server
 
 Commands:
-  stagecraft list                                  List 10 Styles, 9 Archetypes, 12 Blocks & 134 Upstream Components
-  stagecraft search <keyword>                      Search all 134 upstream components across 6 providers
+  stagecraft list                                  List System 1 (12 Worlds, 10 Styles, Funnel) & System 2 (5 Admin Styles)
+  stagecraft search <keyword>                      Search all local, funnel, scroll, admin & 134 upstream components
   stagecraft recommend "<product description>"     Match the best Layout Archetype × Style Pack & output CLI + Prompt
+  stagecraft add <admin:all|funnel:all|scroll:all> Copy open-code components with automatic relative import rewriting
+  stagecraft mcp                                   Start zero-dependency stdio JSON-RPC 2.0 MCP server for AI agents
   stagecraft sync-upstream                         Fetch all 134 verbatim components from 6 official registries
   stagecraft init [--global | --dir <path>]        Install Stagecraft skill for AI coding agents
-  stagecraft add <archetype:id|block:id|upstream>  Copy blocks & verbatim upstream components into your React/Tailwind repo
   stagecraft build-registry                        Build shadcn-compatible public/r/*.json files
   stagecraft audit <url|html> [outDir]             Capture screenshots & run anti-slop + layout-rhythm visual linter`);
 }
@@ -880,6 +1247,9 @@ switch (cmd) {
     break;
   case "recommend":
     cmdRecommend(rest);
+    break;
+  case "mcp":
+    cmdMcp();
     break;
   case "sync-upstream":
     await cmdSyncUpstream();

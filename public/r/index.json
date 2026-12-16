@@ -1,6 +1,6 @@
 {
   "name": "stagecraft",
-  "version": "2.0.0",
+  "version": "4.0.0",
   "stylePacks": [
     "linear-obsidian",
     "botanical-atelier",
@@ -12,6 +12,13 @@
     "ferro-mercury",
     "lusion-prism",
     "crt-cyberdeck"
+  ],
+  "adminStyles": [
+    "linear-graphite",
+    "attio-paper",
+    "stripe-elevated",
+    "fey-oled",
+    "arc-frosted"
   ],
   "layoutArchetypes": [
     {
@@ -413,6 +420,72 @@
       "title": "Section Block — Screen Zoom-Dive & 3D Film Crawl World",
       "description": "Full 3-stage scroll world: Laptop Bezel Zoom-Dive → Heavy-Spring 3D Perspective Crawl → Stacking Case Deck.",
       "file": "/r/block-hero-scroll-dive.json"
+    },
+    {
+      "name": "admin-styles",
+      "title": "System 2 — 5 High-Craft Admin Style Systems",
+      "description": "5 purpose-built SaaS/AI Admin themes (Linear Graphite, Attio Paper, Stripe Elevated, Fey OLED, Arc Frosted) with shadcn/ui CSS variable bridge.",
+      "file": "/r/admin-styles.json"
+    },
+    {
+      "name": "tokens",
+      "title": "Unified Tailwind v4 & shadcn/ui Token Bridge",
+      "description": "Generates copy-paste Tailwind v4 globals.css for both System 1 Funnel Style Packs and System 2 Admin Styles.",
+      "file": "/r/tokens.json"
+    },
+    {
+      "name": "funnel:auth-screens",
+      "title": "System 1 Funnel — 3 Auth Screens (Split Cinema OTP · Floating Glass SSO · CLI Device)",
+      "description": "OAuth + 6-digit OTP, auto SAML SSO domain detection + Passkey, and Developer CLI Device-Code Auth.",
+      "file": "/r/funnel-auth-screens.json"
+    },
+    {
+      "name": "funnel:onboarding-flow",
+      "title": "System 1 Funnel — 4-Step Interactive Onboarding with Live Workspace Preview",
+      "description": "Guided SaaS onboarding wizard whose right-hand live workspace preview updates on every keystroke and toggle.",
+      "file": "/r/funnel-onboarding-flow.json"
+    },
+    {
+      "name": "funnel:funnel-pages",
+      "title": "System 1 Funnel — Pricing ROI, Viral Waitlist, Changelog & Cinematic 404",
+      "description": "4 high-converting funnel modules: Pricing + interactive ROI calculator + FAQ, Viral Waitlist, filterable Changelog, and 404 recovery.",
+      "file": "/r/funnel-funnel-pages.json"
+    },
+    {
+      "name": "admin:admin-shells",
+      "title": "System 2 Admin — 3 App Shells & ⌘K Command Palette",
+      "description": "Linear collapsible sidebar shell, Claude/v0 Split AI Artifact shell, Vercel TopNav shell, and global ⌘K Command Palette.",
+      "file": "/r/admin-admin-shells.json"
+    },
+    {
+      "name": "admin:analytics-overview",
+      "title": "System 2 Admin — Analytics KPI Sparklines & Interactive Hover Chart",
+      "description": "4 tabular-numeral KPI cards, interactive SVG hover-crosshair area chart (7D/30D/90D + series), and live audit stream.",
+      "file": "/r/admin-analytics-overview.json"
+    },
+    {
+      "name": "admin:power-data-table",
+      "title": "System 2 Admin — Power Data Table, Slide-Over Drawer & Kanban Board",
+      "description": "Search, filter, sort, multi-select floating Bulk Action Bar, click-row Slide-Over Detail Drawer, and 4-column interactive Kanban.",
+      "file": "/r/admin-power-data-table.json"
+    },
+    {
+      "name": "admin:ai-agent-ops",
+      "title": "System 2 Admin — AI Copilot, MCP Tool Traces & Human Approval Gate",
+      "description": "AI Incident Copilot with model switcher, collapsible MCP tool-call traces, live Approve/Reject gate, and LLM Cost Ledger.",
+      "file": "/r/admin-ai-agent-ops.json"
+    },
+    {
+      "name": "admin:settings-billing",
+      "title": "System 2 Admin — API Keys, Webhook Ping, Team RBAC & Spend Caps",
+      "description": "Create/copy/revoke API keys, send test webhook pings, manage Team RBAC roles, and adjust monthly spend caps.",
+      "file": "/r/admin-settings-billing.json"
+    },
+    {
+      "name": "admin:full-admin-template",
+      "title": "System 2 Admin — Master SaaS & AI Workspace (5 Styles · 3 Shells · 6 Pages)",
+      "description": "Complete drop-in SaaS & AI Admin workspace uniting all 5 Admin Styles, 3 App Shells, ⌘K palette, and 6 interactive pages.",
+      "file": "/r/admin-full-admin-template.json"
     }
   ],
   "upstream": [

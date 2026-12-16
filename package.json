@@ -1,7 +1,7 @@
 {
   "name": "stagecraft-ui",
-  "version": "3.0.0",
-  "description": "Open-source multi-agent frontend craft skill, 12 structural layout archetypes (including 3 MotionSites scroll-choreography worlds), 7 advanced scroll engines, 10 WebGL style packs, 134 verbatim upstream components across 6 registries, interactive Vault showroom, and automated anti-slop visual linter.",
+  "version": "4.0.0",
+  "description": "Stagecraft v4.0 — Dual-System Open-Code UI Library (12 Landing/Scroll Worlds + Funnel Kit + 5-Style High-Craft SaaS & AI Admin Kit), Docs Workbench Portal, shadcn/ui Token Bridge, 134 Verbatim Upstream Components, and Local MCP Server.",
   "license": "MIT",
   "type": "module",
   "bin": {

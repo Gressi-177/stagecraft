@@ -1,43 +1,44 @@
 ---
 name: stagecraft
 description: >-
-  Build award-level Awwwards/Godly/MotionSites-caliber websites using 12
-  structural Layout Archetypes (5 SaaS/Dev + 4 Avant-Garde Exotic + 3
-  MotionSites Scroll-Choreography Worlds: Portal Mask, Video Frame Scrubber,
-  Screen Zoom-Dive), 7 reusable Advanced Scroll Engines, 10 WebGL Style Packs,
-  and 134 verbatim upstream components across 6 official registries (React Bits,
-  Magic UI, Motion Primitives, Aceternity UI, Cult UI, Eldora UI), verified by
-  `stagecraft audit`.
+  Build complete SaaS & AI web apps with Stagecraft v4.0's Dual-System Open-Code
+  UI Library: System 1 (12 Landing & Scroll Worlds, 7 MotionSites Scroll Engines,
+  10 WebGL Style Packs, 3 Auth screens, 4-Step Live Onboarding, ROI Pricing &
+  Funnel pages) + System 2 (5 High-Craft Admin Styles: Linear Graphite, Attio
+  Paper, Stripe Elevated, Fey OLED, Arc Frosted; 3 App Shells + ⌘K; Analytics;
+  Power Data Table + Slide-Over; AI Copilot + MCP Human Approval Gate; Settings
+  & Billing), shadcn/ui token bridge, 134 verbatim upstream components, local
+  `stagecraft mcp` server, and `stagecraft audit`.
 ---
 
-# Stagecraft v3.0
+# Stagecraft v4.0 — Dual-System Open-Code UI Library
 
-Never invent WebGL shaders or flat SaaS clones from scratch. **Stagecraft v3.0** pairs **12 Structural Layout Archetypes** × **10 WebGL Style Packs (120 Live Worlds)** × **7 MotionSites Advanced Scroll Choreography Engines (`registry/scroll/*.tsx`)** × **134 Verbatim Upstream Components** across **6 Official Registries**, gated by **`stagecraft audit`** (including automated mid-scroll verification!).
+Stagecraft v4.0 enforces a strict **Dual-System Separation** so marketing sites stay cinematic while inside-the-app SaaS workspaces stay fast, tactile, and high-craft:
+- **System 1 — Growth & Funnel (`data-stagecraft="funnel"`):** 12 Landing & Scroll Worlds × 10 WebGL Style Packs (120 worlds), 7 MotionSites Scroll Engines (`registry/scroll/`), and Conversion Funnel Screens (`registry/funnel/`: Auth, 4-Step Live Onboarding, Pricing ROI, Waitlist, Changelog, 404).
+- **System 2 — Admin & AI Workspace (`data-stagecraft="admin"`):** 5 bespoke Admin Style Systems (`registry/admin-styles.ts`), 3 App Shells + `⌘K`, Analytics Hover Chart, Power Data Table + Slide-Over + Kanban, AI Copilot with MCP Tool Traces & Human Approval Gate, and API Keys/RBAC/Billing (`registry/admin/`).
 
 ## Multi-Pass Workflow
 
-### Pass 1: Route Intent → Layout Archetype × Style Pack
-1. Run `node bin/stagecraft.mjs recommend "<product brief>"` and `node bin/stagecraft.mjs search "<effect or scroll>"`.
-2. Choose **one** of the 12 Layout Archetypes in [references/layout-archetypes.md](./references/layout-archetypes.md):
-   - **MotionSites Advanced Scroll Choreography (3):** `portal` (Expanding 3D Video Clip-Path Portal + Word Scrub + Horizontal Rail + Stacking Deck), `scrub` (Frame-by-Frame `video.currentTime` Scrubber + Moss Island Alpha Depth Planes & Parting Curtains), `dive` (Laptop Bezel Zoom-Dive 1×→2.12× + Heavy-Spring 3D Perspective Crawl)
-   - **Avant-Garde / Exotic Awwwards (4):** `spatial`, `brutal`, `physics`, `cyberdeck`
-   - **SaaS / DevTools / Launch (5):** `stage`, `split`, `swiss`, `playground`, `cinema`
-3. Pair with **one** of the 10 Style Packs (`1–6` classic + `7–0` exotic).
+### Pass 1: Choose Dual-System Stack (CLI or Local MCP)
+1. Use `node bin/stagecraft.mjs recommend "<product brief>"` or call `stagecraft_recommend_kit` via `node bin/stagecraft.mjs mcp`.
+2. Pick **System 1** (one of 12 archetypes + one of 10 Funnel Style Packs) and **System 2** (one of 5 Admin Styles: `linear-graphite`, `attio-paper`, `stripe-elevated`, `fey-oled`, `arc-frosted`).
 
-### Pass 2: Pull Verbatim Blocks, Scroll Engines & Upstream Components
-1. Install an entire scroll archetype or all 7 scroll engines:
-   ```bash
-   node bin/stagecraft.mjs add archetype:portal --dir src/components/stagecraft
-   node bin/stagecraft.mjs add scroll:all --dir src/components/stagecraft
-   ```
-2. **CRITICAL STICKY RULE:** Never put `overflow: hidden` on an ancestor of a `position: sticky` runway (`h-[280vh]`). Put `overflow: hidden` strictly on the inner `sticky top-0 h-screen` viewport child so `position: sticky` stays 100% locked while clipping cleanly to `100vw` on desktop and mobile!
+### Pass 2: Install Open Code with Automatic Import Rewriting
+```bash
+node bin/stagecraft.mjs add admin:all funnel:all scroll:all --dir src/components/stagecraft
+node bin/stagecraft.mjs add archetype:portal --dir src/components/stagecraft
+```
+- All components ship with `"use client";`, typed Props, neutral defaults, and clean relative imports (zero `tsconfig` alias setup required).
+- Generate Tailwind v4 + `shadcn/ui` `globals.css` via `registry/tokens.ts` (`generateDualSystemGlobalsCss`).
+- **Sticky Scroll Rule:** Never put `overflow: hidden` on an ancestor of a `position: sticky` runway (`h-[280vh]`); clip strictly on the inner `sticky top-0 h-screen` viewport.
 
 ### Pass 3: Hard Visual Audit Gate (`stagecraft audit`)
 1. Run `node bin/stagecraft.mjs audit http://127.0.0.1:<port> .verify/audit`.
-2. Inspect `desktop.png` (`0%` scroll), `desktop-mid-scroll.png` (`25%` scroll), `desktop-full.png`, and `mobile.png`; require `score >= 95`, `0` console errors, `0` failed requests, and `horizontalOverflow: false` on both `1440px` and `390px`.
+2. Inspect `desktop.png`, `desktop-mid-scroll.png`, `desktop-full.png`, and `mobile.png`; require `score >= 95`, `0` console errors, `0` failed requests, and `horizontalOverflow: false` on both `1440px` and `390px`.
 
 ## Reference Index
-- [references/layout-archetypes.md](./references/layout-archetypes.md): All 12 Layout Archetypes (3 MotionSites Scroll + 4 Exotic + 5 SaaS/Dev).
-- [references/style-packs.md](./references/style-packs.md): All 10 Style Packs and their verbatim React Bits WebGL engines.
+- [references/admin-system.md](./references/admin-system.md): System 2 — 5 Admin Styles, 3 Shells, AI Ops & `shadcn/ui` bridge.
+- [references/layout-archetypes.md](./references/layout-archetypes.md): System 1 — All 12 Landing & Scroll Archetypes.
+- [references/style-packs.md](./references/style-packs.md): System 1 — All 10 Funnel WebGL Style Packs.
 - [references/craft-rules.md](./references/craft-rules.md): Typography, contrast, sticky-scroll rules, and WebGL budget.
 - [references/anti-slop-rubric.md](./references/anti-slop-rubric.md): Automated linter rules and visual polish checklist.

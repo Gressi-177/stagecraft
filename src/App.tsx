@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Copy, Droplets, LayoutGrid, Layers, Package, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Copy, Droplets, LayoutGrid, Layers, Package, X } from "lucide-react";
+import { ADMIN_STYLES, type AdminStyleId } from "@registry/admin-styles";
+import { DocsPortalShell } from "@/portal/DocsPortalShell";
+import type { PortalDocId } from "@/portal/catalog-manifest";
 import {
   STYLE_PACKS,
   STYLE_PACK_LIST,
@@ -51,7 +54,25 @@ function readInitialView(): StudioView {
 }
 
 function readInitialLang(): Lang {
-  return new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "vi";
+  return new URLSearchParams(window.location.search).get("lang") === "vi" ? "vi" : "en";
+}
+
+function readInitialDoc(): PortalDocId {
+  const param = new URLSearchParams(window.location.search).get("doc") as PortalDocId | null;
+  return param || "overview";
+}
+
+function readInitialAdminStyle(): AdminStyleId {
+  const param = new URLSearchParams(window.location.search).get("adminStyle") as AdminStyleId | null;
+  if (param && param in ADMIN_STYLES) return param;
+  return "linear-graphite";
+}
+
+function readInitialSurface(): "portal" | "world" {
+  const sp = new URLSearchParams(window.location.search);
+  if (sp.has("doc")) return "portal";
+  if (sp.has("layout") || sp.get("view") === "vault") return "world";
+  return "portal";
 }
 
 function readInitialFluid(): boolean {
@@ -59,6 +80,9 @@ function readInitialFluid(): boolean {
 }
 
 export function App() {
+  const [surface, setSurface] = useState<"portal" | "world">(readInitialSurface);
+  const [docId, setDocId] = useState<PortalDocId>(readInitialDoc);
+  const [adminStyleId, setAdminStyleId] = useState<AdminStyleId>(readInitialAdminStyle);
   const [view, setView] = useState<StudioView>(readInitialView);
   const [packId, setPackId] = useState<StylePackId>(readInitialPack);
   const [layoutId, setLayoutId] = useState<LayoutArchetypeId>(readInitialLayout);
@@ -75,20 +99,33 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.body.style.background = pack.tokens.bg;
-    document.body.style.color = pack.tokens.ink;
+    const bgColor = surface === "portal" ? "#06080c" : pack.tokens.bg;
+    const inkColor = surface === "portal" ? "#f1f5f9" : pack.tokens.ink;
+    document.body.style.background = bgColor;
+    document.body.style.color = inkColor;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", pack.tokens.bg);
+    if (meta) meta.setAttribute("content", bgColor);
 
     const url = new URL(window.location.href);
-    url.searchParams.set("view", view);
-    url.searchParams.set("layout", layoutId);
-    url.searchParams.set("style", packId);
-    url.searchParams.set("lang", lang);
-    if (fluidOn) url.searchParams.set("fluid", "1");
-    else url.searchParams.delete("fluid");
+    if (surface === "portal") {
+      url.searchParams.set("doc", docId);
+      url.searchParams.set("adminStyle", adminStyleId);
+      url.searchParams.set("style", packId);
+      url.searchParams.set("lang", lang);
+      url.searchParams.delete("layout");
+      url.searchParams.delete("view");
+      url.searchParams.delete("fluid");
+    } else {
+      url.searchParams.delete("doc");
+      url.searchParams.set("view", view);
+      url.searchParams.set("layout", layoutId);
+      url.searchParams.set("style", packId);
+      url.searchParams.set("lang", lang);
+      if (fluidOn) url.searchParams.set("fluid", "1");
+      else url.searchParams.delete("fluid");
+    }
     window.history.replaceState({}, "", url.toString());
-  }, [view, pack, packId, layoutId, lang, fluidOn]);
+  }, [surface, docId, adminStyleId, view, pack, packId, layoutId, lang, fluidOn]);
 
   // Keyboard shortcuts: 1-9, 0 switch Style Pack; A/S/D/F/G/H/J/K/L switch Layout Archetype
   useEffect(() => {
@@ -137,6 +174,27 @@ export function App() {
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
+  if (surface === "portal") {
+    return (
+      <DocsPortalShell
+        docId={docId}
+        onSelectDoc={(id) => setDocId(id)}
+        lang={lang}
+        onToggleLang={() => setLang((prev) => (prev === "en" ? "vi" : "en"))}
+        funnelStyleId={packId}
+        onFunnelStyleChange={(id) => setPackId(id)}
+        adminStyleId={adminStyleId}
+        onAdminStyleChange={(id) => setAdminStyleId(id)}
+        onLaunchWorld={(nextLayout) => {
+          setLayoutId(nextLayout);
+          setView("pages");
+          setSurface("world");
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }}
+      />
+    );
+  }
+
   return (
     <div
       data-stagecraft-layout={view === "vault" ? "vault" : layoutId}
@@ -173,14 +231,31 @@ export function App() {
         }}
       >
         <div className="mx-auto flex h-16 max-w-[1260px] items-center justify-between gap-2 px-4 sm:px-8">
-          <button
-            type="button"
-            onClick={() => {
-              setView("pages");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            className="inline-flex shrink-0 items-center gap-2 font-semibold tracking-tight"
-          >
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setSurface("portal");
+                window.scrollTo({ top: 0, behavior: "instant" });
+              }}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition hover:opacity-85"
+              style={{
+                border: "1px solid var(--sc-line-strong)",
+                background: "var(--sc-surface)",
+                color: "var(--sc-ink)",
+              }}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Docs Workbench</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setView("pages");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="inline-flex shrink-0 items-center gap-2 font-semibold tracking-tight"
+            >
             <span
               className="grid h-7 w-7 place-items-center text-xs font-bold"
               style={{
@@ -205,6 +280,7 @@ export function App() {
               {view === "vault" ? "VAULT · 134" : `${archetype.shortLabel} × ${pack.name}`}
             </span>
           </button>
+          </div>
 
           {/* Primary Mode Switcher: 90 Worlds vs 134-Component Vault Showroom */}
           <div
