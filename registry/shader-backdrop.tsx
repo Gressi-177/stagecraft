@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import type { ShaderPreset } from "./style-packs";
+
+export type ShaderPreset =
+  | "obsidian-aurora"
+  | "botanical-mist"
+  | "editorial-mesh"
+  | "topographic-grid";
 
 export interface ShaderBackdropProps {
   preset: ShaderPreset;

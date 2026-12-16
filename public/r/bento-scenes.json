@@ -3,7 +3,7 @@
   "name": "bento-scenes",
   "type": "registry:component",
   "title": "Interactive Bento Micro-Scenes",
-  "description": "4 live interactive Bento micro-scenes (Beam Router, Catalog Guard, Command Palette, Hover-Scrubbed Telemetry).",
+  "description": "Interactive Bento micro-scenes (Beam Router, Catalog Guard, Command Palette, Hover-Scrubbed Telemetry).",
   "dependencies": [
     "motion",
     "lucide-react"

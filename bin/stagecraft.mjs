@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -9,18 +10,22 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..");
 
+const UPSTREAM_CATALOG = JSON.parse(
+  fs.readFileSync(path.join(REPO_ROOT, "registry", "upstream-catalog.json"), "utf8"),
+);
+
 const REGISTRY_ITEMS = [
   {
     name: "style-packs",
     title: "Stagecraft Style Packs",
-    description: "6 cohesive design systems with Vietnamese + Latin typography, CSS custom properties, and shader presets.",
+    description: "6 cohesive design systems wired to real React Bits WebGL shaders and Vietnamese + Latin typography.",
     file: "registry/style-packs.ts",
     dependencies: [],
   },
   {
     name: "shader-backdrop",
-    title: "WebGL Procedural Shader Backdrop",
-    description: "Zero-dependency WebGL1 GPU fragment shader backdrop driven by brand hex tokens (4 presets, auto-pause offscreen).",
+    title: "WebGL Procedural Shader Backdrop (Fallback)",
+    description: "Lightweight standalone WebGL1 fallback backdrop driven by brand hex tokens.",
     file: "registry/shader-backdrop.tsx",
     dependencies: [],
     registryDependencies: ["style-packs"],
@@ -28,7 +33,7 @@ const REGISTRY_ITEMS = [
   {
     name: "perspective-stage",
     title: "3D Perspective Product Stage",
-    description: "Scroll-reactive 3D perspective app frame with specular rim beam and dark/light studio chrome.",
+    description: "Scroll-reactive 3D perspective app frame with specular rim beam and studio chrome.",
     file: "registry/perspective-stage.tsx",
     dependencies: ["motion"],
   },
@@ -42,7 +47,7 @@ const REGISTRY_ITEMS = [
   {
     name: "bento-scenes",
     title: "Interactive Bento Micro-Scenes",
-    description: "4 live interactive Bento micro-scenes (Beam Router, Catalog Guard, Command Palette, Hover-Scrubbed Telemetry).",
+    description: "Interactive Bento micro-scenes (Beam Router, Catalog Guard, Command Palette, Hover-Scrubbed Telemetry).",
     file: "registry/bento-scenes.tsx",
     dependencies: ["motion", "lucide-react"],
   },
@@ -53,15 +58,63 @@ const STYLE_PACK_IDS = [
   "botanical-atelier",
   "stripe-editorial",
   "raycast-glass",
-  "swiss-architectural",
+  "aurora-cosmos",
   "cyber-topographic",
 ];
 
 function cmdList() {
-  console.log("Stagecraft — 6 Cohesive Style Packs:");
+  console.log("Stagecraft — 6 Cohesive Style Packs (Real Upstream WebGL Engines):");
   STYLE_PACK_IDS.forEach((id, i) => console.log(`  ${i + 1}. ${id}`));
-  console.log("\nStagecraft — MIT Registry Components (shadcn-compatible):");
-  REGISTRY_ITEMS.forEach((item) => console.log(`  - ${item.name.padEnd(20)} ${item.description}`));
+  console.log("\nStagecraft — Local Choreography & Token Primitives:");
+  REGISTRY_ITEMS.forEach((item) => console.log(`  - ${item.name.padEnd(22)} ${item.description}`));
+  console.log(`\nStagecraft — ${UPSTREAM_CATALOG.items.length} Official Upstream Components (React Bits / Magic UI / Aceternity UI):`);
+  for (const u of UPSTREAM_CATALOG.items) {
+    console.log(`  - ${u.id.padEnd(36)} [${u.provider}] ${u.url}`);
+  }
+}
+
+async function cmdSyncUpstream() {
+  const manifest = {
+    syncedAt: new Date().toISOString(),
+    count: 0,
+    items: [],
+  };
+
+  for (const item of UPSTREAM_CATALOG.items) {
+    const res = await fetch(item.url, { headers: { "User-Agent": "stagecraft-cli/0.2" } });
+    if (!res.ok) {
+      throw new Error(`Failed to fetch ${item.id} (${item.url}): HTTP ${res.status}`);
+    }
+    const json = await res.json();
+    const rawContent = json?.files?.[0]?.content;
+    if (!rawContent || typeof rawContent !== "string") {
+      throw new Error(`Unexpected upstream registry schema for ${item.id}`);
+    }
+
+    const destPath = path.join(REPO_ROOT, item.dest);
+    fs.mkdirSync(path.dirname(destPath), { recursive: true });
+    // Keep upstream code 100% verbatim; prepend @ts-nocheck + provenance comment so strict consumer TS configs never choke on upstream internals
+    const finalContent = `// @ts-nocheck\n// Verbatim upstream component from ${item.provider}: ${item.url}\n${rawContent}`;
+    fs.writeFileSync(destPath, finalContent, "utf8");
+
+    const sha256 = crypto.createHash("sha256").update(rawContent).digest("hex").slice(0, 16);
+    manifest.items.push({
+      id: item.id,
+      provider: item.provider,
+      title: item.title,
+      url: item.url,
+      dest: item.dest,
+      bytes: Buffer.byteLength(rawContent, "utf8"),
+      sha256,
+      dependencies: item.dependencies,
+    });
+    console.log(`  ✓ ${item.id.padEnd(38)} ${(rawContent.length / 1024).toFixed(1).padStart(5)} KB  [${item.provider}]`);
+  }
+
+  manifest.count = manifest.items.length;
+  const manifestPath = path.join(REPO_ROOT, "src", "components", "upstream", "manifest.json");
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
+  console.log(`\nSynced ${manifest.count} verbatim upstream components -> ${manifestPath}`);
 }
 
 function cmdBuildRegistry() {
@@ -96,37 +149,71 @@ function cmdBuildRegistry() {
 
   fs.writeFileSync(
     path.join(outDir, "index.json"),
-    JSON.stringify({ name: "stagecraft", stylePacks: STYLE_PACK_IDS, items: index }, null, 2) + "\n",
+    JSON.stringify(
+      {
+        name: "stagecraft",
+        stylePacks: STYLE_PACK_IDS,
+        items: index,
+        upstream: UPSTREAM_CATALOG.items.map((u) => ({
+          id: u.id,
+          provider: u.provider,
+          title: u.title,
+          url: u.url,
+          dependencies: u.dependencies,
+        })),
+      },
+      null,
+      2,
+    ) + "\n",
   );
-  console.log(`Built ${index.length} shadcn-compatible registry items in ${outDir}`);
+  console.log(`Built ${index.length} local + ${UPSTREAM_CATALOG.items.length} federated upstream entries in ${outDir}`);
 }
 
 function cmdAdd(args) {
-  const itemArg = args[0] ?? "all";
   const dirFlagIdx = args.indexOf("--dir");
   const targetDir = path.resolve(
     process.cwd(),
     dirFlagIdx >= 0 && args[dirFlagIdx + 1] ? args[dirFlagIdx + 1] : "src/components/stagecraft",
   );
+  const requested = args.filter(
+    (a, i) => a !== "--dir" && (dirFlagIdx < 0 || i !== dirFlagIdx + 1),
+  );
+  const itemArg = requested[0] ?? "all";
 
-  const selected =
+  const selectedLocal =
     itemArg === "all"
       ? REGISTRY_ITEMS
-      : REGISTRY_ITEMS.filter((it) => args.includes(it.name));
+      : REGISTRY_ITEMS.filter((it) => requested.includes(it.name));
 
-  if (selected.length === 0) {
+  const selectedUpstream =
+    itemArg === "upstream"
+      ? UPSTREAM_CATALOG.items
+      : UPSTREAM_CATALOG.items.filter((u) => requested.includes(u.id));
+
+  if (selectedLocal.length === 0 && selectedUpstream.length === 0) {
     console.error(`Unknown component "${itemArg}". Run \`stagecraft list\` to see available items.`);
     process.exit(1);
   }
 
   fs.mkdirSync(targetDir, { recursive: true });
-  for (const item of selected) {
+  for (const item of selectedLocal) {
     const src = path.join(REPO_ROOT, item.file);
     const dest = path.join(targetDir, path.basename(item.file));
     fs.copyFileSync(src, dest);
     console.log(`  + ${path.relative(process.cwd(), dest)}`);
   }
-  console.log(`\nInstalled ${selected.length} Stagecraft component(s) into ${targetDir}`);
+  for (const u of selectedUpstream) {
+    const src = path.join(REPO_ROOT, u.dest);
+    if (!fs.existsSync(src)) {
+      console.error(`Upstream file not synced yet: ${u.dest}. Run \`stagecraft sync-upstream\` first.`);
+      process.exit(1);
+    }
+    const dest = path.join(targetDir, "upstream", u.id + ".tsx");
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(src, dest);
+    console.log(`  + ${path.relative(process.cwd(), dest)} [${u.provider}]`);
+  }
+  console.log(`\nInstalled ${selectedLocal.length + selectedUpstream.length} component(s) into ${targetDir}`);
 }
 
 function safeSymlink(target, linkPath) {
@@ -195,13 +282,14 @@ function cmdAudit(args) {
 }
 
 function printHelp() {
-  console.log(`Stagecraft CLI (MIT)
+  console.log(`Stagecraft CLI (Federated Upstream Motion Registry + Anti-Slop Linter)
 
 Commands:
-  stagecraft list                                List all 6 Style Packs & registry components
+  stagecraft list                                List 6 Style Packs + 18 official upstream components
+  stagecraft sync-upstream                       Fetch verbatim source from React Bits, Magic UI & Aceternity UI
   stagecraft init [--global | --dir <path>]      Install Stagecraft skill for AI coding agents
-  stagecraft add <name|all> [--dir <path>]       Copy MIT React/Tailwind/WebGL components into your repo
-  stagecraft build-registry                      Build shadcn-compatible public/r/*.json registry files
+  stagecraft add <name|all|upstream> [--dir p]   Copy components into your React/Next.js/Vite repo
+  stagecraft build-registry                      Build shadcn-compatible public/r/*.json files
   stagecraft audit <url|html> [outDir]           Capture screenshots & run anti-slop visual linter`);
 }
 
@@ -209,6 +297,9 @@ const [cmd, ...rest] = process.argv.slice(2);
 switch (cmd) {
   case "list":
     cmdList();
+    break;
+  case "sync-upstream":
+    await cmdSyncUpstream();
     break;
   case "build-registry":
     cmdBuildRegistry();

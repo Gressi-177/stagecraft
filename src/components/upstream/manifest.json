@@ -1,0 +1,201 @@
+{
+  "syncedAt": "2026-12-16T17:30:45.562Z",
+  "count": 18,
+  "items": [
+    {
+      "id": "reactbits/light-rays",
+      "provider": "React Bits",
+      "title": "LightRays",
+      "url": "https://reactbits.dev/r/LightRays-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/light-rays.tsx",
+      "bytes": 22163,
+      "sha256": "17c42f15da984b5d",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/silk",
+      "provider": "React Bits",
+      "title": "Silk",
+      "url": "https://reactbits.dev/r/Silk-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/silk.tsx",
+      "bytes": 21452,
+      "sha256": "0595e8d3f20ec7f5",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/iridescence",
+      "provider": "React Bits",
+      "title": "Iridescence",
+      "url": "https://reactbits.dev/r/Iridescence-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/iridescence.tsx",
+      "bytes": 18459,
+      "sha256": "4d2b98252a0e7ecf",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/liquid-chrome",
+      "provider": "React Bits",
+      "title": "LiquidChrome",
+      "url": "https://reactbits.dev/r/LiquidChrome-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/liquid-chrome.tsx",
+      "bytes": 25314,
+      "sha256": "bec64dac3c275ddf",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/aurora",
+      "provider": "React Bits",
+      "title": "Aurora",
+      "url": "https://reactbits.dev/r/Aurora-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/aurora.tsx",
+      "bytes": 17704,
+      "sha256": "94f866e21bd81b7a",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/particles",
+      "provider": "React Bits",
+      "title": "Particles",
+      "url": "https://reactbits.dev/r/Particles-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/particles.tsx",
+      "bytes": 34280,
+      "sha256": "9bcb8fe72959fe6d",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/blur-text",
+      "provider": "React Bits",
+      "title": "BlurText",
+      "url": "https://reactbits.dev/r/BlurText-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/blur-text.tsx",
+      "bytes": 14406,
+      "sha256": "f59bfddeb51cb56d",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "reactbits/spotlight-card",
+      "provider": "React Bits",
+      "title": "SpotlightCard",
+      "url": "https://reactbits.dev/r/SpotlightCard-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/spotlight-card.tsx",
+      "bytes": 12423,
+      "sha256": "f7b64189ce3c018e",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/border-beam",
+      "provider": "Magic UI",
+      "title": "BorderBeam",
+      "url": "https://magicui.design/r/border-beam.json",
+      "dest": "src/components/upstream/magicui/border-beam.tsx",
+      "bytes": 2462,
+      "sha256": "ccdfb52cb8f2089e",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/animated-beam",
+      "provider": "Magic UI",
+      "title": "AnimatedBeam",
+      "url": "https://magicui.design/r/animated-beam.json",
+      "dest": "src/components/upstream/magicui/animated-beam.tsx",
+      "bytes": 4986,
+      "sha256": "6afa2ee1d01694a4",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/globe",
+      "provider": "Magic UI",
+      "title": "Globe (cobe 3D)",
+      "url": "https://magicui.design/r/globe.json",
+      "dest": "src/components/upstream/magicui/globe.tsx",
+      "bytes": 3506,
+      "sha256": "76422bf378c65038",
+      "dependencies": [
+        "cobe@0.6.5",
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/orbiting-circles",
+      "provider": "Magic UI",
+      "title": "OrbitingCircles",
+      "url": "https://magicui.design/r/orbiting-circles.json",
+      "dest": "src/components/upstream/magicui/orbiting-circles.tsx",
+      "bytes": 1895,
+      "sha256": "b66d7b45454874a6",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/marquee",
+      "provider": "Magic UI",
+      "title": "Marquee",
+      "url": "https://magicui.design/r/marquee.json",
+      "dest": "src/components/upstream/magicui/marquee.tsx",
+      "bytes": 1737,
+      "sha256": "b46ff881ac448bcf",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/number-ticker",
+      "provider": "Magic UI",
+      "title": "NumberTicker",
+      "url": "https://magicui.design/r/number-ticker.json",
+      "dest": "src/components/upstream/magicui/number-ticker.tsx",
+      "bytes": 1799,
+      "sha256": "0f7dcbc6a1962615",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/shimmer-button",
+      "provider": "Magic UI",
+      "title": "ShimmerButton",
+      "url": "https://magicui.design/r/shimmer-button.json",
+      "dest": "src/components/upstream/magicui/shimmer-button.tsx",
+      "bytes": 2867,
+      "sha256": "02afb6236bda08c2",
+      "dependencies": []
+    },
+    {
+      "id": "aceternity/spotlight-new",
+      "provider": "Aceternity UI",
+      "title": "Spotlight",
+      "url": "https://ui.aceternity.com/registry/spotlight-new.json",
+      "dest": "src/components/upstream/aceternity/spotlight-new.tsx",
+      "bytes": 3581,
+      "sha256": "7231f31ab0df6269",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/3d-card",
+      "provider": "Aceternity UI",
+      "title": "3D Card",
+      "url": "https://ui.aceternity.com/registry/3d-card.json",
+      "dest": "src/components/upstream/aceternity/3d-card.tsx",
+      "bytes": 3916,
+      "sha256": "ec2f994a294aa81b",
+      "dependencies": []
+    },
+    {
+      "id": "aceternity/container-scroll-animation",
+      "provider": "Aceternity UI",
+      "title": "ContainerScroll",
+      "url": "https://ui.aceternity.com/registry/container-scroll-animation.json",
+      "dest": "src/components/upstream/aceternity/container-scroll-animation.tsx",
+      "bytes": 2555,
+      "sha256": "dfcc37dc475073f2",
+      "dependencies": [
+        "motion"
+      ]
+    }
+  ]
+}

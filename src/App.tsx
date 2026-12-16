@@ -7,10 +7,15 @@ import {
   stylePackToCssVars,
   type StylePackId,
 } from "@registry/style-packs";
-import { ShaderBackdrop } from "@registry/shader-backdrop";
 import { PerspectiveStage } from "@registry/perspective-stage";
 import { AgentStreamer } from "@registry/agent-streamer";
-import { BentoShowcase } from "@registry/bento-scenes";
+import { UpstreamHeroBackdrop } from "@/components/UpstreamHeroBackdrop";
+import { UpstreamBentoGrid } from "@/components/UpstreamBentoGrid";
+import BlurText from "@/components/upstream/reactbits/blur-text";
+import { BorderBeam } from "@/components/upstream/magicui/border-beam";
+import { Marquee } from "@/components/upstream/magicui/marquee";
+import { NumberTicker } from "@/components/upstream/magicui/number-ticker";
+import { ShimmerButton } from "@/components/upstream/magicui/shimmer-button";
 import { SHOWCASE_COPY, type Lang } from "./showcase-data";
 
 function readInitialPack(): StylePackId {
@@ -23,6 +28,18 @@ function readInitialLang(): Lang {
   return new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "vi";
 }
 
+const MARQUEE_INTEGRATIONS = [
+  "React Bits · WebGL Shaders",
+  "Magic UI · 3D Globe (cobe)",
+  "Magic UI · AnimatedBeam",
+  "Magic UI · BorderBeam",
+  "Magic UI · OrbitingCircles",
+  "Aceternity UI · 3D Card",
+  "Aceternity UI · Spotlight",
+  "ChatGPT & Claude MCP",
+  "6 OAuth Social Channels",
+];
+
 export function App() {
   const [packId, setPackId] = useState<StylePackId>(readInitialPack);
   const [lang, setLang] = useState<Lang>(readInitialLang);
@@ -34,7 +51,6 @@ export function App() {
   const copy = SHOWCASE_COPY[lang];
   const cssVars = useMemo(() => stylePackToCssVars(pack), [pack]);
 
-  // Sync document background and language attribute so there is never a seam
   useEffect(() => {
     document.documentElement.lang = lang;
     document.body.style.background = pack.tokens.bg;
@@ -43,7 +59,6 @@ export function App() {
     if (meta) meta.setAttribute("content", pack.tokens.bg);
   }, [pack, lang]);
 
-  // Keyboard shortcuts 1-6 to flip Style Packs live
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
@@ -58,8 +73,8 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const installCmd = `npx stagecraft init --global && npx stagecraft add all`;
-  const agentPrompt = `Use the stagecraft skill with Style Pack "${pack.id}" (${pack.name}). Build a React + Tailwind v4 + Motion landing page featuring ShaderBackdrop (${pack.shader}), PerspectiveStage, AgentStreamer, and interactive BentoShowcase, then run \`stagecraft audit\` until score >= 95.`;
+  const installCmd = `node bin/stagecraft.mjs sync-upstream && node bin/stagecraft.mjs add upstream --dir src/components/stagecraft`;
+  const agentPrompt = `Use the stagecraft skill with Style Pack "${pack.id}" (${pack.heroEngineLabel}). Pull real verbatim upstream components (${pack.heroEngine}, magicui/border-beam, magicui/animated-beam, magicui/globe, magicui/orbiting-circles, aceternity/3d-card) via \`stagecraft add\` — never invent shaders from scratch — then run \`stagecraft audit\` until score >= 95.`;
 
   const copyText = (key: string, text: string) => {
     navigator.clipboard?.writeText(text).catch(() => {});
@@ -84,12 +99,12 @@ export function App() {
         className="sticky top-0 z-40 backdrop-blur-xl transition-colors duration-300"
         style={{
           background:
-            pack.mode === "dark" ? "rgba(6, 7, 10, 0.70)" : "rgba(248, 250, 248, 0.76)",
+            pack.mode === "dark" ? "rgba(5, 7, 11, 0.72)" : "rgba(248, 250, 248, 0.78)",
           borderBottom: "1px solid var(--sc-line)",
         }}
       >
-        <div className="mx-auto flex h-16 max-w-[1220px] items-center justify-between gap-4 px-5 sm:px-8">
-          <a href="#top" className="inline-flex items-center gap-2.5 font-semibold tracking-tight">
+        <div className="mx-auto flex h-16 max-w-[1220px] items-center justify-between gap-3 px-4 sm:px-8">
+          <a href="#top" className="inline-flex shrink-0 items-center gap-2.5 font-semibold tracking-tight">
             <span
               className="grid h-7 w-7 place-items-center text-xs font-bold"
               style={{
@@ -104,14 +119,14 @@ export function App() {
               Stagecraft
             </span>
             <span
-              className="hidden rounded px-1.5 py-0.5 text-[10px] tracking-[0.12em] uppercase sm:inline"
+              className="hidden rounded px-2 py-0.5 text-[10px] tracking-[0.1em] uppercase sm:inline"
               style={{
                 fontFamily: "var(--sc-font-mono)",
                 border: "1px solid var(--sc-line)",
                 color: "var(--sc-muted)",
               }}
             >
-              {pack.name}
+              {pack.heroEngineLabel}
             </span>
           </a>
 
@@ -130,7 +145,7 @@ export function App() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2">
             <div
               className="inline-flex items-center p-0.5 text-[11px]"
               style={{
@@ -146,7 +161,7 @@ export function App() {
                   type="button"
                   onClick={() => setLang(l)}
                   aria-pressed={lang === l}
-                  className="px-2.5 py-1 uppercase transition-colors"
+                  className="px-2 py-1 uppercase transition-colors sm:px-2.5"
                   style={{
                     borderRadius: "var(--sc-radius-pill)",
                     background: lang === l ? "var(--sc-ink)" : "transparent",
@@ -175,22 +190,16 @@ export function App() {
         </div>
       </header>
 
-      {/* ACT 1: PROCEDURAL WEBGL SHADER HERO + 3D PERSPECTIVE LIVE PRODUCT STAGE */}
-      <section id="top" className="relative isolate overflow-hidden pt-16 pb-20 sm:pt-20 sm:pb-28">
-        <ShaderBackdrop
-          preset={pack.shader}
-          bgHex={pack.tokens.bg}
-          accentHex={pack.tokens.accent}
-          mode={pack.mode}
-          intensity={pack.shaderIntensity}
-        />
+      {/* ACT 1: VERBATIM REACT BITS WEBGL HERO + MAGIC UI BORDERBEAM 3D STAGE */}
+      <section id="top" className="relative isolate overflow-hidden pt-16 pb-16 sm:pt-20 sm:pb-24">
+        <UpstreamHeroBackdrop pack={pack} />
 
         <div className="relative z-10 mx-auto max-w-[1220px] px-5 sm:px-8">
-          <div className="mx-auto max-w-[840px] text-center">
+          <div className="mx-auto max-w-[860px] text-center">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="mb-6 inline-flex max-w-full items-center gap-2.5 px-3 py-1.5 backdrop-blur-md"
               style={{
                 borderRadius: "var(--sc-radius-pill)",
@@ -207,29 +216,33 @@ export function App() {
                   color: "var(--sc-accent-ink)",
                 }}
               >
-                {copy.hero.eyebrowChip}
+                {pack.heroEngineLabel}
               </span>
               <span className="truncate text-xs" style={{ color: "var(--sc-muted)" }}>
-                {copy.hero.eyebrowText}
+                React Bits · Magic UI · Aceternity UI
               </span>
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(40px,5.8vw,78px)] leading-[1.05] font-medium tracking-[-0.04em]"
+            {/* Real React Bits BlurText Headline */}
+            <h1
+              className="text-[clamp(40px,5.8vw,78px)] leading-[1.06] font-medium tracking-[-0.04em]"
               style={{ fontFamily: "var(--sc-font-display)", color: "var(--sc-ink)" }}
             >
-              {copy.hero.h1Before}
-              <em className="sc-serif-accent">{copy.hero.h1Italic}</em>
-              {copy.hero.h1After}
-            </motion.h1>
+              <BlurText
+                key={`${lang}-${pack.id}`}
+                text={`${copy.hero.h1Before}${copy.hero.h1Italic}${copy.hero.h1After}`}
+                delay={55}
+                animateBy="words"
+                direction="bottom"
+                trigger="load"
+                className="justify-center"
+              />
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
               className="mx-auto mt-6 max-w-[58ch] text-[15.5px] leading-[1.65] sm:text-[17px]"
               style={{ color: "var(--sc-muted)" }}
             >
@@ -239,21 +252,24 @@ export function App() {
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.55, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
               className="mt-8 flex flex-wrap items-center justify-center gap-3"
             >
-              <a
-                href="#pricing"
-                className="inline-flex h-12 items-center gap-2 px-6 text-sm font-semibold transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
-                style={{
-                  borderRadius: "var(--sc-radius-pill)",
-                  background: "var(--sc-accent)",
-                  color: "var(--sc-accent-ink)",
+              {/* Real Magic UI ShimmerButton */}
+              <ShimmerButton
+                shimmerColor={pack.tokens.accent}
+                background={pack.mode === "dark" ? "#0c1118" : "#10281a"}
+                borderRadius={pack.radius.pill}
+                onClick={() => {
+                  document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
                 }}
+                className="h-12 px-6 text-sm font-semibold text-white"
               >
-                <span>{copy.hero.ctaPrimary}</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+                <span className="inline-flex items-center gap-2">
+                  <span>{copy.hero.ctaPrimary}</span>
+                  <ArrowUpRight className="h-4 w-4" style={{ color: pack.tokens.accent }} />
+                </span>
+              </ShimmerButton>
 
               <button
                 type="button"
@@ -272,26 +288,69 @@ export function App() {
             </motion.div>
           </div>
 
-          {/* 3D Perspective Product Stage running AgentStreamer live */}
-          <div id="stage" className="mt-12 sm:mt-16">
+          {/* 3D Perspective Product Stage + Dual Counter-Orbiting Magic UI BorderBeams */}
+          <div id="stage" className="relative mt-12 sm:mt-16">
             <PerspectiveStage
               title={copy.stage.title}
               endpoint="https://busynezz.com/mcp"
               statusLabel={copy.stage.statusLabel}
               mode={pack.mode}
             >
-              <AgentStreamer
-                brandName="Roast & Co. Café"
-                channels={["Threads", "Instagram", "TikTok", "LinkedIn", "Facebook", "Pinterest"]}
-                scenarios={copy.stage.scenarios}
-                labels={copy.stage.labels}
-              />
+              <div className="relative">
+                <AgentStreamer
+                  brandName="Roast & Co. Café"
+                  channels={["Threads", "Instagram", "TikTok", "LinkedIn", "Facebook", "Pinterest"]}
+                  scenarios={copy.stage.scenarios}
+                  labels={copy.stage.labels}
+                />
+                <BorderBeam
+                  size={260}
+                  duration={9}
+                  borderWidth={1.6}
+                  colorFrom={pack.tokens.accent}
+                  colorTo={pack.tokens.accentSecondary}
+                />
+                <BorderBeam
+                  size={260}
+                  duration={9}
+                  delay={4.5}
+                  borderWidth={1.6}
+                  colorFrom={pack.tokens.accentSecondary}
+                  colorTo={pack.tokens.accent}
+                />
+              </div>
             </PerspectiveStage>
           </div>
         </div>
       </section>
 
-      {/* ACT 2: INTERACTIVE BENTO MICRO-SCENES */}
+      {/* REAL MAGIC UI MARQUEE RIBBON */}
+      <div
+        className="py-4"
+        style={{
+          borderTop: "1px solid var(--sc-line)",
+          borderBottom: "1px solid var(--sc-line)",
+          background: "var(--sc-bg-elev)",
+        }}
+      >
+        <Marquee pauseOnHover className="[--duration:30s] [--gap:2.5rem]">
+          {MARQUEE_INTEGRATIONS.map((label) => (
+            <span
+              key={label}
+              className="inline-flex items-center gap-2 text-xs font-medium tracking-wide"
+              style={{ fontFamily: "var(--sc-font-mono)", color: "var(--sc-muted)" }}
+            >
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ background: "var(--sc-accent)" }}
+              />
+              {label}
+            </span>
+          ))}
+        </Marquee>
+      </div>
+
+      {/* ACT 2: 100% REAL UPSTREAM BENTO SHOWCASE (React Bits + Magic UI + Aceternity UI) */}
       <section id="bento" className="py-16 sm:py-24">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="mb-10 max-w-2xl">
@@ -313,11 +372,11 @@ export function App() {
             </p>
           </div>
 
-          <BentoShowcase copy={copy.bento} />
+          <UpstreamBentoGrid pack={pack} copy={copy.bento} />
         </div>
       </section>
 
-      {/* ACT 3: ARCHITECTURAL PROOF LEDGER */}
+      {/* ACT 3: PROOF LEDGER WITH REAL MAGIC UI NUMBER TICKER */}
       <section id="proof" className="py-16 sm:py-24">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="mb-10 max-w-2xl">
@@ -338,9 +397,17 @@ export function App() {
 
           <div
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
-            style={{ borderTop: "1px solid var(--sc-line-strong)", borderBottom: "1px solid var(--sc-line)" }}
+            style={{
+              borderTop: "1px solid var(--sc-line-strong)",
+              borderBottom: "1px solid var(--sc-line)",
+            }}
           >
-            {copy.proof.stats.map((st, idx) => (
+            {[
+              { value: 448065, suffix: "", ...copy.proof.stats[0] },
+              { value: 926, suffix: "K", ...copy.proof.stats[1] },
+              { value: 69, suffix: "K", ...copy.proof.stats[2] },
+              { value: 6, suffix: " OAuth", ...copy.proof.stats[3] },
+            ].map((st, idx) => (
               <div
                 key={st.label}
                 className="flex flex-col justify-between gap-4 py-7 sm:px-6 first:sm:pl-0"
@@ -352,7 +419,12 @@ export function App() {
                   className="text-[clamp(36px,3.6vw,48px)] leading-none font-medium tracking-[-0.04em] tabular-nums"
                   style={{ fontFamily: "var(--sc-font-display)", color: "var(--sc-ink)" }}
                 >
-                  {st.num}
+                  <NumberTicker
+                    value={st.value}
+                    className="text-inherit"
+                    style={{ color: "var(--sc-ink)" }}
+                  />
+                  <span>{st.suffix}</span>
                 </div>
                 <div>
                   <div className="text-sm font-medium" style={{ color: "var(--sc-ink)" }}>
@@ -375,7 +447,7 @@ export function App() {
         </div>
       </section>
 
-      {/* ACT 4: SWISS ARCHITECTURAL PRICING LEDGER */}
+      {/* ACT 4: PRICING LEDGER WITH MAGIC UI BORDERBEAM ON FEATURED TIER */}
       <section id="pricing" className="py-16 pb-32 sm:py-24 sm:pb-36">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
@@ -432,16 +504,23 @@ export function App() {
               return (
                 <article
                   key={tier.key}
-                  className="flex w-[80vw] max-w-[310px] shrink-0 snap-center flex-col justify-between p-6 lg:w-auto lg:max-w-none"
+                  className="relative flex w-[80vw] max-w-[310px] shrink-0 snap-center flex-col justify-between overflow-hidden p-6 lg:w-auto lg:max-w-none"
                   style={{
                     borderRadius: "var(--sc-radius-card)",
                     background: isFeat ? "var(--sc-stage-bg)" : "var(--sc-surface)",
                     color: isFeat ? "var(--sc-stage-ink)" : "var(--sc-ink)",
-                    border: isFeat
-                      ? "1.5px solid var(--sc-accent)"
-                      : "1px solid var(--sc-line)",
+                    border: "1px solid var(--sc-line)",
                   }}
                 >
+                  {isFeat && (
+                    <BorderBeam
+                      size={180}
+                      duration={7}
+                      borderWidth={1.6}
+                      colorFrom={pack.tokens.accent}
+                      colorTo={pack.tokens.accentSecondary}
+                    />
+                  )}
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="text-base font-semibold tracking-tight">{tier.name}</h3>
@@ -513,13 +592,13 @@ export function App() {
         </div>
       </section>
 
-      {/* FLOATING STAGECRAFT STUDIO DOCK (Live 6-Style Switcher) */}
-      <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 pointer-events-none">
+      {/* FLOATING STAGECRAFT STUDIO DOCK (Live 6-Engine Upstream Switcher) */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-3">
         <div
           className="pointer-events-auto sc-no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto p-1.5 shadow-2xl backdrop-blur-2xl"
           style={{
             borderRadius: "var(--sc-radius-pill)",
-            background: "rgba(10, 12, 16, 0.86)",
+            background: "rgba(10, 12, 16, 0.88)",
             border: "1px solid rgba(255, 255, 255, 0.16)",
             color: "#ffffff",
           }}
@@ -529,7 +608,7 @@ export function App() {
             style={{ fontFamily: "var(--sc-font-mono)" }}
           >
             <Layers className="h-3.5 w-3.5" style={{ color: pack.tokens.accent }} />
-            Style
+            Engine
           </span>
 
           {STYLE_PACK_LIST.map((p) => {
@@ -552,14 +631,14 @@ export function App() {
                     background: active ? p.tokens.accentInk : p.tokens.accent,
                   }}
                 />
-                <span>{p.name.split(" ")[0]}</span>
+                <span>{p.heroEngineLabel.split("·")[1]?.trim() ?? p.name}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* INSTALL & AGENT PROMPT MODAL */}
+      {/* INSTALL & UPSTREAM PROVENANCE MODAL */}
       <AnimatePresence>
         {drawerOpen && (
           <motion.div
@@ -589,7 +668,7 @@ export function App() {
                     className="text-[10.5px] tracking-[0.14em] uppercase"
                     style={{ fontFamily: "var(--sc-font-mono)", color: "var(--sc-accent)" }}
                   >
-                    STYLE PACK · {pack.id}
+                    VERBATIM UPSTREAM · {pack.heroEngineLabel}
                   </span>
                   <h3 className="mt-1 text-lg font-semibold text-white">{copy.dock.modalTitle}</h3>
                   <p className="mt-1 text-xs text-white/65">{copy.dock.modalSub}</p>
@@ -604,10 +683,32 @@ export function App() {
                 </button>
               </div>
 
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {[
+                  pack.heroEngineLabel,
+                  "React Bits · BlurText",
+                  "React Bits · SpotlightCard",
+                  "Magic UI · BorderBeam",
+                  "Magic UI · AnimatedBeam",
+                  "Magic UI · 3D Globe",
+                  "Magic UI · OrbitingCircles",
+                  "Magic UI · ShimmerButton",
+                  "Aceternity · 3D Card",
+                ].map((src) => (
+                  <span
+                    key={src}
+                    className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10.5px] text-white/85"
+                    style={{ fontFamily: "var(--sc-font-mono)" }}
+                  >
+                    {src}
+                  </span>
+                ))}
+              </div>
+
               <div className="mt-5 grid gap-4">
                 <div>
                   <div className="mb-1.5 flex items-center justify-between text-[11px] text-white/60">
-                    <span style={{ fontFamily: "var(--sc-font-mono)" }}>1. CLI INSTALL (MIT)</span>
+                    <span style={{ fontFamily: "var(--sc-font-mono)" }}>1. PULL VERBATIM UPSTREAM CODE</span>
                     <button
                       type="button"
                       onClick={() => copyText("cli", installCmd)}

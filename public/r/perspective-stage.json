@@ -3,7 +3,7 @@
   "name": "perspective-stage",
   "type": "registry:component",
   "title": "3D Perspective Product Stage",
-  "description": "Scroll-reactive 3D perspective app frame with specular rim beam and dark/light studio chrome.",
+  "description": "Scroll-reactive 3D perspective app frame with specular rim beam and studio chrome.",
   "dependencies": [
     "motion"
   ],

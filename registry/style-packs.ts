@@ -3,14 +3,16 @@ export type StylePackId =
   | "botanical-atelier"
   | "stripe-editorial"
   | "raycast-glass"
-  | "swiss-architectural"
+  | "aurora-cosmos"
   | "cyber-topographic";
 
-export type ShaderPreset =
-  | "obsidian-aurora"
-  | "botanical-mist"
-  | "editorial-mesh"
-  | "topographic-grid";
+export type UpstreamHeroEngine =
+  | "reactbits/light-rays"
+  | "reactbits/silk"
+  | "reactbits/iridescence"
+  | "reactbits/liquid-chrome"
+  | "reactbits/aurora"
+  | "reactbits/particles";
 
 export interface StylePack {
   id: StylePackId;
@@ -18,8 +20,8 @@ export interface StylePack {
   name: string;
   tagline: string;
   mode: "dark" | "light";
-  shader: ShaderPreset;
-  shaderIntensity: number;
+  heroEngine: UpstreamHeroEngine;
+  heroEngineLabel: string;
   fonts: {
     display: string;
     serif: string;
@@ -42,6 +44,7 @@ export interface StylePack {
     line: string;
     lineStrong: string;
     accent: string;
+    accentSecondary: string;
     accentInk: string;
     serifAccent: string;
     stageBg: string;
@@ -55,10 +58,10 @@ export const STYLE_PACK_LIST: StylePack[] = [
     id: "linear-obsidian",
     keyHint: "1",
     name: "Linear Obsidian",
-    tagline: "Dark precision, volumetric rim light & machined glass",
+    tagline: "React Bits LightRays + Aceternity Spotlight + Magic UI BorderBeam",
     mode: "dark",
-    shader: "obsidian-aurora",
-    shaderIntensity: 1.0,
+    heroEngine: "reactbits/light-rays",
+    heroEngineLabel: "React Bits · LightRays",
     fonts: {
       display: '"Be Vietnam Pro", "Inter", system-ui, sans-serif',
       serif: '"Newsreader", Georgia, serif',
@@ -67,31 +70,32 @@ export const STYLE_PACK_LIST: StylePack[] = [
     },
     radius: { card: "20px", stage: "22px", pill: "999px" },
     tokens: {
-      bg: "#06070a",
-      bgElev: "#0c0f15",
-      surface: "rgba(18, 22, 30, 0.72)",
-      surfaceHover: "rgba(26, 32, 44, 0.86)",
-      ink: "#f4f6fb",
-      muted: "#94a0b8",
-      subtle: "#647088",
-      line: "rgba(244, 246, 251, 0.10)",
-      lineStrong: "rgba(244, 246, 251, 0.22)",
+      bg: "#05070b",
+      bgElev: "#0b0f17",
+      surface: "rgba(15, 20, 29, 0.72)",
+      surfaceHover: "rgba(24, 31, 44, 0.88)",
+      ink: "#f4f7fc",
+      muted: "#9aa6be",
+      subtle: "#66748f",
+      line: "rgba(244, 247, 252, 0.11)",
+      lineStrong: "rgba(244, 247, 252, 0.22)",
       accent: "#7dd3fc",
-      accentInk: "#05131d",
+      accentSecondary: "#38bdf8",
+      accentInk: "#04131c",
       serifAccent: "#bae6fd",
-      stageBg: "rgba(10, 13, 19, 0.88)",
-      stageInk: "#f4f6fb",
-      stageMuted: "#8d99ae",
+      stageBg: "rgba(9, 13, 20, 0.88)",
+      stageInk: "#f4f7fc",
+      stageMuted: "#909cb4",
     },
   },
   {
     id: "botanical-atelier",
     keyHint: "2",
     name: "Botanical Atelier",
-    tagline: "Warm stone paper, forest ink & electric lime energy",
+    tagline: "React Bits Silk (3D Fabric) + Forest Ink + Electric Lime",
     mode: "light",
-    shader: "botanical-mist",
-    shaderIntensity: 0.92,
+    heroEngine: "reactbits/silk",
+    heroEngineLabel: "React Bits · Silk",
     fonts: {
       display: '"Be Vietnam Pro", "Inter", system-ui, sans-serif',
       serif: '"Newsreader", Georgia, serif',
@@ -105,13 +109,14 @@ export const STYLE_PACK_LIST: StylePack[] = [
       surface: "rgba(255, 255, 255, 0.84)",
       surfaceHover: "#ffffff",
       ink: "#10281a",
-      muted: "#4d6154",
-      subtle: "#738579",
-      line: "rgba(16, 40, 26, 0.11)",
+      muted: "#42584a",
+      subtle: "#6d8074",
+      line: "rgba(16, 40, 26, 0.12)",
       lineStrong: "rgba(16, 40, 26, 0.24)",
       accent: "#b7f66c",
+      accentSecondary: "#2d6a1e",
       accentInk: "#10281a",
-      serifAccent: "#2d6a1e",
+      serifAccent: "#255e18",
       stageBg: "#0d2115",
       stageInk: "#f4f6f2",
       stageMuted: "#9db4a5",
@@ -121,10 +126,10 @@ export const STYLE_PACK_LIST: StylePack[] = [
     id: "stripe-editorial",
     keyHint: "3",
     name: "Stripe Editorial",
-    tagline: "Sunlit daylight canvas, gossamer ribbons & crisp cobalt",
+    tagline: "React Bits Iridescence Prism + Daylight Paper + Cobalt",
     mode: "light",
-    shader: "editorial-mesh",
-    shaderIntensity: 0.95,
+    heroEngine: "reactbits/iridescence",
+    heroEngineLabel: "React Bits · Iridescence",
     fonts: {
       display: '"Be Vietnam Pro", "Inter", system-ui, sans-serif',
       serif: '"Newsreader", Georgia, serif',
@@ -133,16 +138,17 @@ export const STYLE_PACK_LIST: StylePack[] = [
     },
     radius: { card: "18px", stage: "20px", pill: "999px" },
     tokens: {
-      bg: "#f9fbff",
+      bg: "#f8fbff",
       bgElev: "#ffffff",
       surface: "rgba(255, 255, 255, 0.86)",
       surfaceHover: "#ffffff",
       ink: "#0a2540",
       muted: "#425466",
       subtle: "#6b7c93",
-      line: "rgba(10, 37, 64, 0.10)",
+      line: "rgba(10, 37, 64, 0.11)",
       lineStrong: "rgba(10, 37, 64, 0.22)",
       accent: "#0066ff",
+      accentSecondary: "#00c2ff",
       accentInk: "#ffffff",
       serifAccent: "#0052cc",
       stageBg: "#0a192f",
@@ -153,11 +159,11 @@ export const STYLE_PACK_LIST: StylePack[] = [
   {
     id: "raycast-glass",
     keyHint: "4",
-    name: "Raycast Glass",
-    tagline: "Anodized dark metal, crimson rim light & command-first UI",
+    name: "Raycast Chrome",
+    tagline: "React Bits LiquidChrome Metal + Crimson Rim + Shimmer",
     mode: "dark",
-    shader: "obsidian-aurora",
-    shaderIntensity: 1.05,
+    heroEngine: "reactbits/liquid-chrome",
+    heroEngineLabel: "React Bits · LiquidChrome",
     fonts: {
       display: '"Space Grotesk", "Be Vietnam Pro", system-ui, sans-serif',
       serif: '"Newsreader", Georgia, serif',
@@ -166,71 +172,73 @@ export const STYLE_PACK_LIST: StylePack[] = [
     },
     radius: { card: "18px", stage: "20px", pill: "999px" },
     tokens: {
-      bg: "#09080c",
-      bgElev: "#121017",
-      surface: "rgba(22, 19, 28, 0.72)",
-      surfaceHover: "rgba(32, 27, 40, 0.88)",
-      ink: "#f8f7fb",
-      muted: "#a19bb0",
-      subtle: "#6e687e",
-      line: "rgba(248, 247, 251, 0.11)",
-      lineStrong: "rgba(248, 247, 251, 0.24)",
+      bg: "#09070a",
+      bgElev: "#130f16",
+      surface: "rgba(22, 16, 26, 0.76)",
+      surfaceHover: "rgba(34, 24, 39, 0.90)",
+      ink: "#fbf7f9",
+      muted: "#b5a6b1",
+      subtle: "#786974",
+      line: "rgba(251, 247, 249, 0.12)",
+      lineStrong: "rgba(251, 247, 249, 0.24)",
       accent: "#ff6363",
-      accentInk: "#160707",
+      accentSecondary: "#ffaa40",
+      accentInk: "#170606",
       serifAccent: "#fda4af",
-      stageBg: "rgba(14, 12, 18, 0.90)",
-      stageInk: "#f8f7fb",
-      stageMuted: "#9e98ad",
+      stageBg: "rgba(14, 10, 16, 0.90)",
+      stageInk: "#fbf7f9",
+      stageMuted: "#a898a4",
     },
   },
   {
-    id: "swiss-architectural",
+    id: "aurora-cosmos",
     keyHint: "5",
-    name: "Swiss Architectural",
-    tagline: "Exposed 1px drafting grid, raw newsprint & vermilion accent",
-    mode: "light",
-    shader: "topographic-grid",
-    shaderIntensity: 0.72,
+    name: "Aurora Cosmos",
+    tagline: "React Bits Aurora Borealis + Emerald-Cyan Spectral Glow",
+    mode: "dark",
+    heroEngine: "reactbits/aurora",
+    heroEngineLabel: "React Bits · Aurora",
     fonts: {
       display: '"Space Grotesk", "Be Vietnam Pro", system-ui, sans-serif',
       serif: '"Newsreader", Georgia, serif',
       body: '"Inter", "Be Vietnam Pro", system-ui, sans-serif',
       mono: '"JetBrains Mono", ui-monospace, monospace',
     },
-    radius: { card: "4px", stage: "6px", pill: "4px" },
+    radius: { card: "20px", stage: "22px", pill: "999px" },
     tokens: {
-      bg: "#f2f0eb",
-      bgElev: "#ffffff",
-      surface: "#ffffff",
-      surfaceHover: "#faf9f6",
-      ink: "#111111",
-      muted: "#4a4a48",
-      subtle: "#767672",
-      line: "rgba(17, 17, 17, 0.15)",
-      lineStrong: "rgba(17, 17, 17, 0.34)",
-      accent: "#ff3b1d",
-      accentInk: "#ffffff",
-      serifAccent: "#c82810",
-      stageBg: "#121212",
-      stageInk: "#f5f5f3",
-      stageMuted: "#a0a09b",
+      bg: "#04080f",
+      bgElev: "#0a1220",
+      surface: "rgba(12, 22, 36, 0.74)",
+      surfaceHover: "rgba(18, 32, 52, 0.88)",
+      ink: "#f2f8ff",
+      muted: "#97aec8",
+      subtle: "#5f7794",
+      line: "rgba(124, 255, 103, 0.15)",
+      lineStrong: "rgba(0, 210, 255, 0.30)",
+      accent: "#7cff67",
+      accentSecondary: "#00d2ff",
+      accentInk: "#041608",
+      serifAccent: "#7dd3fc",
+      stageBg: "rgba(6, 13, 24, 0.90)",
+      stageInk: "#f2f8ff",
+      stageMuted: "#8ea8c4",
     },
   },
   {
     id: "cyber-topographic",
     keyHint: "6",
-    name: "Cyber Topographic",
-    tagline: "Nocturnal telemetry matrix, live contour radar & emerald signal",
+    name: "Cyber Particles",
+    tagline: "React Bits 3D Particles Constellation + Neural Connections",
     mode: "dark",
-    shader: "topographic-grid",
-    shaderIntensity: 1.0,
+    heroEngine: "reactbits/particles",
+    heroEngineLabel: "React Bits · Particles",
     fonts: {
       display: '"Space Grotesk", "Be Vietnam Pro", system-ui, sans-serif',
       serif: '"Newsreader", Georgia, serif',
       body: '"Inter", "Be Vietnam Pro", system-ui, sans-serif',
       mono: '"JetBrains Mono", ui-monospace, monospace',
     },
-    radius: { card: "14px", stage: "16px", pill: "999px" },
+    radius: { card: "16px", stage: "18px", pill: "999px" },
     tokens: {
       bg: "#040b09",
       bgElev: "#081511",
@@ -242,6 +250,7 @@ export const STYLE_PACK_LIST: StylePack[] = [
       line: "rgba(52, 211, 153, 0.16)",
       lineStrong: "rgba(52, 211, 153, 0.34)",
       accent: "#34d399",
+      accentSecondary: "#10b981",
       accentInk: "#03150e",
       serifAccent: "#6ee7b7",
       stageBg: "rgba(6, 15, 12, 0.92)",
@@ -267,6 +276,7 @@ export function stylePackToCssVars(pack: StylePack): Record<string, string> {
     "--sc-line": pack.tokens.line,
     "--sc-line-strong": pack.tokens.lineStrong,
     "--sc-accent": pack.tokens.accent,
+    "--sc-accent-2": pack.tokens.accentSecondary,
     "--sc-accent-ink": pack.tokens.accentInk,
     "--sc-serif-accent": pack.tokens.serifAccent,
     "--sc-stage-bg": pack.tokens.stageBg,
