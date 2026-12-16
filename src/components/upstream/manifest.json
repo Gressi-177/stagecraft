@@ -1,10 +1,19 @@
 {
-  "syncedAt": "2026-12-16T18:01:53.765Z",
-  "count": 36,
+  "syncedAt": "2026-12-16T18:23:28.840Z",
+  "count": 134,
+  "providers": [
+    "React Bits",
+    "Magic UI",
+    "Motion Primitives",
+    "Aceternity UI",
+    "Cult UI",
+    "Eldora UI"
+  ],
   "items": [
     {
       "id": "reactbits/light-rays",
       "provider": "React Bits",
+      "category": "webgl-3d",
       "title": "LightRays",
       "url": "https://reactbits.dev/r/LightRays-TS-TW.json",
       "dest": "src/components/upstream/reactbits/light-rays.tsx",
@@ -15,6 +24,7 @@
     {
       "id": "reactbits/silk",
       "provider": "React Bits",
+      "category": "webgl-3d",
       "title": "Silk",
       "url": "https://reactbits.dev/r/Silk-TS-TW.json",
       "dest": "src/components/upstream/reactbits/silk.tsx",
@@ -25,6 +35,7 @@
     {
       "id": "reactbits/iridescence",
       "provider": "React Bits",
+      "category": "webgl-3d",
       "title": "Iridescence",
       "url": "https://reactbits.dev/r/Iridescence-TS-TW.json",
       "dest": "src/components/upstream/reactbits/iridescence.tsx",
@@ -35,6 +46,7 @@
     {
       "id": "reactbits/liquid-chrome",
       "provider": "React Bits",
+      "category": "webgl-3d",
       "title": "LiquidChrome",
       "url": "https://reactbits.dev/r/LiquidChrome-TS-TW.json",
       "dest": "src/components/upstream/reactbits/liquid-chrome.tsx",
@@ -45,6 +57,7 @@
     {
       "id": "reactbits/aurora",
       "provider": "React Bits",
+      "category": "webgl-3d",
       "title": "Aurora",
       "url": "https://reactbits.dev/r/Aurora-TS-TW.json",
       "dest": "src/components/upstream/reactbits/aurora.tsx",
@@ -55,6 +68,7 @@
     {
       "id": "reactbits/particles",
       "provider": "React Bits",
+      "category": "webgl-3d",
       "title": "Particles",
       "url": "https://reactbits.dev/r/Particles-TS-TW.json",
       "dest": "src/components/upstream/reactbits/particles.tsx",
@@ -63,8 +77,339 @@
       "dependencies": []
     },
     {
+      "id": "reactbits/dither",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Dither",
+      "url": "https://reactbits.dev/r/Dither-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/dither.tsx",
+      "bytes": 25460,
+      "sha256": "a857631679442b26",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/ferrofluid",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Ferrofluid",
+      "url": "https://reactbits.dev/r/Ferrofluid-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/ferrofluid.tsx",
+      "bytes": 33514,
+      "sha256": "394becbc83fc19eb",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/prism",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Prism",
+      "url": "https://reactbits.dev/r/Prism-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/prism.tsx",
+      "bytes": 17230,
+      "sha256": "225350eeb42eb32a",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/faulty-terminal",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "FaultyTerminal",
+      "url": "https://reactbits.dev/r/FaultyTerminal-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/faulty-terminal.tsx",
+      "bytes": 31485,
+      "sha256": "987a05c9c53fb015",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/orb",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Orb",
+      "url": "https://reactbits.dev/r/Orb-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/orb.tsx",
+      "bytes": 21317,
+      "sha256": "0896a4c648f77b0c",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/ballpit",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Ballpit",
+      "url": "https://reactbits.dev/r/Ballpit-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/ballpit.tsx",
+      "bytes": 44424,
+      "sha256": "52a55981db5bafe3",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/balatro",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Balatro",
+      "url": "https://reactbits.dev/r/Balatro-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/balatro.tsx",
+      "bytes": 26046,
+      "sha256": "b554ecff215943da",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/beams",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Beams",
+      "url": "https://reactbits.dev/r/Beams-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/beams.tsx",
+      "bytes": 22836,
+      "sha256": "6d01bb208807aba6",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/galaxy",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Galaxy",
+      "url": "https://reactbits.dev/r/Galaxy-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/galaxy.tsx",
+      "bytes": 22834,
+      "sha256": "dd37c3365e76ebac",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/laser-flow",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "LaserFlow",
+      "url": "https://reactbits.dev/r/LaserFlow-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/laser-flow.tsx",
+      "bytes": 36912,
+      "sha256": "01e84353bb8d34ae",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/lightning",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Lightning",
+      "url": "https://reactbits.dev/r/Lightning-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/lightning.tsx",
+      "bytes": 21436,
+      "sha256": "66c20facd6369435",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/magic-rings",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "MagicRings",
+      "url": "https://reactbits.dev/r/MagicRings-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/magic-rings.tsx",
+      "bytes": 35842,
+      "sha256": "d7e8f2a1ba8a8804",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/meta-balls",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "MetaBalls",
+      "url": "https://reactbits.dev/r/MetaBalls-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/meta-balls.tsx",
+      "bytes": 23026,
+      "sha256": "7e3ca713114eac2a",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/molten-metal",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "MoltenMetal",
+      "url": "https://reactbits.dev/r/MoltenMetal-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/molten-metal.tsx",
+      "bytes": 21299,
+      "sha256": "89055acf76af7134",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/pixel-blast",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "PixelBlast",
+      "url": "https://reactbits.dev/r/PixelBlast-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/pixel-blast.tsx",
+      "bytes": 34504,
+      "sha256": "ec7e20905318c5ad",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/plasma",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Plasma",
+      "url": "https://reactbits.dev/r/Plasma-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/plasma.tsx",
+      "bytes": 18516,
+      "sha256": "424e2a446137b4c5",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/prismatic-burst",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "PrismaticBurst",
+      "url": "https://reactbits.dev/r/PrismaticBurst-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/prismatic-burst.tsx",
+      "bytes": 32094,
+      "sha256": "c3bc9793e9d08bc3",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/radar",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Radar",
+      "url": "https://reactbits.dev/r/Radar-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/radar.tsx",
+      "bytes": 36250,
+      "sha256": "f7f6099fcae030b1",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/threads",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Threads",
+      "url": "https://reactbits.dev/r/Threads-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/threads.tsx",
+      "bytes": 20076,
+      "sha256": "f9da44441e10dbb3",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/topography",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Topography",
+      "url": "https://reactbits.dev/r/Topography-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/topography.tsx",
+      "bytes": 61364,
+      "sha256": "a8eed92a3ac6fdbb",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/waves",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Waves",
+      "url": "https://reactbits.dev/r/Waves-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/waves.tsx",
+      "bytes": 26236,
+      "sha256": "956055fd637bd508",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/grid-distortion",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "GridDistortion",
+      "url": "https://reactbits.dev/r/GridDistortion-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/grid-distortion.tsx",
+      "bytes": 17125,
+      "sha256": "b532f47b5b1d2bac",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/letter-glitch",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "LetterGlitch",
+      "url": "https://reactbits.dev/r/LetterGlitch-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/letter-glitch.tsx",
+      "bytes": 35230,
+      "sha256": "e45a687b8d363272",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/noise",
+      "provider": "React Bits",
+      "category": "webgl-3d",
+      "title": "Noise",
+      "url": "https://reactbits.dev/r/Noise-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/noise.tsx",
+      "bytes": 10498,
+      "sha256": "bb913f2b9d28c87d",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/splash-cursor",
+      "provider": "React Bits",
+      "category": "cursor-physics",
+      "title": "SplashCursor",
+      "url": "https://reactbits.dev/r/SplashCursor-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/splash-cursor.tsx",
+      "bytes": 37023,
+      "sha256": "6fc453663abf3519",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/click-spark",
+      "provider": "React Bits",
+      "category": "cursor-physics",
+      "title": "ClickSpark",
+      "url": "https://reactbits.dev/r/ClickSpark-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/click-spark.tsx",
+      "bytes": 16643,
+      "sha256": "dda835707f07922a",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/crosshair",
+      "provider": "React Bits",
+      "category": "cursor-physics",
+      "title": "Crosshair",
+      "url": "https://reactbits.dev/r/Crosshair-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/crosshair.tsx",
+      "bytes": 16335,
+      "sha256": "f3ac18ea2313d54e",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/ribbons",
+      "provider": "React Bits",
+      "category": "cursor-physics",
+      "title": "Ribbons",
+      "url": "https://reactbits.dev/r/Ribbons-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/ribbons.tsx",
+      "bytes": 18752,
+      "sha256": "c71ba159df9f4751",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/pixel-trail",
+      "provider": "React Bits",
+      "category": "cursor-physics",
+      "title": "PixelTrail",
+      "url": "https://reactbits.dev/r/PixelTrail-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/pixel-trail.tsx",
+      "bytes": 26032,
+      "sha256": "f7ff134e299de800",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/magnet-lines",
+      "provider": "React Bits",
+      "category": "cursor-physics",
+      "title": "MagnetLines",
+      "url": "https://reactbits.dev/r/MagnetLines-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/magnet-lines.tsx",
+      "bytes": 41933,
+      "sha256": "368e46334fbda952",
+      "dependencies": []
+    },
+    {
       "id": "reactbits/blur-text",
       "provider": "React Bits",
+      "category": "kinetic-type",
       "title": "BlurText",
       "url": "https://reactbits.dev/r/BlurText-TS-TW.json",
       "dest": "src/components/upstream/reactbits/blur-text.tsx",
@@ -75,18 +420,9 @@
       ]
     },
     {
-      "id": "reactbits/spotlight-card",
-      "provider": "React Bits",
-      "title": "SpotlightCard",
-      "url": "https://reactbits.dev/r/SpotlightCard-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/spotlight-card.tsx",
-      "bytes": 12423,
-      "sha256": "f7b64189ce3c018e",
-      "dependencies": []
-    },
-    {
       "id": "reactbits/decrypted-text",
       "provider": "React Bits",
+      "category": "kinetic-type",
       "title": "DecryptedText",
       "url": "https://reactbits.dev/r/DecryptedText-TS-TW.json",
       "dest": "src/components/upstream/reactbits/decrypted-text.tsx",
@@ -97,8 +433,35 @@
       ]
     },
     {
+      "id": "reactbits/true-focus",
+      "provider": "React Bits",
+      "category": "kinetic-type",
+      "title": "TrueFocus",
+      "url": "https://reactbits.dev/r/TrueFocus-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/true-focus.tsx",
+      "bytes": 8631,
+      "sha256": "3a43af51456b5261",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "reactbits/scroll-velocity",
+      "provider": "React Bits",
+      "category": "kinetic-type",
+      "title": "ScrollVelocity",
+      "url": "https://reactbits.dev/r/ScrollVelocity-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/scroll-velocity.tsx",
+      "bytes": 11842,
+      "sha256": "dbb312c046b89f0f",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "id": "reactbits/shiny-text",
       "provider": "React Bits",
+      "category": "kinetic-type",
       "title": "ShinyText",
       "url": "https://reactbits.dev/r/ShinyText-TS-TW.json",
       "dest": "src/components/upstream/reactbits/shiny-text.tsx",
@@ -107,8 +470,86 @@
       "dependencies": []
     },
     {
+      "id": "reactbits/ascii-text",
+      "provider": "React Bits",
+      "category": "kinetic-type",
+      "title": "ASCIIText",
+      "url": "https://reactbits.dev/r/ASCIIText-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/ascii-text.tsx",
+      "bytes": 21245,
+      "sha256": "a9ad8f7802449851",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/curved-loop",
+      "provider": "React Bits",
+      "category": "kinetic-type",
+      "title": "CurvedLoop",
+      "url": "https://reactbits.dev/r/CurvedLoop-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/curved-loop.tsx",
+      "bytes": 15667,
+      "sha256": "e8313d5ba0efd5f2",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/glitch-text",
+      "provider": "React Bits",
+      "category": "kinetic-type",
+      "title": "GlitchText",
+      "url": "https://reactbits.dev/r/GlitchText-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/glitch-text.tsx",
+      "bytes": 15820,
+      "sha256": "6eb1144064951ab6",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/split-flap-text",
+      "provider": "React Bits",
+      "category": "kinetic-type",
+      "title": "SplitFlapText",
+      "url": "https://reactbits.dev/r/SplitFlapText-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/split-flap-text.tsx",
+      "bytes": 22186,
+      "sha256": "0c17df0e7bf0384c",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/text-pressure",
+      "provider": "React Bits",
+      "category": "kinetic-type",
+      "title": "TextPressure",
+      "url": "https://reactbits.dev/r/TextPressure-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/text-pressure.tsx",
+      "bytes": 13768,
+      "sha256": "30f8f4af8a0ab11a",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/variable-proximity",
+      "provider": "React Bits",
+      "category": "kinetic-type",
+      "title": "VariableProximity",
+      "url": "https://reactbits.dev/r/VariableProximity-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/variable-proximity.tsx",
+      "bytes": 14813,
+      "sha256": "5157404d5a40af27",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/spotlight-card",
+      "provider": "React Bits",
+      "category": "tactile-cards",
+      "title": "SpotlightCard",
+      "url": "https://reactbits.dev/r/SpotlightCard-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/spotlight-card.tsx",
+      "bytes": 12423,
+      "sha256": "f7b64189ce3c018e",
+      "dependencies": []
+    },
+    {
       "id": "reactbits/star-border",
       "provider": "React Bits",
+      "category": "tactile-cards",
       "title": "StarBorder",
       "url": "https://reactbits.dev/r/StarBorder-TS-TW.json",
       "dest": "src/components/upstream/reactbits/star-border.tsx",
@@ -117,8 +558,210 @@
       "dependencies": []
     },
     {
+      "id": "reactbits/holo-card",
+      "provider": "React Bits",
+      "category": "tactile-cards",
+      "title": "HoloCard",
+      "url": "https://reactbits.dev/r/HoloCard-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/holo-card.tsx",
+      "bytes": 26781,
+      "sha256": "8b4570330e69925d",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/electric-border",
+      "provider": "React Bits",
+      "category": "tactile-cards",
+      "title": "ElectricBorder",
+      "url": "https://reactbits.dev/r/ElectricBorder-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/electric-border.tsx",
+      "bytes": 29470,
+      "sha256": "0754b269424aa007",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/border-glow",
+      "provider": "React Bits",
+      "category": "tactile-cards",
+      "title": "BorderGlow",
+      "url": "https://reactbits.dev/r/BorderGlow-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/border-glow.tsx",
+      "bytes": 11469,
+      "sha256": "f8d14fb28495d965",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/chroma-grid",
+      "provider": "React Bits",
+      "category": "tactile-cards",
+      "title": "ChromaGrid",
+      "url": "https://reactbits.dev/r/ChromaGrid-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/chroma-grid.tsx",
+      "bytes": 15438,
+      "sha256": "8ac9d18688cdb278",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/circular-gallery",
+      "provider": "React Bits",
+      "category": "tactile-cards",
+      "title": "CircularGallery",
+      "url": "https://reactbits.dev/r/CircularGallery-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/circular-gallery.tsx",
+      "bytes": 45274,
+      "sha256": "9c02826538104d24",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/infinite-menu",
+      "provider": "React Bits",
+      "category": "tactile-cards",
+      "title": "InfiniteMenu",
+      "url": "https://reactbits.dev/r/InfiniteMenu-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/infinite-menu.tsx",
+      "bytes": 35672,
+      "sha256": "8d91ffb8267be9dd",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/glare-hover",
+      "provider": "React Bits",
+      "category": "tactile-cards",
+      "title": "GlareHover",
+      "url": "https://reactbits.dev/r/GlareHover-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/glare-hover.tsx",
+      "bytes": 11287,
+      "sha256": "5952824e952c1b2e",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/halftone-reveal",
+      "provider": "React Bits",
+      "category": "tactile-cards",
+      "title": "HalftoneReveal",
+      "url": "https://reactbits.dev/r/HalftoneReveal-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/halftone-reveal.tsx",
+      "bytes": 31238,
+      "sha256": "0bfc39c39743f2bf",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/pixel-card",
+      "provider": "React Bits",
+      "category": "tactile-cards",
+      "title": "PixelCard",
+      "url": "https://reactbits.dev/r/PixelCard-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/pixel-card.tsx",
+      "bytes": 23706,
+      "sha256": "0aee3e150d73ac81",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/pixel-transition",
+      "provider": "React Bits",
+      "category": "tactile-cards",
+      "title": "PixelTransition",
+      "url": "https://reactbits.dev/r/PixelTransition-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/pixel-transition.tsx",
+      "bytes": 15367,
+      "sha256": "38122c868321267b",
+      "dependencies": []
+    },
+    {
+      "id": "reactbits/tilted-card",
+      "provider": "React Bits",
+      "category": "tactile-cards",
+      "title": "TiltedCard",
+      "url": "https://reactbits.dev/r/TiltedCard-TS-TW.json",
+      "dest": "src/components/upstream/reactbits/tilted-card.tsx",
+      "bytes": 26068,
+      "sha256": "42a0e2ff10d0870b",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/globe",
+      "provider": "Magic UI",
+      "category": "webgl-3d",
+      "title": "Globe",
+      "url": "https://magicui.design/r/globe.json",
+      "dest": "src/components/upstream/magicui/globe.tsx",
+      "bytes": 3506,
+      "sha256": "76422bf378c65038",
+      "dependencies": [
+        "cobe@0.6.5",
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/ripple",
+      "provider": "Magic UI",
+      "category": "webgl-3d",
+      "title": "Ripple",
+      "url": "https://magicui.design/r/ripple.json",
+      "dest": "src/components/upstream/magicui/ripple.tsx",
+      "bytes": 1591,
+      "sha256": "92a5fbeb96732732",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/interactive-grid-pattern",
+      "provider": "Magic UI",
+      "category": "webgl-3d",
+      "title": "InteractiveGridPattern",
+      "url": "https://magicui.design/r/interactive-grid-pattern.json",
+      "dest": "src/components/upstream/magicui/interactive-grid-pattern.tsx",
+      "bytes": 2184,
+      "sha256": "953385a7fae475da",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/flickering-grid",
+      "provider": "Magic UI",
+      "category": "webgl-3d",
+      "title": "FlickeringGrid",
+      "url": "https://magicui.design/r/flickering-grid.json",
+      "dest": "src/components/upstream/magicui/flickering-grid.tsx",
+      "bytes": 5463,
+      "sha256": "16e5ee59fda4298a",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/retro-grid",
+      "provider": "Magic UI",
+      "category": "webgl-3d",
+      "title": "RetroGrid",
+      "url": "https://magicui.design/r/retro-grid.json",
+      "dest": "src/components/upstream/magicui/retro-grid.tsx",
+      "bytes": 23431,
+      "sha256": "7434890f73452914",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/meteors",
+      "provider": "Magic UI",
+      "category": "webgl-3d",
+      "title": "Meteors",
+      "url": "https://magicui.design/r/meteors.json",
+      "dest": "src/components/upstream/magicui/meteors.tsx",
+      "bytes": 1631,
+      "sha256": "c85503336365390a",
+      "dependencies": []
+    },
+    {
+      "id": "magicui/warp-background",
+      "provider": "Magic UI",
+      "category": "webgl-3d",
+      "title": "WarpBackground",
+      "url": "https://magicui.design/r/warp-background.json",
+      "dest": "src/components/upstream/magicui/warp-background.tsx",
+      "bytes": 5924,
+      "sha256": "614bdf2b7ca37935",
+      "dependencies": []
+    },
+    {
       "id": "magicui/border-beam",
       "provider": "Magic UI",
+      "category": "micro-ui",
       "title": "BorderBeam",
       "url": "https://magicui.design/r/border-beam.json",
       "dest": "src/components/upstream/magicui/border-beam.tsx",
@@ -131,6 +774,7 @@
     {
       "id": "magicui/animated-beam",
       "provider": "Magic UI",
+      "category": "micro-ui",
       "title": "AnimatedBeam",
       "url": "https://magicui.design/r/animated-beam.json",
       "dest": "src/components/upstream/magicui/animated-beam.tsx",
@@ -141,46 +785,27 @@
       ]
     },
     {
-      "id": "magicui/globe",
-      "provider": "Magic UI",
-      "title": "Globe (cobe 3D)",
-      "url": "https://magicui.design/r/globe.json",
-      "dest": "src/components/upstream/magicui/globe.tsx",
-      "bytes": 3506,
-      "sha256": "76422bf378c65038",
-      "dependencies": [
-        "cobe@0.6.5",
-        "motion"
-      ]
-    },
-    {
       "id": "magicui/orbiting-circles",
       "provider": "Magic UI",
+      "category": "micro-ui",
       "title": "OrbitingCircles",
       "url": "https://magicui.design/r/orbiting-circles.json",
       "dest": "src/components/upstream/magicui/orbiting-circles.tsx",
       "bytes": 1895,
       "sha256": "b66d7b45454874a6",
-      "dependencies": []
+      "dependencies": [
+        "motion"
+      ]
     },
     {
       "id": "magicui/marquee",
       "provider": "Magic UI",
+      "category": "micro-ui",
       "title": "Marquee",
       "url": "https://magicui.design/r/marquee.json",
       "dest": "src/components/upstream/magicui/marquee.tsx",
       "bytes": 1737,
       "sha256": "b46ff881ac448bcf",
-      "dependencies": []
-    },
-    {
-      "id": "magicui/number-ticker",
-      "provider": "Magic UI",
-      "title": "NumberTicker",
-      "url": "https://magicui.design/r/number-ticker.json",
-      "dest": "src/components/upstream/magicui/number-ticker.tsx",
-      "bytes": 1799,
-      "sha256": "0f7dcbc6a1962615",
       "dependencies": [
         "motion"
       ]
@@ -188,21 +813,25 @@
     {
       "id": "magicui/shimmer-button",
       "provider": "Magic UI",
+      "category": "micro-ui",
       "title": "ShimmerButton",
       "url": "https://magicui.design/r/shimmer-button.json",
       "dest": "src/components/upstream/magicui/shimmer-button.tsx",
       "bytes": 2867,
       "sha256": "02afb6236bda08c2",
-      "dependencies": []
+      "dependencies": [
+        "motion"
+      ]
     },
     {
-      "id": "magicui/terminal",
+      "id": "magicui/shine-border",
       "provider": "Magic UI",
-      "title": "Terminal",
-      "url": "https://magicui.design/r/terminal.json",
-      "dest": "src/components/upstream/magicui/terminal.tsx",
-      "bytes": 7791,
-      "sha256": "de075d5ead37111b",
+      "category": "micro-ui",
+      "title": "ShineBorder",
+      "url": "https://magicui.design/r/shine-border.json",
+      "dest": "src/components/upstream/magicui/shine-border.tsx",
+      "bytes": 1649,
+      "sha256": "c9344b563c2427f2",
       "dependencies": [
         "motion"
       ]
@@ -210,6 +839,7 @@
     {
       "id": "magicui/animated-list",
       "provider": "Magic UI",
+      "category": "micro-ui",
       "title": "AnimatedList",
       "url": "https://magicui.design/r/animated-list.json",
       "dest": "src/components/upstream/magicui/animated-list.tsx",
@@ -220,38 +850,137 @@
       ]
     },
     {
-      "id": "magicui/interactive-grid-pattern",
+      "id": "magicui/number-ticker",
       "provider": "Magic UI",
-      "title": "InteractiveGridPattern",
-      "url": "https://magicui.design/r/interactive-grid-pattern.json",
-      "dest": "src/components/upstream/magicui/interactive-grid-pattern.tsx",
-      "bytes": 2184,
-      "sha256": "953385a7fae475da",
-      "dependencies": []
+      "category": "kinetic-type",
+      "title": "NumberTicker",
+      "url": "https://magicui.design/r/number-ticker.json",
+      "dest": "src/components/upstream/magicui/number-ticker.tsx",
+      "bytes": 1799,
+      "sha256": "0f7dcbc6a1962615",
+      "dependencies": [
+        "motion"
+      ]
     },
     {
-      "id": "magicui/flickering-grid",
+      "id": "magicui/hyper-text",
       "provider": "Magic UI",
-      "title": "FlickeringGrid",
-      "url": "https://magicui.design/r/flickering-grid.json",
-      "dest": "src/components/upstream/magicui/flickering-grid.tsx",
-      "bytes": 5463,
-      "sha256": "16e5ee59fda4298a",
-      "dependencies": []
+      "category": "kinetic-type",
+      "title": "HyperText",
+      "url": "https://magicui.design/r/hyper-text.json",
+      "dest": "src/components/upstream/magicui/hyper-text.tsx",
+      "bytes": 4715,
+      "sha256": "12a2f5aa5d53e20c",
+      "dependencies": [
+        "motion"
+      ]
     },
     {
-      "id": "magicui/ripple",
+      "id": "magicui/morphing-text",
       "provider": "Magic UI",
-      "title": "Ripple",
-      "url": "https://magicui.design/r/ripple.json",
-      "dest": "src/components/upstream/magicui/ripple.tsx",
-      "bytes": 1591,
-      "sha256": "92a5fbeb96732732",
+      "category": "kinetic-type",
+      "title": "MorphingText",
+      "url": "https://magicui.design/r/morphing-text.json",
+      "dest": "src/components/upstream/magicui/morphing-text.tsx",
+      "bytes": 3628,
+      "sha256": "8475ec9beae637a2",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/spinning-text",
+      "provider": "Magic UI",
+      "category": "kinetic-type",
+      "title": "SpinningText",
+      "url": "https://magicui.design/r/spinning-text.json",
+      "dest": "src/components/upstream/magicui/spinning-text.tsx",
+      "bytes": 2804,
+      "sha256": "52f4259994d2bd0a",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/scroll-based-velocity",
+      "provider": "Magic UI",
+      "category": "kinetic-type",
+      "title": "ScrollBasedVelocity",
+      "url": "https://magicui.design/r/scroll-based-velocity.json",
+      "dest": "src/components/upstream/magicui/scroll-based-velocity.tsx",
+      "bytes": 6198,
+      "sha256": "17cebe769a233758",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/video-text",
+      "provider": "Magic UI",
+      "category": "kinetic-type",
+      "title": "VideoText",
+      "url": "https://magicui.design/r/video-text.json",
+      "dest": "src/components/upstream/magicui/video-text.tsx",
+      "bytes": 3503,
+      "sha256": "93fdb8caeb85d847",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/magic-card",
+      "provider": "Magic UI",
+      "category": "tactile-cards",
+      "title": "MagicCard",
+      "url": "https://magicui.design/r/magic-card.json",
+      "dest": "src/components/upstream/magicui/magic-card.tsx",
+      "bytes": 5894,
+      "sha256": "b6ed8ac1dda703f9",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/lens",
+      "provider": "Magic UI",
+      "category": "tactile-cards",
+      "title": "Lens",
+      "url": "https://magicui.design/r/lens.json",
+      "dest": "src/components/upstream/magicui/lens.tsx",
+      "bytes": 3555,
+      "sha256": "85e2ae91387ee22d",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/pixel-image",
+      "provider": "Magic UI",
+      "category": "tactile-cards",
+      "title": "PixelImage",
+      "url": "https://magicui.design/r/pixel-image.json",
+      "dest": "src/components/upstream/magicui/pixel-image.tsx",
+      "bytes": 3442,
+      "sha256": "d569ada0c677d060",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "magicui/terminal",
+      "provider": "Magic UI",
+      "category": "device-mocks",
+      "title": "Terminal",
+      "url": "https://magicui.design/r/terminal.json",
+      "dest": "src/components/upstream/magicui/terminal.tsx",
+      "bytes": 7791,
+      "sha256": "de075d5ead37111b",
       "dependencies": []
     },
     {
       "id": "magicui/safari",
       "provider": "Magic UI",
+      "category": "device-mocks",
       "title": "Safari",
       "url": "https://magicui.design/r/safari.json",
       "dest": "src/components/upstream/magicui/safari.tsx",
@@ -260,8 +989,20 @@
       "dependencies": []
     },
     {
+      "id": "magicui/iphone",
+      "provider": "Magic UI",
+      "category": "device-mocks",
+      "title": "Iphone",
+      "url": "https://magicui.design/r/iphone.json",
+      "dest": "src/components/upstream/magicui/iphone.tsx",
+      "bytes": 5882,
+      "sha256": "64aa5f8f05c2444d",
+      "dependencies": []
+    },
+    {
       "id": "motion-primitives/text-effect",
       "provider": "Motion Primitives",
+      "category": "kinetic-type",
       "title": "TextEffect",
       "url": "https://motion-primitives.com/c/text-effect.json",
       "dest": "src/components/upstream/motion-primitives/text-effect.tsx",
@@ -272,25 +1013,66 @@
       ]
     },
     {
-      "id": "motion-primitives/animated-group",
+      "id": "motion-primitives/text-morph",
       "provider": "Motion Primitives",
-      "title": "AnimatedGroup",
-      "url": "https://motion-primitives.com/c/animated-group.json",
-      "dest": "src/components/upstream/motion-primitives/animated-group.tsx",
-      "bytes": 3110,
-      "sha256": "0c162bbdd3c332e7",
+      "category": "kinetic-type",
+      "title": "TextMorph",
+      "url": "https://motion-primitives.com/c/text-morph.json",
+      "dest": "src/components/upstream/motion-primitives/text-morph.tsx",
+      "bytes": 1841,
+      "sha256": "e3839272d22e1b04",
       "dependencies": [
         "motion"
       ]
     },
     {
-      "id": "motion-primitives/tilt",
+      "id": "motion-primitives/text-roll",
       "provider": "Motion Primitives",
-      "title": "Tilt",
-      "url": "https://motion-primitives.com/c/tilt.json",
-      "dest": "src/components/upstream/motion-primitives/tilt.tsx",
-      "bytes": 1937,
-      "sha256": "a572d002cf82f396",
+      "category": "kinetic-type",
+      "title": "TextRoll",
+      "url": "https://motion-primitives.com/c/text-roll.json",
+      "dest": "src/components/upstream/motion-primitives/text-roll.tsx",
+      "bytes": 2861,
+      "sha256": "3b5ff3fea2734bed",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/text-scramble",
+      "provider": "Motion Primitives",
+      "category": "kinetic-type",
+      "title": "TextScramble",
+      "url": "https://motion-primitives.com/c/text-scramble.json",
+      "dest": "src/components/upstream/motion-primitives/text-scramble.tsx",
+      "bytes": 1931,
+      "sha256": "aca42b2cd763a631",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/text-shimmer-wave",
+      "provider": "Motion Primitives",
+      "category": "kinetic-type",
+      "title": "TextShimmerWave",
+      "url": "https://motion-primitives.com/c/text-shimmer-wave.json",
+      "dest": "src/components/upstream/motion-primitives/text-shimmer-wave.tsx",
+      "bytes": 2334,
+      "sha256": "d2b8c2e8a5bd24ce",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/spinning-text",
+      "provider": "Motion Primitives",
+      "category": "kinetic-type",
+      "title": "SpinningText",
+      "url": "https://motion-primitives.com/c/spinning-text.json",
+      "dest": "src/components/upstream/motion-primitives/spinning-text.tsx",
+      "bytes": 2344,
+      "sha256": "e1c49be937f44279",
       "dependencies": [
         "motion"
       ]
@@ -298,6 +1080,7 @@
     {
       "id": "motion-primitives/magnetic",
       "provider": "Motion Primitives",
+      "category": "cursor-physics",
       "title": "Magnetic",
       "url": "https://motion-primitives.com/c/magnetic.json",
       "dest": "src/components/upstream/motion-primitives/magnetic.tsx",
@@ -308,8 +1091,35 @@
       ]
     },
     {
+      "id": "motion-primitives/cursor",
+      "provider": "Motion Primitives",
+      "category": "cursor-physics",
+      "title": "Cursor",
+      "url": "https://motion-primitives.com/c/cursor.json",
+      "dest": "src/components/upstream/motion-primitives/cursor.tsx",
+      "bytes": 3381,
+      "sha256": "e856a3aa32030525",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/tilt",
+      "provider": "Motion Primitives",
+      "category": "cursor-physics",
+      "title": "Tilt",
+      "url": "https://motion-primitives.com/c/tilt.json",
+      "dest": "src/components/upstream/motion-primitives/tilt.tsx",
+      "bytes": 1937,
+      "sha256": "a572d002cf82f396",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "id": "motion-primitives/border-trail",
       "provider": "Motion Primitives",
+      "category": "tactile-cards",
       "title": "BorderTrail",
       "url": "https://motion-primitives.com/c/border-trail.json",
       "dest": "src/components/upstream/motion-primitives/border-trail.tsx",
@@ -322,6 +1132,7 @@
     {
       "id": "motion-primitives/glow-effect",
       "provider": "Motion Primitives",
+      "category": "tactile-cards",
       "title": "GlowEffect",
       "url": "https://motion-primitives.com/c/glow-effect.json",
       "dest": "src/components/upstream/motion-primitives/glow-effect.tsx",
@@ -332,8 +1143,48 @@
       ]
     },
     {
+      "id": "motion-primitives/image-comparison",
+      "provider": "Motion Primitives",
+      "category": "tactile-cards",
+      "title": "ImageComparison",
+      "url": "https://motion-primitives.com/c/image-comparison.json",
+      "dest": "src/components/upstream/motion-primitives/image-comparison.tsx",
+      "bytes": 3606,
+      "sha256": "010bb85a8051bcb3",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/progressive-blur",
+      "provider": "Motion Primitives",
+      "category": "tactile-cards",
+      "title": "ProgressiveBlur",
+      "url": "https://motion-primitives.com/c/progressive-blur.json",
+      "dest": "src/components/upstream/motion-primitives/progressive-blur.tsx",
+      "bytes": 1676,
+      "sha256": "28271af357f7f52b",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion-primitives/animated-group",
+      "provider": "Motion Primitives",
+      "category": "micro-ui",
+      "title": "AnimatedGroup",
+      "url": "https://motion-primitives.com/c/animated-group.json",
+      "dest": "src/components/upstream/motion-primitives/animated-group.tsx",
+      "bytes": 3110,
+      "sha256": "0c162bbdd3c332e7",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "id": "motion-primitives/animated-background",
       "provider": "Motion Primitives",
+      "category": "micro-ui",
       "title": "AnimatedBackground",
       "url": "https://motion-primitives.com/c/animated-background.json",
       "dest": "src/components/upstream/motion-primitives/animated-background.tsx",
@@ -346,6 +1197,7 @@
     {
       "id": "motion-primitives/transition-panel",
       "provider": "Motion Primitives",
+      "category": "micro-ui",
       "title": "TransitionPanel",
       "url": "https://motion-primitives.com/c/transition-panel.json",
       "dest": "src/components/upstream/motion-primitives/transition-panel.tsx",
@@ -356,9 +1208,23 @@
       ]
     },
     {
+      "id": "motion-primitives/dock",
+      "provider": "Motion Primitives",
+      "category": "micro-ui",
+      "title": "Dock",
+      "url": "https://motion-primitives.com/c/dock.json",
+      "dest": "src/components/upstream/motion-primitives/dock.tsx",
+      "bytes": 5625,
+      "sha256": "5b624424f0fd8b66",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "id": "aceternity/spotlight-new",
       "provider": "Aceternity UI",
-      "title": "Spotlight",
+      "category": "webgl-3d",
+      "title": "SpotlightNew",
       "url": "https://ui.aceternity.com/registry/spotlight-new.json",
       "dest": "src/components/upstream/aceternity/spotlight-new.tsx",
       "bytes": 3581,
@@ -368,19 +1234,62 @@
       ]
     },
     {
+      "id": "aceternity/dither-shader",
+      "provider": "Aceternity UI",
+      "category": "webgl-3d",
+      "title": "DitherShader",
+      "url": "https://ui.aceternity.com/registry/dither-shader.json",
+      "dest": "src/components/upstream/aceternity/dither-shader.tsx",
+      "bytes": 14850,
+      "sha256": "b3c1064c304d4c66",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/google-gemini-effect",
+      "provider": "Aceternity UI",
+      "category": "webgl-3d",
+      "title": "GoogleGeminiEffect",
+      "url": "https://ui.aceternity.com/registry/google-gemini-effect.json",
+      "dest": "src/components/upstream/aceternity/google-gemini-effect.tsx",
+      "bytes": 11208,
+      "sha256": "168631363d80f7c7",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/lamp",
+      "provider": "Aceternity UI",
+      "category": "webgl-3d",
+      "title": "Lamp",
+      "url": "https://ui.aceternity.com/registry/lamp.json",
+      "dest": "src/components/upstream/aceternity/lamp.tsx",
+      "bytes": 4169,
+      "sha256": "dfbfe0609b4a9e48",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
       "id": "aceternity/3d-card",
       "provider": "Aceternity UI",
-      "title": "3D Card",
+      "category": "tactile-cards",
+      "title": "3dCard",
       "url": "https://ui.aceternity.com/registry/3d-card.json",
       "dest": "src/components/upstream/aceternity/3d-card.tsx",
       "bytes": 3916,
       "sha256": "ec2f994a294aa81b",
-      "dependencies": []
+      "dependencies": [
+        "motion"
+      ]
     },
     {
       "id": "aceternity/container-scroll-animation",
       "provider": "Aceternity UI",
-      "title": "ContainerScroll",
+      "category": "tactile-cards",
+      "title": "ContainerScrollAnimation",
       "url": "https://ui.aceternity.com/registry/container-scroll-animation.json",
       "dest": "src/components/upstream/aceternity/container-scroll-animation.tsx",
       "bytes": 2555,
@@ -392,11 +1301,322 @@
     {
       "id": "aceternity/wobble-card",
       "provider": "Aceternity UI",
+      "category": "tactile-cards",
       "title": "WobbleCard",
       "url": "https://ui.aceternity.com/registry/wobble-card.json",
       "dest": "src/components/upstream/aceternity/wobble-card.tsx",
       "bytes": 2572,
       "sha256": "e044c7bc93275222",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/3d-marquee",
+      "provider": "Aceternity UI",
+      "category": "tactile-cards",
+      "title": "3dMarquee",
+      "url": "https://ui.aceternity.com/registry/3d-marquee.json",
+      "dest": "src/components/upstream/aceternity/3d-marquee.tsx",
+      "bytes": 4918,
+      "sha256": "49265fb39272e876",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/3d-pin",
+      "provider": "Aceternity UI",
+      "category": "tactile-cards",
+      "title": "3dPin",
+      "url": "https://ui.aceternity.com/registry/3d-pin.json",
+      "dest": "src/components/upstream/aceternity/3d-pin.tsx",
+      "bytes": 5480,
+      "sha256": "3eab7bf90257ddf1",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/comet-card",
+      "provider": "Aceternity UI",
+      "category": "tactile-cards",
+      "title": "CometCard",
+      "url": "https://ui.aceternity.com/registry/comet-card.json",
+      "dest": "src/components/upstream/aceternity/comet-card.tsx",
+      "bytes": 2949,
+      "sha256": "43c862495a8c1c0a",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/evervault-card",
+      "provider": "Aceternity UI",
+      "category": "tactile-cards",
+      "title": "EvervaultCard",
+      "url": "https://ui.aceternity.com/registry/evervault-card.json",
+      "dest": "src/components/upstream/aceternity/evervault-card.tsx",
+      "bytes": 3427,
+      "sha256": "03478ab4a980e8dd",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/glare-card",
+      "provider": "Aceternity UI",
+      "category": "tactile-cards",
+      "title": "GlareCard",
+      "url": "https://ui.aceternity.com/registry/glare-card.json",
+      "dest": "src/components/upstream/aceternity/glare-card.tsx",
+      "bytes": 6486,
+      "sha256": "264882cf22d80336",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/liquid-glass",
+      "provider": "Aceternity UI",
+      "category": "tactile-cards",
+      "title": "LiquidGlass",
+      "url": "https://ui.aceternity.com/registry/liquid-glass.json",
+      "dest": "src/components/upstream/aceternity/liquid-glass.tsx",
+      "bytes": 12840,
+      "sha256": "f72a0351d1bbeefa",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/canvas-text",
+      "provider": "Aceternity UI",
+      "category": "kinetic-type",
+      "title": "CanvasText",
+      "url": "https://ui.aceternity.com/registry/canvas-text.json",
+      "dest": "src/components/upstream/aceternity/canvas-text.tsx",
+      "bytes": 5757,
+      "sha256": "cd60ebbddf3b0859",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/encrypted-text",
+      "provider": "Aceternity UI",
+      "category": "kinetic-type",
+      "title": "EncryptedText",
+      "url": "https://ui.aceternity.com/registry/encrypted-text.json",
+      "dest": "src/components/upstream/aceternity/encrypted-text.tsx",
+      "bytes": 4513,
+      "sha256": "90c8efe74118294f",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/text-hover-effect",
+      "provider": "Aceternity UI",
+      "category": "kinetic-type",
+      "title": "TextHoverEffect",
+      "url": "https://ui.aceternity.com/registry/text-hover-effect.json",
+      "dest": "src/components/upstream/aceternity/text-hover-effect.tsx",
+      "bytes": 3804,
+      "sha256": "6921dc858bc64ac9",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "aceternity/tracing-beam",
+      "provider": "Aceternity UI",
+      "category": "micro-ui",
+      "title": "TracingBeam",
+      "url": "https://ui.aceternity.com/registry/tracing-beam.json",
+      "dest": "src/components/upstream/aceternity/tracing-beam.tsx",
+      "bytes": 3515,
+      "sha256": "99378566d3354d73",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "cultui/canvas-fractal-grid",
+      "provider": "Cult UI",
+      "category": "webgl-3d",
+      "title": "CanvasFractalGrid",
+      "url": "https://cult-ui.com/r/canvas-fractal-grid.json",
+      "dest": "src/components/upstream/cultui/canvas-fractal-grid.tsx",
+      "bytes": 40183,
+      "sha256": "33b1a319577bb367",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "cultui/stripe-bg-guides",
+      "provider": "Cult UI",
+      "category": "webgl-3d",
+      "title": "StripeBgGuides",
+      "url": "https://cult-ui.com/r/stripe-bg-guides.json",
+      "dest": "src/components/upstream/cultui/stripe-bg-guides.tsx",
+      "bytes": 7459,
+      "sha256": "f80022509cf638ab",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "cultui/apple-iphone-17-pro",
+      "provider": "Cult UI",
+      "category": "device-mocks",
+      "title": "AppleIphone17Pro",
+      "url": "https://cult-ui.com/r/apple-iphone-17-pro.json",
+      "dest": "src/components/upstream/cultui/apple-iphone-17-pro.tsx",
+      "bytes": 24084,
+      "sha256": "109b4603be93e899",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "cultui/dynamic-island",
+      "provider": "Cult UI",
+      "category": "device-mocks",
+      "title": "DynamicIsland",
+      "url": "https://cult-ui.com/r/dynamic-island.json",
+      "dest": "src/components/upstream/cultui/dynamic-island.tsx",
+      "bytes": 12536,
+      "sha256": "689da225bf220b36",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "cultui/circuit-board",
+      "provider": "Cult UI",
+      "category": "device-mocks",
+      "title": "CircuitBoard",
+      "url": "https://cult-ui.com/r/circuit-board.json",
+      "dest": "src/components/upstream/cultui/circuit-board.tsx",
+      "bytes": 29018,
+      "sha256": "b7c7f6b68f408813",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "cultui/lightboard",
+      "provider": "Cult UI",
+      "category": "device-mocks",
+      "title": "Lightboard",
+      "url": "https://cult-ui.com/r/lightboard.json",
+      "dest": "src/components/upstream/cultui/lightboard.tsx",
+      "bytes": 19171,
+      "sha256": "8e907af4245d45b0",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "cultui/distorted-glass",
+      "provider": "Cult UI",
+      "category": "tactile-cards",
+      "title": "DistortedGlass",
+      "url": "https://cult-ui.com/r/distorted-glass.json",
+      "dest": "src/components/upstream/cultui/distorted-glass.tsx",
+      "bytes": 1578,
+      "sha256": "f16df915a47d9e46",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "cultui/shift-card",
+      "provider": "Cult UI",
+      "category": "tactile-cards",
+      "title": "ShiftCard",
+      "url": "https://cult-ui.com/r/shift-card.json",
+      "dest": "src/components/upstream/cultui/shift-card.tsx",
+      "bytes": 4536,
+      "sha256": "69baa5dd8c6350ff",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "cultui/three-d-carousel",
+      "provider": "Cult UI",
+      "category": "tactile-cards",
+      "title": "ThreeDCarousel",
+      "url": "https://cult-ui.com/r/three-d-carousel.json",
+      "dest": "src/components/upstream/cultui/three-d-carousel.tsx",
+      "bytes": 6870,
+      "sha256": "3f9b720cf86edbec",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "cultui/typewriter",
+      "provider": "Cult UI",
+      "category": "kinetic-type",
+      "title": "Typewriter",
+      "url": "https://cult-ui.com/r/typewriter.json",
+      "dest": "src/components/upstream/cultui/typewriter.tsx",
+      "bytes": 3130,
+      "sha256": "5d50c3c0e3ab4a57",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "eldoraui/hacker-background",
+      "provider": "Eldora UI",
+      "category": "webgl-3d",
+      "title": "HackerBackground",
+      "url": "https://eldoraui.site/r/hacker-background.json",
+      "dest": "src/components/upstream/eldoraui/hacker-background.tsx",
+      "bytes": 2190,
+      "sha256": "83b4755c6d0fe2f0",
+      "dependencies": []
+    },
+    {
+      "id": "eldoraui/macbook-pro",
+      "provider": "Eldora UI",
+      "category": "device-mocks",
+      "title": "MacbookPro",
+      "url": "https://eldoraui.site/r/macbook-pro.json",
+      "dest": "src/components/upstream/eldoraui/macbook-pro.tsx",
+      "bytes": 2889,
+      "sha256": "f1b4a5555fc593a3",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "eldoraui/clerk-otp",
+      "provider": "Eldora UI",
+      "category": "device-mocks",
+      "title": "ClerkOtp",
+      "url": "https://eldoraui.site/r/clerk-otp.json",
+      "dest": "src/components/upstream/eldoraui/clerk-otp.tsx",
+      "bytes": 5555,
+      "sha256": "3f4f472242a954bc",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "id": "eldoraui/holographic-card",
+      "provider": "Eldora UI",
+      "category": "tactile-cards",
+      "title": "HolographicCard",
+      "url": "https://eldoraui.site/r/holographic-card.json",
+      "dest": "src/components/upstream/eldoraui/holographic-card.tsx",
+      "bytes": 12377,
+      "sha256": "52012aa460c03bbf",
       "dependencies": [
         "motion"
       ]

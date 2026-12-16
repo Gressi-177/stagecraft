@@ -1,6 +1,6 @@
-# Stagecraft v1.0
+# Stagecraft v2.0 — Avant-Garde & Mega-Vault Edition
 
-**Open-source multi-agent frontend architecture**: **5 Structural Layout Archetypes** × **6 WebGL Style Packs** × **8 Composable Section Blocks** × **36 Verbatim Upstream Components** (**React Bits**, **Magic UI**, **Motion Primitives**, **Aceternity UI**) + automated Playwright **Anti-Slop & Layout-Rhythm Visual Linter** (`stagecraft audit`).
+**Open-source multi-agent frontend architecture**: **9 Structural Layout Archetypes** × **10 WebGL Style Packs (90 Live Worlds)** × **12 Composable Section Blocks** × **134 Verbatim Upstream Components** across **6 Official Registries** (**React Bits 60 · Magic UI 26 · Motion Primitives 17 · Aceternity UI 17 · Cult UI 10 · Eldora UI 4**) + Interactive **Vault Showroom** (`?view=vault`) + on-demand GPU **Fluid Cursor** (`SplashCursor`) + automated Playwright **Anti-Slop Visual Linter** (`stagecraft audit`).
 
 ## Quick Start
 
@@ -10,31 +10,22 @@ npm run dev
 ```
 
 Inside the live Studio:
-- Press **`A` / `S` / `D` / `F` / `G`** to switch between **5 completely different Layout Archetypes** (*Centered Stage*, *Asymmetric Split + Sticky Story*, *Swiss 1px Blueprint*, *Interactive Playground-First*, *Scroll-Scrubbed Cinema*).
-- Press **`1` – `6`** to switch between **6 real React Bits WebGL Hero Engines** (*LightRays*, *Silk*, *Iridescence*, *LiquidChrome*, *Aurora*, *Particles*).
-- Deep-link any of the **30 combinations** via URL: `?layout=swiss&style=stripe-editorial&lang=vi`.
+- Switch between **`90 Worlds`** and **`Vault · 134`** right in the top bar (or open `/?view=vault`).
+- Toggle **`Fluid FX`** in the top bar for live GPU Navier-Stokes fluid ink trails (`React Bits · SplashCursor`).
+- Press **`A / S / D / F / G / H / J / K / L`** to jump across all **9 Layout Archetypes** (`Stage`, `Split`, `Swiss`, `Playground`, `Cinema`, `Spatial`, `Brutal`, `Physics`, `Cyberdeck`).
+- Press **`1` – `9`, `0`** to swap all **10 Real React Bits WebGL Hero Engines** (`LightRays`, `Silk`, `Iridescence`, `LiquidChrome`, `Aurora`, `Particles`, `Dither 1-Bit`, `Ferrofluid`, `3D Prism`, `FaultyTerminal CRT`).
 
 ## CLI Commands
 
 ```bash
-# List all 6 Style Packs, 5 Archetypes, 8 Blocks & 36 Upstream Components
 node bin/stagecraft.mjs list
-
-# Intent → Layout × Style Recommender
-node bin/stagecraft.mjs recommend "AI CLI developer copilot with MCP"
-
-# Sync all 36 verbatim upstream components (with SHA-256 manifest)
+node bin/stagecraft.mjs search ferrofluid
+node bin/stagecraft.mjs recommend "interactive 3D creative studio"
 node bin/stagecraft.mjs sync-upstream
-
-# Install a complete Layout Archetype (blocks + exact upstream dependencies)
-node bin/stagecraft.mjs add archetype:split --dir src/components/stagecraft
-
-# Install Stagecraft skill globally for Antigravity, Claude Code, Codex & .agents
+node bin/stagecraft.mjs add archetype:spatial --dir src/components/stagecraft
 node bin/stagecraft.mjs init --global
-
-# Run automated Playwright + Chrome anti-slop & layout-rhythm visual audit
 node bin/stagecraft.mjs audit http://127.0.0.1:5173 .verify/audit
 ```
 
 ## License
-MIT — upstream components retain their respective open-source licenses and verbatim provenance headers recorded in `src/components/upstream/manifest.json`.
+MIT — upstream components retain their respective open-source licenses and verbatim SHA-256 provenance recorded in `src/components/upstream/manifest.json`.

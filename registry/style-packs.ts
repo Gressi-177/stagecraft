@@ -4,7 +4,11 @@ export type StylePackId =
   | "stripe-editorial"
   | "raycast-glass"
   | "aurora-cosmos"
-  | "cyber-topographic";
+  | "cyber-topographic"
+  | "nothing-dither"
+  | "ferro-mercury"
+  | "lusion-prism"
+  | "crt-cyberdeck";
 
 export type UpstreamHeroEngine =
   | "reactbits/light-rays"
@@ -12,7 +16,11 @@ export type UpstreamHeroEngine =
   | "reactbits/iridescence"
   | "reactbits/liquid-chrome"
   | "reactbits/aurora"
-  | "reactbits/particles";
+  | "reactbits/particles"
+  | "reactbits/dither"
+  | "reactbits/ferrofluid"
+  | "reactbits/prism"
+  | "reactbits/faulty-terminal";
 
 export interface StylePack {
   id: StylePackId;
@@ -256,6 +264,142 @@ export const STYLE_PACK_LIST: StylePack[] = [
       stageBg: "rgba(6, 15, 12, 0.92)",
       stageInk: "#ecfdf5",
       stageMuted: "#84ab9c",
+    },
+  },
+  {
+    id: "nothing-dither",
+    keyHint: "7",
+    name: "Nothing Dither",
+    tagline: "React Bits 1-Bit Bayer Dither + Industrial Signal Orange",
+    mode: "dark",
+    heroEngine: "reactbits/dither",
+    heroEngineLabel: "React Bits · Dither 1-Bit",
+    fonts: {
+      display: '"Space Grotesk", "Be Vietnam Pro", system-ui, sans-serif',
+      serif: '"Newsreader", Georgia, serif',
+      body: '"Inter", "Be Vietnam Pro", system-ui, sans-serif',
+      mono: '"JetBrains Mono", ui-monospace, monospace',
+    },
+    radius: { card: "4px", stage: "6px", pill: "4px" },
+    tokens: {
+      bg: "#0a0a0c",
+      bgElev: "#111114",
+      surface: "rgba(18, 18, 22, 0.84)",
+      surfaceHover: "rgba(26, 26, 32, 0.94)",
+      ink: "#f5f4f0",
+      muted: "#a8a59e",
+      subtle: "#6e6b65",
+      line: "rgba(245, 244, 240, 0.14)",
+      lineStrong: "rgba(255, 77, 0, 0.42)",
+      accent: "#ff4d00",
+      accentSecondary: "#f59e0b",
+      accentInk: "#ffffff",
+      serifAccent: "#ff8c5a",
+      stageBg: "rgba(10, 10, 12, 0.94)",
+      stageInk: "#f5f4f0",
+      stageMuted: "#a8a59e",
+    },
+  },
+  {
+    id: "ferro-mercury",
+    keyHint: "8",
+    name: "Ferro Mercury",
+    tagline: "React Bits Magnetic Ferrofluid + Liquid Chrome + Acid Volt",
+    mode: "dark",
+    heroEngine: "reactbits/ferrofluid",
+    heroEngineLabel: "React Bits · Ferrofluid",
+    fonts: {
+      display: '"Space Grotesk", "Be Vietnam Pro", system-ui, sans-serif',
+      serif: '"Newsreader", Georgia, serif',
+      body: '"Inter", "Be Vietnam Pro", system-ui, sans-serif',
+      mono: '"JetBrains Mono", ui-monospace, monospace',
+    },
+    radius: { card: "18px", stage: "22px", pill: "999px" },
+    tokens: {
+      bg: "#050608",
+      bgElev: "#0b0d12",
+      surface: "rgba(14, 17, 24, 0.80)",
+      surfaceHover: "rgba(22, 26, 36, 0.92)",
+      ink: "#f3f6fa",
+      muted: "#9ca7b8",
+      subtle: "#647082",
+      line: "rgba(216, 222, 233, 0.14)",
+      lineStrong: "rgba(212, 255, 51, 0.36)",
+      accent: "#d4ff33",
+      accentSecondary: "#94a3b8",
+      accentInk: "#090d03",
+      serifAccent: "#e4ff7a",
+      stageBg: "rgba(7, 9, 13, 0.92)",
+      stageInk: "#f3f6fa",
+      stageMuted: "#98a3b4",
+    },
+  },
+  {
+    id: "lusion-prism",
+    keyHint: "9",
+    name: "Lusion Prism",
+    tagline: "React Bits 3D Refractive Prism + Spatial Teal & Amber Gold",
+    mode: "dark",
+    heroEngine: "reactbits/prism",
+    heroEngineLabel: "React Bits · 3D Prism",
+    fonts: {
+      display: '"Space Grotesk", "Be Vietnam Pro", system-ui, sans-serif',
+      serif: '"Newsreader", Georgia, serif',
+      body: '"Inter", "Be Vietnam Pro", system-ui, sans-serif',
+      mono: '"JetBrains Mono", ui-monospace, monospace',
+    },
+    radius: { card: "22px", stage: "24px", pill: "999px" },
+    tokens: {
+      bg: "#04070e",
+      bgElev: "#090f1d",
+      surface: "rgba(11, 18, 32, 0.76)",
+      surfaceHover: "rgba(18, 28, 48, 0.90)",
+      ink: "#f1f7ff",
+      muted: "#96aec7",
+      subtle: "#5e758f",
+      line: "rgba(45, 212, 191, 0.16)",
+      lineStrong: "rgba(45, 212, 191, 0.36)",
+      accent: "#2dd4bf",
+      accentSecondary: "#f59e0b",
+      accentInk: "#041816",
+      serifAccent: "#5eead4",
+      stageBg: "rgba(6, 11, 22, 0.92)",
+      stageInk: "#f1f7ff",
+      stageMuted: "#8ea8c3",
+    },
+  },
+  {
+    id: "crt-cyberdeck",
+    keyHint: "0",
+    name: "CRT Cyberdeck",
+    tagline: "React Bits FaultyTerminal CRT Scanlines + Emerald Phosphor",
+    mode: "dark",
+    heroEngine: "reactbits/faulty-terminal",
+    heroEngineLabel: "React Bits · FaultyTerminal",
+    fonts: {
+      display: '"Space Grotesk", "Be Vietnam Pro", system-ui, sans-serif',
+      serif: '"Newsreader", Georgia, serif',
+      body: '"Inter", "Be Vietnam Pro", system-ui, sans-serif',
+      mono: '"JetBrains Mono", ui-monospace, monospace',
+    },
+    radius: { card: "8px", stage: "10px", pill: "6px" },
+    tokens: {
+      bg: "#030806",
+      bgElev: "#06110c",
+      surface: "rgba(8, 21, 15, 0.82)",
+      surfaceHover: "rgba(12, 31, 22, 0.94)",
+      ink: "#e7fff2",
+      muted: "#84bfa0",
+      subtle: "#4b8065",
+      line: "rgba(52, 245, 140, 0.18)",
+      lineStrong: "rgba(52, 245, 140, 0.40)",
+      accent: "#34f58c",
+      accentSecondary: "#10b981",
+      accentInk: "#02140b",
+      serifAccent: "#6ee7b7",
+      stageBg: "rgba(4, 12, 8, 0.94)",
+      stageInk: "#e7fff2",
+      stageMuted: "#7eb899",
     },
   },
 ];

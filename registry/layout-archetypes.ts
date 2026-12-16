@@ -1,6 +1,15 @@
 import type { StylePackId } from "./style-packs";
 
-export type LayoutArchetypeId = "stage" | "split" | "swiss" | "playground" | "cinema";
+export type LayoutArchetypeId =
+  | "stage"
+  | "split"
+  | "swiss"
+  | "playground"
+  | "cinema"
+  | "spatial"
+  | "brutal"
+  | "physics"
+  | "cyberdeck";
 
 export interface LayoutArchetype {
   id: LayoutArchetypeId;
@@ -76,7 +85,7 @@ export const LAYOUT_ARCHETYPE_LIST: LayoutArchetype[] = [
     tagline: "Vercel / Factory.ai / Supabase — 1px Crosshair Drafting Grid + Interactive Grid + Cipher Telemetry + Engineering Table",
     rhythmSignature: "1px Crosshair Split Blueprint → 3-Col Border-Collapse Engineering Matrix → Spec Usage Table",
     bestFor: ["Infrastructure & Cloud", "Security & Compliance", "Protocol / MCP Engine", "Enterprise Data Platform"],
-    keywords: ["infra", "infrastructure", "security", "protocol", "vercel", "supabase", "factory", "enterprise", "data", "database", "cloud", "swiss", "blueprint", "grid", "architecture"],
+    keywords: ["infra", "infrastructure", "protocol", "vercel", "supabase", "factory", "enterprise", "data", "database", "cloud", "swiss", "blueprint", "grid"],
     recommendedStyles: ["stripe-editorial", "cyber-topographic", "linear-obsidian"],
     blocks: ["block:hero-swiss-blueprint"],
     upstreamUsed: [
@@ -98,7 +107,7 @@ export const LAYOUT_ARCHETYPE_LIST: LayoutArchetype[] = [
     tagline: "v0 / ElevenLabs / Midjourney — Live Prompt-to-Output AI Sandbox Above the Fold + Wobble Output Gallery",
     rhythmSignature: "Compact Header + Immediate GlowEffect Prompt Sandbox → TransitionPanel Live Output → WobbleCard Gallery → StarBorder CTA",
     bestFor: ["Generative AI Tool", "Consumer AI App", "Voice / Image / Copy Generator", "Creative Studio"],
-    keywords: ["playground", "generator", "generate", "prompt", "ai tool", "consumer", "voice", "image", "video", "creative", "v0", "elevenlabs", "midjourney", "sandbox", "demo"],
+    keywords: ["playground", "generator", "generate", "prompt", "ai tool", "consumer", "voice", "image", "video", "v0", "elevenlabs", "midjourney", "sandbox", "demo"],
     recommendedStyles: ["aurora-cosmos", "raycast-glass", "botanical-atelier"],
     blocks: ["block:hero-playground-first"],
     upstreamUsed: [
@@ -123,7 +132,7 @@ export const LAYOUT_ARCHETYPE_LIST: LayoutArchetype[] = [
     tagline: "Apple / Clerk / MotionSites — ContainerScroll 3D Unfold + Editorial Manifesto + 3-Act Visual Filmstrip",
     rhythmSignature: "ContainerScroll 3D Perspective Unfold → Editorial Serif Manifesto → 3-Chapter Filmstrip → StarBorder Launch Portal",
     bestFor: ["Flagship Product Launch", "Brand Manifesto & Waitlist", "Design-Led Startup", "Luxury / Botanical Consumer Brand"],
-    keywords: ["launch", "brand", "manifesto", "story", "storytelling", "cinema", "apple", "clerk", "motionsites", "waitlist", "luxury", "botanical", "skincare", "editorial", "flagship", "3d"],
+    keywords: ["launch", "brand", "manifesto", "story", "storytelling", "cinema", "apple", "clerk", "motionsites", "waitlist", "luxury", "botanical", "skincare", "editorial", "flagship"],
     recommendedStyles: ["botanical-atelier", "linear-obsidian", "aurora-cosmos"],
     blocks: ["block:hero-scroll-cinema"],
     upstreamUsed: [
@@ -139,6 +148,95 @@ export const LAYOUT_ARCHETYPE_LIST: LayoutArchetype[] = [
       "magicui/number-ticker",
       "magicui/shimmer-button",
       "motion-primitives/magnetic",
+    ],
+  },
+  {
+    id: "spatial",
+    keyHint: "H",
+    shortLabel: "Spatial",
+    name: "Spatial AI Core & Holographic Deck",
+    tagline: "Lusion / Spatial OS — Living 3D Volumetric Orb + HoloCard Foil + ElectricBorder + Evervault + macOS Dock",
+    rhythmSignature: "3D Volumetric Orb Reactor → HoloCard / ElectricBorder / Evervault Artifact Deck → CircuitBoard & macOS Magnification Dock",
+    bestFor: ["Spatial AI Kernel", "Next-Gen Hardware / OS", "Web3 & Robotics Flagship", "Avant-Garde AI Lab"],
+    keywords: ["spatial", "3d", "orb", "holo", "holographic", "hardware", "os", "web3", "robotics", "lusion", "futuristic", "kernel", "aether", "vision"],
+    recommendedStyles: ["lusion-prism", "ferro-mercury", "linear-obsidian"],
+    blocks: ["block:hero-spatial-core"],
+    upstreamUsed: [
+      "reactbits/orb",
+      "reactbits/prism",
+      "reactbits/holo-card",
+      "reactbits/electric-border",
+      "aceternity/evervault-card",
+      "cultui/dynamic-island",
+      "cultui/circuit-board",
+      "cultui/apple-iphone-17-pro",
+      "motion-primitives/dock",
+      "motion-primitives/magnetic",
+      "magicui/shimmer-button",
+    ],
+  },
+  {
+    id: "brutal",
+    keyHint: "J",
+    shortLabel: "Brutal",
+    name: "Kinetic Brutalist & 1-Bit Dither Poster",
+    tagline: "Nothing / Teenage Engineering — 1-Bit Bayer Dither WebGL + TextPressure + SplitFlap + CurvedLoop + ScrollVelocity",
+    rhythmSignature: "1-Bit Dither + Interactive TextPressure Poster → CurvedLoop & ScrollVelocity Kinetic Band → PixelCard & Holographic Hardware Modules",
+    bestFor: ["Industrial Hardware & Audio AI", "Design Agency / Creative Portfolio", "Indie Manifesto", "Teenage Engineering / Nothing Aesthetic"],
+    keywords: ["brutal", "brutalist", "poster", "nothing", "teenage", "audio", "synth", "music", "industrial", "kinetic", "magazine", "dither", "agency", "portfolio"],
+    recommendedStyles: ["nothing-dither", "stripe-editorial", "crt-cyberdeck"],
+    blocks: ["block:hero-kinetic-brutalist"],
+    upstreamUsed: [
+      "reactbits/dither",
+      "reactbits/text-pressure",
+      "reactbits/split-flap-text",
+      "reactbits/curved-loop",
+      "reactbits/scroll-velocity",
+      "reactbits/pixel-card",
+      "reactbits/halftone-reveal",
+      "eldoraui/holographic-card",
+    ],
+  },
+  {
+    id: "physics",
+    keyHint: "K",
+    shortLabel: "Physics",
+    name: "3D Physics Ballpit & Optical Lab",
+    tagline: "Resn / Interactive Studio — 46-Sphere 3D WebGL Physics Ballpit + MorphingText + ImageComparison Optical Lens + GlareCard",
+    rhythmSignature: "Interactive 3D Metal Ballpit Hero → Optical Before/After Drag Lens → GlareCard Foil Portal",
+    bestFor: ["Interactive Creative Studio", "3D / Motion Engine", "Gaming & Physics Tech", "Playful Consumer AI"],
+    keywords: ["physics", "ballpit", "creative", "studio", "game", "gaming", "resn", "interactive", "playful", "motion", "3d engine", "agency"],
+    recommendedStyles: ["ferro-mercury", "aurora-cosmos", "lusion-prism"],
+    blocks: ["block:hero-physics-ballpit"],
+    upstreamUsed: [
+      "reactbits/ballpit",
+      "magicui/morphing-text",
+      "magicui/number-ticker",
+      "magicui/shimmer-button",
+      "motion-primitives/image-comparison",
+      "motion-primitives/magnetic",
+      "aceternity/glare-card",
+    ],
+  },
+  {
+    id: "cyberdeck",
+    keyHint: "L",
+    shortLabel: "Cyberdeck",
+    name: "Retro CRT & Magnetic Ferrofluid Cyberdeck",
+    tagline: "Defcon / Red-Team Lab — FaultyTerminal CRT Scanlines + Magnetic Ferrofluid Reactor + LED LightBoard + Optical Lens",
+    rhythmSignature: "CRT FaultyTerminal + Magnetic Ferrofluid Dual WebGL → LED Matrix LightBoard → Optical Magnifier Lens & ClerkOTP Gate",
+    bestFor: ["Cybersecurity & Red-Team AI", "Cryptography & Zero-Knowledge", "Autonomous Defense Ops", "Hacker / Terminal Culture"],
+    keywords: ["cyber", "cyberdeck", "hacker", "security", "red-team", "crypto", "zk", "crt", "terminal", "ferrofluid", "defense", "matrix"],
+    recommendedStyles: ["crt-cyberdeck", "cyber-topographic", "ferro-mercury"],
+    blocks: ["block:hero-cyberdeck-ferro"],
+    upstreamUsed: [
+      "reactbits/faulty-terminal",
+      "reactbits/ferrofluid",
+      "reactbits/glitch-text",
+      "reactbits/decrypted-text",
+      "cultui/lightboard",
+      "magicui/lens",
+      "eldoraui/clerk-otp",
     ],
   },
 ];
@@ -174,9 +272,15 @@ export function recommendArchitecture(query: string): {
     styleId = "botanical-atelier";
   } else if (/(fintech|stripe|editorial|finance|bank|clean|minimal|white)/.test(q)) {
     styleId = "stripe-editorial";
-  } else if (/(cyber|topo|security|matrix|hacker|telemetry|ops)/.test(q)) {
-    styleId = "cyber-topographic";
-  } else if (/(aurora|cosmos|voice|audio|music|creative|ai gen)/.test(q)) {
+  } else if (/(nothing|dither|brutal|orange|industrial)/.test(q)) {
+    styleId = "nothing-dither";
+  } else if (/(ferro|mercury|liquid|volt|ballpit|physics)/.test(q)) {
+    styleId = "ferro-mercury";
+  } else if (/(prism|spatial|lusion|orb|holo)/.test(q)) {
+    styleId = "lusion-prism";
+  } else if (/(crt|hacker|red-team|cyberdeck|phosphor)/.test(q)) {
+    styleId = "crt-cyberdeck";
+  } else if (/(aurora|cosmos|voice|audio|creative|ai gen)/.test(q)) {
     styleId = "aurora-cosmos";
   } else if (/(raycast|chrome|mac|desktop|launcher|crimson)/.test(q)) {
     styleId = "raycast-glass";
@@ -185,7 +289,7 @@ export function recommendArchitecture(query: string): {
   const reason =
     bestScore > 0
       ? `Matched "${best.name}" for "${query}" (${best.bestFor.slice(0, 2).join(", ")}) paired with "${styleId}".`
-      : `Defaulted to "${best.name}" flagship SaaS architecture paired with "${styleId}".`;
+      : `Defaulted to "${best.name}" paired with "${styleId}".`;
 
   return { archetype: best, styleId, reason };
 }

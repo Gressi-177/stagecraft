@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Copy, LayoutGrid, Layers, X } from "lucide-react";
+import { ArrowUpRight, Copy, Droplets, LayoutGrid, Layers, Package, X } from "lucide-react";
 import {
   STYLE_PACKS,
   STYLE_PACK_LIST,
@@ -20,29 +20,47 @@ import { HeroSwissBlueprint } from "@registry/blocks/hero-swiss-blueprint";
 import { HeroPlaygroundFirst } from "@registry/blocks/hero-playground-first";
 import { HeroScrollCinema } from "@registry/blocks/hero-scroll-cinema";
 import { PricingLedgerBlock } from "@registry/blocks/pricing-ledger";
+import { HeroSpatialCore } from "@registry/blocks/hero-spatial-core";
+import { HeroKineticBrutalist } from "@registry/blocks/hero-kinetic-brutalist";
+import { HeroPhysicsBallpit } from "@registry/blocks/hero-physics-ballpit";
+import { HeroCyberdeckFerro } from "@registry/blocks/hero-cyberdeck-ferro";
 import { UpstreamBentoGrid } from "@/components/UpstreamBentoGrid";
+import { VaultExplorer } from "@/components/VaultExplorer";
+import SplashCursor from "@/components/upstream/reactbits/splash-cursor";
 import { SHOWCASE_COPY, type Lang } from "./showcase-data";
+
+type StudioView = "pages" | "vault";
 
 function readInitialPack(): StylePackId {
   const param = new URLSearchParams(window.location.search).get("style") as StylePackId | null;
   if (param && param in STYLE_PACKS) return param;
-  return "linear-obsidian";
+  return "lusion-prism";
 }
 
 function readInitialLayout(): LayoutArchetypeId {
   const param = new URLSearchParams(window.location.search).get("layout") as LayoutArchetypeId | null;
   if (param && param in LAYOUT_ARCHETYPES) return param;
-  return "stage";
+  return "spatial";
+}
+
+function readInitialView(): StudioView {
+  return new URLSearchParams(window.location.search).get("view") === "vault" ? "vault" : "pages";
 }
 
 function readInitialLang(): Lang {
   return new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "vi";
 }
 
+function readInitialFluid(): boolean {
+  return new URLSearchParams(window.location.search).get("fluid") === "1";
+}
+
 export function App() {
+  const [view, setView] = useState<StudioView>(readInitialView);
   const [packId, setPackId] = useState<StylePackId>(readInitialPack);
   const [layoutId, setLayoutId] = useState<LayoutArchetypeId>(readInitialLayout);
   const [lang, setLang] = useState<Lang>(readInitialLang);
+  const [fluidOn, setFluidOn] = useState<boolean>(readInitialFluid);
   const [yearly, setYearly] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -52,7 +70,6 @@ export function App() {
   const copy = SHOWCASE_COPY[lang];
   const cssVars = useMemo(() => stylePackToCssVars(pack), [pack]);
 
-  // Keep body theme and URL query params synchronized for deep-linking & stagecraft audit
   useEffect(() => {
     document.documentElement.lang = lang;
     document.body.style.background = pack.tokens.bg;
@@ -61,13 +78,16 @@ export function App() {
     if (meta) meta.setAttribute("content", pack.tokens.bg);
 
     const url = new URL(window.location.href);
+    url.searchParams.set("view", view);
     url.searchParams.set("layout", layoutId);
     url.searchParams.set("style", packId);
     url.searchParams.set("lang", lang);
+    if (fluidOn) url.searchParams.set("fluid", "1");
+    else url.searchParams.delete("fluid");
     window.history.replaceState({}, "", url.toString());
-  }, [pack, packId, layoutId, lang]);
+  }, [view, pack, packId, layoutId, lang, fluidOn]);
 
-  // Keyboard shortcuts: 1-6 switch Style Pack, A/S/D/F/G switch Layout Archetype
+  // Keyboard shortcuts: 1-9, 0 switch Style Pack; A/S/D/F/G/H/J/K/L switch Layout Archetype
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (
@@ -91,6 +111,7 @@ export function App() {
       const upper = e.key.toUpperCase();
       const layoutMatch = LAYOUT_ARCHETYPE_LIST.find((l) => l.keyHint === upper);
       if (layoutMatch) {
+        setView("pages");
         setLayoutId(layoutMatch.id);
         window.scrollTo({ top: 0, behavior: "instant" });
       }
@@ -100,7 +121,7 @@ export function App() {
   }, []);
 
   const installCmd = `npx stagecraft add archetype:${archetype.id} --dir src/components/stagecraft`;
-  const agentPrompt = `Use the stagecraft skill with Layout Archetype "${archetype.id}" (${archetype.name}) and Style Pack "${pack.id}" (${pack.heroEngineLabel}). Install verbatim blocks (${archetype.blocks.join(", ")}) and upstream components (${[pack.heroEngine, ...archetype.upstreamUsed.slice(0, 6)].join(", ")}) via \`${installCmd}\` — never invent shaders from scratch — then run \`stagecraft audit\` until score >= 95.`;
+  const agentPrompt = `Use the stagecraft v2.0 skill with Layout Archetype "${archetype.id}" (${archetype.name}) and Style Pack "${pack.id}" (${pack.heroEngineLabel}). Install verbatim blocks (${archetype.blocks.join(", ")}) and upstream components (${[pack.heroEngine, ...archetype.upstreamUsed.slice(0, 6)].join(", ")}) via \`${installCmd}\` — never invent shaders from scratch — then run \`stagecraft audit\` until score >= 95.`;
 
   const copyText = (key: string, text: string) => {
     navigator.clipboard?.writeText(text).catch(() => {});
@@ -108,9 +129,14 @@ export function App() {
     window.setTimeout(() => setCopiedKey(null), 1800);
   };
 
+  const openVault = () => {
+    setView("vault");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
   return (
     <div
-      data-stagecraft-layout={layoutId}
+      data-stagecraft-layout={view === "vault" ? "vault" : layoutId}
       data-stagecraft-style={packId}
       style={{
         ...(cssVars as React.CSSProperties),
@@ -122,17 +148,36 @@ export function App() {
     >
       <div className="sc-grain" aria-hidden="true" />
 
+      {/* Optional On-Demand GPU Navier-Stokes Fluid Cursor Overlay */}
+      {fluidOn && (
+        <div className="pointer-events-none fixed inset-0 z-30">
+          <SplashCursor
+            colors={[pack.tokens.accent, pack.tokens.accentSecondary]}
+            rainbow={false}
+            intensity={0.65}
+            quality="medium"
+          />
+        </div>
+      )}
+
       {/* Top Navigation */}
       <header
         className="sticky top-0 z-40 backdrop-blur-xl transition-colors duration-300"
         style={{
           background:
-            pack.mode === "dark" ? "rgba(5, 7, 11, 0.74)" : "rgba(248, 250, 248, 0.8)",
+            pack.mode === "dark" ? "rgba(5, 7, 11, 0.78)" : "rgba(248, 250, 248, 0.84)",
           borderBottom: "1px solid var(--sc-line)",
         }}
       >
-        <div className="mx-auto flex h-16 max-w-[1260px] items-center justify-between gap-3 px-4 sm:px-8">
-          <a href="#top" className="inline-flex shrink-0 items-center gap-2.5 font-semibold tracking-tight">
+        <div className="mx-auto flex h-16 max-w-[1260px] items-center justify-between gap-2 px-4 sm:px-8">
+          <button
+            type="button"
+            onClick={() => {
+              setView("pages");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="inline-flex shrink-0 items-center gap-2 font-semibold tracking-tight"
+          >
             <span
               className="grid h-7 w-7 place-items-center text-xs font-bold"
               style={{
@@ -147,50 +192,74 @@ export function App() {
               Stagecraft
             </span>
             <span
-              className="hidden rounded px-2 py-0.5 text-[10px] tracking-[0.1em] uppercase md:inline"
+              className="hidden rounded px-2 py-0.5 text-[10px] tracking-[0.1em] uppercase xl:inline"
               style={{
                 fontFamily: "var(--sc-font-mono)",
                 border: "1px solid var(--sc-line)",
                 color: "var(--sc-muted)",
               }}
             >
-              {archetype.shortLabel} × {pack.heroEngineLabel.split("·")[1]?.trim() ?? pack.name}
+              {view === "vault" ? "VAULT · 134" : `${archetype.shortLabel} × ${pack.name}`}
             </span>
-          </a>
+          </button>
 
-          {/* Quick Layout Switcher in Desktop Header */}
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Layout Archetypes">
-            {LAYOUT_ARCHETYPE_LIST.map((arch) => {
-              const active = arch.id === layoutId;
-              return (
-                <button
-                  key={arch.id}
-                  type="button"
-                  onClick={() => {
-                    setLayoutId(arch.id);
-                    window.scrollTo({ top: 0, behavior: "instant" });
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors"
-                  style={{
-                    borderRadius: layoutId === "swiss" ? "0px" : "var(--sc-radius-pill)",
-                    background: active ? "var(--sc-surface-hover)" : "transparent",
-                    color: active ? "var(--sc-ink)" : "var(--sc-muted)",
-                    border: active ? "1px solid var(--sc-line-strong)" : "1px solid transparent",
-                  }}
-                >
-                  <span
-                    className="text-[10px] opacity-60"
-                    style={{ fontFamily: "var(--sc-font-mono)" }}
-                  >
-                    {arch.keyHint}
-                  </span>
-                  <span>{arch.shortLabel}</span>
-                </button>
-              );
-            })}
-          </nav>
+          {/* Primary Mode Switcher: 90 Worlds vs 134-Component Vault Showroom */}
+          <div
+            className="inline-flex items-center p-0.5 text-[11px] font-medium"
+            style={{
+              borderRadius: "var(--sc-radius-pill)",
+              border: "1px solid var(--sc-line-strong)",
+              background: "var(--sc-surface)",
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setView("pages")}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 transition-colors sm:px-3"
+              style={{
+                borderRadius: "var(--sc-radius-pill)",
+                background: view === "pages" ? "var(--sc-ink)" : "transparent",
+                color: view === "pages" ? "var(--sc-bg)" : "var(--sc-muted)",
+              }}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">90 Worlds</span>
+              <span className="sm:hidden">90</span>
+            </button>
+            <button
+              type="button"
+              onClick={openVault}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 transition-colors sm:px-3"
+              style={{
+                borderRadius: "var(--sc-radius-pill)",
+                background: view === "vault" ? "var(--sc-accent)" : "transparent",
+                color: view === "vault" ? "var(--sc-accent-ink)" : "var(--sc-muted)",
+              }}
+            >
+              <Package className="h-3.5 w-3.5" />
+              <span>Vault · 134</span>
+            </button>
+          </div>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            {/* GPU Fluid Cursor Toggle */}
+            <button
+              type="button"
+              onClick={() => setFluidOn((v) => !v)}
+              aria-pressed={fluidOn}
+              title="Toggle React Bits WebGL SplashCursor Fluid Simulation"
+              className="hidden h-9 items-center gap-1.5 px-3 font-mono text-[11px] font-medium transition-colors md:inline-flex"
+              style={{
+                borderRadius: "var(--sc-radius-pill)",
+                background: fluidOn ? "var(--sc-accent)" : "var(--sc-surface)",
+                color: fluidOn ? "var(--sc-accent-ink)" : "var(--sc-muted)",
+                border: fluidOn ? "none" : "1px solid var(--sc-line)",
+              }}
+            >
+              <Droplets className="h-3.5 w-3.5" />
+              <span>Fluid FX</span>
+            </button>
+
             <div
               className="inline-flex items-center p-0.5 text-[11px]"
               style={{
@@ -206,7 +275,7 @@ export function App() {
                   type="button"
                   onClick={() => setLang(l)}
                   aria-pressed={lang === l}
-                  className="px-2 py-1 uppercase transition-colors sm:px-2.5"
+                  className="px-2 py-1 uppercase transition-colors"
                   style={{
                     borderRadius: "var(--sc-radius-pill)",
                     background: lang === l ? "var(--sc-ink)" : "transparent",
@@ -221,160 +290,202 @@ export function App() {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 px-3 text-xs font-semibold whitespace-nowrap transition-transform active:scale-[0.98] sm:px-4"
+              className="inline-flex h-9 shrink-0 items-center gap-1 px-2.5 text-xs font-semibold whitespace-nowrap transition-transform active:scale-[0.98] sm:px-3.5"
               style={{
                 borderRadius: layoutId === "swiss" ? "0px" : "var(--sc-radius-pill)",
                 background: "var(--sc-accent)",
                 color: "var(--sc-accent-ink)",
               }}
             >
-              <span>{copy.nav.cta}</span>
+              <span className="hidden sm:inline">{copy.nav.cta}</span>
+              <span className="sm:hidden">CLI</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* ACTIVE LAYOUT ARCHETYPE CANVAS */}
-      <main key={layoutId}>
-        {layoutId === "stage" && (
+      {/* MAIN CANVAS: 134-Component Vault OR 9 Layout Archetypes */}
+      <main key={`${view}-${layoutId}`}>
+        {view === "vault" ? (
+          <VaultExplorer pack={pack} lang={lang} onBackToPages={() => setView("pages")} />
+        ) : (
           <>
-            <HeroCenteredStage pack={pack} copy={copy} onOpenInstall={() => setDrawerOpen(true)} />
+            {layoutId === "spatial" && (
+              <HeroSpatialCore
+                pack={pack}
+                lang={lang}
+                onOpenInstall={() => setDrawerOpen(true)}
+                onOpenVault={openVault}
+              />
+            )}
 
-            <section id="bento" className="relative py-20 sm:py-28">
-              <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-                <div className="max-w-2xl">
-                  <p
-                    className="text-[11px] tracking-[0.14em] uppercase"
-                    style={{ fontFamily: "var(--sc-font-mono)", color: "var(--sc-subtle)" }}
-                  >
-                    {copy.bentoHeader.eyebrow}
-                  </p>
-                  <h2
-                    className="mt-3 text-[clamp(1.85rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em]"
-                    style={{ fontFamily: "var(--sc-font-display)" }}
-                  >
-                    {copy.bentoHeader.titleBefore}
-                    <span className="sc-serif-accent">{copy.bentoHeader.titleItalic}.</span>
-                  </h2>
-                  <p className="mt-4 text-sm leading-relaxed sm:text-base" style={{ color: "var(--sc-muted)" }}>
-                    {copy.bentoHeader.sub}
-                  </p>
-                </div>
+            {layoutId === "brutal" && (
+              <HeroKineticBrutalist
+                pack={pack}
+                lang={lang}
+                onOpenInstall={() => setDrawerOpen(true)}
+                onOpenVault={openVault}
+              />
+            )}
 
-                <div className="mt-10">
-                  <UpstreamBentoGrid pack={pack} copy={copy.bento} />
-                </div>
-              </div>
-            </section>
+            {layoutId === "physics" && (
+              <HeroPhysicsBallpit
+                pack={pack}
+                lang={lang}
+                onOpenInstall={() => setDrawerOpen(true)}
+                onOpenVault={openVault}
+              />
+            )}
 
-            <PricingLedgerBlock
-              pack={pack}
-              copy={copy}
-              yearly={yearly}
-              onToggleYearly={() => setYearly((y) => !y)}
-              onSelectTier={() => setDrawerOpen(true)}
-            />
+            {layoutId === "cyberdeck" && (
+              <HeroCyberdeckFerro
+                pack={pack}
+                lang={lang}
+                onOpenInstall={() => setDrawerOpen(true)}
+                onOpenVault={openVault}
+              />
+            )}
+
+            {layoutId === "stage" && (
+              <>
+                <HeroCenteredStage pack={pack} copy={copy} onOpenInstall={() => setDrawerOpen(true)} />
+                <section id="bento" className="relative py-20 sm:py-28">
+                  <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+                    <div className="max-w-2xl">
+                      <p
+                        className="text-[11px] tracking-[0.14em] uppercase"
+                        style={{ fontFamily: "var(--sc-font-mono)", color: "var(--sc-subtle)" }}
+                      >
+                        {copy.bentoHeader.eyebrow}
+                      </p>
+                      <h2
+                        className="mt-3 text-[clamp(1.85rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em]"
+                        style={{ fontFamily: "var(--sc-font-display)" }}
+                      >
+                        {copy.bentoHeader.titleBefore}
+                        <span className="sc-serif-accent">{copy.bentoHeader.titleItalic}.</span>
+                      </h2>
+                      <p className="mt-4 text-sm leading-relaxed sm:text-base" style={{ color: "var(--sc-muted)" }}>
+                        {copy.bentoHeader.sub}
+                      </p>
+                    </div>
+                    <div className="mt-10">
+                      <UpstreamBentoGrid pack={pack} copy={copy.bento} />
+                    </div>
+                  </div>
+                </section>
+                <PricingLedgerBlock
+                  pack={pack}
+                  copy={copy}
+                  yearly={yearly}
+                  onToggleYearly={() => setYearly((y) => !y)}
+                  onSelectTier={() => setDrawerOpen(true)}
+                />
+              </>
+            )}
+
+            {layoutId === "split" && (
+              <>
+                <HeroSplitTerminal pack={pack} copy={copy} onOpenInstall={() => setDrawerOpen(true)} />
+                <StickyWalkthroughBlock pack={pack} copy={copy} />
+                <ComparisonMatrixBlock pack={pack} copy={copy} onOpenInstall={() => setDrawerOpen(true)} />
+              </>
+            )}
+
+            {layoutId === "swiss" && (
+              <HeroSwissBlueprint pack={pack} copy={copy} onOpenInstall={() => setDrawerOpen(true)} />
+            )}
+
+            {layoutId === "playground" && (
+              <HeroPlaygroundFirst pack={pack} copy={copy} onOpenInstall={() => setDrawerOpen(true)} />
+            )}
+
+            {layoutId === "cinema" && (
+              <HeroScrollCinema pack={pack} copy={copy} onOpenInstall={() => setDrawerOpen(true)} />
+            )}
           </>
-        )}
-
-        {layoutId === "split" && (
-          <>
-            <HeroSplitTerminal pack={pack} copy={copy} onOpenInstall={() => setDrawerOpen(true)} />
-            <StickyWalkthroughBlock pack={pack} copy={copy} />
-            <ComparisonMatrixBlock pack={pack} copy={copy} onOpenInstall={() => setDrawerOpen(true)} />
-          </>
-        )}
-
-        {layoutId === "swiss" && (
-          <HeroSwissBlueprint pack={pack} copy={copy} onOpenInstall={() => setDrawerOpen(true)} />
-        )}
-
-        {layoutId === "playground" && (
-          <HeroPlaygroundFirst pack={pack} copy={copy} onOpenInstall={() => setDrawerOpen(true)} />
-        )}
-
-        {layoutId === "cinema" && (
-          <HeroScrollCinema pack={pack} copy={copy} onOpenInstall={() => setDrawerOpen(true)} />
         )}
       </main>
 
-      {/* FLOATING DUAL-AXIS STAGECRAFT STUDIO DOCK (5 Layouts × 6 WebGL Engines) */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-3 z-50 flex justify-center px-3">
-        <div
-          className="pointer-events-auto flex max-w-full flex-col gap-1.5 rounded-2xl p-1.5 shadow-2xl backdrop-blur-2xl"
-          style={{
-            background: "rgba(10, 12, 16, 0.9)",
-            border: "1px solid rgba(255, 255, 255, 0.16)",
-            color: "#ffffff",
-          }}
-        >
-          {/* Row 1: 5 Layout Archetypes */}
-          <div className="sc-no-scrollbar flex items-center gap-1 overflow-x-auto">
-            <span
-              className="hidden items-center gap-1.5 px-2.5 text-[10px] tracking-[0.14em] text-white/55 uppercase sm:inline-flex"
-              style={{ fontFamily: "var(--sc-font-mono)" }}
-            >
-              <LayoutGrid className="h-3 w-3" style={{ color: pack.tokens.accent }} />
-              Layout
-            </span>
-            {LAYOUT_ARCHETYPE_LIST.map((arch) => {
-              const active = arch.id === layoutId;
-              return (
-                <button
-                  key={arch.id}
-                  type="button"
-                  onClick={() => {
-                    setLayoutId(arch.id);
-                    window.scrollTo({ top: 0, behavior: "instant" });
-                  }}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-colors"
-                  style={{
-                    background: active ? "rgba(255,255,255,0.18)" : "transparent",
-                    color: active ? "#ffffff" : "rgba(255,255,255,0.68)",
-                    border: active ? "1px solid rgba(255,255,255,0.28)" : "1px solid transparent",
-                  }}
-                >
-                  <span className="font-mono text-[9.5px] opacity-65">{arch.keyHint}</span>
-                  <span>{arch.shortLabel}</span>
-                </button>
-              );
-            })}
-          </div>
+      {/* FLOATING DUAL-AXIS STUDIO DOCK (9 Layout Archetypes × 10 WebGL Engines) */}
+      {view === "pages" && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-3 z-50 flex justify-center px-3">
+          <div
+            className="pointer-events-auto flex max-w-full flex-col gap-1.5 rounded-2xl p-1.5 shadow-2xl backdrop-blur-2xl"
+            style={{
+              background: "rgba(8, 10, 14, 0.92)",
+              border: "1px solid rgba(255, 255, 255, 0.16)",
+              color: "#ffffff",
+            }}
+          >
+            {/* Row 1: All 9 Layout Archetypes */}
+            <div className="sc-no-scrollbar flex items-center gap-1 overflow-x-auto">
+              <span
+                className="hidden items-center gap-1.5 px-2.5 text-[10px] tracking-[0.14em] text-white/55 uppercase sm:inline-flex"
+                style={{ fontFamily: "var(--sc-font-mono)" }}
+              >
+                <LayoutGrid className="h-3 w-3" style={{ color: pack.tokens.accent }} />
+                Layout
+              </span>
+              {LAYOUT_ARCHETYPE_LIST.map((arch) => {
+                const active = arch.id === layoutId;
+                return (
+                  <button
+                    key={arch.id}
+                    type="button"
+                    onClick={() => {
+                      setLayoutId(arch.id);
+                      window.scrollTo({ top: 0, behavior: "instant" });
+                    }}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors"
+                    style={{
+                      background: active ? "rgba(255,255,255,0.2)" : "transparent",
+                      color: active ? "#ffffff" : "rgba(255,255,255,0.68)",
+                      border: active ? "1px solid rgba(255,255,255,0.3)" : "1px solid transparent",
+                    }}
+                  >
+                    <span className="font-mono text-[9.5px] opacity-65">{arch.keyHint}</span>
+                    <span>{arch.shortLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-          {/* Row 2: 6 Verbatim React Bits WebGL Engines */}
-          <div className="sc-no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-white/10 pt-1.5">
-            <span
-              className="hidden items-center gap-1.5 px-2.5 text-[10px] tracking-[0.14em] text-white/55 uppercase sm:inline-flex"
-              style={{ fontFamily: "var(--sc-font-mono)" }}
-            >
-              <Layers className="h-3 w-3" style={{ color: pack.tokens.accent }} />
-              Engine
-            </span>
-            {STYLE_PACK_LIST.map((p) => {
-              const active = p.id === packId;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => setPackId(p.id)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-colors"
-                  style={{
-                    background: active ? p.tokens.accent : "transparent",
-                    color: active ? p.tokens.accentInk : "rgba(255,255,255,0.75)",
-                  }}
-                >
-                  <span
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ background: active ? p.tokens.accentInk : p.tokens.accent }}
-                  />
-                  <span>{p.heroEngineLabel.split("·")[1]?.trim() ?? p.name}</span>
-                </button>
-              );
-            })}
+            {/* Row 2: All 10 Verbatim React Bits WebGL Engines */}
+            <div className="sc-no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-white/10 pt-1.5">
+              <span
+                className="hidden items-center gap-1.5 px-2.5 text-[10px] tracking-[0.14em] text-white/55 uppercase sm:inline-flex"
+                style={{ fontFamily: "var(--sc-font-mono)" }}
+              >
+                <Layers className="h-3 w-3" style={{ color: pack.tokens.accent }} />
+                Engine
+              </span>
+              {STYLE_PACK_LIST.map((p) => {
+                const active = p.id === packId;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setPackId(p.id)}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors"
+                    style={{
+                      background: active ? p.tokens.accent : "transparent",
+                      color: active ? p.tokens.accentInk : "rgba(255,255,255,0.75)",
+                    }}
+                  >
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ background: active ? p.tokens.accentInk : p.tokens.accent }}
+                    />
+                    <span>{p.heroEngineLabel.split("·")[1]?.trim() ?? p.name}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* CONTEXT-AWARE INSTALL & UPSTREAM PROVENANCE MODAL */}
       <AnimatePresence>

@@ -5,6 +5,10 @@ import Iridescence from "@/components/upstream/reactbits/iridescence";
 import LiquidChrome from "@/components/upstream/reactbits/liquid-chrome";
 import Aurora from "@/components/upstream/reactbits/aurora";
 import Particles from "@/components/upstream/reactbits/particles";
+import Dither from "@/components/upstream/reactbits/dither";
+import Ferrofluid from "@/components/upstream/reactbits/ferrofluid";
+import Prism from "@/components/upstream/reactbits/prism";
+import FaultyTerminal from "@/components/upstream/reactbits/faulty-terminal";
 import { Spotlight } from "@/components/upstream/aceternity/spotlight-new";
 
 export function UpstreamHeroBackdrop({ pack }: { pack: StylePack }) {
@@ -99,6 +103,59 @@ export function UpstreamHeroBackdrop({ pack }: { pack: StylePack }) {
             hoverEffect="attract"
             clickBurst={true}
             className="h-full w-full"
+          />
+        )}
+
+        {pack.heroEngine === "reactbits/dither" && (
+          <Dither
+            waveSpeed={0.04}
+            waveFrequency={2.8}
+            waveAmplitude={0.34}
+            waveColor={pack.tokens.accent}
+            backgroundColor={pack.tokens.bg}
+            pixelSize={3}
+            colorNum={4}
+            enableMouseInteraction={true}
+            mouseRadius={0.28}
+            className="h-full w-full opacity-65"
+          />
+        )}
+
+        {pack.heroEngine === "reactbits/ferrofluid" && (
+          <Ferrofluid
+            colors={[pack.tokens.bg, pack.tokens.accentSecondary, pack.tokens.accent]}
+            speed={0.85}
+            scale={1.15}
+            spikeHeight={0.9}
+            mouseInteraction={true}
+            clickPulse={true}
+            className="h-full w-full opacity-70"
+          />
+        )}
+
+        {pack.heroEngine === "reactbits/prism" && (
+          <Prism
+            animationType="3drotate"
+            timeScale={0.45}
+            height={3.6}
+            baseWidth={5.2}
+            scale={3.2}
+            glow={0.95}
+            noise={0.25}
+            className="h-full w-full opacity-70"
+          />
+        )}
+
+        {pack.heroEngine === "reactbits/faulty-terminal" && (
+          <FaultyTerminal
+            scale={1.4}
+            timeScale={0.35}
+            scanlineIntensity={0.35}
+            glitchAmount={0.75}
+            flickerAmount={0.2}
+            curvature={0.1}
+            tint={pack.tokens.accent}
+            className="h-full w-full opacity-55"
           />
         )}
       </div>

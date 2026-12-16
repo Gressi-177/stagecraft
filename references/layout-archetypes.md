@@ -1,20 +1,20 @@
-# Stagecraft — 5 Structural Layout Archetypes
+# Stagecraft v2.0 — 9 Structural Layout Archetypes
 
-Never force every project into a Centered Bento SaaS clone. Choose the **Layout Archetype** that fits the product's interaction model, then pair it with any of the 6 Style Packs (`5 × 6 = 30` distinct compositions).
+Choose the **Layout Archetype** that matches the product's soul, then pair it with any of the **10 WebGL Style Packs** (`9 × 10 = 90` distinct live worlds).
 
-| Key | Archetype ID | Reference Craft | Best For | Primary Upstream Stack |
-|---|---|---|---|---|
-| `A` | `stage` | Linear / Raycast | Productivity SaaS, B2B Operator Workspaces | React Bits `BlurText` + `ShinyText` + `SpotlightCard`, Magic UI `BorderBeam` + `AnimatedBeam` + `Globe` + `OrbitingCircles` + `Marquee` + `NumberTicker`, Motion Primitives `Magnetic`, Aceternity `3D Card` |
-| `S` | `split` | Cursor / Stripe / Warp | AI Copilots, CLI, DevTools, SDKs, MCP Servers | Magic UI `Terminal` + `AnimatedList` + `Safari` + `AnimatedBeam`, Motion Primitives `TextEffect` + `BorderTrail` + `TransitionPanel` + `Tilt` + `Magnetic` |
-| `D` | `swiss` | Vercel / Factory.ai / Supabase | Infra, Protocols, Security, Enterprise Data | React Bits `DecryptedText`, Magic UI `InteractiveGridPattern` + `FlickeringGrid` + `Ripple` + `Globe` + `AnimatedBeam` + `NumberTicker`, Motion Primitives `BorderTrail` |
-| `F` | `playground` | v0 / ElevenLabs / Midjourney | Generative AI Tools, Consumer AI, Creative Studios | Motion Primitives `TextEffect` + `GlowEffect` + `AnimatedBackground` + `TransitionPanel` + `AnimatedGroup` + `Tilt`, Aceternity `WobbleCard`, React Bits `StarBorder`, Magic UI `ShimmerButton` |
-| `G` | `cinema` | Apple / Clerk / MotionSites | Flagship Launches, Brand Manifestos, Luxury/Botanical | Aceternity `ContainerScroll` + `Spotlight` + `3D Card`, React Bits `SpotlightCard` + `StarBorder`, Magic UI `OrbitingCircles` + `Ripple` + `Globe` + `AnimatedBeam` + `NumberTicker` |
+## Avant-Garde & Exotic Awwwards Archetypes (4)
+| Key | ID | Aesthetic Reference | Signature Verbatim Upstream Stack |
+|---|---|---|---|
+| `H` | `spatial` | Lusion / Spatial OS | React Bits `Orb` + `HoloCard` + `ElectricBorder`, Aceternity `EvervaultCard`, Cult UI `CircuitBoard`, Motion Primitives `Dock` |
+| `J` | `brutal` | Nothing / Teenage Engineering | React Bits `Dither` + `TextPressure` + `SplitFlapText` + `CurvedLoop` + `ScrollVelocity` + `PixelCard`, Eldora UI `HolographicCard` |
+| `K` | `physics` | Resn / Creative 3D Studio | React Bits 3D `Ballpit`, Magic UI `MorphingText`, Motion Primitives `ImageComparison`, Aceternity `GlareCard` |
+| `L` | `cyberdeck` | Defcon / Red-Team Lab | React Bits `FaultyTerminal` + `Ferrofluid` + `DecryptedText`, Cult UI `LightBoard`, Magic UI `Lens`, Eldora UI `AnimatedOTP` |
 
-## CLI Usage
-```bash
-# Auto-match Layout Archetype × Style Pack from product intent
-npx stagecraft recommend "AI CLI developer tool for database migrations"
-
-# Install all section blocks + verbatim upstream components for one archetype
-npx stagecraft add archetype:split --dir src/components/stagecraft
-```
+## SaaS, DevTools & Flagship Launch Archetypes (5)
+| Key | ID | Aesthetic Reference | Signature Verbatim Upstream Stack |
+|---|---|---|---|
+| `A` | `stage` | Linear / Raycast | `BlurText`, `ShinyText`, `BorderBeam`, `AnimatedBeam`, `Globe`, `OrbitingCircles`, `3D Card` |
+| `S` | `split` | Cursor / Stripe / Warp | `Terminal`, `AnimatedList`, `TextEffect`, `BorderTrail`, `TransitionPanel`, `Safari`, `Tilt` |
+| `D` | `swiss` | Vercel / Factory.ai | `InteractiveGridPattern`, `DecryptedText`, `Ripple`, `Globe`, `FlickeringGrid`, `BorderTrail` |
+| `F` | `playground` | v0 / ElevenLabs | `GlowEffect`, `AnimatedBackground`, `TransitionPanel`, `AnimatedGroup`, `WobbleCard`, `StarBorder` |
+| `G` | `cinema` | Apple / Clerk / MotionSites | `ContainerScroll`, `Spotlight`, `OrbitingCircles`, `Ripple`, `SpotlightCard`, `StarBorder` |

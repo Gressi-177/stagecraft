@@ -1,7 +1,7 @@
 {
   "name": "stagecraft-ui",
-  "version": "1.0.0",
-  "description": "Open-source multi-agent frontend craft skill, 5 structural layout archetypes, 8 composable section blocks, 36 verbatim upstream motion components, and automated anti-slop visual linter.",
+  "version": "2.0.0",
+  "description": "Open-source multi-agent frontend craft skill, 9 structural layout archetypes, 10 WebGL style packs, 12 composable section blocks, 134 verbatim upstream components across 6 registries, interactive Vault showroom, and automated anti-slop visual linter.",
   "license": "MIT",
   "type": "module",
   "bin": {

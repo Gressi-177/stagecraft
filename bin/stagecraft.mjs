@@ -21,6 +21,10 @@ const STYLE_PACK_IDS = [
   "raycast-glass",
   "aurora-cosmos",
   "cyber-topographic",
+  "nothing-dither",
+  "ferro-mercury",
+  "lusion-prism",
+  "crt-cyberdeck",
 ];
 
 const LAYOUT_ARCHETYPES = [
@@ -80,8 +84,8 @@ const LAYOUT_ARCHETYPES = [
     keyHint: "D",
     name: "Swiss Hairline Blueprint",
     tagline: "Vercel / Factory.ai / Supabase — 1px Crosshair Drafting Grid + Interactive Grid + Spec Table",
-    bestFor: ["Infrastructure & Cloud", "Security & Compliance", "Protocol Engine", "Enterprise Data"],
-    keywords: ["infra", "infrastructure", "security", "protocol", "vercel", "supabase", "factory", "enterprise", "data", "database", "cloud", "swiss", "blueprint", "grid"],
+    bestFor: ["Infrastructure & Cloud", "Protocol Engine", "Enterprise Data Platform"],
+    keywords: ["infra", "infrastructure", "protocol", "vercel", "supabase", "factory", "enterprise", "data", "database", "cloud", "swiss", "blueprint", "grid"],
     recommendedStyle: "stripe-editorial",
     blocks: ["block:hero-swiss-blueprint"],
     localDeps: ["style-packs", "layout-archetypes"],
@@ -102,8 +106,8 @@ const LAYOUT_ARCHETYPES = [
     keyHint: "F",
     name: "Interactive Playground-First",
     tagline: "v0 / ElevenLabs / Midjourney — Live Prompt Sandbox Above the Fold + Wobble Gallery",
-    bestFor: ["Generative AI Tool", "Consumer AI App", "Voice / Image / Copy Generator", "Creative Studio"],
-    keywords: ["playground", "generator", "generate", "prompt", "ai tool", "consumer", "voice", "image", "video", "creative", "v0", "elevenlabs", "midjourney", "sandbox", "demo"],
+    bestFor: ["Generative AI Tool", "Consumer AI App", "Voice / Image / Copy Generator"],
+    keywords: ["playground", "generator", "generate", "prompt", "ai tool", "consumer", "voice", "image", "video", "v0", "elevenlabs", "midjourney", "sandbox", "demo"],
     recommendedStyle: "aurora-cosmos",
     blocks: ["block:hero-playground-first"],
     localDeps: ["style-packs", "layout-archetypes"],
@@ -127,8 +131,8 @@ const LAYOUT_ARCHETYPES = [
     keyHint: "G",
     name: "Scroll-Scrubbed Cinema",
     tagline: "Apple / Clerk / MotionSites — ContainerScroll 3D Unfold + Editorial Manifesto + Filmstrip",
-    bestFor: ["Flagship Product Launch", "Brand Manifesto & Waitlist", "Design-Led Startup", "Luxury / Botanical Brand"],
-    keywords: ["launch", "brand", "manifesto", "story", "storytelling", "cinema", "apple", "clerk", "motionsites", "waitlist", "luxury", "botanical", "skincare", "editorial", "flagship", "3d"],
+    bestFor: ["Flagship Product Launch", "Brand Manifesto & Waitlist", "Luxury / Botanical Brand"],
+    keywords: ["launch", "brand", "manifesto", "story", "storytelling", "cinema", "apple", "clerk", "motionsites", "waitlist", "luxury", "botanical", "skincare", "editorial", "flagship"],
     recommendedStyle: "botanical-atelier",
     blocks: ["block:hero-scroll-cinema"],
     localDeps: ["style-packs", "layout-archetypes", "agent-streamer"],
@@ -148,20 +152,101 @@ const LAYOUT_ARCHETYPES = [
       "motion-primitives/magnetic",
     ],
   },
+  {
+    id: "spatial",
+    keyHint: "H",
+    name: "Spatial AI Core & Holographic Deck",
+    tagline: "Lusion / Spatial OS — 3D Volumetric Orb + HoloCard Foil + ElectricBorder + Evervault + macOS Dock",
+    bestFor: ["Spatial AI Kernel", "Next-Gen Hardware / OS", "Web3 & Robotics Flagship"],
+    keywords: ["spatial", "3d", "orb", "holo", "holographic", "hardware", "os", "web3", "robotics", "lusion", "futuristic", "kernel", "aether", "vision"],
+    recommendedStyle: "lusion-prism",
+    blocks: ["block:hero-spatial-core"],
+    localDeps: ["style-packs", "layout-archetypes"],
+    upstream: [
+      "reactbits/prism",
+      "reactbits/orb",
+      "reactbits/holo-card",
+      "reactbits/electric-border",
+      "aceternity/evervault-card",
+      "cultui/circuit-board",
+      "motion-primitives/dock",
+      "motion-primitives/magnetic",
+      "magicui/shimmer-button",
+    ],
+  },
+  {
+    id: "brutal",
+    keyHint: "J",
+    name: "Kinetic Brutalist & 1-Bit Dither Poster",
+    tagline: "Nothing / Teenage Engineering — 1-Bit Dither WebGL + TextPressure + SplitFlap + CurvedLoop + ScrollVelocity",
+    bestFor: ["Industrial Hardware & Audio AI", "Design Agency / Portfolio", "Teenage Engineering / Nothing Aesthetic"],
+    keywords: ["brutal", "brutalist", "poster", "nothing", "teenage", "audio", "synth", "music", "industrial", "kinetic", "magazine", "dither", "agency", "portfolio"],
+    recommendedStyle: "nothing-dither",
+    blocks: ["block:hero-kinetic-brutalist"],
+    localDeps: ["style-packs", "layout-archetypes"],
+    upstream: [
+      "reactbits/dither",
+      "reactbits/text-pressure",
+      "reactbits/split-flap-text",
+      "reactbits/curved-loop",
+      "reactbits/scroll-velocity",
+      "reactbits/pixel-card",
+      "eldoraui/holographic-card",
+    ],
+  },
+  {
+    id: "physics",
+    keyHint: "K",
+    name: "3D Physics Ballpit & Optical Lab",
+    tagline: "Resn / Interactive Studio — 46-Sphere 3D WebGL Physics Ballpit + MorphingText + ImageComparison + GlareCard",
+    bestFor: ["Interactive Creative Studio", "3D / Motion Engine", "Gaming & Physics Tech"],
+    keywords: ["physics", "ballpit", "creative", "studio", "game", "gaming", "resn", "interactive", "playful", "motion", "3d engine"],
+    recommendedStyle: "ferro-mercury",
+    blocks: ["block:hero-physics-ballpit"],
+    localDeps: ["style-packs", "layout-archetypes"],
+    upstream: [
+      "reactbits/ballpit",
+      "magicui/morphing-text",
+      "magicui/number-ticker",
+      "magicui/shimmer-button",
+      "motion-primitives/image-comparison",
+      "motion-primitives/magnetic",
+      "aceternity/glare-card",
+    ],
+  },
+  {
+    id: "cyberdeck",
+    keyHint: "L",
+    name: "Retro CRT & Magnetic Ferrofluid Cyberdeck",
+    tagline: "Defcon / Red-Team Lab — FaultyTerminal CRT + Magnetic Ferrofluid + LED LightBoard + Optical Lens + ClerkOTP",
+    bestFor: ["Cybersecurity & Red-Team AI", "Cryptography & Zero-Knowledge", "Autonomous Defense Ops"],
+    keywords: ["cyber", "cyberdeck", "hacker", "security", "red-team", "crypto", "zk", "crt", "ferrofluid", "defense", "matrix"],
+    recommendedStyle: "crt-cyberdeck",
+    blocks: ["block:hero-cyberdeck-ferro"],
+    localDeps: ["style-packs", "layout-archetypes"],
+    upstream: [
+      "reactbits/faulty-terminal",
+      "reactbits/ferrofluid",
+      "reactbits/decrypted-text",
+      "cultui/lightboard",
+      "magicui/lens",
+      "eldoraui/clerk-otp",
+    ],
+  },
 ];
 
 const REGISTRY_ITEMS = [
   {
     name: "style-packs",
-    title: "Stagecraft Style Packs",
-    description: "6 cohesive design systems wired to real React Bits WebGL shaders and Vietnamese + Latin typography.",
+    title: "Stagecraft Style Packs (10 Cohesive Systems)",
+    description: "10 cohesive design systems wired to real React Bits WebGL shaders including Dither, Ferrofluid, 3D Prism & FaultyTerminal.",
     file: "registry/style-packs.ts",
     dependencies: [],
   },
   {
     name: "layout-archetypes",
-    title: "Stagecraft Layout Archetypes & Intent Router",
-    description: "5 structural page archetypes (Stage, Split, Swiss, Playground, Cinema) + deterministic recommender.",
+    title: "Stagecraft Layout Archetypes & Intent Router (9 Archetypes)",
+    description: "9 structural page archetypes (5 SaaS/Dev + 4 Avant-Garde Exotic) + deterministic recommender.",
     file: "registry/layout-archetypes.ts",
     dependencies: [],
     registryDependencies: ["style-packs"],
@@ -251,6 +336,34 @@ const REGISTRY_ITEMS = [
     file: "registry/blocks/pricing-ledger.tsx",
     dependencies: ["motion", "lucide-react"],
   },
+  {
+    name: "block:hero-spatial-core",
+    title: "Section Block — Spatial AI Core & Holographic Deck",
+    description: "3D Volumetric Orb, HoloCard foil shader, ElectricBorder plasma, EvervaultCard, Cult UI CircuitBoard & macOS Dock.",
+    file: "registry/blocks/hero-spatial-core.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "block:hero-kinetic-brutalist",
+    title: "Section Block — Kinetic Brutalist & 1-Bit Dither Poster",
+    description: "1-bit Bayer Dither WebGL, TextPressure variable poster, SplitFlapText, CurvedLoop, ScrollVelocity, PixelCard & Eldora HolographicCard.",
+    file: "registry/blocks/hero-kinetic-brutalist.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "block:hero-physics-ballpit",
+    title: "Section Block — 3D Physics Ballpit & Optical Lab",
+    description: "46-sphere 3D WebGL Ballpit physics hero, MorphingText, Motion Primitives ImageComparison drag lens & Aceternity GlareCard.",
+    file: "registry/blocks/hero-physics-ballpit.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
+  {
+    name: "block:hero-cyberdeck-ferro",
+    title: "Section Block — Retro CRT & Magnetic Ferrofluid Cyberdeck",
+    description: "FaultyTerminal CRT backdrop, magnetic Ferrofluid spike reactor, Cult UI LED LightBoard, Magic UI Lens & Eldora ClerkOTP.",
+    file: "registry/blocks/hero-cyberdeck-ferro.tsx",
+    dependencies: ["motion", "lucide-react"],
+  },
 ];
 
 function recommendFromQuery(query) {
@@ -272,9 +385,15 @@ function recommendFromQuery(query) {
     styleId = "botanical-atelier";
   } else if (/(fintech|stripe|editorial|finance|bank|clean|minimal|white)/.test(q)) {
     styleId = "stripe-editorial";
-  } else if (/(cyber|topo|security|matrix|hacker|telemetry|ops)/.test(q)) {
-    styleId = "cyber-topographic";
-  } else if (/(aurora|cosmos|voice|audio|music|creative|ai gen)/.test(q)) {
+  } else if (/(nothing|dither|brutal|orange|industrial)/.test(q)) {
+    styleId = "nothing-dither";
+  } else if (/(ferro|mercury|liquid|volt|ballpit|physics)/.test(q)) {
+    styleId = "ferro-mercury";
+  } else if (/(prism|spatial|lusion|orb|holo)/.test(q)) {
+    styleId = "lusion-prism";
+  } else if (/(crt|hacker|red-team|cyberdeck|phosphor)/.test(q)) {
+    styleId = "crt-cyberdeck";
+  } else if (/(aurora|cosmos|voice|audio|creative|ai gen)/.test(q)) {
     styleId = "aurora-cosmos";
   } else if (/(raycast|chrome|mac|desktop|launcher|crimson)/.test(q)) {
     styleId = "raycast-glass";
@@ -283,22 +402,42 @@ function recommendFromQuery(query) {
 }
 
 function cmdList() {
-  console.log("Stagecraft v1.0 — 6 Cohesive Style Packs (Real Upstream WebGL Engines):");
-  STYLE_PACK_IDS.forEach((id, i) => console.log(`  ${i + 1}. ${id}`));
+  console.log(`Stagecraft v2.0 — ${STYLE_PACK_IDS.length} Cohesive Style Packs (Real Upstream WebGL Engines):`);
+  STYLE_PACK_IDS.forEach((id, i) => console.log(`  ${(i + 1) % 10}. ${id}`));
 
-  console.log("\nStagecraft v1.0 — 5 Structural Layout Archetypes (5 × 6 = 30 Compositions):");
+  console.log(`\nStagecraft v2.0 — ${LAYOUT_ARCHETYPES.length} Structural Layout Archetypes (9 × 10 = 90 Worlds):`);
   for (const arch of LAYOUT_ARCHETYPES) {
     console.log(`  [${arch.keyHint}] archetype:${arch.id.padEnd(11)} ${arch.name} — ${arch.tagline}`);
   }
 
-  console.log(`\nStagecraft v1.0 — ${REGISTRY_ITEMS.length} Local Primitives & Composable Section Blocks:`);
+  console.log(`\nStagecraft v2.0 — ${REGISTRY_ITEMS.length} Local Primitives & Composable Section Blocks:`);
   for (const item of REGISTRY_ITEMS) {
-    console.log(`  - ${item.name.padEnd(28)} ${item.description}`);
+    console.log(`  - ${item.name.padEnd(30)} ${item.description}`);
   }
 
-  console.log(`\nStagecraft v1.0 — ${UPSTREAM_CATALOG.items.length} Official Verbatim Upstream Components (4 Providers):`);
+  const providers = [...new Set(UPSTREAM_CATALOG.items.map((u) => u.provider))];
+  console.log(`\nStagecraft v2.0 — ${UPSTREAM_CATALOG.items.length} Official Verbatim Upstream Components (${providers.length} Providers):`);
   for (const u of UPSTREAM_CATALOG.items) {
-    console.log(`  - ${u.id.padEnd(38)} [${u.provider}] ${u.url}`);
+    console.log(`  - ${u.id.padEnd(40)} [${u.provider}] (${u.category ?? "micro-ui"})`);
+  }
+}
+
+function cmdSearch(args) {
+  const q = args.join(" ").trim().toLowerCase();
+  if (!q) {
+    console.error("Usage: stagecraft search <keyword>  (e.g. stagecraft search ferrofluid)");
+    process.exit(1);
+  }
+  const matches = UPSTREAM_CATALOG.items.filter(
+    (u) =>
+      u.id.toLowerCase().includes(q) ||
+      u.title.toLowerCase().includes(q) ||
+      u.provider.toLowerCase().includes(q) ||
+      (u.category ?? "").toLowerCase().includes(q),
+  );
+  console.log(`Found ${matches.length} verbatim upstream component(s) matching "${q}":`);
+  for (const m of matches) {
+    console.log(`  - ${m.id.padEnd(40)} [${m.provider}] (${m.category})  -> npx stagecraft add ${m.id}`);
   }
 }
 
@@ -310,7 +449,7 @@ function cmdRecommend(args) {
   }
   const { archetype, styleId } = recommendFromQuery(query);
   const installCmd = `npx stagecraft add archetype:${archetype.id} --dir src/components/stagecraft`;
-  const prompt = `Use the stagecraft skill with Layout Archetype "${archetype.id}" (${archetype.name}) and Style Pack "${styleId}" for: ${query}. Install verbatim blocks (${archetype.blocks.join(", ")}) and upstream components via \`${installCmd}\`, then run \`stagecraft audit\` until score >= 95.`;
+  const prompt = `Use the stagecraft v2.0 skill with Layout Archetype "${archetype.id}" (${archetype.name}) and Style Pack "${styleId}" for: ${query}. Install verbatim blocks (${archetype.blocks.join(", ")}) and upstream components via \`${installCmd}\`, then run \`stagecraft audit\` until score >= 95.`;
 
   console.log(`Query:              ${query}`);
   console.log(`Layout Archetype:   ${archetype.id} (${archetype.name})`);
@@ -330,40 +469,52 @@ async function cmdSyncUpstream() {
     items: [],
   };
 
-  for (const item of UPSTREAM_CATALOG.items) {
-    const res = await fetch(item.url, { headers: { "User-Agent": "stagecraft-cli/1.0" } });
-    if (!res.ok) {
-      throw new Error(`Failed to fetch ${item.id} (${item.url}): HTTP ${res.status}`);
-    }
-    const json = await res.json();
-    const rawContent = json?.files?.[0]?.content;
-    if (!rawContent || typeof rawContent !== "string") {
-      throw new Error(`Unexpected upstream registry schema for ${item.id}`);
-    }
+  const BATCH_SIZE = 12;
+  const results = [];
+  for (let i = 0; i < UPSTREAM_CATALOG.items.length; i += BATCH_SIZE) {
+    const batch = UPSTREAM_CATALOG.items.slice(i, i + BATCH_SIZE);
+    const settled = await Promise.all(
+      batch.map(async (item) => {
+        const res = await fetch(item.url, { headers: { "User-Agent": "stagecraft-cli/2.0" } });
+        if (!res.ok) {
+          throw new Error(`Failed to fetch ${item.id} (${item.url}): HTTP ${res.status}`);
+        }
+        const json = await res.json();
+        const rawContent = json?.files?.[0]?.content;
+        if (!rawContent || typeof rawContent !== "string") {
+          throw new Error(`Unexpected upstream registry schema for ${item.id}`);
+        }
 
-    const destPath = path.join(REPO_ROOT, item.dest);
-    fs.mkdirSync(path.dirname(destPath), { recursive: true });
-    const finalContent = `// @ts-nocheck\n// Verbatim upstream component from ${item.provider}: ${item.url}\n${rawContent}`;
-    fs.writeFileSync(destPath, finalContent, "utf8");
+        const destPath = path.join(REPO_ROOT, item.dest);
+        fs.mkdirSync(path.dirname(destPath), { recursive: true });
+        const finalContent = `// @ts-nocheck\n// Verbatim upstream component from ${item.provider}: ${item.url}\n${rawContent}`;
+        fs.writeFileSync(destPath, finalContent, "utf8");
 
-    const sha256 = crypto.createHash("sha256").update(rawContent).digest("hex").slice(0, 16);
-    manifest.items.push({
-      id: item.id,
-      provider: item.provider,
-      title: item.title,
-      url: item.url,
-      dest: item.dest,
-      bytes: Buffer.byteLength(rawContent, "utf8"),
-      sha256,
-      dependencies: item.dependencies,
-    });
-    console.log(`  ✓ ${item.id.padEnd(40)} ${(rawContent.length / 1024).toFixed(1).padStart(5)} KB  [${item.provider}]`);
+        const sha256 = crypto.createHash("sha256").update(rawContent).digest("hex").slice(0, 16);
+        return {
+          id: item.id,
+          provider: item.provider,
+          category: item.category ?? "micro-ui",
+          title: item.title,
+          url: item.url,
+          dest: item.dest,
+          bytes: Buffer.byteLength(rawContent, "utf8"),
+          sha256,
+          dependencies: item.dependencies,
+        };
+      }),
+    );
+    for (const entry of settled) {
+      results.push(entry);
+      console.log(`  ✓ ${entry.id.padEnd(40)} ${(entry.bytes / 1024).toFixed(1).padStart(5)} KB  [${entry.provider}]`);
+    }
   }
 
+  manifest.items = results;
   manifest.count = manifest.items.length;
   const manifestPath = path.join(REPO_ROOT, "src", "components", "upstream", "manifest.json");
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
-  console.log(`\nSynced ${manifest.count} verbatim upstream components -> ${manifestPath}`);
+  console.log(`\nSynced ${manifest.count} verbatim upstream components across ${manifest.providers.length} providers -> ${manifestPath}`);
 }
 
 function cmdBuildRegistry() {
@@ -402,7 +553,7 @@ function cmdBuildRegistry() {
     JSON.stringify(
       {
         name: "stagecraft",
-        version: "1.0.0",
+        version: "2.0.0",
         stylePacks: STYLE_PACK_IDS,
         layoutArchetypes: LAYOUT_ARCHETYPES.map((a) => ({
           id: a.id,
@@ -416,6 +567,7 @@ function cmdBuildRegistry() {
         upstream: UPSTREAM_CATALOG.items.map((u) => ({
           id: u.id,
           provider: u.provider,
+          category: u.category ?? "micro-ui",
           title: u.title,
           url: u.url,
           dependencies: u.dependencies,
@@ -533,7 +685,7 @@ function cmdInit(args) {
       safeSymlink(REPO_ROOT, linkPath);
       console.log(`  linked -> ${linkPath}`);
     }
-    console.log("\nStagecraft v1.0 skill installed globally for Antigravity, Claude Code, Codex & .agents.");
+    console.log("\nStagecraft v2.0 skill installed globally for Antigravity, Claude Code, Codex & .agents.");
     return;
   }
 
@@ -543,7 +695,7 @@ function cmdInit(args) {
   );
   const dest = path.join(projectRoot, ".agents", "skills", "stagecraft");
   safeSymlink(REPO_ROOT, dest);
-  console.log(`Linked Stagecraft v1.0 skill into ${dest}`);
+  console.log(`Linked Stagecraft v2.0 skill into ${dest}`);
 }
 
 function cmdAudit(args) {
@@ -568,12 +720,13 @@ function cmdAudit(args) {
 }
 
 function printHelp() {
-  console.log(`Stagecraft v1.0 CLI (5 Layout Archetypes × 6 Style Packs × 36 Verbatim Upstream Components)
+  console.log(`Stagecraft v2.0 CLI (9 Layout Archetypes × 10 Style Packs × 134 Verbatim Upstream Components)
 
 Commands:
-  stagecraft list                                  List 6 Style Packs, 5 Archetypes, 8 Blocks & 36 Upstream Components
+  stagecraft list                                  List 10 Styles, 9 Archetypes, 12 Blocks & 134 Upstream Components
+  stagecraft search <keyword>                      Search all 134 upstream components across 6 providers
   stagecraft recommend "<product description>"     Match the best Layout Archetype × Style Pack & output CLI + Prompt
-  stagecraft sync-upstream                         Fetch verbatim source from React Bits, Magic UI, Motion Primitives & Aceternity
+  stagecraft sync-upstream                         Fetch all 134 verbatim components from 6 official registries
   stagecraft init [--global | --dir <path>]        Install Stagecraft skill for AI coding agents
   stagecraft add <archetype:id|block:id|upstream>  Copy blocks & verbatim upstream components into your React/Tailwind repo
   stagecraft build-registry                        Build shadcn-compatible public/r/*.json files
@@ -584,6 +737,9 @@ const [cmd, ...rest] = process.argv.slice(2);
 switch (cmd) {
   case "list":
     cmdList();
+    break;
+  case "search":
+    cmdSearch(rest);
     break;
   case "recommend":
     cmdRecommend(rest);
