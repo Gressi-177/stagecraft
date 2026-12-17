@@ -305,8 +305,8 @@ test("4. 6-Tool MCP Server over stdio JSON-RPC 2.0", () => {
     assert.equal(res.status, 0, res.stderr);
     const replies = res.stdout.trim().split("\n").map((l) => JSON.parse(l));
     assert.equal(replies.length, 8);
-    assert.equal(replies[0].result.serverInfo.version, "6.0.0");
-    assert.equal(replies[1].result.tools.length, 6);
+    assert.equal(replies[0].result.serverInfo.version, "7.0.0");
+    assert.equal(replies[1].result.tools.length, 8);
 
     const lockOut = JSON.parse(replies[2].result.content[0].text);
     assert.equal(lockOut.lock.appStyleId, "attio");
@@ -424,11 +424,21 @@ test("6. Live SQLite Vault Web Explorer (stagecraft ui) serves HTML + live DB pr
     assert.match(composed.specMarkdown, /5-State Contract/);
 
     const fpIr = await fetch(`${started.url}/api/floorplan`).then((r) => r.json());
-    assert.equal(fpIr.nodes.length, 9);
-    assert.equal(fpIr.edges.length, 11);
-    assert.ok(fpIr.guidedFlows.length >= 5);
-    assert.equal(fpIr.healthChecks.length, 4);
+    assert.equal(fpIr.nodes.length, 10);
+    assert.equal(fpIr.edges.length, 13);
+    assert.ok(fpIr.guidedFlows.length >= 6);
+    assert.equal(fpIr.healthChecks.length, 5);
     assert.ok(fpIr.stats.styles >= 22);
+
+    const cat = await fetch(`${started.url}/api/catalog`).then((r) => r.json());
+    assert.ok(cat.styles.length >= 22);
+    assert.ok(cat.layouts.length >= 30);
+    assert.equal(cat.flows.length, 6);
+
+    const tok = await fetch(`${started.url}/api/tokens?style=linear&format=shadcn`).then((r) => r.json());
+    assert.equal(tok.format, "shadcn");
+    assert.match(tok.code, /--sidebar-background/);
+    assert.equal(tok.wcag.app.passAA, true);
 
     const fpRes = await fetch(`${started.url}/floorplan`, { redirect: "manual" });
     assert.equal(fpRes.status, 302);
@@ -474,10 +484,209 @@ test("7. Cloudflare Worker static bundle builds and serves Docs + Floorplan + JS
     const irRes = await worker.fetch(new Request("https://stagecraft.vietdoan.workers.dev/api/floorplan"));
     assert.equal(irRes.status, 200);
     const irJson = await irRes.json();
-    assert.equal(irJson.nodes.length, 9);
+    assert.equal(irJson.nodes.length, 10);
 
     const favRes = await worker.fetch(new Request("https://stagecraft.vietdoan.workers.dev/favicon.ico"));
     assert.equal(favRes.status, 204);
+  } finally {
+    fs.rmSync(tmpOut, { recursive: true, force: true });
+  }
+});
+
+test("8. Closed-Loop Design Token Compiler (Tailwind v4, shadcn, Tailwind v3, CSS, W3C DTCG) + Stack Auto-Detection + WCAG AA Audit", () => {
+  const { tmp, env, cleanup } = makeIsolatedEnv();
+  try {
+    const projDir = path.join(tmp, "shadcn-app");
+    fs.mkdirSync(projDir, { recursive: true });
+    fs.writeFileSync(path.join(projDir, "components.json"), JSON.stringify({ style: "new-york", tailwind: { css: "src/app/globals.css" } }));
+
+    const lockRes = spawnSync(
+      process.execPath,
+      [CLI, "lock", "--dir", projDir, "--name", "ShadcnSaaS", "--marketing", "dark-cinematic-ai", "--app", "linear", "--accent", "#38bdf8"],
+      { env, encoding: "utf8" },
+    );
+    assert.equal(lockRes.status, 0, lockRes.stderr);
+
+    // Auto-detect shadcn from components.json and write file
+    const autoRes = spawnSync(
+      process.execPath,
+      [CLI, "tokens", "--dir", projDir, "--format", "auto", "--write", "--json"],
+      { env, encoding: "utf8" },
+    );
+    assert.equal(autoRes.status, 0, autoRes.stderr);
+    const autoOut = JSON.parse(autoRes.stdout);
+    assert.equal(autoOut.resolvedFormat, "shadcn");
+    assert.equal(autoOut.wcag.app.passAA, true);
+    assert.match(autoOut.code, /--sidebar-background/);
+    assert.match(autoOut.code, /#38bdf8/);
+    assert.equal(autoOut.writtenFiles.length, 1);
+    assert.equal(fs.existsSync(autoOut.writtenFiles[0]), true);
+
+    // Test tailwind-v4 and dtcg JSON outputs
+    const tw4Res = spawnSync(process.execPath, [CLI, "tokens", "--dir", projDir, "--format", "tailwind-v4", "--json"], { env, encoding: "utf8" });
+    assert.equal(tw4Res.status, 0, tw4Res.stderr);
+    assert.match(JSON.parse(tw4Res.stdout).code, /@theme inline/);
+
+    const dtcgRes = spawnSync(process.execPath, [CLI, "tokens", "--dir", projDir, "--format", "dtcg", "--json"], { env, encoding: "utf8" });
+    assert.equal(dtcgRes.status, 0, dtcgRes.stderr);
+    const dtcgParsed = JSON.parse(JSON.parse(dtcgRes.stdout).code);
+    assert.equal(dtcgParsed.app.color.accent.$type, "color");
+    assert.equal(dtcgParsed.app.color.accent.$value, "#38bdf8");
+  } finally {
+    cleanup();
+  }
+});
+
+test("9. Channel 4 CSS Reverse-Harvester (Hex + shadcn bare HSL) & 6 Multi-Screen Product Flows", () => {
+  const { tmp, env, cleanup } = makeIsolatedEnv();
+  try {
+    const legacyDir = path.join(tmp, "legacy-repo");
+    fs.mkdirSync(legacyDir, { recursive: true });
+    const cssFile = path.join(legacyDir, "globals.css");
+    fs.writeFileSync(
+      cssFile,
+      `:root {\n  --background: 45 25% 98%;\n  --foreground: 220 13% 9%;\n  --card: #ffffff;\n  --border: #e5e3dc;\n  --primary: #0f766e;\n  --accent: #0f766e;\n  --radius: 0.75rem;\n}\n`,
+    );
+
+    const harvRes = spawnSync(
+      process.execPath,
+      [CLI, "harvest", "css", cssFile, "--id", "legacy-teal", "--surface", "app", "--lock-dir", legacyDir],
+      { env, encoding: "utf8" },
+    );
+    assert.equal(harvRes.status, 0, harvRes.stderr);
+    const harvOut = JSON.parse(harvRes.stdout);
+    assert.equal(harvOut.ok, true);
+    assert.equal(harvOut.styleId, "custom-style:legacy-teal");
+    assert.equal(harvOut.mode, "light");
+    assert.equal(harvOut.extractedTokens.accent, "#0f766e");
+    assert.equal(harvOut.lockedProject.appStyleId, "custom-style:legacy-teal");
+    assert.equal(fs.existsSync(path.join(legacyDir, ".ui-lock.json")), true);
+
+    // Multi-Screen Product Flows
+    const listRes = spawnSync(process.execPath, [CLI, "flow", "list", "--json"], { env, encoding: "utf8" });
+    assert.equal(listRes.status, 0, listRes.stderr);
+    const flows = JSON.parse(listRes.stdout);
+    assert.equal(flows.length, 6);
+
+    const flowRes = spawnSync(process.execPath, [CLI, "flow", "b2b-crm-saas", "--dir", legacyDir, "--json"], { env, encoding: "utf8" });
+    assert.equal(flowRes.status, 0, flowRes.stderr);
+    const flowOut = JSON.parse(flowRes.stdout);
+    assert.equal(flowOut.flow.id, "b2b-crm-saas");
+    assert.equal(flowOut.appStyle.id, "custom-style:legacy-teal");
+    assert.equal(flowOut.routes.length, 6);
+    assert.match(flowOut.specMarkdown, /Coordinated Route Map/);
+  } finally {
+    cleanup();
+  }
+});
+
+test("10. Anti-Slop Gate v2 (WCAG contrast, locked-accent drift, tiny hit targets) & stagecraft init Auto-Installer", () => {
+  const { tmp, env, cleanup } = makeIsolatedEnv();
+  try {
+    // Anti-Slop Gate v2 checks
+    const projDir = path.join(tmp, "v2-check");
+    fs.mkdirSync(projDir, { recursive: true });
+    spawnSync(process.execPath, [CLI, "lock", "--dir", projDir, "--app", "attio", "--accent", "#2563eb"], { env });
+    const badUi = path.join(projDir, "BadScreen.tsx");
+    fs.writeFileSync(
+      badUi,
+      `export function BadScreen() {\n  return (\n    <div style={{ background: "#ffffff", color: "#e2e8f0" }} className="bg-pink-500 shadow-2xl">\n      <table><tbody><tr><td>Row</td></tr></tbody></table>\n      <button className="w-4 h-4 rounded-xl" onClick={() => console.log(1)}>x</button>\n    </div>\n  );\n}\n`,
+    );
+    const checkRes = spawnSync(process.execPath, [CLI, "check", badUi, "--project", projDir, "--json"], { env, encoding: "utf8" });
+    const report = JSON.parse(checkRes.stdout);
+    const rules = new Set(report.findings.map((f) => f.rule));
+    assert.ok(rules.has("wcag-low-contrast"), `Expected wcag-low-contrast, got ${[...rules]}`);
+    assert.ok(rules.has("locked-accent-drift"), `Expected locked-accent-drift, got ${[...rules]}`);
+    assert.ok(rules.has("nested-card-clutter"), `Expected nested-card-clutter, got ${[...rules]}`);
+    assert.ok(rules.has("tiny-hit-target"), `Expected tiny-hit-target, got ${[...rules]}`);
+
+    // Zero-Friction Auto-Installer in isolated temp homeDir
+    const fakeHome = path.join(tmp, "fake-home");
+    fs.mkdirSync(path.join(fakeHome, ".gemini", "config"), { recursive: true });
+    fs.mkdirSync(path.join(fakeHome, ".cursor"), { recursive: true });
+    fs.mkdirSync(path.join(fakeHome, ".codex"), { recursive: true });
+    fs.writeFileSync(
+      path.join(fakeHome, ".cursor", "mcp.json"),
+      JSON.stringify({ mcpServers: { existingServer: { command: "echo" } } }),
+    );
+
+    const initLocal = spawnSync(process.execPath, [CLI, "init", "--target", "all", "--home", fakeHome, "--json"], { env, encoding: "utf8" });
+    assert.equal(initLocal.status, 0, initLocal.stderr);
+    const initLocalOut = JSON.parse(initLocal.stdout);
+    assert.equal(initLocalOut.ok, true);
+    assert.ok(initLocalOut.configured.length >= 3);
+
+    const cursorCfg = JSON.parse(fs.readFileSync(path.join(fakeHome, ".cursor", "mcp.json"), "utf8"));
+    assert.ok(cursorCfg.mcpServers.existingServer, "Must preserve existing MCP servers");
+    assert.equal(cursorCfg.mcpServers.stagecraft.command, "node");
+    assert.equal(fs.lstatSync(path.join(fakeHome, ".gemini", "config", "skills", "stagecraft")).isSymbolicLink(), true);
+
+    // Remote mode overwrites stagecraft entry cleanly with URL
+    const initRemote = spawnSync(process.execPath, [CLI, "init", "--target", "cursor", "--remote", "--home", fakeHome, "--json"], { env, encoding: "utf8" });
+    assert.equal(initRemote.status, 0, initRemote.stderr);
+    const cursorRemote = JSON.parse(fs.readFileSync(path.join(fakeHome, ".cursor", "mcp.json"), "utf8"));
+    assert.equal(cursorRemote.mcpServers.stagecraft.url, "https://stagecraft.vietdoan.workers.dev/mcp");
+  } finally {
+    cleanup();
+  }
+});
+
+test("11. Remote Streamable HTTP MCP (POST /mcp) works on both Local Server and Cloudflare Worker bundle", async () => {
+  const { buildCloudflareBundle } = await import("../scripts/build-cloudflare.mjs");
+  const { pathToFileURL } = await import("node:url");
+  const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), "stagecraft-cf-mcp-"));
+  try {
+    const built = buildCloudflareBundle({ outDir: tmpOut });
+    assert.ok(built.workerBytes < 350000, `Worker bundle too large: ${built.workerBytes} bytes`);
+    const mod = await import(`${pathToFileURL(built.workerPath).href}?t=${Date.now()}`);
+    const worker = mod.default;
+
+    // GET /mcp discovery
+    const infoRes = await worker.fetch(new Request("https://stagecraft.vietdoan.workers.dev/mcp"));
+    assert.equal(infoRes.status, 200);
+    const info = await infoRes.json();
+    assert.equal(info.toolsCount, 8);
+    assert.equal(info.transport, "streamable-http");
+
+    // Notification returns 202 Accepted
+    const notifRes = await worker.fetch(
+      new Request("https://stagecraft.vietdoan.workers.dev/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }),
+      }),
+    );
+    assert.equal(notifRes.status, 202);
+
+    // Batch JSON-RPC: initialize + tools/list + compile_design_tokens + compose_product_flow + verify_ui_consistency
+    const batchRes = await worker.fetch(
+      new Request("https://stagecraft.vietdoan.workers.dev/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify([
+          { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26" } },
+          { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
+          { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "compile_design_tokens", arguments: { appStyleId: "linear", format: "tailwind-v4" } } },
+          { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "compose_product_flow", arguments: { flowId: "ai-agentic-platform" } } },
+          { jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "verify_ui_consistency", arguments: { code: '<div style="background:#ffffff;color:#f1f5f9">Low</div>' } } },
+        ]),
+      }),
+    );
+    assert.equal(batchRes.status, 200);
+    const replies = await batchRes.json();
+    assert.equal(replies.length, 5);
+    assert.equal(replies[0].result.protocolVersion, "2025-03-26");
+    assert.equal(replies[1].result.tools.length, 8);
+    assert.match(JSON.parse(replies[2].result.content[0].text).code, /@theme inline/);
+    assert.equal(JSON.parse(replies[3].result.content[0].text).routes.length, 6);
+    assert.ok(JSON.parse(replies[4].result.content[0].text).findings.some((f) => f.rule === "wcag-low-contrast"));
+
+    // Verify /api/catalog and /api/tokens on Edge Worker
+    const catRes = await worker.fetch(new Request("https://stagecraft.vietdoan.workers.dev/api/catalog"));
+    assert.equal(catRes.status, 200);
+    const cat = await catRes.json();
+    assert.ok(cat.styles.length >= 22);
+    assert.equal(cat.flows.length, 6);
   } finally {
     fs.rmSync(tmpOut, { recursive: true, force: true });
   }

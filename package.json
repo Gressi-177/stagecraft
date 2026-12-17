@@ -1,7 +1,7 @@
 {
   "name": "stagecraft-ui",
-  "version": "6.0.0",
-  "description": "Stagecraft — Git-synced SQLite FTS5 UI Vault, orthogonal Style x Layout composer, 6-tool local MCP server, 3-channel library harvester, anti-UI-slop finish gate, and unified interactive architecture docs for AI coding agents.",
+  "version": "7.0.0",
+  "description": "Stagecraft v7.0 — Git-synced SQLite FTS5 UI Vault, 8-Tool Local & Remote HTTP MCP Server, Closed-Loop Design Token Compiler (Tailwind v4 / shadcn / DTCG), 6 Multi-Screen Product Flows, 4-Channel Harvester, Anti-Slop Gate v2 (WCAG + Drift), and Live Visual Playground.",
   "license": "MIT",
   "type": "module",
   "homepage": "https://stagecraft.vietdoan.workers.dev",
@@ -48,6 +48,9 @@
     "TEAM-GUIDE.md"
   ],
   "scripts": {
+    "init": "node bin/stagecraft.mjs init",
+    "tokens": "node bin/stagecraft.mjs tokens",
+    "flow": "node bin/stagecraft.mjs flow",
     "docs": "node bin/stagecraft.mjs docs",
     "build:cf": "node scripts/build-cloudflare.mjs",
     "ui": "node bin/stagecraft.mjs docs",

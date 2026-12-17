@@ -1,15 +1,14 @@
-# Stagecraft — SQLite FTS5 UI Vault, MCP Server & Interactive Architecture Docs
+# Stagecraft v7.0 — SQLite FTS5 UI Vault, 8-Tool Local & Remote HTTP MCP, Token Compiler & Live Playground
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](./LICENSE)
 [![Node.js >= 22.5](https://img.shields.io/badge/Node.js-%3E%3D22.5%20%7C%2024%20built--in%20SQLite-34d399.svg)](https://nodejs.org)
-[![MCP JSON-RPC 2.0](https://img.shields.io/badge/MCP-6%20Tools%20stdio-a78bfa.svg)](#mcp-tools)
-[![Interactive Docs](https://img.shields.io/badge/Live%20Docs%20%26%20Floorplan-Cloudflare%20Workers-fbbf24.svg)](https://stagecraft.vietdoan.workers.dev/)
+[![MCP JSON-RPC 2.0](https://img.shields.io/badge/MCP-8%20Tools%20stdio%20%2B%20Remote%20HTTP-a78bfa.svg)](#mcp-tools)
+[![Live Playground & Remote MCP](https://img.shields.io/badge/Live%20Playground%20%26%20%2Fmcp-Cloudflare%20Workers-fbbf24.svg)](https://stagecraft.vietdoan.workers.dev/)
 
-**Stagecraft** is a zero-C++-dependency, Git-synced **SQLite FTS5 UI Knowledge Vault + Orthogonal `Style × Layout` Composer + 6-Tool MCP Server + Agent Skill** for **Antigravity, Cursor, Claude Code, and Codex**.
+**Stagecraft v7.0** is a zero-C++-dependency, Git-synced **SQLite FTS5 UI Knowledge Vault + Closed-Loop Design Token Compiler + 6 Multi-Screen Product Flows + 8-Tool Local & Remote HTTP MCP Server + Anti-Slop Gate v2** for **Antigravity, Cursor, Claude Code, and Codex**.
 
-It gives AI coding agents a deterministic, shared visual vocabulary so every landing page and internal SaaS admin screen stays 100% consistent — with zero AI slop.
-
-- **Live Interactive Docs & Architecture Floorplan:** https://stagecraft.vietdoan.workers.dev/
+- **Live Docs, Interactive Floorplan & `Style × Layout × 5-State` Playground:** https://stagecraft.vietdoan.workers.dev/
+- **Zero-Install Remote Streamable HTTP MCP Endpoint:** `https://stagecraft.vietdoan.workers.dev/mcp`
 - **Vietnamese Team Guide:** [TEAM-GUIDE.md](./TEAM-GUIDE.md)
 
 ---
@@ -19,148 +18,109 @@ It gives AI coding agents a deterministic, shared visual vocabulary so every lan
 ```mermaid
 flowchart LR
   U["Natural-Language Prompt\n(Zero Jargon)"] --> S["SKILL.md\nAuto-Router"]
-  S --> M["MCP Server\n6 stdio JSON-RPC Tools"]
+  S --> M["8-Tool MCP Server\nLocal stdio + Remote /mcp"]
   M --> DB[("SQLite FTS5 BM25\n.cache/vault.db")]
   M --> L["Project Lock\n.ui-lock.json + DESIGN.md"]
-  DB --> C["Orthogonal Composer\nStyle Tokens × Layout DOM"]
+  L --> TC["Token Compiler\nTailwind v4 · shadcn · DTCG"]
+  DB --> C["Orthogonal Composer\nStyle × Layout × 6 Flows"]
   L --> C
-  C --> G["Anti-Slop Finish Gate\n6 Automated Checks"]
-  M --> H["3-Channel Harvester\nURL · Code · Markdown"]
+  C --> G["Anti-Slop Gate v2\nWCAG AA · Drift · 5 States"]
+  M --> H["4-Channel Harvester\nURL · Code · MD · CSS"]
   H --> GIT["Git JSON Seed\nvault/custom/*.json"]
   GIT -->|"mtime auto-sync <80ms"| DB
 ```
 
-### Why Stagecraft?
-- **Zero-Jargon UX:** Describe what you want in plain English or Vietnamese; `SKILL.md` translates intent into MCP calls automatically.
-- **Orthogonal `Style × Layout` Engine:** **22 measured Styles** compose cleanly with **30 color-agnostic Layouts** (16 Landing + 14 Internal SaaS 5-state Admin screens), **240 blueprints** (precision specs, 58 atomic motion recipes, 166 zero-alias React/TS components), and **166 verified media assets**.
-- **Consistent Landing ↔ Admin Pairings:** Every target project locks a paired marketing + app style into `.ui-lock.json` and `DESIGN.md`.
-- **Git-Synced Local SQLite (Zero Binary Conflicts):** Git tracks only readable JSON under `vault/`. The binary `.cache/vault.db` is gitignored and rebuilds automatically via `mtime` in `<80ms`.
-- **Unified Interactive Docs + Floorplan Studio:** Launch `npm run docs` for a 3-column Mintlify-style documentation site with an embedded pan/zoom Archify × Floorplan architecture map, 3-column drill-down views, guided flows, and AI-Slop Health Check.
+### What's New in v7.0
+- **Live Vault Explorer & `Style × Layout × 5-State` Playground on Edge:** Browse all 458+ vault items, mix any of the **22 Styles × 30 Layouts × 6 Multi-Screen Flows**, toggle all **5 SaaS data states**, and export **Tailwind v4 `@theme` / `shadcn globals.css` / W3C DTCG JSON** directly at https://stagecraft.vietdoan.workers.dev/#bang-tra-cuu.
+- **Zero-Install Remote Streamable HTTP MCP (`POST /mcp`):** Connect Cursor, Claude Code, Antigravity, or Codex to `https://stagecraft.vietdoan.workers.dev/mcp` in 5 seconds with zero clone or Node setup.
+- **1-Command Auto-Installer (`stagecraft init`):** Automatically wires local or remote MCP + `SKILL.md` symlink across Antigravity, Cursor, Claude Code, and Codex without hand-editing JSON.
+- **Closed-Loop Design Token Compiler (`compile_design_tokens`):** Compiles `.ui-lock.json` directly into Tailwind v4 `@theme`, `shadcn/ui globals.css`, Tailwind v3 preset, pure CSS variables, or W3C DTCG JSON (`tokens.json` for Figma) with a WCAG 2.1 AA contrast audit.
+- **6 Multi-Screen SaaS Product Flows (`compose_product_flow`):** Coordinated multi-route blueprints (`/` -> `/login` -> `/onboarding` -> `/app/*`) with shared navigation shells.
+- **Channel 4 CSS Reverse-Harvester (`harvest css`):** Extracts existing brand colors (Hex, RGB, HSL, shadcn bare HSL triples) from `globals.css` or `tailwind.config` and locks them into Stagecraft.
+- **Anti-Slop Gate v2:** Adds WCAG 2.1 contrast auditing, locked-accent hue drift detection, nested card clutter checks, and `<24px` interactive hit-target checks.
 
 ---
 
-## 2-Minute Quickstart
+## 5-Second Quickstart (Zero Install — Remote Cloud MCP)
 
-### Prerequisites
-- **Node.js 22.5+ or 24** (uses built-in `node:sqlite` + FTS5; no native compilation needed)
-- Optional: Python 3 + Playwright (`uv run --with playwright`) for live URL style harvesting
+Connect directly to `https://stagecraft.vietdoan.workers.dev/mcp`:
 
-### 1. Clone & Verify
-
+**Claude Code CLI:**
 ```bash
-git clone https://github.com/Gressi-177/stagecraft.git
-cd stagecraft
-npm test
+claude mcp add --transport http stagecraft https://stagecraft.vietdoan.workers.dev/mcp
 ```
 
-### 2. Connect MCP Server
-
-Replace `/ABSOLUTE/PATH/TO/stagecraft` with your cloned path.
-
-**Antigravity (`~/.gemini/config/mcp_config.json`)** or **Cursor (`~/.cursor/mcp.json`)**:
+**Cursor (`~/.cursor/mcp.json`) or Antigravity (`~/.gemini/config/mcp_config.json`):**
 ```json
 {
   "mcpServers": {
     "stagecraft": {
-      "command": "node",
-      "args": ["/ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs", "mcp"],
-      "env": { "NODE_NO_WARNINGS": "1" }
+      "url": "https://stagecraft.vietdoan.workers.dev/mcp",
+      "serverUrl": "https://stagecraft.vietdoan.workers.dev/mcp"
     }
   }
 }
 ```
 
-**Claude Code CLI:**
-```bash
-claude mcp add stagecraft -- node /ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs mcp
-```
+---
 
-**Codex CLI (`~/.codex/config.toml`):**
-```toml
-[mcp_servers.stagecraft]
-command = "node"
-args = ["/ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs", "mcp"]
-env = { NODE_NO_WARNINGS = "1" }
-```
+## 1-Command Local Quickstart (Full Disk Writes + 4-Channel Harvester)
 
-### 3. Attach Auto-Skill
+Requires **Node.js 22.5+ or 24** (uses built-in `node:sqlite` + FTS5; zero native compilation):
 
 ```bash
-# Antigravity global skill symlink (run inside the stagecraft directory)
-ln -s "$(pwd)" ~/.gemini/config/skills/stagecraft
+git clone https://github.com/Gressi-177/stagecraft.git
+cd stagecraft
+node bin/stagecraft.mjs init
+npm test
 ```
 
-Claude Code and Cursor also auto-discover `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json`.
+`stagecraft init` auto-detects installed IDEs (Antigravity, Cursor, Claude Code, Codex), safely merges the `stagecraft` MCP entry without overwriting other servers, and symlinks `SKILL.md`. Pass `--remote` to wire the Cloud MCP endpoint instead.
 
 ---
 
-## MCP Tools
+## MCP Tools (8 Tools — Local `stdio` & Remote `/mcp`)
 
 | Tool | Purpose |
 |---|---|
 | `lock_project_style` | Lock or read a project's paired `marketingStyleId` + `appStyleId` into `.ui-lock.json` & `DESIGN.md` |
+| `compile_design_tokens` | Compile locked or explicit styles into Tailwind v4 `@theme`, `shadcn globals.css`, Tailwind v3, CSS, or W3C DTCG JSON + WCAG AA audit |
 | `search_vault` | Sub-5ms SQLite FTS5 BM25 search across styles, layouts, specs, motion recipes, components & media |
 | `compose_ui_spec` | Orthogonally combine locked style tokens with 1..N layout skeletons and the 5-state data contract |
-| `get_vault_item` | Fetch full verbatim source code, precision spec, tokens, or media metadata by ID |
-| `add_to_vault` | Harvest new entries from live URLs (Playwright), TSX/HTML code, or Markdown into `vault/custom/` |
-| `verify_ui_consistency` | Run the Anti-Slop Finish Gate and check token/radius drift against `.ui-lock.json` |
+| `compose_product_flow` | Compose a coordinated 4–6 route multi-screen SaaS Product Flow with shared shell & navigation contract |
+| `get_vault_item` | Fetch full verbatim source code, precision spec, multi-screen flow (`flow:<id>`), tokens, or media metadata |
+| `add_to_vault` | Harvest new entries from `url` (Playwright), `code` (TSX/HTML), `markdown`, or `css` (`globals.css` / Tailwind) |
+| `verify_ui_consistency` | Run Anti-Slop Gate v2 (WCAG AA contrast, locked-accent drift, hit targets, radii, inert links, 5-state check) |
 
 ---
 
 ## CLI Commands
 
 ```bash
-# Launch unified 3-column Docs & Interactive Floorplan locally (http://127.0.0.1:4321)
+# Auto-configure MCP + Auto-Skill across detected IDEs (local or --remote)
+node bin/stagecraft.mjs init [--remote]
+
+# Launch unified Docs, 10-node Floorplan, Live Playground & local /mcp (http://127.0.0.1:4321)
 npm run docs
 
-# Inspect SQLite inventory or force rebuild
-node bin/stagecraft.mjs stats
-node bin/stagecraft.mjs sync --rebuild
-
-# Full-text BM25 search
-node bin/stagecraft.mjs search "crm hairline table" --surface app
-node bin/stagecraft.mjs search "scroll video" --kind technique
-
-# Lock a repo's Design System & compose a precision build spec
+# Lock a repo's Design System & compile drop-in framework tokens
 node bin/stagecraft.mjs lock --dir /path/to/repo --name "MySaaS" --marketing dark-cinematic-ai --app linear --accent "#38bdf8"
-node bin/stagecraft.mjs compose --dir /path/to/repo --surface app --layout shell-collapsible-sidebar-cmdk,screen-crm-hairline-table
+node bin/stagecraft.mjs tokens --dir /path/to/repo --format auto --write
 
-# Harvest into vault/custom/ (3 channels)
+# Compose single screen or full 6-route SaaS Product Flow
+node bin/stagecraft.mjs compose --dir /path/to/repo --surface app --layout shell-collapsible-sidebar-cmdk,screen-crm-hairline-table
+node bin/stagecraft.mjs flow list
+node bin/stagecraft.mjs flow b2b-crm-saas --dir /path/to/repo
+
+# Harvest into vault/custom/ (4 channels)
 node bin/stagecraft.mjs harvest url https://linear.app --id linear-ref --surface landing
 node bin/stagecraft.mjs harvest code ./PricingSection.tsx --id pricing-clean --surface landing --extract-layout
 node bin/stagecraft.mjs harvest md ./spec.md --id onboarding-spec --surface app
+node bin/stagecraft.mjs harvest css ./src/app/globals.css --id acme-brand --surface app --lock-dir /path/to/repo
 
-# Run Anti-Slop finish gate & build Cloudflare Workers static bundle
+# Run Anti-Slop Gate v2 & build Cloudflare Workers bundle
 node bin/stagecraft.mjs check src/ --project /path/to/repo --fail-on warning
 npm run build:cf
-```
-
----
-
-## Repository Structure
-
-```text
-stagecraft/
-├── bin/stagecraft.mjs           # CLI entrypoint (docs, mcp, search, lock, compose, harvest, check)
-├── lib/
-│   ├── vault-db.mjs             # Node 24 built-in node:sqlite + FTS5 BM25 engine
-│   ├── mcp-server.mjs           # 6-tool stdio JSON-RPC 2.0 MCP server
-│   ├── project-lock.mjs         # .ui-lock.json + DESIGN.md project consistency lock
-│   ├── composer.mjs             # Orthogonal Style × Layout spec composer
-│   ├── harvester.mjs            # 3-channel library harvester (URL, code, markdown)
-│   ├── floorplan-ir.mjs         # Typed architecture & workflow IR for interactive docs
-│   ├── vault-ui-server.mjs      # Zero-dependency local HTTP server
-│   └── vault-ui.html            # Unified 3-column Docs + Archify × Floorplan Console
-├── scripts/
-│   ├── build-cloudflare.mjs     # Static site + gzipped Cloudflare Worker generator
-│   ├── count-finish.mjs         # Anti-slop AST/regex verifier
-│   ├── harvest-url.py           # Playwright live URL CSS extractor
-│   └── seed-vault.mjs           # Deterministic vault seed builder
-├── vault/                       # Git-tracked JSON knowledge base (styles, layouts, blueprints, assets, custom)
-├── registry/                    # Zero-alias React/TS reference components
-├── skills/ & SKILL.md           # Auto-trigger agent skills
-├── tests/                       # Node test suite (npm test)
-└── .github/workflows/ci.yml     # Automated Node 24 CI (typecheck, test, build:cf)
 ```
 
 ---

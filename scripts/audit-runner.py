@@ -79,6 +79,49 @@ AUDIT_JS = """() => {
     .filter(i => i.complete && i.naturalWidth === 0)
     .map(i => i.src.slice(0, 90));
 
+  // Anti-slop 4 (v2): computed WCAG 2.1 contrast on visible text nodes
+  const parseRgb = (s) => {
+    const m = String(s || '').match(/rgba?\\(\\s*(\\d+)[,\\s]+(\\d+)[,\\s]+(\\d+)(?:[,/\\s]+([\\d.]+))?/);
+    if (!m) return null;
+    return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) };
+  };
+  const lum = ({ r, g, b }) => {
+    const lin = [r, g, b].map(c => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  };
+  const ratioOf = (a, b) => {
+    const l1 = lum(a), l2 = lum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+  const resolveBg = (el) => {
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      const rgb = parseRgb(getComputedStyle(cur).backgroundColor);
+      if (rgb && rgb.a > 0.2) return rgb;
+      cur = cur.parentElement;
+    }
+    return { r: 255, g: 255, b: 255, a: 1 };
+  };
+  let lowContrastNodes = 0;
+  for (const el of [...document.querySelectorAll('h1,h2,h3,p,a,button,td,th')].slice(0, 120)) {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0 || !(el.textContent || '').trim()) continue;
+    const cs = getComputedStyle(el);
+    const fg = parseRgb(cs.color);
+    if (!fg || fg.a < 0.2) continue;
+    const bg = resolveBg(el);
+    const fs = parseFloat(cs.fontSize) || 14;
+    const minReq = fs >= 18 ? 3.0 : 4.5;
+    if (ratioOf(fg, bg) < minReq) lowContrastNodes++;
+  }
+
+  // Anti-slop 5 (v2): interactive hit targets under 28px
+  let tinyTargets = 0;
+  for (const el of document.querySelectorAll('button,a[href],input,select')) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0 && r.width < 28 && r.height < 28) tinyTargets++;
+  }
+
   const fontsLoaded = [...new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, '')))];
 
   return {
@@ -102,6 +145,8 @@ AUDIT_JS = """() => {
       emojiIcons: emojiNodes,
       purpleBlueSlop,
       deadCards,
+      lowContrastNodes,
+      tinyTargets,
     },
   };
 }"""

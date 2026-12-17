@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Stagecraft Docs — Tài liệu &amp; Bản đồ Kiến trúc Tương tác</title>
-  <meta name="description" content="Git-synced SQLite FTS5 UI Vault, Orthogonal Style x Layout Composer, 6-Tool MCP Server &amp; Archify x Floorplan Interactive Architecture Docs." />
+  <meta name="description" content="Git-synced SQLite FTS5 UI Vault, Orthogonal Style x Layout Composer, 8-Tool Local &amp; Remote HTTP MCP, Design Token Compiler, Live Playground &amp; Interactive Architecture Docs." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -620,6 +620,7 @@
       --c-chat: #22d3ee;
       --c-skill: #fbbf24;
       --c-mcp: #34d399;
+      --c-compiler: #f472b6;
       --c-sqlite: #a78bfa;
       --c-composer: #38bdf8;
       --c-harvester: #fb923c;
@@ -672,6 +673,7 @@
       --c-chat: #0891b2;
       --c-skill: #d97706;
       --c-mcp: #059669;
+      --c-compiler: #db2777;
       --c-sqlite: #7c3aed;
       --c-composer: #0284c7;
       --c-harvester: #ea580c;
@@ -1045,6 +1047,98 @@
       .fp-radar-box, .fp-hide-sm { display: none; }
       .fp-console.inspector-open .fp-toolbar, .fp-console.inspector-open .fp-radar-dock { right: 10px; }
     }
+    /* Chapter 10: Live Vault Explorer & Style x Layout x 5-State Playground */
+    .pg-shell {
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 16px;
+      margin: 16px 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .pg-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .pg-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .pg-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .pg-select, .pg-input {
+      width: 100%;
+      min-width: 0;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+    }
+    .pg-swatches { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pg-swatch {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-elev);
+      font-size: 11.5px; font-weight: 600; color: var(--ink-soft);
+    }
+    .pg-swatch.active { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+    .pg-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(128,128,128,.4); flex: none; }
+    .pg-stage-wrap {
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .pg-stage-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 13px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+    .pg-stage {
+      padding: 18px;
+      min-height: 290px;
+      transition: background .2s ease, color .2s ease;
+    }
+    .pg-route-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+    }
+    .pg-route-btn {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-elev); color: var(--ink-soft); font-family: var(--mono); font-size: 11px;
+    }
+    .pg-route-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vault-card {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+    .vault-card-title { font-size: 13px; font-weight: 700; line-height: 1.3; word-break: break-word; }
+    .vault-card-desc { font-size: 12px; color: var(--muted); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .vault-card-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding-top: 4px; }
+    .wcag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; background: var(--ok-soft); color: var(--ok); }
+    .wcag-pill.warn { background: var(--err-soft); color: var(--err); }
+
+    @media (max-width: 860px) {
+      .pg-controls, .vault-grid { grid-template-columns: 1fr; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .wire-flow, .wire-flow-ok, .edge-flow, .skel-bar, .fp-node.flash .fp-card { animation: none !important; }
       #viewport.anim { transition: none !important; }
@@ -1061,7 +1155,7 @@
           <span class="brand-mark">S</span>
           <span>Stagecraft Docs</span>
         </a>
-        <span class="ver-pill mono">v6.4</span>
+        <span class="ver-pill mono">v7.0</span>
       </div>
 
       <div class="top-actions">
@@ -1083,21 +1177,21 @@
       <div class="nav-group">
         <div class="nav-group-title">Bắt đầu</div>
         <a class="nav-link active" href="#tong-quan">1. Tổng quan &amp; Bản đồ sống</a>
-        <a class="nav-link" href="#cai-dat">2. Cài đặt trong 2 phút</a>
+        <a class="nav-link" href="#cai-dat">2. Cài đặt 5 giây / init</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Hướng dẫn thực chiến</div>
         <a class="nav-link" href="#du-an-moi">3. Khởi tạo dự án SaaS mới</a>
         <a class="nav-link" href="#sua-landing">4. Viết lại Landing có sẵn</a>
         <a class="nav-link" href="#don-admin">5. Dọn AI Slop Admin (2 nhịp)</a>
-        <a class="nav-link" href="#lam-giau-kho">6. Làm giàu kho 3 kênh</a>
+        <a class="nav-link" href="#lam-giau-kho">6. Làm giàu kho 4 kênh</a>
         <a class="nav-link" href="#dong-bo-git">7. Đồng bộ Git 0-conflict</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Tham chiếu kỹ thuật</div>
-        <a class="nav-link" href="#tham-chieu-mcp">8. Chi tiết 6 công cụ MCP</a>
+        <a class="nav-link" href="#tham-chieu-mcp">8. Chi tiết 8 công cụ MCP</a>
         <a class="nav-link" href="#tham-chieu-cli">9. Bảng lệnh CLI đầy đủ</a>
-        <a class="nav-link" href="#bang-tra-cuu">10. Kho SQLite hiện có</a>
+        <a class="nav-link" href="#bang-tra-cuu">10. Live Playground &amp; Kho</a>
       </div>
 
       <div class="live-db-card">
@@ -1115,7 +1209,7 @@
         <div class="eyebrow">Open-Source · Zero-Jargon UI Architecture</div>
         <h1 class="doc-h1">Stagecraft — Tài liệu &amp; Bản đồ Kiến trúc Tương tác</h1>
         <p class="doc-lead">
-          Một kho tri thức giao diện chạy trên <strong>SQLite FTS5 + 6-Tool MCP + Auto-Skill</strong> cho <strong>Antigravity, Cursor, Claude Code và Codex</strong>. Bạn chỉ cần chat bằng ngôn ngữ tự nhiên — hệ thống tự khóa bảng màu, ghép bố cục, đồng bộ từ Landing vào tới Admin và quét sạch lỗi AI Slop ở hậu trường.
+          Một kho tri thức giao diện chạy trên <strong>SQLite FTS5 + 8-Tool MCP (Local &amp; Cloud <code class="inline-code">/mcp</code>) + Token Compiler + Auto-Skill</strong> cho <strong>Antigravity, Cursor, Claude Code và Codex</strong>. Bạn chỉ cần chat bằng ngôn ngữ tự nhiên — hệ thống tự khóa bảng màu, biên dịch thẳng ra Tailwind v4 / shadcn CSS, ghép luồng đa trang và quét sạch lỗi AI Slop v2 ở hậu trường.
         </p>
 
         <div class="callout">
@@ -1226,34 +1320,23 @@
         </div>
       </section>
 
-      <!-- CHAPTER 2: 2-MINUTE SETUP -->
+      <!-- CHAPTER 2: 30-SECOND REMOTE OR 2-MINUTE LOCAL SETUP -->
       <section class="chapter" id="cai-dat">
-        <div class="eyebrow">Bắt đầu · Thiết lập 1 lần duy nhất</div>
-        <h2 class="doc-h2">2. Cài đặt trong 2 phút (Antigravity · Cursor · Claude Code · Codex)</h2>
+        <div class="eyebrow">Bắt đầu · 5 giây Cloud MCP hoặc 1 lệnh Local</div>
+        <h2 class="doc-h2">2. Cài đặt siêu tốc (Antigravity · Cursor · Claude Code · Codex)</h2>
         <p class="doc-p">
-          Chỉ yêu cầu <strong>Node.js 22.5+ hoặc 24</strong> (có sẵn <code class="inline-code">node:sqlite</code> built-in — không cần biên dịch C++, không cần Docker).
+          <strong>Cách nhanh nhất (v7.0):</strong> Gắn thẳng URL Remote Cloud MCP <code class="inline-code">https://stagecraft.vietdoan.workers.dev/mcp</code> — <strong>không cần clone, không cần cài Node</strong>. Hoặc chạy 1 lệnh <code class="inline-code">stagecraft init</code> nếu muốn lưu file <code class="inline-code">.ui-lock.json</code> và thu hoạch mẫu vào kho local.
         </p>
 
         <div class="steps-list">
           <div class="step-item">
             <div class="step-num">1</div>
             <div>
-              <strong>Clone repo mở từ GitHub về máy</strong>
-              <div class="code-win">
-                <div class="code-win-head">
-                  <span class="mono">Terminal</span>
-                  <button class="copy-mini" data-copy-text="git clone https://github.com/Gressi-177/stagecraft.git && cd stagecraft && npm test">Copy</button>
-                </div>
-                <pre class="code-win-body mono">git clone https://github.com/Gressi-177/stagecraft.git &amp;&amp; cd stagecraft &amp;&amp; npm test</pre>
+              <strong>Chọn chế độ kết nối (Cloud 0 cài đặt hoặc Local tự động)</strong>
+              <div class="pill-row" style="margin-top:8px" id="mcpModeTabs">
+                <button class="pill-btn active" data-mode="remote">☁️ Remote Cloud MCP (5 giây · 0 cài đặt)</button>
+                <button class="pill-btn" data-mode="local">💻 Local stdio (Full ghi file &amp; Harvester)</button>
               </div>
-              <p class="doc-p" style="margin:4px 0 0">Lần chạy đầu sẽ tự tạo <code class="inline-code">.cache/vault.db</code> từ dữ liệu JSON trong dưới 80ms.</p>
-            </div>
-          </div>
-
-          <div class="step-item">
-            <div class="step-num">2</div>
-            <div>
-              <strong>Gắn MCP Server vào IDE bạn đang dùng</strong>
               <div class="pill-row" style="margin-top:8px" id="ideTabs">
                 <button class="pill-btn active" data-ide="antigravity">Antigravity</button>
                 <button class="pill-btn" data-ide="cursor">Cursor</button>
@@ -1271,17 +1354,17 @@
           </div>
 
           <div class="step-item">
-            <div class="step-num">3</div>
+            <div class="step-num">2</div>
             <div>
-              <strong>Gắn Auto-Skill (để AI tự hiểu ngôn ngữ tự nhiên)</strong>
+              <strong>Hoặc cài Local tự động bằng 1 lệnh duy nhất (không cần sửa JSON tay)</strong>
               <div class="code-win">
                 <div class="code-win-head">
-                  <span class="mono">Chạy bên trong thư mục vừa clone</span>
-                  <button class="copy-mini" data-copy-text='ln -s "$(pwd)" ~/.gemini/config/skills/stagecraft'>Copy</button>
+                  <span class="mono">Terminal — tự gắn MCP + Auto-Skill cho các IDE đang có</span>
+                  <button class="copy-mini" data-copy-text="git clone https://github.com/Gressi-177/stagecraft.git && cd stagecraft && node bin/stagecraft.mjs init">Copy</button>
                 </div>
-                <pre class="code-win-body mono">ln -s "$(pwd)" ~/.gemini/config/skills/stagecraft</pre>
+                <pre class="code-win-body mono">git clone https://github.com/Gressi-177/stagecraft.git &amp;&amp; cd stagecraft &amp;&amp; node bin/stagecraft.mjs init</pre>
               </div>
-              <p class="doc-p" style="margin:4px 0 0">Với Claude Code và Cursor, repo đã tích hợp sẵn manifest <code class="inline-code">.claude-plugin/plugin.json</code> và <code class="inline-code">.cursor-plugin/plugin.json</code>.</p>
+              <p class="doc-p" style="margin:4px 0 0">Lệnh <code class="inline-code">stagecraft init</code> tự nhận diện Antigravity, Cursor, Claude Code, Codex, giữ nguyên các MCP server cũ và tạo symlink <code class="inline-code">SKILL.md</code>. Thêm cờ <code class="inline-code">--remote</code> nếu muốn trỏ sang Cloud MCP.</p>
             </div>
           </div>
         </div>
@@ -1446,22 +1529,23 @@
         </div>
       </section>
 
-      <!-- CHAPTER 6: 3-CHANNEL HARVESTER -->
+      <!-- CHAPTER 6: 4-CHANNEL HARVESTER -->
       <section class="chapter" id="lam-giau-kho">
-        <div class="eyebrow">Mở rộng thư viện · 3 Kênh Thu Hoạch</div>
-        <h2 class="doc-h2">6. Làm giàu kho tri thức qua 3 kênh (Harvester)</h2>
+        <div class="eyebrow">Mở rộng thư viện · 4 Kênh Thu Hoạch</div>
+        <h2 class="doc-h2">6. Làm giàu kho tri thức qua 4 kênh (Harvester)</h2>
         <p class="doc-p">
-          Kho SQLite lớn dần theo từng dự án. Thấy trang web đẹp, component React tâm đắc hay quy chuẩn thiết kế hay — chỉ cần nhắn AI nạp vào kho qua 1 trong 3 kênh:
+          Kho SQLite lớn dần theo từng dự án. Cào web đẹp qua URL, lưu component TSX/Markdown, hoặc <strong>hút ngược bộ màu brand sẵn có từ <code class="inline-code">globals.css</code> / <code class="inline-code">tailwind.config</code></strong> của repo cũ:
         </p>
-        <button class="jump-map-btn" data-jump-node="harvester" data-jump-drill="1">📍 Mở bên trong Harvester 3 kênh trên bản đồ</button>
+        <button class="jump-map-btn" data-jump-node="harvester" data-jump-drill="1">📍 Mở bên trong Harvester 4 kênh trên bản đồ</button>
 
         <div class="diagram-card">
           <div class="diagram-toolbar">
-            <strong style="font-size:13.5px">Xem trực tiếp đầu vào → đầu ra JSON của 3 kênh nạp</strong>
+            <strong style="font-size:13.5px">Xem trực tiếp đầu vào → đầu ra JSON của 4 kênh nạp</strong>
             <div class="pill-row" id="harvTabs">
               <button class="pill-btn active" data-hv="url">1. Từ URL sống (Playwright)</button>
               <button class="pill-btn" data-hv="code">2. Từ Code TSX/HTML</button>
               <button class="pill-btn" data-hv="md">3. Từ Markdown / Prompt</button>
+              <button class="pill-btn" data-hv="css">4. Từ CSS / Tailwind cũ</button>
             </div>
           </div>
           <div id="harvStage"></div>
@@ -1527,14 +1611,14 @@
         </div>
       </section>
 
-      <!-- CHAPTER 8: COMPLETE 6 MCP TOOLS REFERENCE -->
+      <!-- CHAPTER 8: COMPLETE 8 MCP TOOLS REFERENCE -->
       <section class="chapter" id="tham-chieu-mcp">
-        <div class="eyebrow">Tham chiếu kỹ thuật · JSON-RPC 2.0</div>
-        <h2 class="doc-h2">8. Chi tiết 6 công cụ MCP chạy ngầm</h2>
+        <div class="eyebrow">Tham chiếu kỹ thuật · JSON-RPC 2.0 (Local stdio &amp; Remote /mcp)</div>
+        <h2 class="doc-h2">8. Chi tiết 8 công cụ MCP chạy ngầm</h2>
         <p class="doc-p">
-          MCP Server tại <code class="inline-code">lib/mcp-server.mjs</code> cung cấp đúng 6 công cụ cô đọng, độ trễ dưới 15ms qua stdio:
+          MCP Server tại <code class="inline-code">lib/mcp-server.mjs</code> (và Remote Streamable HTTP <code class="inline-code">POST /mcp</code> trên Cloudflare) cung cấp 8 công cụ cô đọng, độ trễ dưới 15ms:
         </p>
-        <button class="jump-map-btn" data-jump-node="mcp-server" data-jump-drill="1">📍 Mở bên trong Trạm MCP (6 Tools) trên bản đồ</button>
+        <button class="jump-map-btn" data-jump-node="mcp-server" data-jump-drill="1">📍 Mở bên trong Trạm MCP (8 Tools) trên bản đồ</button>
 
         <div class="mcp-grid">
           <div class="mcp-card">
@@ -1543,6 +1627,13 @@
               <span class="ok-chip">Khóa ADN</span>
             </div>
             <div style="font-size:12.5px;color:var(--ink-soft)">Khóa hoặc đọc cặp <code class="inline-code">marketingStyleId</code> + <code class="inline-code">appStyleId</code>, màu accent, font và bo góc vào <code class="inline-code">.ui-lock.json</code> + <code class="inline-code">DESIGN.md</code>.</div>
+          </div>
+          <div class="mcp-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong class="mono" style="color:var(--accent)">compile_design_tokens</strong>
+              <span class="ok-chip">v7.0 Compiler</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--ink-soft)">Biên dịch <code class="inline-code">.ui-lock.json</code> ra file thật: <strong>Tailwind v4 <code class="inline-code">@theme</code></strong>, <strong>shadcn <code class="inline-code">globals.css</code></strong>, Tailwind v3 preset, CSS thuần hoặc <strong>W3C DTCG JSON</strong> kèm đo tương phản WCAG AA.</div>
           </div>
           <div class="mcp-card">
             <div style="display:flex;justify-content:space-between;align-items:center">
@@ -1560,24 +1651,31 @@
           </div>
           <div class="mcp-card">
             <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong class="mono" style="color:var(--accent)">compose_product_flow</strong>
+              <span class="ok-chip">v7.0 Multi-Screen</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--ink-soft)">Xuất kiến trúc đồng bộ trọn bộ 4–6 route SaaS (<code class="inline-code">/</code> → <code class="inline-code">/login</code> → <code class="inline-code">/onboarding</code> → <code class="inline-code">/app/*</code>) dùng chung Sidebar &amp; hợp đồng điều hướng.</div>
+          </div>
+          <div class="mcp-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
               <strong class="mono" style="color:var(--accent)">get_vault_item</strong>
               <span class="ok-chip">Chi tiết đầy đủ</span>
             </div>
-            <div style="font-size:12.5px;color:var(--ink-soft)">Đọc toàn bộ nội dung gốc (mã React `.tsx`, spec 2.000 chữ, token màu hoặc URL media) của một ID cụ thể.</div>
+            <div style="font-size:12.5px;color:var(--ink-soft)">Đọc toàn bộ nội dung gốc (mã React <code class="inline-code">.tsx</code>, spec 2.000 chữ, flow đa trang <code class="inline-code">flow:*</code>, token màu hoặc URL media).</div>
           </div>
           <div class="mcp-card">
             <div style="display:flex;justify-content:space-between;align-items:center">
               <strong class="mono" style="color:var(--accent)">add_to_vault</strong>
-              <span class="ok-chip">Harvester 3 kênh</span>
+              <span class="ok-chip">Harvester 4 kênh</span>
             </div>
-            <div style="font-size:12.5px;color:var(--ink-soft)">Thu hoạch mẫu mới từ <code class="inline-code">url</code> (Playwright), <code class="inline-code">code</code> (TSX/HTML) hoặc <code class="inline-code">markdown</code> vào <code class="inline-code">vault/custom/</code> và tự sync SQLite.</div>
+            <div style="font-size:12.5px;color:var(--ink-soft)">Thu hoạch mẫu mới từ <code class="inline-code">url</code>, <code class="inline-code">code</code>, <code class="inline-code">markdown</code> hoặc <code class="inline-code">css</code> (<code class="inline-code">globals.css</code> / Tailwind) vào <code class="inline-code">vault/custom/</code> và tự sync SQLite.</div>
           </div>
           <div class="mcp-card">
             <div style="display:flex;justify-content:space-between;align-items:center">
               <strong class="mono" style="color:var(--accent)">verify_ui_consistency</strong>
-              <span class="ok-chip">Anti-Slop Gate</span>
+              <span class="ok-chip">Anti-Slop v2</span>
             </div>
-            <div style="font-size:12.5px;color:var(--ink-soft)">Quét mã nguồn phát hiện màu tím AI mặc định, link chết <code class="inline-code">href="#"</code>, bo góc lệch <code class="inline-code">.ui-lock.json</code> và lỗi độ hoàn thiện.</div>
+            <div style="font-size:12.5px;color:var(--ink-soft)">Quét 10+ lỗi: tương phản chữ WCAG AA, hardcode màu lệch <code class="inline-code">.ui-lock.json</code>, vùng bấm &lt;24px, card lồng nhau, màu tím AI và link chết.</div>
           </div>
         </div>
       </section>
@@ -1590,42 +1688,127 @@
 
         <div class="code-win">
           <div class="code-win-head">
-            <span class="mono">Stagecraft CLI Cheatsheet</span>
-            <button class="copy-mini" data-copy-text="npm run docs">Copy lệnh mở Docs</button>
+            <span class="mono">Stagecraft v7.0 CLI Cheatsheet</span>
+            <button class="copy-mini" data-copy-text="node bin/stagecraft.mjs init">Copy lệnh init</button>
           </div>
-          <pre class="code-win-body mono"># Mở trang Docs &amp; Bản đồ tương tác cục bộ (http://127.0.0.1:4321)
+          <pre class="code-win-body mono"># 1 lệnh gắn tự động MCP + Skill cho Antigravity, Cursor, Claude, Codex
+node bin/stagecraft.mjs init [--remote]
+
+# Mở trang Docs, Bản đồ Floorplan, Live Playground &amp; HTTP MCP (http://127.0.0.1:4321)
 npm run docs
 
-# Xem thống kê kho SQLite &amp; đồng bộ lại từ vault/*.json
-node bin/stagecraft.mjs stats
-node bin/stagecraft.mjs sync --rebuild
-
-# Tìm kiếm FTS5 BM25 trong kho
-node bin/stagecraft.mjs search "crm hairline table" --surface app
-node bin/stagecraft.mjs search "scroll video" --kind technique
-
-# Khóa Design System (.ui-lock.json + DESIGN.md) &amp; ghép đặc tả
+# Khóa Design System &amp; biên dịch thẳng ra Tailwind v4 / shadcn / Figma DTCG JSON
 node bin/stagecraft.mjs lock --dir /path/to/repo --name "MySaaS" --app linear --accent "#38bdf8"
-node bin/stagecraft.mjs compose --dir /path/to/repo --surface app --layout screen-crm-hairline-table
+node bin/stagecraft.mjs tokens --dir /path/to/repo --format auto --write
 
-# Làm giàu kho qua 3 kênh (URL / Code / Markdown)
+# Ghép 1 màn hình hoặc nguyên bộ 6-route Multi-Screen Product Flow
+node bin/stagecraft.mjs compose --dir /path/to/repo --surface app --layout screen-crm-hairline-table
+node bin/stagecraft.mjs flow list
+node bin/stagecraft.mjs flow b2b-crm-saas --dir /path/to/repo
+
+# Làm giàu kho qua 4 kênh (URL / Code / Markdown / CSS có sẵn)
 node bin/stagecraft.mjs harvest url https://linear.app --id linear-ref --surface landing
 node bin/stagecraft.mjs harvest code ./MyPricing.tsx --id pricing-clean --surface landing --extract-layout
 node bin/stagecraft.mjs harvest md ./notes.md --id hero-spec --surface landing
+node bin/stagecraft.mjs harvest css ./src/app/globals.css --id my-brand --lock-dir /path/to/repo
 
-# Quét cổng Anti-Slop &amp; build gói Cloudflare Worker tĩnh
+# Quét Anti-Slop v2 (WCAG + Token Drift) &amp; build Cloudflare Worker
 node bin/stagecraft.mjs check src/ --project /path/to/repo --fail-on warning
 npm run build:cf</pre>
         </div>
       </section>
 
-      <!-- CHAPTER 10: LIVE SQLITE INVENTORY -->
+      <!-- CHAPTER 10: LIVE VAULT EXPLORER & STYLE x LAYOUT x 5-STATE PLAYGROUND -->
       <section class="chapter" id="bang-tra-cuu">
-        <div class="eyebrow">Tham chiếu dữ liệu · SQLite FTS5 Inventory</div>
-        <h2 class="doc-h2">10. Bên trong kho hiện có những gì?</h2>
+        <div class="eyebrow">Live Studio · Trải nghiệm trực tiếp trên trình duyệt</div>
+        <h2 class="doc-h2">10. Live Vault Explorer &amp; Style × Layout × 5-State Playground</h2>
         <p class="doc-p">
-          Toàn bộ dữ liệu dưới đây được lập chỉ mục BM25 trong <code class="inline-code">.cache/vault.db</code> và tự cập nhật mỗi khi có mẫu mới trong <code class="inline-code">vault/custom/</code>:
+          Phối thử trực tiếp <strong>22 Styles × 30 Layouts × 6 Multi-Screen Flows</strong> ngay trên trình duyệt, xem đủ 5 trạng thái dữ liệu, xuất thẳng <strong>Tailwind v4 <code class="inline-code">@theme</code> / <code class="inline-code">shadcn globals.css</code> / W3C DTCG</strong> và tra cứu tức thì hơn 458 mục trong kho.
         </p>
+
+        <!-- Interactive Style x Layout x 5-State Visual Playground -->
+        <div class="pg-shell" id="pgSandbox">
+          <div class="diagram-toolbar" style="margin-bottom:0">
+            <div class="pill-row" id="pgSurfaceTabs">
+              <button class="pill-btn active" data-surf="app">🖥️ Internal SaaS App (5-State)</button>
+              <button class="pill-btn" data-surf="landing">🚀 Marketing Landing</button>
+              <button class="pill-btn" data-surf="flow">🗺️ Multi-Screen Flows (6)</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="wcag-pill" id="pgWcagBadge">WCAG AA · 17.4:1 ✓</span>
+              <span class="ok-chip mono" id="pgPairedBadge">pair: editorial-monochrome-light</span>
+            </div>
+          </div>
+
+          <div class="pg-controls">
+            <div class="pg-field">
+              <label class="pg-label" for="pgStyleSelect">1. Chọn Style (22 bộ token đo chuẩn)</label>
+              <select class="pg-select" id="pgStyleSelect"></select>
+            </div>
+            <div class="pg-field">
+              <label class="pg-label" for="pgLayoutSelect" id="pgLayoutLabel">2. Chọn Layout (14 màn hình SaaS)</label>
+              <select class="pg-select" id="pgLayoutSelect"></select>
+            </div>
+          </div>
+
+          <div class="pg-swatches" id="pgQuickSwatches"></div>
+
+          <div id="pgStateBar" class="pill-row">
+            <button class="pill-btn active" data-pgst="default">Default</button>
+            <button class="pill-btn" data-pgst="loading">Loading</button>
+            <button class="pill-btn" data-pgst="empty">Empty</button>
+            <button class="pill-btn" data-pgst="error">Error</button>
+            <button class="pill-btn" data-pgst="success">Success</button>
+          </div>
+          <div id="pgRouteStrip" class="pg-route-strip" style="display:none"></div>
+
+          <div class="pg-stage-wrap">
+            <div class="pg-stage-bar">
+              <span class="mono" id="pgStageMeta">attio × screen-crm-hairline-table · default</span>
+              <span class="mono" style="color:var(--muted)" id="pgStageTokens">bg #faf9f6 · accent #2563eb</span>
+            </div>
+            <div class="pg-stage" id="pgPreviewStage"></div>
+          </div>
+
+          <div>
+            <div class="diagram-toolbar" style="margin-bottom:8px">
+              <div class="pill-row" id="pgExportTabs">
+                <button class="pill-btn active" data-exp="prompt">💬 Prompt mẫu</button>
+                <button class="pill-btn" data-exp="tailwind-v4">🎨 Tailwind v4 @theme</button>
+                <button class="pill-btn" data-exp="shadcn">🧩 shadcn globals.css</button>
+                <button class="pill-btn" data-exp="dtcg">📦 W3C DTCG JSON</button>
+                <button class="pill-btn" data-exp="lock">🔒 .ui-lock.json</button>
+              </div>
+              <button class="copy-mini" id="pgCopyExportBtn">Copy output</button>
+            </div>
+            <div class="code-win" style="margin:0">
+              <pre class="code-win-body mono" id="pgExportCode" style="max-height:240px"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Searchable Vault Browser -->
+        <div class="pg-shell" id="vaultBrowser">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+            <strong style="font-size:14px">Tra cứu tức thì toàn bộ Kho SQLite (<span id="vaultCountBadge">458+</span> mục)</strong>
+            <span class="mono" style="font-size:11px;color:var(--muted)" id="vaultStatsInline">22 Styles · 30 Layouts · 6 Flows · 240 Specs/Code · 166 Media</span>
+          </div>
+          <input class="pg-input" id="vaultSearchInput" placeholder="Gõ từ khóa (vd: linear, hairline, bento, liquid glass, approval, billing, video)..." />
+          <div class="pill-row" id="vaultKindTabs">
+            <button class="pill-btn active" data-vk="all">Tất cả</button>
+            <button class="pill-btn" data-vk="style">Styles (22)</button>
+            <button class="pill-btn" data-vk="layout">Layouts (30)</button>
+            <button class="pill-btn" data-vk="flow">Flows (6)</button>
+            <button class="pill-btn" data-vk="spec">Specs &amp; Motion</button>
+            <button class="pill-btn" data-vk="component">Components</button>
+            <button class="pill-btn" data-vk="asset">Media</button>
+          </div>
+          <div class="vault-grid" id="vaultCardsGrid"></div>
+          <div style="display:flex;justify-content:center;margin-top:4px">
+            <button class="pill-btn" id="vaultMoreBtn" style="display:none">Xem thêm kết quả</button>
+          </div>
+        </div>
+
         <div class="table-wrap">
           <table class="docs-table">
             <thead>
@@ -1638,9 +1821,9 @@ npm run build:cf</pre>
                 <td>Attio, Linear, Stripe, Vercel, Claude, Cursor, Raycast, Fey OLED, Polar, Flighty, A24, Teenage Eng + 6 phong cách Landing AI/SaaS.</td>
               </tr>
               <tr>
-                <td><strong>Layouts độc lập màu</strong></td>
+                <td><strong>Layouts &amp; Multi-Screen Flows</strong></td>
                 <td class="mono" id="tblLayouts">30</td>
-                <td>16 bố cục Landing (Split Demo, Scroll Portal, Video Scrubber, Bento 5 ô, ROI Pricing...) &amp; 14 màn hình SaaS Admin (Sidebar, CRM Table, AI Approval, Billing, Auth...).</td>
+                <td>16 bố cục Landing, 14 màn hình SaaS 5-State &amp; 6 gói Multi-Screen Product Flows đồng bộ từ Landing vào tới Admin.</td>
               </tr>
               <tr>
                 <td><strong>Specs, Motion &amp; Code</strong></td>
@@ -1662,15 +1845,15 @@ npm run build:cf</pre>
     <aside class="toc">
       <div class="toc-title">Trên trang này</div>
       <a class="toc-link active" href="#tong-quan">1. Tổng quan &amp; Bản đồ</a>
-      <a class="toc-link" href="#cai-dat">2. Cài đặt 2 phút</a>
+      <a class="toc-link" href="#cai-dat">2. Cài đặt 5 giây / init</a>
       <a class="toc-link" href="#du-an-moi">3. Khởi tạo SaaS mới</a>
       <a class="toc-link" href="#sua-landing">4. Viết lại Landing</a>
       <a class="toc-link" href="#don-admin">5. Dọn AI Slop Admin</a>
-      <a class="toc-link" href="#lam-giau-kho">6. Harvester 3 kênh</a>
+      <a class="toc-link" href="#lam-giau-kho">6. Harvester 4 kênh</a>
       <a class="toc-link" href="#dong-bo-git">7. Đồng bộ Git</a>
-      <a class="toc-link" href="#tham-chieu-mcp">8. 6 công cụ MCP</a>
+      <a class="toc-link" href="#tham-chieu-mcp">8. 8 công cụ MCP</a>
       <a class="toc-link" href="#tham-chieu-cli">9. Bảng lệnh CLI</a>
-      <a class="toc-link" href="#bang-tra-cuu">10. Kho SQLite</a>
+      <a class="toc-link" href="#bang-tra-cuu">10. Live Playground &amp; Kho</a>
     </aside>
   </div>
 
@@ -1691,6 +1874,7 @@ npm run build:cf</pre>
       chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
       spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>',
       plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v4a6 6 0 0 1-12 0V8z"/>',
+      code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
       db: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',
       layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
       radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="12" x2="18.5" y2="5.5"/>',
@@ -1698,39 +1882,72 @@ npm run build:cf</pre>
       git: '<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 9v9a3 3 0 0 0 3 3h6"/><path d="M18 9v6"/>',
     };
 
+    const REMOTE_MCP_URL = "https://stagecraft.vietdoan.workers.dev/mcp";
     const MCP_CONFIGS = {
-      antigravity: {
-        path: "~/.gemini/config/mcp_config.json",
-        code: JSON.stringify({
-          mcpServers: {
-            stagecraft: {
-              disabled: false,
-              command: "node",
-              args: ["/ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs", "mcp"],
-              env: { NODE_NO_WARNINGS: "1" },
+      remote: {
+        antigravity: {
+          path: "~/.gemini/config/mcp_config.json (Remote Streamable HTTP — 0 cài đặt)",
+          code: JSON.stringify({
+            mcpServers: {
+              stagecraft: {
+                disabled: false,
+                serverUrl: REMOTE_MCP_URL,
+                url: REMOTE_MCP_URL,
+              },
             },
-          },
-        }, null, 2),
-      },
-      cursor: {
-        path: "~/.cursor/mcp.json (hoặc .cursor/mcp.json)",
-        code: JSON.stringify({
-          mcpServers: {
-            stagecraft: {
-              command: "node",
-              args: ["/ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs", "mcp"],
-              env: { NODE_NO_WARNINGS: "1" },
+          }, null, 2),
+        },
+        cursor: {
+          path: "~/.cursor/mcp.json (Remote Streamable HTTP — 0 cài đặt)",
+          code: JSON.stringify({
+            mcpServers: {
+              stagecraft: { url: REMOTE_MCP_URL },
             },
-          },
-        }, null, 2),
+          }, null, 2),
+        },
+        claude: {
+          path: "Terminal — Claude Code CLI (Remote HTTP)",
+          code: `claude mcp add --transport http stagecraft ${REMOTE_MCP_URL}`,
+        },
+        codex: {
+          path: "~/.codex/config.toml (Remote HTTP)",
+          code: `[mcp_servers.stagecraft]\nurl = "${REMOTE_MCP_URL}"`,
+        },
       },
-      claude: {
-        path: "Terminal — Claude Code CLI",
-        code: "claude mcp add stagecraft -- node /ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs mcp",
-      },
-      codex: {
-        path: "~/.codex/config.toml",
-        code: '[mcp_servers.stagecraft]\ncommand = "node"\nargs = ["/ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs", "mcp"]\nenv = { NODE_NO_WARNINGS = "1" }',
+      local: {
+        antigravity: {
+          path: "~/.gemini/config/mcp_config.json",
+          code: JSON.stringify({
+            mcpServers: {
+              stagecraft: {
+                disabled: false,
+                command: "node",
+                args: ["/ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs", "mcp"],
+                env: { NODE_NO_WARNINGS: "1" },
+              },
+            },
+          }, null, 2),
+        },
+        cursor: {
+          path: "~/.cursor/mcp.json (hoặc .cursor/mcp.json)",
+          code: JSON.stringify({
+            mcpServers: {
+              stagecraft: {
+                command: "node",
+                args: ["/ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs", "mcp"],
+                env: { NODE_NO_WARNINGS: "1" },
+              },
+            },
+          }, null, 2),
+        },
+        claude: {
+          path: "Terminal — Claude Code CLI",
+          code: "claude mcp add stagecraft -- node /ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs mcp",
+        },
+        codex: {
+          path: "~/.codex/config.toml",
+          code: '[mcp_servers.stagecraft]\ncommand = "node"\nargs = ["/ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs", "mcp"]\nenv = { NODE_NO_WARNINGS = "1" }',
+        },
       },
     };
 
@@ -1757,6 +1974,11 @@ npm run build:cf</pre>
         cli: "node bin/stagecraft.mjs harvest md ./onboarding-spec.md --id onboarding-3step --surface app --tags onboarding",
         out: 'vault/custom/blueprints/onboarding-3step.json\n{\n  "id": "custom-md:onboarding-3step",\n  "surface": "app",\n  "indexedIn": "vault_fts (BM25 <5ms)"\n}',
       },
+      css: {
+        prompt: '"Repo cũ của mình đã có màu thương hiệu trong src/app/globals.css rồi, hút bộ màu đó vào kho và khóa luôn cho dự án này nhé."',
+        cli: "node bin/stagecraft.mjs harvest css ./src/app/globals.css --id acme-brand --surface app --lock-dir .",
+        out: 'vault/custom/styles/acme-brand-css-style.json\n{\n  "id": "custom-style:acme-brand",\n  "mode": "light",\n  "tokens": { "background": "#faf9f6", "accent": "#0f766e" },\n  "lockedProject": ".ui-lock.json + DESIGN.md"\n}',
+      },
     };
 
     const DOCS_HEALTH_ITEMS = [
@@ -1779,11 +2001,11 @@ npm run build:cf</pre>
       { id: "du-an-moi", title: "3. Khởi tạo dự án SaaS mới (Style × Layout)", keys: "du an moi style layout ui-lock nhat quan" },
       { id: "sua-landing", title: "4. Viết lại Landing Page có sẵn", keys: "landing page redesign sua giao dien" },
       { id: "don-admin", title: "5. Dọn AI Slop cho Admin (2 nhịp + 5 states)", keys: "admin ai slop health check 5 states loading empty error" },
-      { id: "lam-giau-kho", title: "6. Làm giàu kho 3 kênh (Harvester)", keys: "harvester url playwright code markdown add_to_vault" },
+      { id: "lam-giau-kho", title: "6. Làm giàu kho 4 kênh (Harvester URL/Code/MD/CSS)", keys: "harvester url playwright code markdown css globals tailwind add_to_vault" },
       { id: "dong-bo-git", title: "7. Đồng bộ Git không conflict .db", keys: "git push pull sync dong bo vault custom" },
-      { id: "tham-chieu-mcp", title: "8. Chi tiết 6 công cụ MCP", keys: "mcp tools lock_project_style search_vault compose_ui_spec verify_ui_consistency" },
-      { id: "tham-chieu-cli", title: "9. Bảng lệnh CLI đầy đủ", keys: "cli terminal stagecraft stats sync check build cf" },
-      { id: "bang-tra-cuu", title: "10. Kho dữ liệu SQLite hiện có", keys: "sqlite styles layouts blueprints media assets" },
+      { id: "tham-chieu-mcp", title: "8. Chi tiết 8 công cụ MCP (Local + Cloud /mcp)", keys: "mcp tools lock_project_style compile_design_tokens compose_product_flow search_vault verify_ui_consistency" },
+      { id: "tham-chieu-cli", title: "9. Bảng lệnh CLI đầy đủ (init, tokens, flow, check)", keys: "cli terminal stagecraft init tokens flow stats sync check build cf" },
+      { id: "bang-tra-cuu", title: "10. Live Vault Explorer & Style × Layout × 5-State Playground", keys: "playground sandbox sqlite styles layouts flows blueprints media assets tailwind shadcn" },
     ];
 
     function showToast(msg) {
@@ -2481,12 +2703,21 @@ npm run build:cf</pre>
     // =========================================================================
     // DOCS INTERACTIVE CHAPTERS (2, 3, 5, 6, 7, Search, Scroll Spy)
     // =========================================================================
+    let activeMcpMode = "remote";
     let activeIde = "antigravity";
     function renderIde() {
-      const c = MCP_CONFIGS[activeIde];
+      const c = MCP_CONFIGS[activeMcpMode][activeIde];
       document.getElementById("idePathLabel").textContent = c.path;
       document.getElementById("ideCodeBody").textContent = c.code;
     }
+    document.querySelectorAll("#mcpModeTabs .pill-btn").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#mcpModeTabs .pill-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        activeMcpMode = b.dataset.mode;
+        renderIde();
+      };
+    });
     document.querySelectorAll("#ideTabs .pill-btn").forEach((b) => {
       b.onclick = () => {
         document.querySelectorAll("#ideTabs .pill-btn").forEach((x) => x.classList.remove("active"));
@@ -2495,8 +2726,8 @@ npm run build:cf</pre>
         renderIde();
       };
     });
-    document.getElementById("copyIdeBtn").onclick = () => copyText(MCP_CONFIGS[activeIde].code, "Đã copy cấu hình IDE!");
-    document.getElementById("topCopyMcpBtn").onclick = () => copyText(MCP_CONFIGS.antigravity.code, "Đã copy MCP config!");
+    document.getElementById("copyIdeBtn").onclick = () => copyText(MCP_CONFIGS[activeMcpMode][activeIde].code, "Đã copy cấu hình MCP!");
+    document.getElementById("topCopyMcpBtn").onclick = () => copyText(MCP_CONFIGS.remote.antigravity.code, "Đã copy Remote MCP URL!");
 
     // Chapter 3: Orthogonal Style x Layout Morph
     const morphKeys = Object.keys(MORPH_STYLES);
@@ -2637,18 +2868,475 @@ npm run build:cf</pre>
 
     const searchModal = document.getElementById("searchModal");
     const docSearchInput = document.getElementById("docSearchInput");
+    let vaultCatalog = null;
+
     function renderHits() {
       const q = (docSearchInput.value || "").toLowerCase().trim();
-      const hits = DOC_INDEX.filter((d) => !q || (d.title + " " + d.keys).toLowerCase().includes(q));
-      document.getElementById("docSearchHits").innerHTML = hits.map((h) => `
-        <div class="search-hit" data-jump="${h.id}">
-          <span>${h.title}</span><span class="mono" style="font-size:11px;color:var(--muted)">#${h.id}</span>
-        </div>
-      `).join("");
+      const docHits = DOC_INDEX.filter((d) => !q || (d.title + " " + d.keys).toLowerCase().includes(q)).slice(0, 6);
+      const vHits = [];
+      if (vaultCatalog && q.length >= 2) {
+        for (const s of vaultCatalog.styles || []) {
+          if (`${s.id} ${s.name} ${s.summary} ${(s.tags || []).join(" ")}`.toLowerCase().includes(q)) {
+            vHits.push({ kind: "style", id: s.id, title: `Style: ${s.name}` });
+          }
+        }
+        for (const l of vaultCatalog.layouts || []) {
+          if (`${l.id} ${l.title} ${l.summary} ${(l.tags || []).join(" ")}`.toLowerCase().includes(q)) {
+            vHits.push({ kind: "layout", id: l.id, title: `Layout: ${l.title}` });
+          }
+        }
+        for (const f of vaultCatalog.flows || []) {
+          if (`${f.id} ${f.title} ${f.tagline}`.toLowerCase().includes(q)) {
+            vHits.push({ kind: "flow", id: f.id, title: `Flow: ${f.title}` });
+          }
+        }
+      }
+      document.getElementById("docSearchHits").innerHTML =
+        docHits.map((h) => `
+          <div class="search-hit" data-jump="${h.id}">
+            <span>${esc(h.title)}</span><span class="mono" style="font-size:11px;color:var(--muted)">#${h.id}</span>
+          </div>
+        `).join("") +
+        vHits.slice(0, 6).map((v) => `
+          <div class="search-hit" data-try-kind="${v.kind}" data-try-id="${esc(v.id)}">
+            <span>⚡ ${esc(v.title)}</span><span class="mono" style="font-size:11px;color:var(--accent)">${v.kind}</span>
+          </div>
+        `).join("");
       document.querySelectorAll("[data-jump]").forEach((el) => {
         el.onclick = () => { searchModal.classList.remove("open"); document.getElementById(el.dataset.jump)?.scrollIntoView({ behavior: "smooth" }); };
       });
+      document.querySelectorAll("[data-try-kind]").forEach((el) => {
+        el.onclick = () => {
+          searchModal.classList.remove("open");
+          applyVaultItemToPlayground(el.dataset.tryKind, el.dataset.tryId);
+        };
+      });
     }
+
+    // =========================================================================
+    // CHAPTER 10: LIVE VAULT EXPLORER & STYLE x LAYOUT x 5-STATE PLAYGROUND
+    // =========================================================================
+    const pg = {
+      surface: "app",
+      styleId: "attio",
+      layoutId: "screen-crm-hairline-table",
+      flowId: "b2b-crm-saas",
+      routeIdx: 0,
+      state: "default",
+      exportTab: "prompt",
+      vaultKind: "all",
+      vaultQuery: "",
+      vaultLimit: 12,
+    };
+
+    function pgHexLum(hex) {
+      const m = String(hex || "").match(/^#([0-9a-f]{6})$/i);
+      if (!m) return 0;
+      const n = m[1];
+      const lin = [0, 2, 4].map((i) => {
+        const s = parseInt(n.slice(i, i + 2), 16) / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+    }
+    function pgContrast(a, b) {
+      const l1 = pgHexLum(a), l2 = pgHexLum(b);
+      return Number(((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toFixed(1));
+    }
+
+    function getActiveStyle() {
+      if (!vaultCatalog) return null;
+      return vaultCatalog.styles.find((s) => s.id === pg.styleId) || vaultCatalog.styles[0];
+    }
+
+    function getActiveLayout() {
+      if (!vaultCatalog) return null;
+      return vaultCatalog.layouts.find((l) => l.id === pg.layoutId) || vaultCatalog.layouts[0];
+    }
+
+    function getActiveFlow() {
+      if (!vaultCatalog) return null;
+      return vaultCatalog.flows.find((f) => f.id === pg.flowId) || vaultCatalog.flows[0];
+    }
+
+    function buildPgExportText(style, layout, flow) {
+      if (!style) return "";
+      const t = style.tokens;
+      const r0 = (style.radiusScale || [8, 12])[0] || 8;
+      if (pg.exportTab === "prompt") {
+        if (pg.surface === "flow" && flow) {
+          return `Dựng trọn bộ sản phẩm SaaS theo luồng "${flow.title}" (${flow.routes.length} routes: ${flow.routes.map((r) => r.route).join(" -> ")}). Khóa phong cách ${style.name} (${style.mode}), dùng chung khung điều hướng ${flow.sharedShellId}, xuất file token CSS và đảm bảo đủ 5 trạng thái dữ liệu trên mọi màn hình /app/*.`;
+        }
+        return `Thiết kế màn hình "${layout ? layout.title : "UI"}" theo phong cách ${style.name} (${style.mode}, nền ${t.background}, màu nhấn ${t.accent}, bo góc [${(style.radiusScale || [8, 12]).join(", ")}]px).${pg.surface === "app" ? " Bắt buộc đủ 5 trạng thái: Default, Loading skeleton, Empty có CTA, Error có nút thử lại và Success." : " Giữ bố cục sắc nét, không đè chữ lên chủ thể media và không dùng gradient tím AI."}`;
+      }
+      if (pg.exportTab === "tailwind-v4") {
+        return `@import "tailwindcss";\n\n:root {\n  --background: ${t.background};\n  --foreground: ${t.foreground};\n  --card: ${t.card};\n  --muted: ${t.muted};\n  --muted-foreground: ${t.mutedForeground};\n  --border: ${t.border};\n  --primary: ${t.primary};\n  --primary-foreground: ${t.primaryForeground};\n  --accent: ${t.accent};\n  --radius: ${(r0 / 16).toFixed(2)}rem;\n}\n\n@theme inline {\n  --color-background: var(--background);\n  --color-foreground: var(--foreground);\n  --color-card: var(--card);\n  --color-muted: var(--muted);\n  --color-border: var(--border);\n  --color-primary: var(--primary);\n  --color-accent: var(--accent);\n}`;
+      }
+      if (pg.exportTab === "shadcn") {
+        return `:root {\n  --background: ${t.background};\n  --foreground: ${t.foreground};\n  --card: ${t.card};\n  --card-foreground: ${t.foreground};\n  --popover: ${t.card};\n  --primary: ${t.primary};\n  --primary-foreground: ${t.primaryForeground};\n  --muted: ${t.muted};\n  --muted-foreground: ${t.mutedForeground};\n  --accent: ${t.accent};\n  --border: ${t.border};\n  --input: ${t.border};\n  --ring: ${t.accent};\n  --sidebar-background: ${t.muted};\n  --sidebar-border: ${t.border};\n  --radius: ${(r0 / 16).toFixed(2)}rem;\n}`;
+      }
+      if (pg.exportTab === "dtcg") {
+        return JSON.stringify({
+          $schema: "https://tr.designtokens.org/format/",
+          style: style.id,
+          color: Object.fromEntries(Object.entries(t).map(([k, v]) => [k, { $type: "color", $value: v }])),
+          radius: { base: { $type: "dimension", $value: `${r0}px` } },
+        }, null, 2);
+      }
+      return JSON.stringify({
+        schemaVersion: "stagecraft.ui-lock.v1",
+        projectName: "MySaaS",
+        marketingStyleId: style.surfaceScope === "marketing" ? style.id : (style.pairedStyleId || "editorial-monochrome-light"),
+        appStyleId: style.surfaceScope === "app" ? style.id : (style.pairedStyleId || "attio"),
+        allowedRadii: style.radiusScale || [8, 12, 9999],
+      }, null, 2);
+    }
+
+    function renderPlaygroundPreview(style, layout, flow) {
+      const stage = document.getElementById("pgPreviewStage");
+      if (!style) return;
+      const t = style.tokens;
+      const rad = Math.min(16, (style.radiusScale || [8])[0] || 8);
+      stage.style.background = t.background;
+      stage.style.color = t.foreground;
+      stage.style.fontFamily = style.typography?.bodyFont || "Inter, sans-serif";
+
+      const ratio = pgContrast(t.foreground, t.background);
+      const wcagEl = document.getElementById("pgWcagBadge");
+      wcagEl.textContent = `WCAG ${ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : "LOW"} · ${ratio}:1 ${ratio >= 4.5 ? "✓" : "!"}`;
+      wcagEl.classList.toggle("warn", ratio < 4.5);
+      document.getElementById("pgPairedBadge").textContent = `pair: ${style.pairedStyleId || style.id}`;
+      document.getElementById("pgStageTokens").textContent = `bg ${t.background} · fg ${t.foreground} · accent ${t.accent}`;
+
+      const effectiveSurf = pg.surface === "flow" && flow ? (flow.routes[pg.routeIdx]?.surface || "app") : pg.surface;
+      const effectiveLayoutTitle = pg.surface === "flow" && flow ? `${flow.routes[pg.routeIdx]?.route} — ${flow.routes[pg.routeIdx]?.title}` : (layout ? layout.title : "");
+      document.getElementById("pgStageMeta").textContent =
+        pg.surface === "flow" && flow
+          ? `${style.id} × ${flow.id} (${flow.routes[pg.routeIdx]?.route})`
+          : `${style.id} × ${layout?.id || ""} · ${effectiveSurf === "app" ? pg.state : "landing"}`;
+
+      if (effectiveSurf === "landing") {
+        const lid = layout?.id || "";
+        const isPricing = lid.includes("pricing") || lid.includes("comparison");
+        const isBento = lid.includes("bento");
+        if (isPricing) {
+          stage.innerHTML = `
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid ${t.border};padding-bottom:10px">
+                <div><div style="font-size:11px;color:${t.mutedForeground};text-transform:uppercase;letter-spacing:.08em">Transparent Pricing</div><div style="font-size:20px;font-weight:800;letter-spacing:-.02em">${esc(effectiveLayoutTitle)}</div></div>
+                <span style="padding:4px 10px;border-radius:999px;background:${t.muted};border:1px solid ${t.border};font-size:11px">25 seats · Save 20%</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+                ${[["Starter", "$29", "Core team vault"], ["Growth", "$89", "Shared lock + CI gate"], ["Enterprise", "Custom", "SSO + custom audit"]].map(([n, p, d], idx) => `
+                  <div style="border-radius:${rad}px;border:1px solid ${idx === 1 ? t.accent : t.border};background:${t.card};padding:12px;display:flex;flex-direction:column;gap:6px">
+                    <div style="font-size:12px;font-weight:700">${n}</div>
+                    <div style="font-size:22px;font-weight:800;font-variant-numeric:tabular-nums">${p}</div>
+                    <div style="font-size:11px;color:${t.mutedForeground}">${d}</div>
+                    <span style="margin-top:6px;text-align:center;padding:6px 10px;border-radius:999px;background:${idx === 1 ? t.accent : t.primary};color:${t.primaryForeground};font-size:11px;font-weight:700">Chọn gói</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>`;
+        } else if (isBento) {
+          stage.innerHTML = `
+            <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px">
+              <div style="grid-column:span 7;border-radius:${rad}px;border:1px solid ${t.border};background:${t.card};padding:14px">
+                <div style="font-size:10.5px;color:${t.accent};font-weight:700;text-transform:uppercase">Asymmetric Bento 5</div>
+                <div style="font-size:17px;font-weight:800;margin-top:4px">${esc(effectiveLayoutTitle)}</div>
+                <div style="font-size:12px;color:${t.mutedForeground};margin-top:6px">Zero text collision · 1px structural dividers · locked accent ${t.accent}</div>
+              </div>
+              <div style="grid-column:span 5;border-radius:${rad}px;border:1px solid ${t.border};background:${t.muted};padding:14px;display:flex;flex-direction:column;justify-content:space-between">
+                <div style="font-size:11px;color:${t.mutedForeground}">Latency p95</div>
+                <div style="font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:${t.accent}">4.2ms</div>
+              </div>
+              ${["SQLite FTS5", "Token Compiler", "Anti-Slop v2"].map((k) => `
+                <div style="grid-column:span 4;border-radius:${rad}px;border:1px solid ${t.border};background:${t.card};padding:11px">
+                  <div style="font-size:12px;font-weight:700">${k}</div>
+                  <div style="font-size:11px;color:${t.mutedForeground};margin-top:3px">100% locked tokens</div>
+                </div>
+              `).join("")}
+            </div>`;
+        } else {
+          stage.innerHTML = `
+            <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:center">
+              <div style="grid-column:span 7;display:flex;flex-direction:column;gap:10px">
+                <span style="align-self:flex-start;padding:3px 10px;border-radius:999px;border:1px solid ${t.border};background:${t.muted};font-size:10.5px;font-weight:600">${esc(style.name)} · ${esc(layout?.slot || "hero")}</span>
+                <div style="font-size:24px;font-weight:800;line-height:1.12;letter-spacing:-.025em">Design intelligence with zero UI drift.</div>
+                <div style="font-size:12.5px;color:${t.mutedForeground};line-height:1.5">${esc(layout?.summary || style.summary)}</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+                  <span style="padding:7px 14px;border-radius:999px;background:${t.accent};color:${t.primaryForeground};font-size:12px;font-weight:700">Start building</span>
+                  <span style="padding:7px 14px;border-radius:999px;border:1px solid ${t.border};background:${t.card};font-size:12px;font-weight:600">Inspect tokens</span>
+                </div>
+              </div>
+              <div style="grid-column:span 5;border-radius:${rad}px;border:1px solid ${t.border};background:${t.card};padding:14px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:space-between;font-size:10.5px;color:${t.mutedForeground}"><span>LIVE STAGE FRAME</span><span>16:9</span></div>
+                <div style="height:106px;border-radius:${Math.max(6, rad - 2)}px;background:${t.muted};border:1px dashed ${t.border};display:grid;place-items:center;text-align:center;padding:10px">
+                  <div style="font-size:11.5px;font-weight:700;color:${t.accent}">${esc(layout?.id || "hero-stage")}</div>
+                  <div style="font-size:10.5px;color:${t.mutedForeground}">Tone-matched ${style.mode} media zone</div>
+                </div>
+              </div>
+            </div>`;
+        }
+        return;
+      }
+
+      // Internal SaaS App (5-State Live Preview)
+      let bodyHtml = "";
+      if (pg.state === "loading") {
+        bodyHtml = `<div style="display:flex;flex-direction:column;gap:9px;padding:12px">
+          <div class="skel-bar" style="width:48%;background:${t.muted}"></div>
+          <div class="skel-bar" style="width:100%;height:14px;background:${t.muted}"></div>
+          <div class="skel-bar" style="width:94%;height:14px;background:${t.muted}"></div>
+          <div class="skel-bar" style="width:82%;height:14px;background:${t.muted}"></div>
+        </div>`;
+      } else if (pg.state === "empty") {
+        bodyHtml = `<div style="padding:26px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px">
+          <div style="font-size:13.5px;font-weight:700">Chưa có bản ghi nào khớp bộ lọc</div>
+          <div style="font-size:12px;color:${t.mutedForeground};max-width:340px">Trạng thái Empty luôn giải thích rõ nguyên nhân và cung cấp 1 hành động tạo mới hoặc xóa lọc.</div>
+          <span style="padding:6px 13px;border-radius:999px;background:${t.accent};color:${t.primaryForeground};font-size:11.5px;font-weight:700">+ Tạo mục đầu tiên</span>
+        </div>`;
+      } else if (pg.state === "error") {
+        bodyHtml = `<div style="padding:18px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-radius:${rad}px;background:rgba(225,29,72,.1);border:1px solid rgba(225,29,72,.35);margin:10px">
+          <div><div style="font-size:12.5px;font-weight:700;color:#fb7185">Không thể đồng bộ dữ liệu (HTTP 503)</div><div style="font-size:11.5px;color:${t.mutedForeground}">Kết nối API bị gián đoạn — giữ nguyên bộ lọc hiện tại.</div></div>
+          <span style="padding:5px 12px;border-radius:999px;border:1px solid rgba(225,29,72,.5);color:#fb7185;font-size:11.5px;font-weight:700">Thử lại ngay</span>
+        </div>`;
+      } else {
+        const banner = pg.state === "success"
+          ? `<div style="padding:8px 12px;margin:8px 12px 0;border-radius:8px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#10b981;font-size:11.5px;font-weight:600">✓ Đã lưu thay đổi thành công và đồng bộ lại bảng dữ liệu.</div>`
+          : "";
+        bodyHtml = `${banner}
+          <div style="padding:10px 12px;display:flex;flex-direction:column;gap:0">
+            ${[
+              ["#AC-1042 · Orbit Cloud", "Active", "$48,000", "Inspect"],
+              ["#AC-1043 · Kestrel Fin", "Review", "$31,200", "Approve"],
+              ["#AC-1044 · Lumen Solar", "Active", "$62,400", "Inspect"],
+            ].map(([name, st, amt, act]) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid ${t.border};font-size:12px">
+                <span style="font-weight:600">${name}</span>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <span style="font-size:10.5px;padding:2px 8px;border-radius:999px;background:${t.muted};color:${t.mutedForeground}">${st}</span>
+                  <span class="mono" style="font-variant-numeric:tabular-nums;font-weight:600">${amt}</span>
+                  <span style="padding:3px 9px;border-radius:999px;border:1px solid ${t.border};color:${t.accent};font-size:11px;font-weight:600">${act}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>`;
+      }
+
+      stage.innerHTML = `
+        <div style="display:grid;grid-template-columns:156px minmax(0,1fr);gap:12px;min-height:220px">
+          <div style="border-radius:${rad}px;border:1px solid ${t.border};background:${t.muted};padding:10px;display:flex;flex-direction:column;gap:6px">
+            <div style="font-size:11px;font-weight:800;display:flex;justify-content:space-between"><span>Workspace</span><span class="mono" style="color:${t.mutedForeground}">⌘K</span></div>
+            <div style="height:1px;background:${t.border}"></div>
+            ${["Inbox", "Customers", "Approvals", "Billing"].map((nav, i) => `
+              <div style="padding:5px 8px;border-radius:6px;font-size:11.5px;${i === 1 ? `background:${t.card};color:${t.accent};font-weight:700;border:1px solid ${t.border}` : `color:${t.mutedForeground}`}">${nav}</div>
+            `).join("")}
+          </div>
+          <div style="border-radius:${rad}px;border:1px solid ${t.border};background:${t.card};display:flex;flex-direction:column;overflow:hidden">
+            <div style="padding:9px 12px;border-bottom:1px solid ${t.border};display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <strong style="font-size:12.5px">${esc(effectiveLayoutTitle)}</strong>
+              <span style="padding:4px 10px;border-radius:999px;background:${t.primary};color:${t.primaryForeground};font-size:11px;font-weight:700">+ New action</span>
+            </div>
+            ${bodyHtml}
+          </div>
+        </div>`;
+    }
+
+    function syncPlaygroundSelectors() {
+      if (!vaultCatalog) return;
+      const styleSel = document.getElementById("pgStyleSelect");
+      const layoutSel = document.getElementById("pgLayoutSelect");
+      const stateBar = document.getElementById("pgStateBar");
+      const routeStrip = document.getElementById("pgRouteStrip");
+      const layoutLbl = document.getElementById("pgLayoutLabel");
+
+      styleSel.innerHTML = vaultCatalog.styles
+        .map((s) => `<option value="${esc(s.id)}" ${s.id === pg.styleId ? "selected" : ""}>${esc(s.name)} (${s.mode} · ${s.surfaceScope})</option>`)
+        .join("");
+
+      const quickIds = ["attio", "linear", "stripe", "cursor", "claude", "fey", "dark-cinematic-ai", "editorial-monochrome-light"];
+      const quickStyles = quickIds.map((id) => vaultCatalog.styles.find((s) => s.id === id)).filter(Boolean);
+      document.getElementById("pgQuickSwatches").innerHTML = quickStyles
+        .map((s) => `<button class="pg-swatch ${s.id === pg.styleId ? "active" : ""}" data-pgstyle="${esc(s.id)}"><span class="pg-dot" style="background:${s.tokens.background}"></span><span class="pg-dot" style="background:${s.tokens.accent}"></span>${esc(s.name)}</button>`)
+        .join("");
+      document.querySelectorAll("[data-pgstyle]").forEach((b) => {
+        b.onclick = () => { pg.styleId = b.dataset.pgstyle; renderPlayground(); };
+      });
+
+      if (pg.surface === "flow") {
+        layoutLbl.textContent = "2. Chọn Multi-Screen Product Flow (6 gói)";
+        layoutSel.innerHTML = vaultCatalog.flows
+          .map((f) => `<option value="${esc(f.id)}" ${f.id === pg.flowId ? "selected" : ""}>${esc(f.title)} (${f.routes.length} routes)</option>`)
+          .join("");
+        const flow = getActiveFlow();
+        routeStrip.style.display = "flex";
+        routeStrip.innerHTML = (flow?.routes || [])
+          .map((r, i) => `<button class="pg-route-btn ${i === pg.routeIdx ? "active" : ""}" data-ridx="${i}">${esc(r.route)} · ${esc(r.surface)}</button>`)
+          .join("");
+        routeStrip.querySelectorAll("[data-ridx]").forEach((b) => {
+          b.onclick = () => { pg.routeIdx = Number(b.dataset.ridx); renderPlayground(); };
+        });
+        const curRoute = flow?.routes[pg.routeIdx];
+        stateBar.style.display = curRoute?.surface === "app" ? "flex" : "none";
+      } else {
+        routeStrip.style.display = "none";
+        const filtered = vaultCatalog.layouts.filter((l) => l.surface === pg.surface);
+        layoutLbl.textContent = pg.surface === "app" ? `2. Chọn Layout (${filtered.length} màn hình SaaS)` : `2. Chọn Layout (${filtered.length} bố cục Landing)`;
+        if (!filtered.some((l) => l.id === pg.layoutId) && filtered.length > 0) pg.layoutId = filtered[0].id;
+        layoutSel.innerHTML = filtered
+          .map((l) => `<option value="${esc(l.id)}" ${l.id === pg.layoutId ? "selected" : ""}>${esc(l.title)} [${l.slot}]</option>`)
+          .join("");
+        stateBar.style.display = pg.surface === "app" ? "flex" : "none";
+      }
+    }
+
+    function renderPlayground() {
+      if (!vaultCatalog) return;
+      syncPlaygroundSelectors();
+      const style = getActiveStyle();
+      const layout = getActiveLayout();
+      const flow = getActiveFlow();
+      renderPlaygroundPreview(style, layout, flow);
+      document.getElementById("pgExportCode").textContent = buildPgExportText(style, layout, flow);
+    }
+
+    function applyVaultItemToPlayground(kind, id) {
+      if (!vaultCatalog) return;
+      if (kind === "style") {
+        pg.styleId = id;
+      } else if (kind === "layout") {
+        const l = vaultCatalog.layouts.find((x) => x.id === id);
+        if (l) { pg.surface = l.surface; pg.layoutId = l.id; }
+      } else if (kind === "flow") {
+        pg.surface = "flow";
+        pg.flowId = id;
+        pg.routeIdx = 0;
+      }
+      document.querySelectorAll("#pgSurfaceTabs .pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.surf === pg.surface));
+      renderPlayground();
+      document.getElementById("pgSandbox")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast(`Đã nạp ${id} vào Live Sandbox!`);
+    }
+
+    function renderVaultBrowser() {
+      if (!vaultCatalog) return;
+      const q = pg.vaultQuery.toLowerCase().trim();
+      const k = pg.vaultKind;
+      const items = [];
+      if (k === "all" || k === "style") {
+        for (const s of vaultCatalog.styles) items.push({ kind: "style", id: s.id, title: s.name, badge: `${s.mode} · ${s.surfaceScope}`, desc: s.summary, colors: [s.tokens.background, s.tokens.card, s.tokens.accent], tags: s.tags || [] });
+      }
+      if (k === "all" || k === "layout") {
+        for (const l of vaultCatalog.layouts) items.push({ kind: "layout", id: l.id, title: l.title, badge: `${l.surface} · ${l.slot}`, desc: l.summary, tags: l.tags || [] });
+      }
+      if (k === "all" || k === "flow") {
+        for (const f of vaultCatalog.flows) items.push({ kind: "flow", id: f.id, title: f.title, badge: `${f.routes.length} routes`, desc: f.tagline, tags: f.tags || [] });
+      }
+      if (k === "all" || k === "spec") {
+        for (const b of vaultCatalog.blueprints.filter((x) => x.subtype === "spec" || x.subtype === "technique")) {
+          items.push({ kind: b.subtype, id: b.id, title: b.title, badge: `${b.subtype} · ${b.category}`, desc: b.summary, tags: b.tags || [] });
+        }
+      }
+      if (k === "all" || k === "component") {
+        for (const b of vaultCatalog.blueprints.filter((x) => x.subtype === "component")) {
+          items.push({ kind: "component", id: b.id, title: b.title, badge: `tsx · ${b.category}`, desc: b.summary, tags: b.tags || [] });
+        }
+      }
+      if (k === "all" || k === "asset") {
+        for (const a of vaultCatalog.assets) {
+          items.push({ kind: "asset", id: a.id, title: a.title, badge: `${a.mediaType} · ${a.tone} · ${a.textSpace}`, desc: a.description, tags: a.tags || [], url: a.url });
+        }
+      }
+
+      const filtered = q
+        ? items.filter((it) => `${it.id} ${it.title} ${it.badge} ${it.desc} ${it.tags.join(" ")}`.toLowerCase().includes(q))
+        : items;
+
+      document.getElementById("vaultCountBadge").textContent = filtered.length;
+      const shown = filtered.slice(0, pg.vaultLimit);
+      const grid = document.getElementById("vaultCardsGrid");
+      grid.innerHTML = shown.map((it) => `
+        <div class="vault-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <span class="mono" style="font-size:10.5px;color:var(--accent)">${esc(it.kind)}</span>
+            <span class="mono" style="font-size:10px;color:var(--muted)">${esc(it.badge)}</span>
+          </div>
+          <div class="vault-card-title">${esc(it.title)}</div>
+          <div class="vault-card-desc">${esc(it.desc)}</div>
+          <div class="vault-card-foot">
+            <div style="display:flex;gap:4px;align-items:center">
+              ${(it.colors || []).map((c) => `<span class="pg-dot" style="background:${c}" title="${c}"></span>`).join("")}
+              <span class="mono" style="font-size:10px;color:var(--muted)">${esc(it.id.slice(0, 26))}</span>
+            </div>
+            <div style="display:flex;gap:5px">
+              ${(it.kind === "style" || it.kind === "layout" || it.kind === "flow") ? `<button class="copy-mini" data-load-pg="${it.kind}|${esc(it.id)}">⚡ Thử</button>` : ""}
+              <button class="copy-mini" data-copy-vid="${esc(it.url || it.id)}">${it.url ? "Copy URL" : "Copy ID"}</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll("[data-load-pg]").forEach((b) => {
+        b.onclick = () => {
+          const [kind, id] = b.dataset.loadPg.split("|");
+          applyVaultItemToPlayground(kind, id);
+        };
+      });
+      grid.querySelectorAll("[data-copy-vid]").forEach((b) => {
+        b.onclick = () => copyText(b.dataset.copyVid, "Đã copy!");
+      });
+
+      const moreBtn = document.getElementById("vaultMoreBtn");
+      if (filtered.length > pg.vaultLimit) {
+        moreBtn.style.display = "inline-flex";
+        moreBtn.textContent = `Xem thêm (${filtered.length - pg.vaultLimit} mục nữa)`;
+      } else {
+        moreBtn.style.display = "none";
+      }
+    }
+
+    document.querySelectorAll("#pgSurfaceTabs .pill-btn").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#pgSurfaceTabs .pill-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        pg.surface = b.dataset.surf;
+        renderPlayground();
+      };
+    });
+    document.getElementById("pgStyleSelect").onchange = (e) => { pg.styleId = e.target.value; renderPlayground(); };
+    document.getElementById("pgLayoutSelect").onchange = (e) => {
+      if (pg.surface === "flow") { pg.flowId = e.target.value; pg.routeIdx = 0; }
+      else pg.layoutId = e.target.value;
+      renderPlayground();
+    };
+    document.querySelectorAll("#pgStateBar .pill-btn").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#pgStateBar .pill-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        pg.state = b.dataset.pgst;
+        renderPlayground();
+      };
+    });
+    document.querySelectorAll("#pgExportTabs .pill-btn").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#pgExportTabs .pill-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        pg.exportTab = b.dataset.exp;
+        renderPlayground();
+      };
+    });
+    document.getElementById("pgCopyExportBtn").onclick = () => copyText(document.getElementById("pgExportCode").textContent, "Đã copy output!");
+    document.getElementById("vaultSearchInput").oninput = (e) => { pg.vaultQuery = e.target.value; pg.vaultLimit = 12; renderVaultBrowser(); };
+    document.querySelectorAll("#vaultKindTabs .pill-btn").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#vaultKindTabs .pill-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        pg.vaultKind = b.dataset.vk;
+        pg.vaultLimit = 12;
+        renderVaultBrowser();
+      };
+    });
+    document.getElementById("vaultMoreBtn").onclick = () => { pg.vaultLimit += 24; renderVaultBrowser(); };
     document.getElementById("openSearchBtn").onclick = () => { searchModal.classList.add("open"); docSearchInput.value = ""; renderHits(); docSearchInput.focus(); };
     searchModal.onclick = (e) => { if (e.target === searchModal) searchModal.classList.remove("open"); };
     docSearchInput.oninput = renderHits;
@@ -2716,6 +3404,15 @@ npm run build:cf</pre>
       renderChatHome();
       renderMacro();
       fitToStage(1480, 860, false);
+
+      try {
+        vaultCatalog = window.__STAGECRAFT_CATALOG__ || await fetch("/api/catalog").then((r) => r.json());
+        document.getElementById("vaultStatsInline").textContent = `${vaultCatalog.styles.length} Styles · ${vaultCatalog.layouts.length} Layouts · ${vaultCatalog.flows.length} Flows · ${vaultCatalog.blueprints.length} Specs/Code · ${vaultCatalog.assets.length} Media`;
+        renderPlayground();
+        renderVaultBrowser();
+      } catch {
+        // offline fallback
+      }
     }
 
     boot();

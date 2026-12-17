@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Stagecraft v6.0 — Team UI Vault CLI & Local SQLite FTS5 MCP Server.
+// Stagecraft v7.0 — Team UI Vault CLI, Token Compiler, Product Flows & 8-Tool MCP Server.
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -12,9 +12,12 @@ import {
   openVaultDb,
   searchVault,
 } from "../lib/vault-db.mjs";
-import { lockProjectStyle, readProjectLock, renderPairedDesignMd } from "../lib/project-lock.mjs";
+import { applyStyleOverrides, lockProjectStyle, readProjectLock, renderPairedDesignMd } from "../lib/project-lock.mjs";
 import { composeUiSpec } from "../lib/composer.mjs";
-import { harvestCode, harvestMarkdown, harvestUrl } from "../lib/harvester.mjs";
+import { composeProductFlow, listProductFlows } from "../lib/flows.mjs";
+import { compileDesignTokens } from "../lib/token-compiler.mjs";
+import { harvestCode, harvestCss, harvestMarkdown, harvestUrl } from "../lib/harvester.mjs";
+import { initStagecraftSetup } from "../lib/installer.mjs";
 import { startMcpServer } from "../lib/mcp-server.mjs";
 import { startVaultUiServer } from "../lib/vault-ui-server.mjs";
 
@@ -95,24 +98,28 @@ function copyRegistryGroup(tokens, targetDir) {
 
 function printHelp() {
   console.log(`
-Stagecraft v6.0 — Team UI Vault (SQLite FTS5 + Git Seed + 6-Tool MCP + Harvester)
+Stagecraft v7.0 — Team UI Vault (SQLite FTS5 + 8-Tool MCP + Token Compiler + Multi-Screen Flows)
 
 Commands:
+  stagecraft init [--target all|antigravity|cursor|claude|codex] [--remote|--local] [--dry-run]
   stagecraft stats                                  Show SQLite Vault inventory counts
-  stagecraft docs [--port 4321] [--host 127.0.0.1]  Launch interactive Team Docs website + Floorplan Studio
+  stagecraft docs [--port 4321] [--host 127.0.0.1]  Launch interactive Docs, Floorplan & Live Playground
   stagecraft floorplan [--port 4321]                Launch Archify x Floorplan Interactive Architecture Studio
   stagecraft sync [--rebuild]                       Sync/rebuild local .cache/vault.db from vault/ + registry/
   stagecraft search <query> [--kind ...] [--surface landing|app] [--limit 12] [--json]
   stagecraft show <id> [--json]                     Print full spec, technique, style, layout, or .tsx source
   stagecraft lock --dir <repo> --app <style> [--marketing <style>] [--accent #hex] [--name "Brand"]
+  stagecraft tokens [--dir <repo>] [--format auto|tailwind-v4|shadcn|tailwind-v3|css|dtcg] [--write] [--out <file>] [--json]
   stagecraft compose [--dir <repo>] [--surface landing|app] [--style <id>] [--layout id1,id2] [--goal "..."]
+  stagecraft flow [list|<flowId>] [--dir <repo>] [--marketing <id>] [--app <id>] [--goal "..."] [--json]
   stagecraft harvest code <file> [--id ...] [--surface landing|app] [--extract-layout] [--tags a,b]
   stagecraft harvest md <file> [--id ...] [--surface landing|app] [--tags a,b]
   stagecraft harvest url <https://...> [--id ...] [--surface landing|app] [--screenshot] [--tags a,b]
+  stagecraft harvest css <globals.css> [--id ...] [--surface app|landing] [--lock-dir <repo>] [--tags a,b]
   stagecraft add <sites:all|blueprint:all|contracts|admin:all|funnel:all|scroll:all> --dir <out>
   stagecraft check <path ...> [--project <dir>] [--radius 8,12,24,9999] [--fail-on warning] [--json]
   stagecraft audit --url <http://...> --out <dir>   Playwright visual QA + SHA-256 receipt
-  stagecraft mcp                                    Start 6-tool stdio JSON-RPC 2.0 MCP server
+  stagecraft mcp                                    Start 8-tool stdio JSON-RPC 2.0 MCP server
 `);
 }
 
@@ -129,6 +136,67 @@ function main() {
   }
 
   const { flags, positionals } = parseFlags(rest);
+
+  if (cmd === "init") {
+    const out = initStagecraftSetup({
+      target: typeof flags.target === "string" ? flags.target : "all",
+      mode: flags.remote ? "remote" : "local",
+      remoteUrl: typeof flags["remote-url"] === "string" ? flags["remote-url"] : undefined,
+      homeDir: typeof flags.home === "string" ? flags.home : undefined,
+      dryRun: Boolean(flags["dry-run"]),
+    });
+    if (flags.json) {
+      console.log(JSON.stringify(out, null, 2));
+    } else {
+      console.log(`Stagecraft v7.0 Init (${out.mode}${out.dryRun ? " · dry-run" : ""})`);
+      for (const c of out.configured) {
+        console.log(`  [${c.ide}] ${c.filePath}${c.skillLink?.symlinked ? ` + skill -> ${c.skillLink.linkPath}` : ""}`);
+      }
+    }
+    return;
+  }
+
+  if (cmd === "tokens") {
+    const db = openVaultDb({ autoSync: true });
+    const res = compileDesignTokens(db, {
+      projectPath: flags.dir,
+      surface: flags.surface || "paired",
+      styleId: flags.style,
+      marketingStyleId: flags.marketing,
+      appStyleId: flags.app,
+      format: flags.format || "auto",
+      writeFiles: Boolean(flags.write || flags.out),
+      outFile: typeof flags.out === "string" ? flags.out : undefined,
+    });
+    db.close();
+    console.log(flags.json ? JSON.stringify(res, null, 2) : res.code);
+    return;
+  }
+
+  if (cmd === "flow") {
+    if (flags.list || positionals[0] === "list") {
+      const flows = listProductFlows();
+      if (flags.json) {
+        console.log(JSON.stringify(flows, null, 2));
+      } else {
+        for (const f of flows) {
+          console.log(`${f.id}\t(${f.routeCount} routes: ${f.defaultMarketingStyleId} <-> ${f.defaultAppStyleId})\t${f.title}`);
+        }
+      }
+      return;
+    }
+    const db = openVaultDb({ autoSync: true });
+    const res = composeProductFlow(db, {
+      projectPath: flags.dir,
+      flowId: positionals[0] || flags.id,
+      goal: flags.goal || "",
+      marketingStyleId: flags.marketing,
+      appStyleId: flags.app,
+    });
+    db.close();
+    console.log(flags.json ? JSON.stringify(res, null, 2) : res.specMarkdown);
+    return;
+  }
 
   if (cmd === "docs" || cmd === "ui" || cmd === "studio" || cmd === "floorplan") {
     startVaultUiServer({
@@ -309,9 +377,18 @@ function main() {
         tags,
         screenshot: Boolean(flags.screenshot),
       });
+    } else if (channel === "css") {
+      out = harvestCss(db, {
+        filePath: target,
+        id: flags.id,
+        title: flags.title,
+        surface: flags.surface || "app",
+        tags,
+        lockProjectPath: typeof flags["lock-dir"] === "string" ? flags["lock-dir"] : undefined,
+      });
     } else {
       db.close();
-      console.error(`Unknown harvest channel "${channel}". Use: code | md | url`);
+      console.error(`Unknown harvest channel "${channel}". Use: code | md | url | css`);
       process.exit(2);
     }
     db.close();
@@ -329,21 +406,34 @@ function main() {
 
   if (cmd === "check") {
     let radiusScale = [];
+    let lockedAccent = typeof flags["locked-accent"] === "string" ? flags["locked-accent"] : null;
+    let lockedTokens = null;
     if (flags.radius) {
       radiusScale = String(flags.radius)
         .split(",")
         .map((n) => Number(n.trim()))
         .filter(Number.isFinite);
-    } else if (flags.project) {
+    }
+    if (flags.project) {
       const db = openVaultDb({ autoSync: false });
       const lock = readProjectLock(db, flags.project);
+      if (lock) {
+        if (radiusScale.length === 0 && lock.allowedRadii) radiusScale = lock.allowedRadii;
+        const base = getStyleById(db, lock.appStyleId) || getStyleById(db, lock.marketingStyleId);
+        if (base) {
+          const effective = applyStyleOverrides(base, lock.overrides || {});
+          if (!lockedAccent) lockedAccent = effective.tokens.accent;
+          lockedTokens = effective.tokens;
+        }
+      }
       db.close();
-      if (lock?.allowedRadii) radiusScale = lock.allowedRadii;
     }
 
     const targets = positionals.map((p) => path.resolve(p));
     const report = countFinishOnPaths(targets, {
       radiusScale,
+      lockedAccent,
+      lockedTokens,
       includeFixtures: Boolean(flags["include-fixtures"]),
       allowGradients: Boolean(flags["allow-gradients"]),
     });
