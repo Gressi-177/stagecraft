@@ -28,7 +28,16 @@ function stripLocalImportsAndExports(src) {
     .replace(/^export\s+(?=(?:const|let|var|function|async\s+function|class)\b)/gm, "");
 }
 
-function inlineEdgeEngineSource() {
+function compactJs(src) {
+  return src
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/^\s*\/\/.*$/gm, "")
+    .replace(/^[ \t]+/gm, "")
+    .replace(/\n{2,}/g, "\n")
+    .trim();
+}
+
+function inlineEdgeEngineSource({ compact = false } = {}) {
   const files = [
     path.join(REPO_ROOT, "lib", "wcag-and-color.mjs"),
     path.join(REPO_ROOT, "lib", "token-compiler-core.mjs"),
@@ -36,9 +45,10 @@ function inlineEdgeEngineSource() {
     path.join(REPO_ROOT, "lib", "antislop-core.mjs"),
     path.join(REPO_ROOT, "lib", "edge-engine.mjs"),
   ];
-  return files
+  const joined = files
     .map((f) => `// --- ${path.basename(f)} ---\n${stripLocalImportsAndExports(fs.readFileSync(f, "utf8"))}`)
     .join("\n\n");
+  return compact ? compactJs(joined) : joined;
 }
 
 export function buildCloudflareBundle({ outDir = path.join(REPO_ROOT, "dist") } = {}) {
@@ -299,11 +309,38 @@ export default {
   const workerPath = path.join(outDir, "worker.mjs");
   fs.writeFileSync(workerPath, workerSource, "utf8");
 
+  // 3. Also emit KV-backed slim Worker (~42 KB) + chunked KV payloads for fast MCP/API deploys
+  const kvDir = path.join(outDir, "kv-payloads");
+  fs.mkdirSync(kvDir, { recursive: true });
+  const mid = Math.ceil(catalogGzB64.length / 2);
+  fs.writeFileSync(path.join(kvDir, "docs_gz_b64.txt"), docsGzB64, "utf8");
+  fs.writeFileSync(path.join(kvDir, "ir_gz_b64.txt"), irGzB64, "utf8");
+  fs.writeFileSync(path.join(kvDir, "cat_1.txt"), catalogGzB64.slice(0, mid), "utf8");
+  fs.writeFileSync(path.join(kvDir, "cat_2.txt"), catalogGzB64.slice(mid), "utf8");
+
+  const compactEngine = inlineEdgeEngineSource({ compact: true });
+  const kvWorkerBody = workerSource
+    .replace(
+      `const DOCS_TPL_GZ_B64 = ${JSON.stringify(docsGzB64)};\nconst IR_GZ_B64 = ${JSON.stringify(irGzB64)};\nconst CATALOG_GZ_B64 = ${JSON.stringify(catalogGzB64)};\n\n${inlinedEngine}`,
+      compactEngine,
+    )
+    .replace(
+      `async function getAssets() {\n  if (cached) return cached;\n  const [docsTpl, irJson, catalogJson] = await Promise.all([\n    gunzipB64(DOCS_TPL_GZ_B64),\n    gunzipB64(IR_GZ_B64),\n    gunzipB64(CATALOG_GZ_B64),\n  ]);`,
+      `async function getAssets(env) {\n  if (cached) return cached;\n  const clean = (s) => String(s || "").replace(/^"|"$/g, "");\n  const [dB64, iB64, c1, c2] = await Promise.all([\n    env.ASSETS.get("docs_gz_b64"),\n    env.ASSETS.get("ir_gz_b64"),\n    env.ASSETS.get("cat_1"),\n    env.ASSETS.get("cat_2"),\n  ]);\n  const [docsTpl, irJson, catalogJson] = await Promise.all([\n    gunzipB64(clean(dB64)),\n    gunzipB64(clean(iB64)),\n    gunzipB64(clean(c1) + clean(c2)),\n  ]);`,
+    )
+    .replace("async fetch(request) {", "async fetch(request, env) {")
+    .replaceAll("await getAssets()", "await getAssets(env)");
+
+  const kvWorkerPath = path.join(outDir, "worker-kv.mjs");
+  fs.writeFileSync(kvWorkerPath, compactJs(kvWorkerBody) + "\n", "utf8");
+
   return {
     outDir,
     publicDir,
     workerPath,
+    kvWorkerPath,
     workerBytes: Buffer.byteLength(workerSource, "utf8"),
+    kvWorkerBytes: Buffer.byteLength(kvWorkerBody, "utf8"),
     stats,
   };
 }
