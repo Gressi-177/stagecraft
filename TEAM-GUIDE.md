@@ -4,8 +4,8 @@ Tài liệu này dành cho toàn bộ thành viên trong team (Frontend, Fullsta
 **Nguyên tắc vàng:** Bạn **không cần nhớ bất kỳ mã style, tên layout hay lệnh kỹ thuật nào** — cứ nói tiếng Việt tự nhiên trong Antigravity / Cursor / Claude Code, hệ thống tự làm toàn bộ phần tra cứu DB và giữ nhất quán phía sau.
 
 > **Link Docs & Bản đồ trực tuyến (Cloudflare Workers):**
-> - Trang Docs 3 cột: https://stagecraft.vndteam.workers.dev/
-> - Bản đồ tương tác Floorplan × Archify (toàn màn hình + Chat mô phỏng): https://stagecraft.vndteam.workers.dev/floorplan
+> - Trang Docs 3 cột: https://stagecraft.vietdoan.workers.dev/
+> - Bản đồ tương tác Floorplan × Archify (toàn màn hình + Chat mô phỏng): https://stagecraft.vietdoan.workers.dev/floorplan
 > - Build lại gói Cloudflare cục bộ: `npm run build:cf`
 
 ---
