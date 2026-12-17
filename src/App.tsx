@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowUpRight, Copy, Droplets, LayoutGrid, Layers, Package, X } from "lucide-react";
-import { DESIGN_CONTRACTS, type DesignContractId } from "@registry/design-contracts";
-import type { TaskBlueprintId } from "@registry/blueprints/task-blueprints";
-import { EditorialPortal, type PortalTabId } from "@/portal/EditorialPortal";
+import { MotionGalleryApp } from "@/gallery/MotionGalleryApp";
+import { GALLERY_BY_SLUG, type GalleryCollection } from "@/gallery/gallery-catalog";
 import {
   STYLE_PACKS,
   STYLE_PACK_LIST,
@@ -57,30 +56,25 @@ function readInitialLang(): Lang {
   return new URLSearchParams(window.location.search).get("lang") === "vi" ? "vi" : "en";
 }
 
-function readInitialTab(): PortalTabId {
-  const param = new URLSearchParams(window.location.search).get("tab") as PortalTabId | null;
-  if (param && ["explore", "systems", "motion", "slop-gate", "connect", "vault"].includes(param)) {
+function readInitialCollection(): GalleryCollection {
+  const param = new URLSearchParams(window.location.search).get("collection") as GalleryCollection | null;
+  if (param && ["all", "sites", "dashboards", "flows", "scroll"].includes(param)) {
     return param;
   }
-  return "explore";
+  return "all";
 }
 
-function readInitialContract(): DesignContractId {
-  const param = new URLSearchParams(window.location.search).get("contract") as DesignContractId | null;
-  if (param && param in DESIGN_CONTRACTS) return param;
-  return "attio";
+function readInitialDesign(): string | null {
+  const param = new URLSearchParams(window.location.search).get("design");
+  if (param && param in GALLERY_BY_SLUG) return param;
+  return null;
 }
 
-function readInitialBlueprint(): TaskBlueprintId {
-  const param = new URLSearchParams(window.location.search).get("bp") as TaskBlueprintId | null;
-  return param || "ops-exception-queue";
-}
-
-function readInitialSurface(): "portal" | "world" {
+function readInitialSurface(): "gallery" | "world" {
   const sp = new URLSearchParams(window.location.search);
-  if (sp.has("tab")) return "portal";
+  if (sp.has("design") || sp.has("collection")) return "gallery";
   if (sp.has("layout") || sp.get("view") === "vault") return "world";
-  return "portal";
+  return "gallery";
 }
 
 function readInitialFluid(): boolean {
@@ -88,10 +82,9 @@ function readInitialFluid(): boolean {
 }
 
 export function App() {
-  const [surface, setSurface] = useState<"portal" | "world">(readInitialSurface);
-  const [tab, setTab] = useState<PortalTabId>(readInitialTab);
-  const [contractId, setContractId] = useState<DesignContractId>(readInitialContract);
-  const [blueprintId, setBlueprintId] = useState<TaskBlueprintId>(readInitialBlueprint);
+  const [surface, setSurface] = useState<"gallery" | "world">(readInitialSurface);
+  const [collection, setCollection] = useState<GalleryCollection>(readInitialCollection);
+  const [activeDesignSlug, setActiveDesignSlug] = useState<string | null>(readInitialDesign);
   const [view, setView] = useState<StudioView>(readInitialView);
   const [packId, setPackId] = useState<StylePackId>(readInitialPack);
   const [layoutId, setLayoutId] = useState<LayoutArchetypeId>(readInitialLayout);
@@ -108,29 +101,31 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    const bgColor = surface === "portal" ? "#fafaf8" : pack.tokens.bg;
-    const inkColor = surface === "portal" ? "#141413" : pack.tokens.ink;
+    const bgColor = surface === "gallery" ? "#0d0d0f" : pack.tokens.bg;
+    const inkColor = surface === "gallery" ? "#f4f4f5" : pack.tokens.ink;
     document.body.style.background = bgColor;
     document.body.style.color = inkColor;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", bgColor);
 
     const url = new URL(window.location.href);
-    if (surface === "portal") {
-      url.searchParams.set("tab", tab);
-      url.searchParams.set("contract", contractId);
-      url.searchParams.set("bp", blueprintId);
-      url.searchParams.set("lang", lang);
+    if (surface === "gallery") {
+      if (collection !== "all") url.searchParams.set("collection", collection);
+      else url.searchParams.delete("collection");
+      if (activeDesignSlug) url.searchParams.set("design", activeDesignSlug);
+      else url.searchParams.delete("design");
+      if (lang !== "en") url.searchParams.set("lang", lang);
+      else url.searchParams.delete("lang");
       url.searchParams.delete("layout");
       url.searchParams.delete("view");
       url.searchParams.delete("style");
       url.searchParams.delete("fluid");
-      url.searchParams.delete("doc");
-      url.searchParams.delete("adminStyle");
-    } else {
       url.searchParams.delete("tab");
       url.searchParams.delete("contract");
       url.searchParams.delete("bp");
+    } else {
+      url.searchParams.delete("collection");
+      url.searchParams.delete("design");
       url.searchParams.set("view", view);
       url.searchParams.set("layout", layoutId);
       url.searchParams.set("style", packId);
@@ -139,7 +134,7 @@ export function App() {
       else url.searchParams.delete("fluid");
     }
     window.history.replaceState({}, "", url.toString());
-  }, [surface, tab, contractId, blueprintId, view, pack, packId, layoutId, lang, fluidOn]);
+  }, [surface, collection, activeDesignSlug, view, pack, packId, layoutId, lang, fluidOn]);
 
   // Keyboard shortcuts: 1-9, 0 switch Style Pack; A/S/D/F/G/H/J/K/L switch Layout Archetype
   useEffect(() => {
@@ -188,21 +183,24 @@ export function App() {
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
-  if (surface === "portal") {
+  if (surface === "gallery") {
     return (
-      <EditorialPortal
-        tab={tab}
-        onSelectTab={(nextTab) => setTab(nextTab)}
-        contractId={contractId}
-        onSelectContract={(id) => setContractId(id)}
-        blueprintId={blueprintId}
-        onSelectBlueprint={(id) => setBlueprintId(id)}
+      <MotionGalleryApp
+        collection={collection}
+        onSelectCollection={(c) => setCollection(c)}
+        activeDesignSlug={activeDesignSlug}
+        onSelectDesign={(slug) => setActiveDesignSlug(slug)}
         lang={lang}
         onToggleLang={() => setLang((prev) => (prev === "en" ? "vi" : "en"))}
-        funnelStyleId={packId}
-        onLaunchWorld={(nextLayout) => {
+        onLaunchWorld={(nextLayout, nextStyle) => {
           setLayoutId(nextLayout);
+          setPackId(nextStyle);
           setView("pages");
+          setSurface("world");
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }}
+        onOpenVault={() => {
+          setView("vault");
           setSurface("world");
           window.scrollTo({ top: 0, behavior: "instant" });
         }}
@@ -250,7 +248,7 @@ export function App() {
             <button
               type="button"
               onClick={() => {
-                setSurface("portal");
+                setSurface("gallery");
                 window.scrollTo({ top: 0, behavior: "instant" });
               }}
               className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition hover:opacity-85"
@@ -261,7 +259,7 @@ export function App() {
               }}
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Docs Workbench</span>
+              <span className="hidden sm:inline">Library</span>
             </button>
             <button
               type="button"

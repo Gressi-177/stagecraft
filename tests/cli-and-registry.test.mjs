@@ -69,7 +69,7 @@ test("stagecraft check catches AI slop fixture AND passes 0 errors / 0 warnings 
       "8,12,24,9999",
       "--fail-on",
       "warning",
-      path.join(REPO_ROOT, "src", "portal"),
+      path.join(REPO_ROOT, "src", "gallery"),
       path.join(REPO_ROOT, "registry", "blueprints", "task-blueprints.tsx"),
       path.join(REPO_ROOT, "registry", "design-contracts.ts"),
     ],
