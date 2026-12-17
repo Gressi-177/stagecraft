@@ -656,6 +656,13 @@ const REGISTRY_ITEMS = [
     file: "registry/blueprints/task-blueprints.tsx",
     dependencies: ["lucide-react"],
   },
+  {
+    name: "sites:bespoke-heroes",
+    title: "14 Bespoke MotionSites-Grade Interactive Site Heroes",
+    description: "Pixel-crafted interactive heroes: Wild Pill, Reelmark Curved Reels, Orvante Monochrome, Vesper Agent Wave, Lumen Roof Morning/Night Fog, Blendy 4-Flavour Slider, Mossline Island, Meridian Treasury, Kengo Villa, FIELD-01 Hardware, Soraia Silk, Karga Freight, Sentinel & Haldoren.",
+    file: "registry/sites/bespoke-heroes.tsx",
+    dependencies: ["lucide-react"],
+  },
 ];
 
 function recommendFromQuery(query) {
@@ -971,6 +978,10 @@ function cmdAdd(args) {
       );
     } else if (token === "blueprint:all" || token === "blueprints") {
       REGISTRY_ITEMS.filter((it) => it.name.startsWith("blueprint:")).forEach((it) =>
+        addLocalWithDeps(it, localSet),
+      );
+    } else if (token === "sites:all" || token === "sites") {
+      REGISTRY_ITEMS.filter((it) => it.name.startsWith("sites:")).forEach((it) =>
         addLocalWithDeps(it, localSet),
       );
     } else if (token === "contracts") {

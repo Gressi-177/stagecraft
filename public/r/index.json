@@ -516,6 +516,12 @@
       "title": "7 Five-State Task-First Screen Blueprints",
       "description": "Task-first screens (Exception Queue, Spend Control, AI Approval Inbox, CRM Renewals, Auth OTP, First-Event Onboarding, Seat Pricing) covering default, loading, empty, error, and success states.",
       "file": "/r/blueprint-task-blueprints.json"
+    },
+    {
+      "name": "sites:bespoke-heroes",
+      "title": "14 Bespoke MotionSites-Grade Interactive Site Heroes",
+      "description": "Pixel-crafted interactive heroes: Wild Pill, Reelmark Curved Reels, Orvante Monochrome, Vesper Agent Wave, Lumen Roof Morning/Night Fog, Blendy 4-Flavour Slider, Mossline Island, Meridian Treasury, Kengo Villa, FIELD-01 Hardware, Soraia Silk, Karga Freight, Sentinel & Haldoren.",
+      "file": "/r/sites-bespoke-heroes.json"
     }
   ],
   "upstream": [

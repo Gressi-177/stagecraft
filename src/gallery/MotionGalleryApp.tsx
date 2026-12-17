@@ -259,7 +259,13 @@ export function MotionGalleryApp({
             <div className="rounded-3xl border border-white/10 bg-[#131317] p-3 sm:p-5">
               <div className="grid gap-5 lg:grid-cols-12">
                 {/* Left ~72%: Uncluttered Live Visual Stage */}
-                <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#09090b] lg:col-span-8 xl:col-span-9">
+                <div
+                  className="relative flex flex-col overflow-hidden rounded-xl border border-white/10 lg:col-span-8 xl:col-span-9"
+                  style={{
+                    background:
+                      DESIGN_CONTRACTS[activeAppearance]?.tokens.background ?? activeItem.stageBg,
+                  }}
+                >
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#111115] px-3.5 py-2.5">
                     <button
                       type="button"
@@ -312,7 +318,7 @@ export function MotionGalleryApp({
                     </div>
                   </div>
 
-                  <div className={viewport === "mobile" ? "mx-auto max-w-[390px] py-4" : "w-full"}>
+                  <div className={viewport === "mobile" ? "mx-auto max-w-[390px] py-4" : "flex-1 w-full"}>
                     {activeItem.renderLiveStage({
                       contractId: activeAppearance,
                       bpState,
@@ -494,8 +500,11 @@ export function MotionGalleryApp({
                       }}
                       className="w-full text-left"
                     >
-                      <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#16161a] transition-transform duration-300 group-hover:scale-[1.015]">
+                      <div className="relative overflow-hidden rounded-xl border border-white/[0.09] bg-[#141418] shadow-[0_14px_34px_-18px_rgba(0,0,0,0.85)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-white/25">
                         {item.renderThumbnail()}
+                        <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-semibold text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                          Preview ↗
+                        </span>
                       </div>
                       <div className="mt-2.5 flex items-center justify-between gap-2 px-0.5">
                         <h3 className="truncate text-[13px] font-semibold text-zinc-100">
@@ -516,28 +525,48 @@ export function MotionGalleryApp({
             <div className="pb-6 pt-3 text-center">
               <span className="inline-block rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-300">
                 {lang === "vi"
-                  ? "OPEN-SOURCE AI DESIGN & MOTION LIBRARY"
-                  : "FRESH DROPS · OPEN-CODE SITES, DASHBOARDS & 3D SCROLL"}
+                  ? `${GALLERY_CATALOG.length} MẪU THIẾT KẾ CHỌN LỌC · OPEN-CODE`
+                  : `${GALLERY_CATALOG.length} CURATED OPEN-CODE SITES, DASHBOARDS & 3D SCROLL`}
               </span>
-              <h1 className="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-[44px] sm:leading-[1.06]">
-                {lang === "vi"
-                  ? "Thư viện giao diện & chuyển động chuẩn cho AI."
-                  : "Design & motion superpowers for AI."}
+              <h1 className="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-[46px] sm:leading-[1.04]">
+                {lang === "vi" ? (
+                  <>
+                    Tuyệt tác giao diện &amp;{" "}
+                    <span
+                      className="font-normal italic"
+                      style={{ fontFamily: '"Instrument Serif", Georgia, serif' }}
+                    >
+                      chuyển động
+                    </span>{" "}
+                    cho AI.
+                  </>
+                ) : (
+                  <>
+                    Design &amp;{" "}
+                    <span
+                      className="font-normal italic"
+                      style={{ fontFamily: '"Instrument Serif", Georgia, serif' }}
+                    >
+                      motion
+                    </span>{" "}
+                    superpowers for AI.
+                  </>
+                )}
               </h1>
               <p className="mx-auto mt-2.5 max-w-xl text-sm text-zinc-400">
                 {lang === "vi"
-                  ? "Xem trực quan landing page, SaaS dashboard & hiệu ứng cuộn 3D. Bấm vào mẫu bất kỳ để xem live và copy prompt hoặc React code."
-                  : "Browse live sites, SaaS dashboards & 3D scroll worlds. Click any design to preview live and copy the AI prompt or React code."}
+                  ? "Bấm vào mẫu bất kỳ để trải nghiệm trực tiếp, đổi giao diện và copy AI Prompt hoặc React code."
+                  : "Click any design to interact live, switch appearances, and copy the AI prompt, DESIGN.md or React code."}
               </p>
             </div>
 
-            {/* 3-Part Horizontal Filter Bar (Exact MotionSites Structure) */}
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            {/* 3-Part Horizontal Filter Bar (Clean Single-Row Scrollable on Mobile) */}
+            <div className="sc-no-scrollbar mb-6 flex items-center justify-between gap-2.5 overflow-x-auto pb-1">
               {/* 1. Left Collection Segmented Pill */}
-              <div className="inline-flex items-center rounded-full border border-white/[0.08] bg-[#16161a] p-1 text-xs">
+              <div className="inline-flex shrink-0 items-center rounded-full border border-white/[0.08] bg-[#16161a] p-1 text-xs">
                 {(
                   [
-                    { id: "all", label: "All" },
+                    { id: "all", label: `All ${GALLERY_CATALOG.length}` },
                     { id: "sites", label: "Sites" },
                     { id: "dashboards", label: "Dashboards" },
                     { id: "flows", label: "Flows" },
@@ -557,8 +586,8 @@ export function MotionGalleryApp({
                 ))}
               </div>
 
-              {/* 2. Center Scrollable Category Pill Rail */}
-              <div className="sc-no-scrollbar flex flex-1 items-center gap-1.5 overflow-x-auto py-0.5">
+              {/* 2. Center Category Pill Rail */}
+              <div className="flex shrink-0 items-center gap-1.5">
                 {CATEGORIES.map((cat) => (
                   <button
                     key={cat}
@@ -576,7 +605,7 @@ export function MotionGalleryApp({
               </div>
 
               {/* 3. Right Light/Dark Tone Toggle */}
-              <div className="inline-flex items-center rounded-full border border-white/[0.08] bg-[#16161a] p-1 text-xs">
+              <div className="inline-flex shrink-0 items-center rounded-full border border-white/[0.08] bg-[#16161a] p-1 text-xs">
                 {(["all", "light", "dark"] as const).map((t) => (
                   <button
                     key={t}
@@ -621,8 +650,11 @@ export function MotionGalleryApp({
                       }}
                       className="w-full text-left"
                     >
-                      <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#16161a] transition-transform duration-300 group-hover:scale-[1.015]">
+                      <div className="relative overflow-hidden rounded-xl border border-white/[0.09] bg-[#141418] shadow-[0_14px_34px_-18px_rgba(0,0,0,0.85)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-white/25">
                         {item.renderThumbnail()}
+                        <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-semibold text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                          Preview ↗
+                        </span>
                       </div>
                       <div className="mt-2.5 flex items-center justify-between gap-2 px-0.5">
                         <h3 className="truncate text-[13px] font-semibold text-zinc-100">
