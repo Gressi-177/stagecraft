@@ -443,3 +443,42 @@ test("6. Live SQLite Vault Web Explorer (stagecraft ui) serves HTML + live DB pr
     cleanup();
   }
 });
+
+test("7. Cloudflare Worker static bundle builds and serves Docs + Floorplan + JSON APIs via WinterCG fetch", async () => {
+  const { buildCloudflareBundle } = await import("../scripts/build-cloudflare.mjs");
+  const { pathToFileURL } = await import("node:url");
+  const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), "stagecraft-cf-"));
+  try {
+    const built = buildCloudflareBundle({ outDir: tmpOut });
+    assert.ok(fs.existsSync(built.workerPath));
+    assert.ok(built.workerBytes > 10000);
+
+    const mod = await import(`${pathToFileURL(built.workerPath).href}?t=${Date.now()}`);
+    const worker = mod.default;
+
+    const docsRes = await worker.fetch(new Request("https://stagecraft.vndteam.workers.dev/"));
+    assert.equal(docsRes.status, 200);
+    assert.match(await docsRes.text(), /Stagecraft Docs/);
+
+    const fpRes = await worker.fetch(new Request("https://stagecraft.vndteam.workers.dev/floorplan"));
+    assert.equal(fpRes.status, 200);
+    const fpText = await fpRes.text();
+    assert.match(fpText, /Semantic Radar/);
+    assert.match(fpText, /"user-chat"/);
+
+    const statsRes = await worker.fetch(new Request("https://stagecraft.vndteam.workers.dev/api/stats"));
+    assert.equal(statsRes.status, 200);
+    const statsJson = await statsRes.json();
+    assert.ok(statsJson.styles >= 22);
+
+    const irRes = await worker.fetch(new Request("https://stagecraft.vndteam.workers.dev/api/floorplan"));
+    assert.equal(irRes.status, 200);
+    const irJson = await irRes.json();
+    assert.equal(irJson.nodes.length, 9);
+
+    const favRes = await worker.fetch(new Request("https://stagecraft.vndteam.workers.dev/favicon.ico"));
+    assert.equal(favRes.status, 204);
+  } finally {
+    fs.rmSync(tmpOut, { recursive: true, force: true });
+  }
+});

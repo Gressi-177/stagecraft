@@ -25,6 +25,7 @@
   "scripts": {
     "docs": "node bin/stagecraft.mjs docs",
     "floorplan": "node bin/stagecraft.mjs floorplan",
+    "build:cf": "node scripts/build-cloudflare.mjs",
     "ui": "node bin/stagecraft.mjs docs",
     "seed": "node scripts/seed-vault.mjs",
     "sync": "node bin/stagecraft.mjs sync --rebuild",
