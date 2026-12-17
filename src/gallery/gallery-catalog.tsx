@@ -4,28 +4,28 @@ import {
   type DesignContractId,
   contractToCssVars,
 } from "@registry/design-contracts";
-import type { LayoutArchetypeId } from "@registry/layout-archetypes";
-import type { StylePackId } from "@registry/style-packs";
+import type { AdminStyleId } from "@registry/admin-styles";
 import {
   type BlueprintState,
   TaskBlueprintRenderer,
   type TaskBlueprintId,
 } from "@registry/blueprints/task-blueprints";
 import {
-  BlendySmoothieSliderHero,
-  CyberSphereSentinelHero,
-  Field01HardwareHero,
-  HaldorenBezelDiveHero,
-  KargaFreightScrubberHero,
-  KengoVillaMonolithHero,
-  LumenRoofDayNightHero,
-  MeridianFintechHero,
-  MosslineIslandHero,
-  OrvanteMonochromeHero,
-  ReelmarkCarouselHero,
-  SoraiaSilkAtelierHero,
-  VesperAgentWaveHero,
-  WildPillHero,
+  BlendySmoothiePage,
+  CyberSphereSentinelPage,
+  Field01HardwarePage,
+  HaldorenDivePage,
+  KargaFreightPage,
+  KengoVillaPage,
+  LumenRoofSolarPage,
+  MeridianTreasuryPage,
+  MosslinePlanetPage,
+  OrvanteAgencyPage,
+  ReelmarkCreatorPage,
+  SoraiaSilkPage,
+  VesperAgentWavePage,
+  WildPillPage,
+  type SiteRenderMode,
 } from "@registry/sites/bespoke-heroes";
 import { AdminMasterWorkspace } from "@registry/admin/full-admin-template";
 import {
@@ -39,7 +39,9 @@ import {
   RoiPricingBlock,
   ViralWaitlistBlock,
 } from "@registry/funnel/funnel-pages";
-import bespokeHeroesRaw from "@registry/sites/bespoke-heroes.tsx?raw";
+import scrollFlagshipsRaw from "@registry/sites/scroll-flagships.tsx?raw";
+import editorialLightRaw from "@registry/sites/editorial-light-pages.tsx?raw";
+import techProductRaw from "@registry/sites/tech-product-pages.tsx?raw";
 import taskBlueprintsRaw from "@registry/blueprints/task-blueprints.tsx?raw";
 import fullAdminRaw from "@registry/admin/full-admin-template.tsx?raw";
 import authScreensRaw from "@registry/funnel/auth-screens.tsx?raw";
@@ -64,7 +66,6 @@ export interface LiveStageContext {
   contractId: DesignContractId;
   bpState: BlueprintState;
   onBpStateChange: (s: BlueprintState) => void;
-  onLaunchWorld: (layout: LayoutArchetypeId, style: StylePackId) => void;
 }
 
 export interface GalleryDesignItem {
@@ -78,12 +79,32 @@ export interface GalleryDesignItem {
   contractId: DesignContractId;
   variantContracts?: DesignContractId[];
   supportsStates?: boolean;
-  worldLaunch?: { layout: LayoutArchetypeId; style: StylePackId };
   cliCommand: string;
   aiPrompt: string;
   sourceCode: string;
   renderThumbnail: () => React.ReactNode;
   renderLiveStage: (ctx: LiveStageContext) => React.ReactNode;
+  renderFullPage: (ctx: LiveStageContext) => React.ReactNode;
+}
+
+function extractTaggedSource(raw: string, slug: string): string {
+  const startMarker = `// @stagecraft-source-start: ${slug}`;
+  const endMarker = `// @stagecraft-source-end: ${slug}`;
+  const start = raw.indexOf(startMarker);
+  const end = raw.indexOf(endMarker);
+  if (start === -1 || end === -1 || end <= start) return raw;
+  const headerEnd = raw.indexOf("// @stagecraft-source-start:");
+  const header = headerEnd > 0 ? raw.slice(0, headerEnd).trimEnd() : "";
+  const body = raw.slice(start + startMarker.length, end).trim();
+  return header ? `${header}\n\n${body}\n` : `${body}\n`;
+}
+
+function mapContractToAdminStyle(contractId: DesignContractId): AdminStyleId {
+  if (contractId === "attio" || contractId === "notion") return "attio-paper";
+  if (contractId === "stripe" || contractId === "polar") return "stripe-elevated";
+  if (contractId === "fey") return "fey-oled";
+  if (contractId === "supabase") return "arc-frosted";
+  return "linear-graphite";
 }
 
 function makeBespokeSite({
@@ -95,11 +116,10 @@ function makeBespokeSite({
   stageBg,
   summary,
   contractId,
-  variantContracts,
-  worldLaunch,
   cliCommand,
   aiPrompt,
-  renderHero,
+  rawFile,
+  renderPage,
 }: {
   slug: string;
   title: string;
@@ -109,11 +129,10 @@ function makeBespokeSite({
   stageBg: string;
   summary: string;
   contractId: DesignContractId;
-  variantContracts: DesignContractId[];
-  worldLaunch?: { layout: LayoutArchetypeId; style: StylePackId };
   cliCommand: string;
   aiPrompt: string;
-  renderHero: () => React.ReactNode;
+  rawFile: string;
+  renderPage: (mode: SiteRenderMode) => React.ReactNode;
 }): GalleryDesignItem {
   return {
     slug,
@@ -124,13 +143,14 @@ function makeBespokeSite({
     stageBg,
     summary,
     contractId,
-    variantContracts,
-    worldLaunch,
     cliCommand,
     aiPrompt,
-    sourceCode: bespokeHeroesRaw,
-    renderThumbnail: () => <ScaledPreviewFrame bg={stageBg}>{renderHero()}</ScaledPreviewFrame>,
-    renderLiveStage: () => <div className="min-h-[560px] w-full">{renderHero()}</div>,
+    sourceCode: extractTaggedSource(rawFile, slug),
+    renderThumbnail: () => (
+      <ScaledPreviewFrame bg={stageBg}>{renderPage("thumbnail")}</ScaledPreviewFrame>
+    ),
+    renderLiveStage: () => <div className="w-full">{renderPage("stage")}</div>,
+    renderFullPage: () => <div className="min-h-screen w-full">{renderPage("full")}</div>,
   };
 }
 
@@ -165,13 +185,17 @@ function makeDashboardBlueprint({
     contractId,
     variantContracts,
     supportsStates: true,
-    cliCommand: "npx stagecraft-ui add blueprint:task-blueprints contracts --dir src/components/stagecraft",
+    cliCommand:
+      "npx stagecraft-ui add blueprint:task-blueprints contracts --dir src/components/stagecraft",
     aiPrompt: `Build "${title}" using Stagecraft's "${contract.name}" DESIGN.md contract (${contract.tokens.background} canvas, ${contract.tokens.accent} single accent). Put the primary user action above any summary metrics and implement all 5 states (default, loading, empty, error with retry, success). Verify with \`npx stagecraft-ui check src/ --radius 8,12,24,9999 --fail-on warning\`.`,
     sourceCode: taskBlueprintsRaw,
     renderThumbnail: () => (
       <ScaledPreviewFrame bg={contract.tokens.background}>
         <div
-          style={{ ...(contractToCssVars(contract) as React.CSSProperties), background: contract.tokens.background }}
+          style={{
+            ...(contractToCssVars(contract) as React.CSSProperties),
+            background: contract.tokens.background,
+          }}
           className="h-full w-full p-4"
         >
           <TaskBlueprintRenderer blueprintId={blueprintId} state="default" />
@@ -182,8 +206,11 @@ function makeDashboardBlueprint({
       const c = DESIGN_CONTRACTS[activeId] ?? contract;
       return (
         <div
-          style={{ ...(contractToCssVars(c) as React.CSSProperties), background: c.tokens.background }}
-          className="min-h-[560px] w-full p-4 sm:p-6"
+          style={{
+            ...(contractToCssVars(c) as React.CSSProperties),
+            background: c.tokens.background,
+          }}
+          className="min-h-[580px] w-full p-4 sm:p-6"
         >
           <TaskBlueprintRenderer
             blueprintId={blueprintId}
@@ -193,11 +220,31 @@ function makeDashboardBlueprint({
         </div>
       );
     },
+    renderFullPage: ({ contractId: activeId, bpState, onBpStateChange }) => {
+      const c = DESIGN_CONTRACTS[activeId] ?? contract;
+      return (
+        <div
+          style={{
+            ...(contractToCssVars(c) as React.CSSProperties),
+            background: c.tokens.background,
+          }}
+          className="flex min-h-screen w-full items-center justify-center p-4 sm:p-8"
+        >
+          <div className="w-full max-w-6xl">
+            <TaskBlueprintRenderer
+              blueprintId={blueprintId}
+              state={bpState}
+              onStateChange={onBpStateChange}
+            />
+          </div>
+        </div>
+      );
+    },
   };
 }
 
 export const GALLERY_CATALOG: GalleryDesignItem[] = [
-  /* ── ROW 1: Iconic MotionSites Masterpieces + Full-Frame Attio CRM ── */
+  /* ── ROW 1: Iconic Full-Page Sites + Full-Frame Attio CRM ── */
   makeBespokeSite({
     slug: "wild-pill-portal",
     title: "Wild Pill",
@@ -205,14 +252,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "light",
     stageBg: "#f2f2f1",
     summary:
-      "Warm paper canvas with sweeping SVG strokes where a hairline between WI and LD opens into a stadium-shaped floating-island video pill.",
+      "Full multi-section overland expedition site: sweeping paper S-curves, scroll-expanding WI [island pill] LD portal, 4-route ledger, and day-rate estimator.",
     contractId: "a24",
-    variantContracts: ["a24", "attio", "motionsites"],
-    worldLaunch: { layout: "portal", style: "lusion-prism" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes archetype:portal --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:scroll-flagships --dir src/components/stagecraft",
     aiPrompt:
-      "Recreate Wild Pill: #f2f2f1 paper canvas with sweeping white S-curve SVG lines, monumental Inter 800 'WI [stadium pill video] LD', drop-cap editorial footer, and interactive 'Let's Get Wild' collapse/reopen timeline.",
-    renderHero: () => <WildPillHero />,
+      "Build Wild Pill full-page site: #f2f2f1 paper canvas with sweeping white S-curve SVG lines, scroll-expanding WI [stadium video pill] LD runway, 4-route expedition ledger, and interactive trip duration estimator.",
+    rawFile: scrollFlagshipsRaw,
+    renderPage: (mode) => <WildPillPage mode={mode} />,
   }),
   makeBespokeSite({
     slug: "lumen-roof-solar",
@@ -221,14 +267,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "dark",
     stageBg: "#0b1426",
     summary:
-      "Interactive Morning ↔ Night solar farmhouse hero: clicking the glass dock sinks the house into fog and swaps daylight to night.",
+      "Full interactive Morning ↔ Night solar site: fog-sinking farmhouse hero synchronized with a live 24-hour battery & 7-year $0 bill calculator.",
     contractId: "motionsites",
-    variantContracts: ["motionsites", "linear"],
-    worldLaunch: { layout: "scrub", style: "botanical-atelier" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:tech-product-pages --dir src/components/stagecraft",
     aiPrompt:
-      "Build Lumen Roof: layered blurred morning/night sky + transparent farmhouse cutout + interactive Morning/Night dock that sinks the house into fog during the light swap.",
-    renderHero: () => <LumenRoofDayNightHero />,
+      "Build Lumen Roof full-page site: Morning/Night fog-sinking farmhouse hero synchronized with a live roof-size solar array, battery backup, and 7-year $0 utility offset calculator.",
+    rawFile: techProductRaw,
+    renderPage: (mode) => <LumenRoofSolarPage mode={mode} />,
   }),
   makeBespokeSite({
     slug: "reelmark-creator-reels",
@@ -237,14 +282,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "light",
     stageBg: "#F5F8EF",
     summary:
-      "Soft mint studio (#F5F8EF), Inter Tight bold display, Caveat hand-drawn annotation, and 7 arched cylinder vertical video reel cards.",
+      "Full mint-studio creator marketplace: arched 7-card vertical video reel hero, interactive category brief pipeline, and transparent 4/12-reel packs.",
     contractId: "attio",
-    variantContracts: ["attio", "notion"],
-    worldLaunch: { layout: "portal", style: "botanical-atelier" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes scroll:horizontal-track --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:editorial-light-pages --dir src/components/stagecraft",
     aiPrompt:
-      "Build Reelmark creator marketplace hero: #F5F8EF mint studio, #08482D forest-green accents, Inter Tight headline, Caveat hand-drawn notes, and an arched 7-card vertical video reel.",
-    renderHero: () => <ReelmarkCarouselHero />,
+      "Build Reelmark full-page site: #F5F8EF mint studio, #08482D forest accents, arched 7-card vertical video reel hero, niche-filtered 72h creator workflow, and 2-tier reel packs.",
+    rawFile: editorialLightRaw,
+    renderPage: (mode) => <ReelmarkCreatorPage mode={mode} />,
   }),
   makeDashboardBlueprint({
     slug: "attio-crm-workspace",
@@ -266,14 +310,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "light",
     stageBg: "#dadada",
     summary:
-      "Strict monochrome editorial hero (#dadada) with centered B&W studio portrait, frosted ORVANTE plate, Archivo display, and 400+/230+ stat cards.",
+      "Full monochrome agency site (#dadada): B&W portrait hero with frosted ORVANTE plate, interactive '24–'25 archive showcase, and stark black retainer manifesto.",
     contractId: "vercel",
-    variantContracts: ["vercel", "a24"],
-    worldLaunch: { layout: "swiss", style: "stripe-editorial" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:editorial-light-pages --dir src/components/stagecraft",
     aiPrompt:
-      "Build Orvante monochrome editorial agency hero: #dadada stone canvas, centered B&W portrait with dark ORVANTE plate, segmented pill nav, Archivo 'PURE DESIGN ('25)', and Q Industrial feature card.",
-    renderHero: () => <OrvanteMonochromeHero />,
+      "Build Orvante full-page agency site: #dadada monochrome portrait hero with ORVANTE plate, interactive selected archive showcase with monochrome photography, and #111111 retainer footer.",
+    rawFile: editorialLightRaw,
+    renderPage: (mode) => <OrvanteAgencyPage mode={mode} />,
   }),
   makeBespokeSite({
     slug: "vesper-agent-wave",
@@ -282,14 +325,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "dark",
     stageBg: "#000000",
     summary:
-      "Pure #000000 AI infrastructure viewport pairing a full-bleed glowing wave video with Instrument Serif italic accents and 3 hairline stats.",
+      "Pure #000000 AI infrastructure site: wave video hero with Instrument Serif italic, interactive microVM policy & SDK tabs, and edge latency ledger.",
     contractId: "cursor",
-    variantContracts: ["cursor", "linear", "fey"],
-    worldLaunch: { layout: "spatial", style: "lusion-prism" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:tech-product-pages --dir src/components/stagecraft",
     aiPrompt:
-      "Build Vesper.ai pure black #000000 hero with full-opacity wave video, Inter + Instrument Serif italic strictly on 'AI agents', and a 3-column 1px-bordered stats footer.",
-    renderHero: () => <VesperAgentWaveHero />,
+      "Build Vesper.ai full-page site on pure #000000: glowing wave video hero, Instrument Serif italic emphasis, deterministic microVM execution trace with TypeScript/Policy/Audit tabs, and compute footer.",
+    rawFile: techProductRaw,
+    renderPage: (mode) => <VesperAgentWavePage mode={mode} />,
   }),
   makeBespokeSite({
     slug: "blendy-smoothie-slider",
@@ -298,14 +340,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "light",
     stageBg: "#C2B0DC",
     summary:
-      "Interactive 4-flavour pastel hero (Berry, Kiwi, Banana, Strawberry) with giant white Poppins display behind a cropped transparent bottle & fruit.",
+      "Full dynamic 4-flavour pastel site: switching Berry/Kiwi/Banana/Strawberry re-colors the entire page, updates cold-press macros, and drives the 12-bottle box builder.",
     contractId: "a24",
-    variantContracts: ["a24", "claude"],
-    worldLaunch: { layout: "cinema", style: "botanical-atelier" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:editorial-light-pages --dir src/components/stagecraft",
     aiPrompt:
-      "Build Blendy interactive 4-flavour smoothie slider flooding the viewport in flat pastel (#C2B0DC, #B4D58A, #F3DA8A, #F2AFC0) with giant white Poppins word behind cropped transparent bottle and fruit cutouts.",
-    renderHero: () => <BlendySmoothieSliderHero />,
+      "Build Blendy full-page interactive pastel smoothie site: 4-flavour bottle slider re-coloring the whole page, dynamic cold-pressed nutrition ledger, and interactive 12-bottle variety box builder.",
+    rawFile: editorialLightRaw,
+    renderPage: (mode) => <BlendySmoothiePage mode={mode} />,
   }),
   {
     slug: "linear-graphite-admin",
@@ -317,7 +358,7 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     summary:
       "Full collapsible sidebar SaaS workspace with ⌘K command palette, specular top-bevel cards, hover-crosshair chart, and live audit stream.",
     contractId: "linear",
-    variantContracts: ["linear", "fey", "attio", "stripe"],
+    variantContracts: ["linear", "fey", "supabase", "attio", "stripe"],
     cliCommand: "npx stagecraft-ui add admin:all --dir src/components/stagecraft",
     aiPrompt:
       "Build a Linear-grade dark SaaS workspace using Stagecraft `AdminMasterWorkspace` (`initialStyle=\"linear-graphite\"`) with collapsible sidebar, ⌘K quick jump, KPI sparklines, and interactive SVG hover chart.",
@@ -327,21 +368,22 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
         <AdminMasterWorkspace initialStyle="linear-graphite" initialModule="analytics" />
       </ScaledPreviewFrame>
     ),
-    renderLiveStage: ({ contractId }) => {
-      const mapStyle =
-        contractId === "attio"
-          ? "attio-paper"
-          : contractId === "stripe"
-            ? "stripe-elevated"
-            : contractId === "fey"
-              ? "fey-oled"
-              : "linear-graphite";
-      return (
-        <div className="min-h-[560px] p-3">
-          <AdminMasterWorkspace initialStyle={mapStyle} initialModule="analytics" />
-        </div>
-      );
-    },
+    renderLiveStage: ({ contractId }) => (
+      <div className="min-h-[580px] p-3">
+        <AdminMasterWorkspace
+          initialStyle={mapContractToAdminStyle(contractId)}
+          initialModule="analytics"
+        />
+      </div>
+    ),
+    renderFullPage: ({ contractId }) => (
+      <div className="min-h-screen w-full p-3 sm:p-5">
+        <AdminMasterWorkspace
+          initialStyle={mapContractToAdminStyle(contractId)}
+          initialModule="analytics"
+        />
+      </div>
+    ),
   },
 
   /* ── ROW 3: Mossline Island · Claude Parchment AI · Meridian Treasury · Fey OLED ── */
@@ -353,14 +395,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "light",
     stageBg: "#e7ebe8",
     summary:
-      "Misty #e7ebe8 sky with floating moss island transparent cutout overlapping Inter Tight display type, lime sensor chips, and fly-in video toggle.",
+      "Full climate-telemetry site: floating moss island cutout + fly-in video toggle, interactive 3-strata biosphere sensor JSON explorer, and ISO-14064 forest ledger.",
     contractId: "a24",
-    variantContracts: ["a24", "attio"],
-    worldLaunch: { layout: "scrub", style: "botanical-atelier" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes scroll:depth-parallax --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:scroll-flagships --dir src/components/stagecraft",
     aiPrompt:
-      "Build Mossline climate-tech hero: #e7ebe8 misty sky, #10291a forest ink, #c6f35c lime telemetry chips, Inter Tight headline tucked behind the transparent floating moss island cutout.",
-    renderHero: () => <MosslineIslandHero />,
+      "Build Mossline full-page site: #e7ebe8 misty sky hero with floating moss island cutout, interactive 3-strata biosphere sensor telemetry JSON explorer, and #10291a audited carbon footer.",
+    rawFile: scrollFlagshipsRaw,
+    renderPage: (mode) => <MosslinePlanetPage mode={mode} />,
   }),
   makeDashboardBlueprint({
     slug: "claude-ai-approval-gate",
@@ -380,14 +421,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "light",
     stageBg: "#ffffff",
     summary:
-      "Crisp 50/50 white-studio split pairing deep navy Stripe-caliber typography & 4.85% APY yield metrics with floating 3D pastel cards.",
+      "Full corporate treasury site: 50/50 pastel-cards hero, interactive $500K–$25M overnight T-bill 4.85% APY yield calculator, and instant global rails footer.",
     contractId: "stripe",
-    variantContracts: ["stripe", "polar", "vercel"],
-    worldLaunch: { layout: "stage", style: "stripe-editorial" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:tech-product-pages --dir src/components/stagecraft",
     aiPrompt:
-      "Build Meridian fintech treasury hero: clean 50/50 split on pure white, #0a2540 navy display type on left, floating 3D pastel cards video cleanly framed on right.",
-    renderHero: () => <MeridianFintechHero />,
+      "Build Meridian full-page fintech treasury site: white-studio 50/50 split hero with floating 3D cards, interactive 4.85% APY vs 0.15% checking calculator, and instant global settlement rails.",
+    rawFile: techProductRaw,
+    renderPage: (mode) => <MeridianTreasuryPage mode={mode} />,
   }),
   {
     slug: "fey-oled-telemetry",
@@ -399,7 +439,7 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     summary:
       "Pure #000000 OLED telemetry dashboard with acid-volt #d4ff33 signals, tabular numerals, and zero visual noise.",
     contractId: "fey",
-    variantContracts: ["fey", "linear", "stripe"],
+    variantContracts: ["fey", "linear", "supabase", "stripe"],
     cliCommand: "npx stagecraft-ui add admin:all --dir src/components/stagecraft",
     aiPrompt:
       "Build a pure #000000 OLED financial telemetry dashboard using Stagecraft `AdminMasterWorkspace` (`initialStyle=\"fey-oled\"`) with #d4ff33 volt highlights.",
@@ -409,9 +449,20 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
         <AdminMasterWorkspace initialStyle="fey-oled" initialModule="analytics" />
       </ScaledPreviewFrame>
     ),
-    renderLiveStage: () => (
-      <div className="min-h-[560px] p-3">
-        <AdminMasterWorkspace initialStyle="fey-oled" initialModule="analytics" />
+    renderLiveStage: ({ contractId }) => (
+      <div className="min-h-[580px] p-3">
+        <AdminMasterWorkspace
+          initialStyle={mapContractToAdminStyle(contractId)}
+          initialModule="analytics"
+        />
+      </div>
+    ),
+    renderFullPage: ({ contractId }) => (
+      <div className="min-h-screen w-full p-3 sm:p-5">
+        <AdminMasterWorkspace
+          initialStyle={mapContractToAdminStyle(contractId)}
+          initialModule="analytics"
+        />
       </div>
     ),
   },
@@ -424,14 +475,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "light",
     stageBg: "#f5f4ef",
     summary:
-      "Warm limestone Swiss architectural split pairing Newsreader serif & footprint specs on the left with a framed Nordic villa video on the right.",
+      "Full Swiss architectural site: warm limestone Newsreader serif hero, interactive 3-residence spatial schedule (Kyoto/Oslo/Hakone), and private viewing colophon.",
     contractId: "a24",
-    variantContracts: ["a24", "vercel", "attio"],
-    worldLaunch: { layout: "swiss", style: "stripe-editorial" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:editorial-light-pages --dir src/components/stagecraft",
     aiPrompt:
-      "Build Kengo architectural showcase: #f5f4ef warm limestone split grid, Newsreader serif headline and spec ledger on left, framed Black Villa video on right with zero text collision.",
-    renderHero: () => <KengoVillaMonolithHero />,
+      "Build Kengo Atelier full-page architectural site: #f5f4ef warm limestone split hero, interactive Kyoto/Oslo/Hakone residence schedule, and material provenance footer.",
+    rawFile: editorialLightRaw,
+    renderPage: (mode) => <KengoVillaPage mode={mode} />,
   }),
   makeBespokeSite({
     slug: "retro-orange-hardware",
@@ -440,14 +490,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "light",
     stageBg: "#efede8",
     summary:
-      "Anodized aluminum industrial spec poster with Space Grotesk display, hardware specs, #ff4d00 safety-orange actuator, and framed 3D hardware.",
+      "Full industrial hardware launch site: anodized aluminum hero with #ff4d00 CTA, interactive 4-engine DSP matrix, CNC specs, and Batch #04 parts manifest.",
     contractId: "teenage-eng",
-    variantContracts: ["teenage-eng", "vercel", "a24"],
-    worldLaunch: { layout: "brutal", style: "nothing-dither" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes archetype:brutal --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:tech-product-pages --dir src/components/stagecraft",
     aiPrompt:
-      "Build FIELD-01 industrial hardware launch page: #efede8 anodized grid, Space Grotesk specs and #ff4d00 CTA on left, framed Retro Orange Computer video on right.",
-    renderHero: () => <Field01HardwareHero />,
+      "Build FIELD-01 full-page industrial hardware site: #efede8 anodized grid, #ff4d00 actuators, interactive 4-engine DSP signal matrix, CNC dimension ledger, and in-the-box manifest.",
+    rawFile: techProductRaw,
+    renderPage: (mode) => <Field01HardwarePage mode={mode} />,
   }),
   makeDashboardBlueprint({
     slug: "flighty-ops-exception-queue",
@@ -468,14 +517,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "dark",
     stageBg: "#0c0d12",
     summary:
-      "Studio hardware bezel framing optical 3D Prism Ring motion, expanding 1.0x -> 2.12x on scroll into a live multi-case stage.",
+      "Full scroll-dive studio site: 240vh sticky hardware bezel scaling smoothly on scroll with 3-film reel switcher, filterable client commissions, and studio colophon.",
     contractId: "motionsites",
-    variantContracts: ["motionsites", "raycast", "linear"],
-    worldLaunch: { layout: "dive", style: "raycast-glass" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes archetype:dive --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:scroll-flagships --dir src/components/stagecraft",
     aiPrompt:
-      "Install `ScrollZoomDive` via `npx stagecraft-ui add archetype:dive` to scale 1x -> 2.12x straight into a studio hardware display bezel on scroll.",
-    renderHero: () => <HaldorenBezelDiveHero />,
+      "Build Haldoren Studio full-page scroll-dive site: 240vh sticky hardware bezel zoom-dive with 3 selectable optical reels, filterable commissions archive, and Stockholm/Tokyo footer.",
+    rawFile: scrollFlagshipsRaw,
+    renderPage: (mode) => <HaldorenDivePage mode={mode} />,
   }),
 
   /* ── ROW 5: Soraia Silk · Stripe Spend · Karga Freight · Cyber Sentinel ── */
@@ -486,14 +534,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "light",
     stageBg: "#f6f7fb",
     summary:
-      "Pale lilac-cream luxury skincare split pairing Newsreader italic editorial copy with a cleanly framed flowing Blue Silk video.",
+      "Full Parisian skincare site: Newsreader italic Blue Silk split hero, 72-hour clinical corneometer assay, and interactive 3-step cellular ritual.",
     contractId: "a24",
-    variantContracts: ["a24", "claude", "attio"],
-    worldLaunch: { layout: "cinema", style: "botanical-atelier" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:editorial-light-pages --dir src/components/stagecraft",
     aiPrompt:
-      "Build Soraia luxury skincare hero: #f6f7fb silk-lilac split, Newsreader italic 'Light, clean, lifted.' on left, cleanly framed Blue Silk video on right.",
-    renderHero: () => <SoraiaSilkAtelierHero />,
+      "Build Soraia full-page luxury skincare site: #f6f7fb silk-lilac split hero, clinical bio-silk peptide hydration assay, and interactive 3-step ritual selector.",
+    rawFile: editorialLightRaw,
+    renderPage: (mode) => <SoraiaSilkPage mode={mode} />,
   }),
   makeDashboardBlueprint({
     slug: "stripe-billing-recovery",
@@ -514,14 +561,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "dark",
     stageBg: "#0a0c10",
     summary:
-      "300vh frame-by-frame video.currentTime scroll-scrubbed aerial freight corridor with dark floor scrim and Archivo display typography.",
+      "Full scroll-scrubbed rail logistics site: 250vh sticky video.currentTime frame scrubber with KM telemetry HUD, 4-corridor efficiency matrix, and 4.8 MW bogie specs.",
     contractId: "motionsites",
-    variantContracts: ["motionsites", "flighty"],
-    worldLaunch: { layout: "scrub", style: "nothing-dither" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes archetype:scrub --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:scroll-flagships --dir src/components/stagecraft",
     aiPrompt:
-      "Install `ScrollVideoScrubber` via `npx stagecraft-ui add archetype:scrub` to scrub the 24fps keyframe-dense aerial train clip across a 300vh sticky runway.",
-    renderHero: () => <KargaFreightScrubberHero />,
+      "Build Karga Rail full-page scroll-scrubbed site: 250vh sticky video.currentTime aerial freight runway with live KM progress HUD, interactive continental corridor telemetry, and bogie hardware specs.",
+    rawFile: scrollFlagshipsRaw,
+    renderPage: (mode) => <KargaFreightPage mode={mode} />,
   }),
   makeBespokeSite({
     slug: "cyber-sphere-defense",
@@ -530,14 +576,13 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     tone: "dark",
     stageBg: "#070a10",
     summary:
-      "Split dark security hero pairing a live enclave attestation terminal on the left with the metallic Cyber Sphere 3D loop on the right.",
+      "Full enclave security site: split Cyber Sphere 3D hero, interactive 4-ring kernel isolation & attestation log inspector, and bare-metal deployment matrix.",
     contractId: "cursor",
-    variantContracts: ["cursor", "linear", "fey"],
-    worldLaunch: { layout: "cyberdeck", style: "crt-cyberdeck" },
-    cliCommand: "npx stagecraft-ui add sites:bespoke-heroes archetype:cyberdeck --dir src/components/stagecraft",
+    cliCommand: "npx stagecraft-ui add sites:tech-product-pages --dir src/components/stagecraft",
     aiPrompt:
-      "Build Sentinel cybersecurity split hero: Space Grotesk display + monospace enclave attestation terminal on left, Cyber Sphere 3D video cleanly framed on right.",
-    renderHero: () => <CyberSphereSentinelHero />,
+      "Build Sentinel full-page zero-trust runtime site: split Cyber Sphere 3D hero, interactive 4-ring Seccomp/SEV-SNP/Merkle attestation terminal, and Nitro/bare-metal deployment footer.",
+    rawFile: techProductRaw,
+    renderPage: (mode) => <CyberSphereSentinelPage mode={mode} />,
   }),
 
   /* ── ROW 6: Arc Copilot · Teenage Eng Console · Split Cinema OTP · Live Onboarding ── */
@@ -551,7 +596,7 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     summary:
       "Spatial translucent dark workspace featuring Incident Copilot, collapsible MCP tool-call traces, and live approval gate.",
     contractId: "supabase",
-    variantContracts: ["supabase", "linear", "attio"],
+    variantContracts: ["supabase", "linear", "fey", "attio"],
     cliCommand: "npx stagecraft-ui add admin:all --dir src/components/stagecraft",
     aiPrompt:
       "Build an AI Copilot workspace using Stagecraft `AdminMasterWorkspace` (`initialStyle=\"arc-frosted\"`, `initialModule=\"ai-copilot\"`).",
@@ -561,9 +606,20 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
         <AdminMasterWorkspace initialStyle="arc-frosted" initialModule="ai-copilot" />
       </ScaledPreviewFrame>
     ),
-    renderLiveStage: () => (
-      <div className="min-h-[560px] p-3">
-        <AdminMasterWorkspace initialStyle="arc-frosted" initialModule="ai-copilot" />
+    renderLiveStage: ({ contractId }) => (
+      <div className="min-h-[580px] p-3">
+        <AdminMasterWorkspace
+          initialStyle={mapContractToAdminStyle(contractId)}
+          initialModule="ai-copilot"
+        />
+      </div>
+    ),
+    renderFullPage: ({ contractId }) => (
+      <div className="min-h-screen w-full p-3 sm:p-5">
+        <AdminMasterWorkspace
+          initialStyle={mapContractToAdminStyle(contractId)}
+          initialModule="ai-copilot"
+        />
       </div>
     ),
   },
@@ -588,7 +644,7 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     summary:
       "Ambient video left panel with social proof paired with Google/GitHub SSO and interactive 6-digit OTP verification on the right.",
     contractId: "linear",
-    variantContracts: ["linear", "clerk"],
+    variantContracts: ["linear", "cursor", "fey"],
     cliCommand: "npx stagecraft-ui add funnel:auth-screens --dir src/components/stagecraft",
     aiPrompt:
       "Install `SplitCinemaAuth` via `npx stagecraft-ui add funnel:auth-screens` for a split-screen OAuth + 6-digit OTP sign-in flow.",
@@ -600,11 +656,30 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
         </div>
       </ScaledPreviewFrame>
     ),
-    renderLiveStage: () => (
-      <div className="min-h-[560px] p-4 sm:p-6">
-        <SplitCinemaAuth />
-      </div>
-    ),
+    renderLiveStage: ({ contractId }) => {
+      const c = DESIGN_CONTRACTS[contractId] ?? DESIGN_CONTRACTS.linear;
+      return (
+        <div
+          style={{ ...(contractToCssVars(c) as React.CSSProperties), background: c.tokens.background }}
+          className="min-h-[580px] p-4 sm:p-6"
+        >
+          <SplitCinemaAuth />
+        </div>
+      );
+    },
+    renderFullPage: ({ contractId }) => {
+      const c = DESIGN_CONTRACTS[contractId] ?? DESIGN_CONTRACTS.linear;
+      return (
+        <div
+          style={{ ...(contractToCssVars(c) as React.CSSProperties), background: c.tokens.background }}
+          className="flex min-h-screen w-full items-center justify-center p-4 sm:p-10"
+        >
+          <div className="w-full max-w-5xl">
+            <SplitCinemaAuth />
+          </div>
+        </div>
+      );
+    },
   },
   {
     slug: "live-onboarding-wizard",
@@ -616,7 +691,7 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     summary:
       "Guided SaaS workspace setup on the left with a real-time workspace preview on the right that updates on every keystroke.",
     contractId: "linear",
-    variantContracts: ["linear", "attio"],
+    variantContracts: ["linear", "cursor", "fey"],
     cliCommand: "npx stagecraft-ui add funnel:onboarding-flow --dir src/components/stagecraft",
     aiPrompt:
       "Install `InteractiveOnboardingWizard` via `npx stagecraft-ui add funnel:onboarding-flow` for a 4-step guided setup with live workspace preview.",
@@ -628,11 +703,30 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
         </div>
       </ScaledPreviewFrame>
     ),
-    renderLiveStage: () => (
-      <div className="min-h-[560px] p-4 sm:p-6">
-        <InteractiveOnboardingWizard />
-      </div>
-    ),
+    renderLiveStage: ({ contractId }) => {
+      const c = DESIGN_CONTRACTS[contractId] ?? DESIGN_CONTRACTS.linear;
+      return (
+        <div
+          style={{ ...(contractToCssVars(c) as React.CSSProperties), background: c.tokens.background }}
+          className="min-h-[580px] p-4 sm:p-6"
+        >
+          <InteractiveOnboardingWizard />
+        </div>
+      );
+    },
+    renderFullPage: ({ contractId }) => {
+      const c = DESIGN_CONTRACTS[contractId] ?? DESIGN_CONTRACTS.linear;
+      return (
+        <div
+          style={{ ...(contractToCssVars(c) as React.CSSProperties), background: c.tokens.background }}
+          className="flex min-h-screen w-full items-center justify-center p-4 sm:p-10"
+        >
+          <div className="w-full max-w-5xl">
+            <InteractiveOnboardingWizard />
+          </div>
+        </div>
+      );
+    },
   },
 
   /* ── ROW 7: Stripe Pearl Admin · Polar Seat Pricing · SAML Glass Auth · CLI Device Auth ── */
@@ -656,9 +750,20 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
         <AdminMasterWorkspace initialStyle="stripe-elevated" initialModule="accounts" />
       </ScaledPreviewFrame>
     ),
-    renderLiveStage: () => (
-      <div className="min-h-[560px] p-3">
-        <AdminMasterWorkspace initialStyle="stripe-elevated" initialModule="accounts" />
+    renderLiveStage: ({ contractId }) => (
+      <div className="min-h-[580px] p-3">
+        <AdminMasterWorkspace
+          initialStyle={mapContractToAdminStyle(contractId)}
+          initialModule="accounts"
+        />
+      </div>
+    ),
+    renderFullPage: ({ contractId }) => (
+      <div className="min-h-screen w-full p-3 sm:p-5">
+        <AdminMasterWorkspace
+          initialStyle={mapContractToAdminStyle(contractId)}
+          initialModule="accounts"
+        />
       </div>
     ),
   },
@@ -682,8 +787,8 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     stageBg: "#05070b",
     summary:
       "Centered glass sign-in card with automatic enterprise SAML domain detection (@acme.com) and Touch ID / WebAuthn Passkey.",
-    contractId: "clerk",
-    variantContracts: ["clerk", "linear"],
+    contractId: "linear",
+    variantContracts: ["linear", "cursor", "fey"],
     cliCommand: "npx stagecraft-ui add funnel:auth-screens --dir src/components/stagecraft",
     aiPrompt:
       "Install `FloatingGlassAuth` via `npx stagecraft-ui add funnel:auth-screens` for auto-detected SAML SSO + Passkey login.",
@@ -695,11 +800,30 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
         </div>
       </ScaledPreviewFrame>
     ),
-    renderLiveStage: () => (
-      <div className="min-h-[560px] p-4 sm:p-6">
-        <FloatingGlassAuth />
-      </div>
-    ),
+    renderLiveStage: ({ contractId }) => {
+      const c = DESIGN_CONTRACTS[contractId] ?? DESIGN_CONTRACTS.linear;
+      return (
+        <div
+          style={{ ...(contractToCssVars(c) as React.CSSProperties), background: c.tokens.background }}
+          className="min-h-[580px] p-4 sm:p-6"
+        >
+          <FloatingGlassAuth />
+        </div>
+      );
+    },
+    renderFullPage: ({ contractId }) => {
+      const c = DESIGN_CONTRACTS[contractId] ?? DESIGN_CONTRACTS.linear;
+      return (
+        <div
+          style={{ ...(contractToCssVars(c) as React.CSSProperties), background: c.tokens.background }}
+          className="flex min-h-screen w-full items-center justify-center p-4 sm:p-10"
+        >
+          <div className="w-full max-w-xl">
+            <FloatingGlassAuth />
+          </div>
+        </div>
+      );
+    },
   },
   {
     slug: "interactive-roi-pricing",
@@ -711,7 +835,7 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
     summary:
       "Annual/monthly toggle, live seat & agent-run ROI sliders, 3 tier cards, viral referral waitlist, and changelog timeline.",
     contractId: "linear",
-    variantContracts: ["linear", "polar"],
+    variantContracts: ["linear", "cursor", "fey"],
     cliCommand: "npx stagecraft-ui add funnel:funnel-pages --dir src/components/stagecraft",
     aiPrompt:
       "Install `RoiPricingBlock`, `ViralWaitlistBlock`, and `ChangelogTimelineBlock` via `npx stagecraft-ui add funnel:funnel-pages`.",
@@ -723,14 +847,36 @@ export const GALLERY_CATALOG: GalleryDesignItem[] = [
         </div>
       </ScaledPreviewFrame>
     ),
-    renderLiveStage: () => (
-      <div className="min-h-[560px] space-y-6 p-4 sm:p-6">
-        <RoiPricingBlock />
-        <ViralWaitlistBlock />
-        <ChangelogTimelineBlock />
-        <TerminalDevAuth />
-      </div>
-    ),
+    renderLiveStage: ({ contractId }) => {
+      const c = DESIGN_CONTRACTS[contractId] ?? DESIGN_CONTRACTS.linear;
+      return (
+        <div
+          style={{ ...(contractToCssVars(c) as React.CSSProperties), background: c.tokens.background }}
+          className="min-h-[580px] space-y-6 p-4 sm:p-6"
+        >
+          <RoiPricingBlock />
+          <ViralWaitlistBlock />
+          <ChangelogTimelineBlock />
+          <TerminalDevAuth />
+        </div>
+      );
+    },
+    renderFullPage: ({ contractId }) => {
+      const c = DESIGN_CONTRACTS[contractId] ?? DESIGN_CONTRACTS.linear;
+      return (
+        <div
+          style={{ ...(contractToCssVars(c) as React.CSSProperties), background: c.tokens.background }}
+          className="min-h-screen w-full px-4 py-10 sm:px-8"
+        >
+          <div className="mx-auto max-w-6xl space-y-10">
+            <RoiPricingBlock />
+            <ViralWaitlistBlock />
+            <ChangelogTimelineBlock />
+            <TerminalDevAuth />
+          </div>
+        </div>
+      );
+    },
   },
 ];
 

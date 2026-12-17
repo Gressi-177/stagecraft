@@ -518,9 +518,27 @@
       "file": "/r/blueprint-task-blueprints.json"
     },
     {
+      "name": "sites:scroll-flagships",
+      "title": "4 Full-Page Scroll-Driven Flagship Websites",
+      "description": "Complete multi-section scroll-driven websites: Wild Pill Portal, Karga Freight Frame Scrubber, Haldoren Bezel Zoom-Dive, and Mossline Living Planet.",
+      "file": "/r/sites-scroll-flagships.json"
+    },
+    {
+      "name": "sites:editorial-light-pages",
+      "title": "5 Full-Page Editorial & Light Brand Websites",
+      "description": "Complete multi-section editorial websites: Reelmark Curved Reels, Orvante Monochrome Agency, Blendy 4-Flavour Slider, Kengo Villa Monolith, and Soraia Silk Atelier.",
+      "file": "/r/sites-editorial-light-pages.json"
+    },
+    {
+      "name": "sites:tech-product-pages",
+      "title": "5 Full-Page Tech, AI, Fintech & Hardware Websites",
+      "description": "Complete multi-section product websites: Lumen Roof Morning/Night Fog, Vesper.ai Agent Wave, Meridian Corporate Treasury, FIELD-01 Audio Computer, and Sentinel Zero-Trust Kernel.",
+      "file": "/r/sites-tech-product-pages.json"
+    },
+    {
       "name": "sites:bespoke-heroes",
-      "title": "14 Bespoke MotionSites-Grade Interactive Site Heroes",
-      "description": "Pixel-crafted interactive heroes: Wild Pill, Reelmark Curved Reels, Orvante Monochrome, Vesper Agent Wave, Lumen Roof Morning/Night Fog, Blendy 4-Flavour Slider, Mossline Island, Meridian Treasury, Kengo Villa, FIELD-01 Hardware, Soraia Silk, Karga Freight, Sentinel & Haldoren.",
+      "title": "14 Bespoke Full-Page Site Exports (Barrel)",
+      "description": "Barrel exporting all 14 complete multi-section bespoke websites and hero aliases.",
       "file": "/r/sites-bespoke-heroes.json"
     }
   ],

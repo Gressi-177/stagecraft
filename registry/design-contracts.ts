@@ -624,6 +624,14 @@ export function contractToCssVars(contract: DesignContract): Record<string, stri
     "--font-heading": contract.typography.headingFont,
     "--font-body": contract.typography.bodyFont,
     "--font-mono": contract.typography.monoFont,
+    "--sc-bg": t.background,
+    "--sc-bg-elev": t.card,
+    "--sc-surface": t.muted,
+    "--sc-ink": t.foreground,
+    "--sc-muted": t.mutedForeground,
+    "--sc-line": t.border,
+    "--sc-accent": t.accent,
+    "--sc-accent-ink": t.primaryForeground,
   };
 }
 

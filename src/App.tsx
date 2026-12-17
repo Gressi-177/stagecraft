@@ -2,7 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowUpRight, Copy, Droplets, LayoutGrid, Layers, Package, X } from "lucide-react";
 import { MotionGalleryApp } from "@/gallery/MotionGalleryApp";
+import { FullPagePreviewSurface } from "@/gallery/FullPagePreviewSurface";
 import { GALLERY_BY_SLUG, type GalleryCollection } from "@/gallery/gallery-catalog";
+import { DESIGN_CONTRACTS, type DesignContractId } from "@registry/design-contracts";
+import type { BlueprintState } from "@registry/blueprints/task-blueprints";
 import {
   STYLE_PACKS,
   STYLE_PACK_LIST,
@@ -70,8 +73,29 @@ function readInitialDesign(): string | null {
   return null;
 }
 
-function readInitialSurface(): "gallery" | "world" {
+function readInitialFullSlug(): string | null {
+  const param = new URLSearchParams(window.location.search).get("full");
+  if (param && param in GALLERY_BY_SLUG) return param;
+  return null;
+}
+
+function readInitialAppearance(slug: string | null): DesignContractId {
+  const param = new URLSearchParams(window.location.search).get("appearance") as DesignContractId | null;
+  if (param && param in DESIGN_CONTRACTS) return param;
+  if (slug && GALLERY_BY_SLUG[slug]) return GALLERY_BY_SLUG[slug].contractId;
+  return "attio";
+}
+
+function readInitialBpState(): BlueprintState {
+  const param = new URLSearchParams(window.location.search).get("state") as BlueprintState | null;
+  if (param && ["default", "loading", "empty", "error", "success"].includes(param)) return param;
+  return "default";
+}
+
+function readInitialSurface(): "gallery" | "fullpage" | "world" {
   const sp = new URLSearchParams(window.location.search);
+  const full = sp.get("full");
+  if (full && full in GALLERY_BY_SLUG) return "fullpage";
   if (sp.has("design") || sp.has("collection")) return "gallery";
   if (sp.has("layout") || sp.get("view") === "vault") return "world";
   return "gallery";
@@ -82,9 +106,14 @@ function readInitialFluid(): boolean {
 }
 
 export function App() {
-  const [surface, setSurface] = useState<"gallery" | "world">(readInitialSurface);
+  const [surface, setSurface] = useState<"gallery" | "fullpage" | "world">(readInitialSurface);
   const [collection, setCollection] = useState<GalleryCollection>(readInitialCollection);
   const [activeDesignSlug, setActiveDesignSlug] = useState<string | null>(readInitialDesign);
+  const [fullPageSlug, setFullPageSlug] = useState<string | null>(readInitialFullSlug);
+  const [fullAppearance, setFullAppearance] = useState<DesignContractId>(() =>
+    readInitialAppearance(readInitialFullSlug()),
+  );
+  const [fullBpState, setFullBpState] = useState<BlueprintState>(readInitialBpState);
   const [view, setView] = useState<StudioView>(readInitialView);
   const [packId, setPackId] = useState<StylePackId>(readInitialPack);
   const [layoutId, setLayoutId] = useState<LayoutArchetypeId>(readInitialLayout);
@@ -101,7 +130,13 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    const bgColor = surface === "gallery" ? "#0d0d0f" : pack.tokens.bg;
+    const fullItem = fullPageSlug ? GALLERY_BY_SLUG[fullPageSlug] : null;
+    const bgColor =
+      surface === "fullpage" && fullItem
+        ? fullItem.stageBg
+        : surface === "gallery"
+          ? "#0d0d0f"
+          : pack.tokens.bg;
     const inkColor = surface === "gallery" ? "#f4f4f5" : pack.tokens.ink;
     document.body.style.background = bgColor;
     document.body.style.color = inkColor;
@@ -109,7 +144,25 @@ export function App() {
     if (meta) meta.setAttribute("content", bgColor);
 
     const url = new URL(window.location.href);
-    if (surface === "gallery") {
+    if (surface === "fullpage" && fullPageSlug) {
+      url.searchParams.set("full", fullPageSlug);
+      if (fullItem?.variantContracts) url.searchParams.set("appearance", fullAppearance);
+      else url.searchParams.delete("appearance");
+      if (fullItem?.supportsStates && fullBpState !== "default") {
+        url.searchParams.set("state", fullBpState);
+      } else {
+        url.searchParams.delete("state");
+      }
+      url.searchParams.delete("design");
+      url.searchParams.delete("collection");
+      url.searchParams.delete("layout");
+      url.searchParams.delete("view");
+      url.searchParams.delete("style");
+      url.searchParams.delete("fluid");
+    } else if (surface === "gallery") {
+      url.searchParams.delete("full");
+      url.searchParams.delete("appearance");
+      url.searchParams.delete("state");
       if (collection !== "all") url.searchParams.set("collection", collection);
       else url.searchParams.delete("collection");
       if (activeDesignSlug) url.searchParams.set("design", activeDesignSlug);
@@ -124,6 +177,9 @@ export function App() {
       url.searchParams.delete("contract");
       url.searchParams.delete("bp");
     } else {
+      url.searchParams.delete("full");
+      url.searchParams.delete("appearance");
+      url.searchParams.delete("state");
       url.searchParams.delete("collection");
       url.searchParams.delete("design");
       url.searchParams.set("view", view);
@@ -134,7 +190,20 @@ export function App() {
       else url.searchParams.delete("fluid");
     }
     window.history.replaceState({}, "", url.toString());
-  }, [surface, collection, activeDesignSlug, view, pack, packId, layoutId, lang, fluidOn]);
+  }, [
+    surface,
+    collection,
+    activeDesignSlug,
+    fullPageSlug,
+    fullAppearance,
+    fullBpState,
+    view,
+    pack,
+    packId,
+    layoutId,
+    lang,
+    fluidOn,
+  ]);
 
   // Keyboard shortcuts: 1-9, 0 switch Style Pack; A/S/D/F/G/H/J/K/L switch Layout Archetype
   useEffect(() => {
@@ -183,6 +252,28 @@ export function App() {
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
+  if (surface === "fullpage" && fullPageSlug && GALLERY_BY_SLUG[fullPageSlug]) {
+    const fullItem = GALLERY_BY_SLUG[fullPageSlug];
+    return (
+      <FullPagePreviewSurface
+        item={fullItem}
+        contractId={fullAppearance}
+        bpState={fullBpState}
+        onBpStateChange={setFullBpState}
+        onBackToDetail={() => {
+          setActiveDesignSlug(fullItem.slug);
+          setSurface("gallery");
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }}
+        onBackToGallery={() => {
+          setActiveDesignSlug(null);
+          setSurface("gallery");
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }}
+      />
+    );
+  }
+
   if (surface === "gallery") {
     return (
       <MotionGalleryApp
@@ -192,16 +283,11 @@ export function App() {
         onSelectDesign={(slug) => setActiveDesignSlug(slug)}
         lang={lang}
         onToggleLang={() => setLang((prev) => (prev === "en" ? "vi" : "en"))}
-        onLaunchWorld={(nextLayout, nextStyle) => {
-          setLayoutId(nextLayout);
-          setPackId(nextStyle);
-          setView("pages");
-          setSurface("world");
-          window.scrollTo({ top: 0, behavior: "instant" });
-        }}
-        onOpenVault={() => {
-          setView("vault");
-          setSurface("world");
+        onOpenFullPage={(slug, appearance, bpState) => {
+          setFullPageSlug(slug);
+          setFullAppearance(appearance);
+          setFullBpState(bpState);
+          setSurface("fullpage");
           window.scrollTo({ top: 0, behavior: "instant" });
         }}
       />

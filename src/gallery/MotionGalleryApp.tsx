@@ -17,9 +17,9 @@ import {
   type DesignContractId,
   contractToDesignMd,
 } from "@registry/design-contracts";
-import type { LayoutArchetypeId } from "@registry/layout-archetypes";
-import type { StylePackId } from "@registry/style-packs";
 import type { BlueprintState } from "@registry/blueprints/task-blueprints";
+import { STYLE_PACKS } from "@registry/style-packs";
+import { VaultExplorer } from "@/components/VaultExplorer";
 import {
   GALLERY_BY_SLUG,
   GALLERY_CATALOG,
@@ -35,8 +35,11 @@ export interface MotionGalleryAppProps {
   onSelectDesign: (slug: string | null) => void;
   lang: "en" | "vi";
   onToggleLang: () => void;
-  onLaunchWorld: (layout: LayoutArchetypeId, style: StylePackId) => void;
-  onOpenVault: () => void;
+  onOpenFullPage: (
+    slug: string,
+    appearance: DesignContractId,
+    bpState: BlueprintState,
+  ) => void;
 }
 
 const CATEGORIES: GalleryCategory[] = [
@@ -58,14 +61,14 @@ export function MotionGalleryApp({
   onSelectDesign,
   lang,
   onToggleLang,
-  onLaunchWorld,
-  onOpenVault,
+  onOpenFullPage,
 }: MotionGalleryAppProps) {
   const [category, setCategory] = useState<GalleryCategory>("All");
   const [toneFilter, setToneFilter] = useState<"all" | "light" | "dark">("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [mcpOpen, setMcpOpen] = useState(false);
+  const [vaultOpen, setVaultOpen] = useState(false);
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
   const [showCode, setShowCode] = useState(false);
   const [bpState, setBpState] = useState<BlueprintState>("default");
@@ -92,13 +95,14 @@ export function MotionGalleryApp({
         setSearchOpen(true);
       } else if (e.key === "Escape") {
         if (mcpOpen) setMcpOpen(false);
+        else if (vaultOpen) setVaultOpen(false);
         else if (searchOpen) setSearchOpen(false);
         else if (activeDesignSlug) onSelectDesign(null);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mcpOpen, searchOpen, activeDesignSlug, onSelectDesign]);
+  }, [mcpOpen, vaultOpen, searchOpen, activeDesignSlug, onSelectDesign]);
 
   const copyText = (key: string, text: string) => {
     navigator.clipboard?.writeText(text).catch(() => {});
@@ -149,6 +153,7 @@ export function MotionGalleryApp({
             <button
               type="button"
               onClick={() => {
+                setVaultOpen(false);
                 onSelectDesign(null);
                 onSelectCollection("all");
                 setCategory("All");
@@ -168,12 +173,13 @@ export function MotionGalleryApp({
                   { id: "scroll", label: "3D & Scroll" },
                 ] as Array<{ id: GalleryCollection; label: string }>
               ).map((nav) => {
-                const isActive = !activeItem && collection === nav.id;
+                const isActive = !vaultOpen && !activeItem && collection === nav.id;
                 return (
                   <button
                     key={nav.id}
                     type="button"
                     onClick={() => {
+                      setVaultOpen(false);
                       onSelectDesign(null);
                       onSelectCollection(nav.id);
                     }}
@@ -187,8 +193,13 @@ export function MotionGalleryApp({
               })}
               <button
                 type="button"
-                onClick={onOpenVault}
-                className="rounded-full px-3 py-1.5 text-[13px] font-medium text-zinc-400 transition hover:text-white"
+                onClick={() => {
+                  onSelectDesign(null);
+                  setVaultOpen(true);
+                }}
+                className={`rounded-full px-3 py-1.5 text-[13px] font-medium transition ${
+                  vaultOpen ? "bg-white text-zinc-950 font-semibold" : "text-zinc-400 hover:text-white"
+                }`}
               >
                 Components (134)
               </button>
@@ -253,17 +264,39 @@ export function MotionGalleryApp({
       </header>
 
       <main className="mx-auto max-w-[1440px] px-4 pb-16 pt-6 sm:px-6 lg:px-8">
-        {/* ── DETAIL SPLIT STUDIO (72% Live Visual / 28% Minimal Sidebar) ── */}
-        {activeItem ? (
+        {vaultOpen ? (
+          <div className="space-y-4">
+            <button
+              type="button"
+              onClick={() => setVaultOpen(false)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#16161a] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:border-white/30"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Designs
+            </button>
+            <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0d0d0f]">
+              <VaultExplorer
+                pack={STYLE_PACKS["lusion-prism"]}
+                lang={lang}
+                onBackToPages={() => setVaultOpen(false)}
+                onLaunchScrollWorld={() => {
+                  setVaultOpen(false);
+                  onSelectCollection("scroll");
+                }}
+              />
+            </div>
+          </div>
+        ) : activeItem ? (
           <div className="space-y-10">
             <div className="rounded-3xl border border-white/10 bg-[#131317] p-3 sm:p-5">
               <div className="grid gap-5 lg:grid-cols-12">
-                {/* Left ~72%: Uncluttered Live Visual Stage */}
+                {/* Left ~72%: Scrollable Live Multi-Section Stage */}
                 <div
                   className="relative flex flex-col overflow-hidden rounded-xl border border-white/10 lg:col-span-8 xl:col-span-9"
                   style={{
-                    background:
-                      DESIGN_CONTRACTS[activeAppearance]?.tokens.background ?? activeItem.stageBg,
+                    background: activeItem.variantContracts
+                      ? DESIGN_CONTRACTS[activeAppearance]?.tokens.background ?? activeItem.stageBg
+                      : activeItem.stageBg,
                   }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#111115] px-3.5 py-2.5">
@@ -300,30 +333,40 @@ export function MotionGalleryApp({
                         </button>
                       </div>
 
-                      {activeItem.worldLaunch && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onLaunchWorld(
-                              activeItem.worldLaunch!.layout,
-                              activeItem.worldLaunch!.style,
-                            )
+                      <a
+                        href={`/?full=${encodeURIComponent(activeItem.slug)}${
+                          activeItem.variantContracts
+                            ? `&appearance=${encodeURIComponent(activeAppearance)}`
+                            : ""
+                        }${
+                          activeItem.supportsStates && bpState !== "default"
+                            ? `&state=${encodeURIComponent(bpState)}`
+                            : ""
+                        }`}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                            e.preventDefault();
+                            onOpenFullPage(activeItem.slug, activeAppearance, bpState);
                           }
-                          className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-bold text-zinc-950 transition hover:bg-zinc-200"
-                        >
-                          Full Page
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </button>
-                      )}
+                        }}
+                        className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-bold text-zinc-950 transition hover:bg-zinc-200"
+                      >
+                        Full Page
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
                     </div>
                   </div>
 
-                  <div className={viewport === "mobile" ? "mx-auto max-w-[390px] py-4" : "flex-1 w-full"}>
+                  <div
+                    data-sc-scroll-root="1"
+                    className={`max-h-[640px] overflow-y-auto ${
+                      viewport === "mobile" ? "mx-auto w-full max-w-[390px] py-4" : "flex-1 w-full"
+                    }`}
+                  >
                     {activeItem.renderLiveStage({
                       contractId: activeAppearance,
                       bpState,
                       onBpStateChange: setBpState,
-                      onLaunchWorld,
                     })}
                   </div>
                 </div>
@@ -398,8 +441,8 @@ export function MotionGalleryApp({
                       </button>
                     </div>
 
-                    {/* Appearances Swatch Switcher */}
-                    {activeItem.variantContracts && activeItem.variantContracts.length > 1 && (
+                    {/* Appearances Swatch Switcher (Only on genuinely multi-theme designs) */}
+                    {activeItem.variantContracts && activeItem.variantContracts.length > 1 ? (
                       <div className="space-y-2 border-t border-white/10 pt-4">
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                           Appearances
@@ -427,6 +470,22 @@ export function MotionGalleryApp({
                               </button>
                             );
                           })}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-2 border-t border-white/10 pt-4">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                          Design System
+                        </p>
+                        <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#1a1a20] px-3 py-2 text-xs">
+                          <span className="inline-flex items-center gap-2 font-medium text-zinc-200">
+                            <span
+                              className="h-2.5 w-2.5 rounded-full border border-white/25"
+                              style={{ background: activeItem.stageBg }}
+                            />
+                            {DESIGN_CONTRACTS[activeItem.contractId]?.name ?? "Bespoke"} · Full Page
+                          </span>
+                          <span className="font-mono text-[10px] text-zinc-400">Scrollable</span>
                         </div>
                       </div>
                     )}

@@ -36,7 +36,7 @@ test("stagecraft contract outputs measured DESIGN.md for Attio and lists all 16 
   assert.match(mdRes.stdout, /#faf9f6/);
 });
 
-test("stagecraft build-registry emits v5.0 index with 16 designContracts, 42 items, and 134 upstream", () => {
+test("stagecraft build-registry emits v5.0 index with 16 designContracts, 45 items, and 134 upstream", () => {
   const res = spawnSync(process.execPath, [CLI, "build-registry"], { encoding: "utf8" });
   assert.equal(res.status, 0);
   const indexPath = path.join(REPO_ROOT, "public", "r", "index.json");
@@ -45,7 +45,7 @@ test("stagecraft build-registry emits v5.0 index with 16 designContracts, 42 ite
   assert.equal(idx.designContracts.length, 16);
   assert.equal(idx.stylePacks.length, 10);
   assert.equal(idx.layoutArchetypes.length, 12);
-  assert.equal(idx.items.length, 42);
+  assert.equal(idx.items.length, 45);
   assert.equal(idx.upstream.length, 134);
 });
 
@@ -70,7 +70,7 @@ test("stagecraft check catches AI slop fixture AND passes 0 errors / 0 warnings 
       "--fail-on",
       "warning",
       path.join(REPO_ROOT, "src", "gallery"),
-      path.join(REPO_ROOT, "registry", "sites", "bespoke-heroes.tsx"),
+      path.join(REPO_ROOT, "registry", "sites"),
       path.join(REPO_ROOT, "registry", "blueprints", "task-blueprints.tsx"),
       path.join(REPO_ROOT, "registry", "design-contracts.ts"),
     ],
