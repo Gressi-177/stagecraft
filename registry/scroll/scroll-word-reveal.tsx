@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useMotionTemplate, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import type { StylePack } from "@registry/style-packs";
+import type { StylePack } from "../style-packs";
 
 function ScrubWord({
   word,

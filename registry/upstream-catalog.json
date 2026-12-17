@@ -9,7 +9,7 @@
       "category": "webgl-3d",
       "title": "LightRays",
       "url": "https://reactbits.dev/r/LightRays-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/light-rays.tsx",
+      "dest": "registry/upstream/reactbits/light-rays.tsx",
       "dependencies": []
     },
     {
@@ -18,7 +18,7 @@
       "category": "webgl-3d",
       "title": "Silk",
       "url": "https://reactbits.dev/r/Silk-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/silk.tsx",
+      "dest": "registry/upstream/reactbits/silk.tsx",
       "dependencies": []
     },
     {
@@ -27,7 +27,7 @@
       "category": "webgl-3d",
       "title": "Iridescence",
       "url": "https://reactbits.dev/r/Iridescence-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/iridescence.tsx",
+      "dest": "registry/upstream/reactbits/iridescence.tsx",
       "dependencies": []
     },
     {
@@ -36,7 +36,7 @@
       "category": "webgl-3d",
       "title": "LiquidChrome",
       "url": "https://reactbits.dev/r/LiquidChrome-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/liquid-chrome.tsx",
+      "dest": "registry/upstream/reactbits/liquid-chrome.tsx",
       "dependencies": []
     },
     {
@@ -45,7 +45,7 @@
       "category": "webgl-3d",
       "title": "Aurora",
       "url": "https://reactbits.dev/r/Aurora-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/aurora.tsx",
+      "dest": "registry/upstream/reactbits/aurora.tsx",
       "dependencies": []
     },
     {
@@ -54,7 +54,7 @@
       "category": "webgl-3d",
       "title": "Particles",
       "url": "https://reactbits.dev/r/Particles-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/particles.tsx",
+      "dest": "registry/upstream/reactbits/particles.tsx",
       "dependencies": []
     },
     {
@@ -63,7 +63,7 @@
       "category": "webgl-3d",
       "title": "Dither",
       "url": "https://reactbits.dev/r/Dither-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/dither.tsx",
+      "dest": "registry/upstream/reactbits/dither.tsx",
       "dependencies": []
     },
     {
@@ -72,7 +72,7 @@
       "category": "webgl-3d",
       "title": "Ferrofluid",
       "url": "https://reactbits.dev/r/Ferrofluid-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/ferrofluid.tsx",
+      "dest": "registry/upstream/reactbits/ferrofluid.tsx",
       "dependencies": []
     },
     {
@@ -81,7 +81,7 @@
       "category": "webgl-3d",
       "title": "Prism",
       "url": "https://reactbits.dev/r/Prism-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/prism.tsx",
+      "dest": "registry/upstream/reactbits/prism.tsx",
       "dependencies": []
     },
     {
@@ -90,7 +90,7 @@
       "category": "webgl-3d",
       "title": "FaultyTerminal",
       "url": "https://reactbits.dev/r/FaultyTerminal-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/faulty-terminal.tsx",
+      "dest": "registry/upstream/reactbits/faulty-terminal.tsx",
       "dependencies": []
     },
     {
@@ -99,7 +99,7 @@
       "category": "webgl-3d",
       "title": "Orb",
       "url": "https://reactbits.dev/r/Orb-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/orb.tsx",
+      "dest": "registry/upstream/reactbits/orb.tsx",
       "dependencies": []
     },
     {
@@ -108,7 +108,7 @@
       "category": "webgl-3d",
       "title": "Ballpit",
       "url": "https://reactbits.dev/r/Ballpit-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/ballpit.tsx",
+      "dest": "registry/upstream/reactbits/ballpit.tsx",
       "dependencies": []
     },
     {
@@ -117,7 +117,7 @@
       "category": "webgl-3d",
       "title": "Balatro",
       "url": "https://reactbits.dev/r/Balatro-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/balatro.tsx",
+      "dest": "registry/upstream/reactbits/balatro.tsx",
       "dependencies": []
     },
     {
@@ -126,7 +126,7 @@
       "category": "webgl-3d",
       "title": "Beams",
       "url": "https://reactbits.dev/r/Beams-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/beams.tsx",
+      "dest": "registry/upstream/reactbits/beams.tsx",
       "dependencies": []
     },
     {
@@ -135,7 +135,7 @@
       "category": "webgl-3d",
       "title": "Galaxy",
       "url": "https://reactbits.dev/r/Galaxy-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/galaxy.tsx",
+      "dest": "registry/upstream/reactbits/galaxy.tsx",
       "dependencies": []
     },
     {
@@ -144,7 +144,7 @@
       "category": "webgl-3d",
       "title": "LaserFlow",
       "url": "https://reactbits.dev/r/LaserFlow-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/laser-flow.tsx",
+      "dest": "registry/upstream/reactbits/laser-flow.tsx",
       "dependencies": []
     },
     {
@@ -153,7 +153,7 @@
       "category": "webgl-3d",
       "title": "Lightning",
       "url": "https://reactbits.dev/r/Lightning-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/lightning.tsx",
+      "dest": "registry/upstream/reactbits/lightning.tsx",
       "dependencies": []
     },
     {
@@ -162,7 +162,7 @@
       "category": "webgl-3d",
       "title": "MagicRings",
       "url": "https://reactbits.dev/r/MagicRings-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/magic-rings.tsx",
+      "dest": "registry/upstream/reactbits/magic-rings.tsx",
       "dependencies": []
     },
     {
@@ -171,7 +171,7 @@
       "category": "webgl-3d",
       "title": "MetaBalls",
       "url": "https://reactbits.dev/r/MetaBalls-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/meta-balls.tsx",
+      "dest": "registry/upstream/reactbits/meta-balls.tsx",
       "dependencies": []
     },
     {
@@ -180,7 +180,7 @@
       "category": "webgl-3d",
       "title": "MoltenMetal",
       "url": "https://reactbits.dev/r/MoltenMetal-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/molten-metal.tsx",
+      "dest": "registry/upstream/reactbits/molten-metal.tsx",
       "dependencies": []
     },
     {
@@ -189,7 +189,7 @@
       "category": "webgl-3d",
       "title": "PixelBlast",
       "url": "https://reactbits.dev/r/PixelBlast-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/pixel-blast.tsx",
+      "dest": "registry/upstream/reactbits/pixel-blast.tsx",
       "dependencies": []
     },
     {
@@ -198,7 +198,7 @@
       "category": "webgl-3d",
       "title": "Plasma",
       "url": "https://reactbits.dev/r/Plasma-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/plasma.tsx",
+      "dest": "registry/upstream/reactbits/plasma.tsx",
       "dependencies": []
     },
     {
@@ -207,7 +207,7 @@
       "category": "webgl-3d",
       "title": "PrismaticBurst",
       "url": "https://reactbits.dev/r/PrismaticBurst-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/prismatic-burst.tsx",
+      "dest": "registry/upstream/reactbits/prismatic-burst.tsx",
       "dependencies": []
     },
     {
@@ -216,7 +216,7 @@
       "category": "webgl-3d",
       "title": "Radar",
       "url": "https://reactbits.dev/r/Radar-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/radar.tsx",
+      "dest": "registry/upstream/reactbits/radar.tsx",
       "dependencies": []
     },
     {
@@ -225,7 +225,7 @@
       "category": "webgl-3d",
       "title": "Threads",
       "url": "https://reactbits.dev/r/Threads-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/threads.tsx",
+      "dest": "registry/upstream/reactbits/threads.tsx",
       "dependencies": []
     },
     {
@@ -234,7 +234,7 @@
       "category": "webgl-3d",
       "title": "Topography",
       "url": "https://reactbits.dev/r/Topography-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/topography.tsx",
+      "dest": "registry/upstream/reactbits/topography.tsx",
       "dependencies": []
     },
     {
@@ -243,7 +243,7 @@
       "category": "webgl-3d",
       "title": "Waves",
       "url": "https://reactbits.dev/r/Waves-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/waves.tsx",
+      "dest": "registry/upstream/reactbits/waves.tsx",
       "dependencies": []
     },
     {
@@ -252,7 +252,7 @@
       "category": "webgl-3d",
       "title": "GridDistortion",
       "url": "https://reactbits.dev/r/GridDistortion-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/grid-distortion.tsx",
+      "dest": "registry/upstream/reactbits/grid-distortion.tsx",
       "dependencies": []
     },
     {
@@ -261,7 +261,7 @@
       "category": "webgl-3d",
       "title": "LetterGlitch",
       "url": "https://reactbits.dev/r/LetterGlitch-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/letter-glitch.tsx",
+      "dest": "registry/upstream/reactbits/letter-glitch.tsx",
       "dependencies": []
     },
     {
@@ -270,7 +270,7 @@
       "category": "webgl-3d",
       "title": "Noise",
       "url": "https://reactbits.dev/r/Noise-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/noise.tsx",
+      "dest": "registry/upstream/reactbits/noise.tsx",
       "dependencies": []
     },
     {
@@ -279,7 +279,7 @@
       "category": "cursor-physics",
       "title": "SplashCursor",
       "url": "https://reactbits.dev/r/SplashCursor-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/splash-cursor.tsx",
+      "dest": "registry/upstream/reactbits/splash-cursor.tsx",
       "dependencies": []
     },
     {
@@ -288,7 +288,7 @@
       "category": "cursor-physics",
       "title": "ClickSpark",
       "url": "https://reactbits.dev/r/ClickSpark-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/click-spark.tsx",
+      "dest": "registry/upstream/reactbits/click-spark.tsx",
       "dependencies": []
     },
     {
@@ -297,7 +297,7 @@
       "category": "cursor-physics",
       "title": "Crosshair",
       "url": "https://reactbits.dev/r/Crosshair-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/crosshair.tsx",
+      "dest": "registry/upstream/reactbits/crosshair.tsx",
       "dependencies": []
     },
     {
@@ -306,7 +306,7 @@
       "category": "cursor-physics",
       "title": "Ribbons",
       "url": "https://reactbits.dev/r/Ribbons-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/ribbons.tsx",
+      "dest": "registry/upstream/reactbits/ribbons.tsx",
       "dependencies": []
     },
     {
@@ -315,7 +315,7 @@
       "category": "cursor-physics",
       "title": "PixelTrail",
       "url": "https://reactbits.dev/r/PixelTrail-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/pixel-trail.tsx",
+      "dest": "registry/upstream/reactbits/pixel-trail.tsx",
       "dependencies": []
     },
     {
@@ -324,7 +324,7 @@
       "category": "cursor-physics",
       "title": "MagnetLines",
       "url": "https://reactbits.dev/r/MagnetLines-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/magnet-lines.tsx",
+      "dest": "registry/upstream/reactbits/magnet-lines.tsx",
       "dependencies": []
     },
     {
@@ -333,7 +333,7 @@
       "category": "kinetic-type",
       "title": "BlurText",
       "url": "https://reactbits.dev/r/BlurText-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/blur-text.tsx",
+      "dest": "registry/upstream/reactbits/blur-text.tsx",
       "dependencies": [
         "motion"
       ]
@@ -344,7 +344,7 @@
       "category": "kinetic-type",
       "title": "DecryptedText",
       "url": "https://reactbits.dev/r/DecryptedText-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/decrypted-text.tsx",
+      "dest": "registry/upstream/reactbits/decrypted-text.tsx",
       "dependencies": [
         "motion"
       ]
@@ -355,7 +355,7 @@
       "category": "kinetic-type",
       "title": "TrueFocus",
       "url": "https://reactbits.dev/r/TrueFocus-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/true-focus.tsx",
+      "dest": "registry/upstream/reactbits/true-focus.tsx",
       "dependencies": [
         "motion"
       ]
@@ -366,7 +366,7 @@
       "category": "kinetic-type",
       "title": "ScrollVelocity",
       "url": "https://reactbits.dev/r/ScrollVelocity-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/scroll-velocity.tsx",
+      "dest": "registry/upstream/reactbits/scroll-velocity.tsx",
       "dependencies": [
         "motion"
       ]
@@ -377,7 +377,7 @@
       "category": "kinetic-type",
       "title": "ShinyText",
       "url": "https://reactbits.dev/r/ShinyText-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/shiny-text.tsx",
+      "dest": "registry/upstream/reactbits/shiny-text.tsx",
       "dependencies": []
     },
     {
@@ -386,7 +386,7 @@
       "category": "kinetic-type",
       "title": "ASCIIText",
       "url": "https://reactbits.dev/r/ASCIIText-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/ascii-text.tsx",
+      "dest": "registry/upstream/reactbits/ascii-text.tsx",
       "dependencies": []
     },
     {
@@ -395,7 +395,7 @@
       "category": "kinetic-type",
       "title": "CurvedLoop",
       "url": "https://reactbits.dev/r/CurvedLoop-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/curved-loop.tsx",
+      "dest": "registry/upstream/reactbits/curved-loop.tsx",
       "dependencies": []
     },
     {
@@ -404,7 +404,7 @@
       "category": "kinetic-type",
       "title": "GlitchText",
       "url": "https://reactbits.dev/r/GlitchText-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/glitch-text.tsx",
+      "dest": "registry/upstream/reactbits/glitch-text.tsx",
       "dependencies": []
     },
     {
@@ -413,7 +413,7 @@
       "category": "kinetic-type",
       "title": "SplitFlapText",
       "url": "https://reactbits.dev/r/SplitFlapText-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/split-flap-text.tsx",
+      "dest": "registry/upstream/reactbits/split-flap-text.tsx",
       "dependencies": []
     },
     {
@@ -422,7 +422,7 @@
       "category": "kinetic-type",
       "title": "TextPressure",
       "url": "https://reactbits.dev/r/TextPressure-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/text-pressure.tsx",
+      "dest": "registry/upstream/reactbits/text-pressure.tsx",
       "dependencies": []
     },
     {
@@ -431,7 +431,7 @@
       "category": "kinetic-type",
       "title": "VariableProximity",
       "url": "https://reactbits.dev/r/VariableProximity-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/variable-proximity.tsx",
+      "dest": "registry/upstream/reactbits/variable-proximity.tsx",
       "dependencies": []
     },
     {
@@ -440,7 +440,7 @@
       "category": "tactile-cards",
       "title": "SpotlightCard",
       "url": "https://reactbits.dev/r/SpotlightCard-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/spotlight-card.tsx",
+      "dest": "registry/upstream/reactbits/spotlight-card.tsx",
       "dependencies": []
     },
     {
@@ -449,7 +449,7 @@
       "category": "tactile-cards",
       "title": "StarBorder",
       "url": "https://reactbits.dev/r/StarBorder-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/star-border.tsx",
+      "dest": "registry/upstream/reactbits/star-border.tsx",
       "dependencies": []
     },
     {
@@ -458,7 +458,7 @@
       "category": "tactile-cards",
       "title": "HoloCard",
       "url": "https://reactbits.dev/r/HoloCard-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/holo-card.tsx",
+      "dest": "registry/upstream/reactbits/holo-card.tsx",
       "dependencies": []
     },
     {
@@ -467,7 +467,7 @@
       "category": "tactile-cards",
       "title": "ElectricBorder",
       "url": "https://reactbits.dev/r/ElectricBorder-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/electric-border.tsx",
+      "dest": "registry/upstream/reactbits/electric-border.tsx",
       "dependencies": []
     },
     {
@@ -476,7 +476,7 @@
       "category": "tactile-cards",
       "title": "BorderGlow",
       "url": "https://reactbits.dev/r/BorderGlow-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/border-glow.tsx",
+      "dest": "registry/upstream/reactbits/border-glow.tsx",
       "dependencies": []
     },
     {
@@ -485,7 +485,7 @@
       "category": "tactile-cards",
       "title": "ChromaGrid",
       "url": "https://reactbits.dev/r/ChromaGrid-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/chroma-grid.tsx",
+      "dest": "registry/upstream/reactbits/chroma-grid.tsx",
       "dependencies": []
     },
     {
@@ -494,7 +494,7 @@
       "category": "tactile-cards",
       "title": "CircularGallery",
       "url": "https://reactbits.dev/r/CircularGallery-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/circular-gallery.tsx",
+      "dest": "registry/upstream/reactbits/circular-gallery.tsx",
       "dependencies": []
     },
     {
@@ -503,7 +503,7 @@
       "category": "tactile-cards",
       "title": "InfiniteMenu",
       "url": "https://reactbits.dev/r/InfiniteMenu-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/infinite-menu.tsx",
+      "dest": "registry/upstream/reactbits/infinite-menu.tsx",
       "dependencies": []
     },
     {
@@ -512,7 +512,7 @@
       "category": "tactile-cards",
       "title": "GlareHover",
       "url": "https://reactbits.dev/r/GlareHover-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/glare-hover.tsx",
+      "dest": "registry/upstream/reactbits/glare-hover.tsx",
       "dependencies": []
     },
     {
@@ -521,7 +521,7 @@
       "category": "tactile-cards",
       "title": "HalftoneReveal",
       "url": "https://reactbits.dev/r/HalftoneReveal-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/halftone-reveal.tsx",
+      "dest": "registry/upstream/reactbits/halftone-reveal.tsx",
       "dependencies": []
     },
     {
@@ -530,7 +530,7 @@
       "category": "tactile-cards",
       "title": "PixelCard",
       "url": "https://reactbits.dev/r/PixelCard-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/pixel-card.tsx",
+      "dest": "registry/upstream/reactbits/pixel-card.tsx",
       "dependencies": []
     },
     {
@@ -539,7 +539,7 @@
       "category": "tactile-cards",
       "title": "PixelTransition",
       "url": "https://reactbits.dev/r/PixelTransition-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/pixel-transition.tsx",
+      "dest": "registry/upstream/reactbits/pixel-transition.tsx",
       "dependencies": []
     },
     {
@@ -548,7 +548,7 @@
       "category": "tactile-cards",
       "title": "TiltedCard",
       "url": "https://reactbits.dev/r/TiltedCard-TS-TW.json",
-      "dest": "src/components/upstream/reactbits/tilted-card.tsx",
+      "dest": "registry/upstream/reactbits/tilted-card.tsx",
       "dependencies": []
     },
     {
@@ -557,7 +557,7 @@
       "category": "webgl-3d",
       "title": "Globe",
       "url": "https://magicui.design/r/globe.json",
-      "dest": "src/components/upstream/magicui/globe.tsx",
+      "dest": "registry/upstream/magicui/globe.tsx",
       "dependencies": [
         "cobe@0.6.5",
         "motion"
@@ -569,7 +569,7 @@
       "category": "webgl-3d",
       "title": "Ripple",
       "url": "https://magicui.design/r/ripple.json",
-      "dest": "src/components/upstream/magicui/ripple.tsx",
+      "dest": "registry/upstream/magicui/ripple.tsx",
       "dependencies": []
     },
     {
@@ -578,7 +578,7 @@
       "category": "webgl-3d",
       "title": "InteractiveGridPattern",
       "url": "https://magicui.design/r/interactive-grid-pattern.json",
-      "dest": "src/components/upstream/magicui/interactive-grid-pattern.tsx",
+      "dest": "registry/upstream/magicui/interactive-grid-pattern.tsx",
       "dependencies": []
     },
     {
@@ -587,7 +587,7 @@
       "category": "webgl-3d",
       "title": "FlickeringGrid",
       "url": "https://magicui.design/r/flickering-grid.json",
-      "dest": "src/components/upstream/magicui/flickering-grid.tsx",
+      "dest": "registry/upstream/magicui/flickering-grid.tsx",
       "dependencies": []
     },
     {
@@ -596,7 +596,7 @@
       "category": "webgl-3d",
       "title": "RetroGrid",
       "url": "https://magicui.design/r/retro-grid.json",
-      "dest": "src/components/upstream/magicui/retro-grid.tsx",
+      "dest": "registry/upstream/magicui/retro-grid.tsx",
       "dependencies": []
     },
     {
@@ -605,7 +605,7 @@
       "category": "webgl-3d",
       "title": "Meteors",
       "url": "https://magicui.design/r/meteors.json",
-      "dest": "src/components/upstream/magicui/meteors.tsx",
+      "dest": "registry/upstream/magicui/meteors.tsx",
       "dependencies": []
     },
     {
@@ -614,7 +614,7 @@
       "category": "webgl-3d",
       "title": "WarpBackground",
       "url": "https://magicui.design/r/warp-background.json",
-      "dest": "src/components/upstream/magicui/warp-background.tsx",
+      "dest": "registry/upstream/magicui/warp-background.tsx",
       "dependencies": []
     },
     {
@@ -623,7 +623,7 @@
       "category": "micro-ui",
       "title": "BorderBeam",
       "url": "https://magicui.design/r/border-beam.json",
-      "dest": "src/components/upstream/magicui/border-beam.tsx",
+      "dest": "registry/upstream/magicui/border-beam.tsx",
       "dependencies": [
         "motion"
       ]
@@ -634,7 +634,7 @@
       "category": "micro-ui",
       "title": "AnimatedBeam",
       "url": "https://magicui.design/r/animated-beam.json",
-      "dest": "src/components/upstream/magicui/animated-beam.tsx",
+      "dest": "registry/upstream/magicui/animated-beam.tsx",
       "dependencies": [
         "motion"
       ]
@@ -645,7 +645,7 @@
       "category": "micro-ui",
       "title": "OrbitingCircles",
       "url": "https://magicui.design/r/orbiting-circles.json",
-      "dest": "src/components/upstream/magicui/orbiting-circles.tsx",
+      "dest": "registry/upstream/magicui/orbiting-circles.tsx",
       "dependencies": [
         "motion"
       ]
@@ -656,7 +656,7 @@
       "category": "micro-ui",
       "title": "Marquee",
       "url": "https://magicui.design/r/marquee.json",
-      "dest": "src/components/upstream/magicui/marquee.tsx",
+      "dest": "registry/upstream/magicui/marquee.tsx",
       "dependencies": [
         "motion"
       ]
@@ -667,7 +667,7 @@
       "category": "micro-ui",
       "title": "ShimmerButton",
       "url": "https://magicui.design/r/shimmer-button.json",
-      "dest": "src/components/upstream/magicui/shimmer-button.tsx",
+      "dest": "registry/upstream/magicui/shimmer-button.tsx",
       "dependencies": [
         "motion"
       ]
@@ -678,7 +678,7 @@
       "category": "micro-ui",
       "title": "ShineBorder",
       "url": "https://magicui.design/r/shine-border.json",
-      "dest": "src/components/upstream/magicui/shine-border.tsx",
+      "dest": "registry/upstream/magicui/shine-border.tsx",
       "dependencies": [
         "motion"
       ]
@@ -689,7 +689,7 @@
       "category": "micro-ui",
       "title": "AnimatedList",
       "url": "https://magicui.design/r/animated-list.json",
-      "dest": "src/components/upstream/magicui/animated-list.tsx",
+      "dest": "registry/upstream/magicui/animated-list.tsx",
       "dependencies": [
         "motion"
       ]
@@ -700,7 +700,7 @@
       "category": "kinetic-type",
       "title": "NumberTicker",
       "url": "https://magicui.design/r/number-ticker.json",
-      "dest": "src/components/upstream/magicui/number-ticker.tsx",
+      "dest": "registry/upstream/magicui/number-ticker.tsx",
       "dependencies": [
         "motion"
       ]
@@ -711,7 +711,7 @@
       "category": "kinetic-type",
       "title": "HyperText",
       "url": "https://magicui.design/r/hyper-text.json",
-      "dest": "src/components/upstream/magicui/hyper-text.tsx",
+      "dest": "registry/upstream/magicui/hyper-text.tsx",
       "dependencies": [
         "motion"
       ]
@@ -722,7 +722,7 @@
       "category": "kinetic-type",
       "title": "MorphingText",
       "url": "https://magicui.design/r/morphing-text.json",
-      "dest": "src/components/upstream/magicui/morphing-text.tsx",
+      "dest": "registry/upstream/magicui/morphing-text.tsx",
       "dependencies": [
         "motion"
       ]
@@ -733,7 +733,7 @@
       "category": "kinetic-type",
       "title": "SpinningText",
       "url": "https://magicui.design/r/spinning-text.json",
-      "dest": "src/components/upstream/magicui/spinning-text.tsx",
+      "dest": "registry/upstream/magicui/spinning-text.tsx",
       "dependencies": [
         "motion"
       ]
@@ -744,7 +744,7 @@
       "category": "kinetic-type",
       "title": "ScrollBasedVelocity",
       "url": "https://magicui.design/r/scroll-based-velocity.json",
-      "dest": "src/components/upstream/magicui/scroll-based-velocity.tsx",
+      "dest": "registry/upstream/magicui/scroll-based-velocity.tsx",
       "dependencies": [
         "motion"
       ]
@@ -755,7 +755,7 @@
       "category": "kinetic-type",
       "title": "VideoText",
       "url": "https://magicui.design/r/video-text.json",
-      "dest": "src/components/upstream/magicui/video-text.tsx",
+      "dest": "registry/upstream/magicui/video-text.tsx",
       "dependencies": [
         "motion"
       ]
@@ -766,7 +766,7 @@
       "category": "tactile-cards",
       "title": "MagicCard",
       "url": "https://magicui.design/r/magic-card.json",
-      "dest": "src/components/upstream/magicui/magic-card.tsx",
+      "dest": "registry/upstream/magicui/magic-card.tsx",
       "dependencies": [
         "motion"
       ]
@@ -777,7 +777,7 @@
       "category": "tactile-cards",
       "title": "Lens",
       "url": "https://magicui.design/r/lens.json",
-      "dest": "src/components/upstream/magicui/lens.tsx",
+      "dest": "registry/upstream/magicui/lens.tsx",
       "dependencies": [
         "motion"
       ]
@@ -788,7 +788,7 @@
       "category": "tactile-cards",
       "title": "PixelImage",
       "url": "https://magicui.design/r/pixel-image.json",
-      "dest": "src/components/upstream/magicui/pixel-image.tsx",
+      "dest": "registry/upstream/magicui/pixel-image.tsx",
       "dependencies": [
         "motion"
       ]
@@ -799,7 +799,7 @@
       "category": "device-mocks",
       "title": "Terminal",
       "url": "https://magicui.design/r/terminal.json",
-      "dest": "src/components/upstream/magicui/terminal.tsx",
+      "dest": "registry/upstream/magicui/terminal.tsx",
       "dependencies": []
     },
     {
@@ -808,7 +808,7 @@
       "category": "device-mocks",
       "title": "Safari",
       "url": "https://magicui.design/r/safari.json",
-      "dest": "src/components/upstream/magicui/safari.tsx",
+      "dest": "registry/upstream/magicui/safari.tsx",
       "dependencies": []
     },
     {
@@ -817,7 +817,7 @@
       "category": "device-mocks",
       "title": "Iphone",
       "url": "https://magicui.design/r/iphone.json",
-      "dest": "src/components/upstream/magicui/iphone.tsx",
+      "dest": "registry/upstream/magicui/iphone.tsx",
       "dependencies": []
     },
     {
@@ -826,7 +826,7 @@
       "category": "kinetic-type",
       "title": "TextEffect",
       "url": "https://motion-primitives.com/c/text-effect.json",
-      "dest": "src/components/upstream/motion-primitives/text-effect.tsx",
+      "dest": "registry/upstream/motion-primitives/text-effect.tsx",
       "dependencies": [
         "motion"
       ]
@@ -837,7 +837,7 @@
       "category": "kinetic-type",
       "title": "TextMorph",
       "url": "https://motion-primitives.com/c/text-morph.json",
-      "dest": "src/components/upstream/motion-primitives/text-morph.tsx",
+      "dest": "registry/upstream/motion-primitives/text-morph.tsx",
       "dependencies": [
         "motion"
       ]
@@ -848,7 +848,7 @@
       "category": "kinetic-type",
       "title": "TextRoll",
       "url": "https://motion-primitives.com/c/text-roll.json",
-      "dest": "src/components/upstream/motion-primitives/text-roll.tsx",
+      "dest": "registry/upstream/motion-primitives/text-roll.tsx",
       "dependencies": [
         "motion"
       ]
@@ -859,7 +859,7 @@
       "category": "kinetic-type",
       "title": "TextScramble",
       "url": "https://motion-primitives.com/c/text-scramble.json",
-      "dest": "src/components/upstream/motion-primitives/text-scramble.tsx",
+      "dest": "registry/upstream/motion-primitives/text-scramble.tsx",
       "dependencies": [
         "motion"
       ]
@@ -870,7 +870,7 @@
       "category": "kinetic-type",
       "title": "TextShimmerWave",
       "url": "https://motion-primitives.com/c/text-shimmer-wave.json",
-      "dest": "src/components/upstream/motion-primitives/text-shimmer-wave.tsx",
+      "dest": "registry/upstream/motion-primitives/text-shimmer-wave.tsx",
       "dependencies": [
         "motion"
       ]
@@ -881,7 +881,7 @@
       "category": "kinetic-type",
       "title": "SpinningText",
       "url": "https://motion-primitives.com/c/spinning-text.json",
-      "dest": "src/components/upstream/motion-primitives/spinning-text.tsx",
+      "dest": "registry/upstream/motion-primitives/spinning-text.tsx",
       "dependencies": [
         "motion"
       ]
@@ -892,7 +892,7 @@
       "category": "cursor-physics",
       "title": "Magnetic",
       "url": "https://motion-primitives.com/c/magnetic.json",
-      "dest": "src/components/upstream/motion-primitives/magnetic.tsx",
+      "dest": "registry/upstream/motion-primitives/magnetic.tsx",
       "dependencies": [
         "motion"
       ]
@@ -903,7 +903,7 @@
       "category": "cursor-physics",
       "title": "Cursor",
       "url": "https://motion-primitives.com/c/cursor.json",
-      "dest": "src/components/upstream/motion-primitives/cursor.tsx",
+      "dest": "registry/upstream/motion-primitives/cursor.tsx",
       "dependencies": [
         "motion"
       ]
@@ -914,7 +914,7 @@
       "category": "cursor-physics",
       "title": "Tilt",
       "url": "https://motion-primitives.com/c/tilt.json",
-      "dest": "src/components/upstream/motion-primitives/tilt.tsx",
+      "dest": "registry/upstream/motion-primitives/tilt.tsx",
       "dependencies": [
         "motion"
       ]
@@ -925,7 +925,7 @@
       "category": "tactile-cards",
       "title": "BorderTrail",
       "url": "https://motion-primitives.com/c/border-trail.json",
-      "dest": "src/components/upstream/motion-primitives/border-trail.tsx",
+      "dest": "registry/upstream/motion-primitives/border-trail.tsx",
       "dependencies": [
         "motion"
       ]
@@ -936,7 +936,7 @@
       "category": "tactile-cards",
       "title": "GlowEffect",
       "url": "https://motion-primitives.com/c/glow-effect.json",
-      "dest": "src/components/upstream/motion-primitives/glow-effect.tsx",
+      "dest": "registry/upstream/motion-primitives/glow-effect.tsx",
       "dependencies": [
         "motion"
       ]
@@ -947,7 +947,7 @@
       "category": "tactile-cards",
       "title": "ImageComparison",
       "url": "https://motion-primitives.com/c/image-comparison.json",
-      "dest": "src/components/upstream/motion-primitives/image-comparison.tsx",
+      "dest": "registry/upstream/motion-primitives/image-comparison.tsx",
       "dependencies": [
         "motion"
       ]
@@ -958,7 +958,7 @@
       "category": "tactile-cards",
       "title": "ProgressiveBlur",
       "url": "https://motion-primitives.com/c/progressive-blur.json",
-      "dest": "src/components/upstream/motion-primitives/progressive-blur.tsx",
+      "dest": "registry/upstream/motion-primitives/progressive-blur.tsx",
       "dependencies": [
         "motion"
       ]
@@ -969,7 +969,7 @@
       "category": "micro-ui",
       "title": "AnimatedGroup",
       "url": "https://motion-primitives.com/c/animated-group.json",
-      "dest": "src/components/upstream/motion-primitives/animated-group.tsx",
+      "dest": "registry/upstream/motion-primitives/animated-group.tsx",
       "dependencies": [
         "motion"
       ]
@@ -980,7 +980,7 @@
       "category": "micro-ui",
       "title": "AnimatedBackground",
       "url": "https://motion-primitives.com/c/animated-background.json",
-      "dest": "src/components/upstream/motion-primitives/animated-background.tsx",
+      "dest": "registry/upstream/motion-primitives/animated-background.tsx",
       "dependencies": [
         "motion"
       ]
@@ -991,7 +991,7 @@
       "category": "micro-ui",
       "title": "TransitionPanel",
       "url": "https://motion-primitives.com/c/transition-panel.json",
-      "dest": "src/components/upstream/motion-primitives/transition-panel.tsx",
+      "dest": "registry/upstream/motion-primitives/transition-panel.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1002,7 +1002,7 @@
       "category": "micro-ui",
       "title": "Dock",
       "url": "https://motion-primitives.com/c/dock.json",
-      "dest": "src/components/upstream/motion-primitives/dock.tsx",
+      "dest": "registry/upstream/motion-primitives/dock.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1013,7 +1013,7 @@
       "category": "webgl-3d",
       "title": "SpotlightNew",
       "url": "https://ui.aceternity.com/registry/spotlight-new.json",
-      "dest": "src/components/upstream/aceternity/spotlight-new.tsx",
+      "dest": "registry/upstream/aceternity/spotlight-new.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1024,7 +1024,7 @@
       "category": "webgl-3d",
       "title": "DitherShader",
       "url": "https://ui.aceternity.com/registry/dither-shader.json",
-      "dest": "src/components/upstream/aceternity/dither-shader.tsx",
+      "dest": "registry/upstream/aceternity/dither-shader.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1035,7 +1035,7 @@
       "category": "webgl-3d",
       "title": "GoogleGeminiEffect",
       "url": "https://ui.aceternity.com/registry/google-gemini-effect.json",
-      "dest": "src/components/upstream/aceternity/google-gemini-effect.tsx",
+      "dest": "registry/upstream/aceternity/google-gemini-effect.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1046,7 +1046,7 @@
       "category": "webgl-3d",
       "title": "Lamp",
       "url": "https://ui.aceternity.com/registry/lamp.json",
-      "dest": "src/components/upstream/aceternity/lamp.tsx",
+      "dest": "registry/upstream/aceternity/lamp.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1057,7 +1057,7 @@
       "category": "tactile-cards",
       "title": "3dCard",
       "url": "https://ui.aceternity.com/registry/3d-card.json",
-      "dest": "src/components/upstream/aceternity/3d-card.tsx",
+      "dest": "registry/upstream/aceternity/3d-card.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1068,7 +1068,7 @@
       "category": "tactile-cards",
       "title": "ContainerScrollAnimation",
       "url": "https://ui.aceternity.com/registry/container-scroll-animation.json",
-      "dest": "src/components/upstream/aceternity/container-scroll-animation.tsx",
+      "dest": "registry/upstream/aceternity/container-scroll-animation.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1079,7 +1079,7 @@
       "category": "tactile-cards",
       "title": "WobbleCard",
       "url": "https://ui.aceternity.com/registry/wobble-card.json",
-      "dest": "src/components/upstream/aceternity/wobble-card.tsx",
+      "dest": "registry/upstream/aceternity/wobble-card.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1090,7 +1090,7 @@
       "category": "tactile-cards",
       "title": "3dMarquee",
       "url": "https://ui.aceternity.com/registry/3d-marquee.json",
-      "dest": "src/components/upstream/aceternity/3d-marquee.tsx",
+      "dest": "registry/upstream/aceternity/3d-marquee.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1101,7 +1101,7 @@
       "category": "tactile-cards",
       "title": "3dPin",
       "url": "https://ui.aceternity.com/registry/3d-pin.json",
-      "dest": "src/components/upstream/aceternity/3d-pin.tsx",
+      "dest": "registry/upstream/aceternity/3d-pin.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1112,7 +1112,7 @@
       "category": "tactile-cards",
       "title": "CometCard",
       "url": "https://ui.aceternity.com/registry/comet-card.json",
-      "dest": "src/components/upstream/aceternity/comet-card.tsx",
+      "dest": "registry/upstream/aceternity/comet-card.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1123,7 +1123,7 @@
       "category": "tactile-cards",
       "title": "EvervaultCard",
       "url": "https://ui.aceternity.com/registry/evervault-card.json",
-      "dest": "src/components/upstream/aceternity/evervault-card.tsx",
+      "dest": "registry/upstream/aceternity/evervault-card.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1134,7 +1134,7 @@
       "category": "tactile-cards",
       "title": "GlareCard",
       "url": "https://ui.aceternity.com/registry/glare-card.json",
-      "dest": "src/components/upstream/aceternity/glare-card.tsx",
+      "dest": "registry/upstream/aceternity/glare-card.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1145,7 +1145,7 @@
       "category": "tactile-cards",
       "title": "LiquidGlass",
       "url": "https://ui.aceternity.com/registry/liquid-glass.json",
-      "dest": "src/components/upstream/aceternity/liquid-glass.tsx",
+      "dest": "registry/upstream/aceternity/liquid-glass.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1156,7 +1156,7 @@
       "category": "kinetic-type",
       "title": "CanvasText",
       "url": "https://ui.aceternity.com/registry/canvas-text.json",
-      "dest": "src/components/upstream/aceternity/canvas-text.tsx",
+      "dest": "registry/upstream/aceternity/canvas-text.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1167,7 +1167,7 @@
       "category": "kinetic-type",
       "title": "EncryptedText",
       "url": "https://ui.aceternity.com/registry/encrypted-text.json",
-      "dest": "src/components/upstream/aceternity/encrypted-text.tsx",
+      "dest": "registry/upstream/aceternity/encrypted-text.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1178,7 +1178,7 @@
       "category": "kinetic-type",
       "title": "TextHoverEffect",
       "url": "https://ui.aceternity.com/registry/text-hover-effect.json",
-      "dest": "src/components/upstream/aceternity/text-hover-effect.tsx",
+      "dest": "registry/upstream/aceternity/text-hover-effect.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1189,7 +1189,7 @@
       "category": "micro-ui",
       "title": "TracingBeam",
       "url": "https://ui.aceternity.com/registry/tracing-beam.json",
-      "dest": "src/components/upstream/aceternity/tracing-beam.tsx",
+      "dest": "registry/upstream/aceternity/tracing-beam.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1200,7 +1200,7 @@
       "category": "webgl-3d",
       "title": "CanvasFractalGrid",
       "url": "https://cult-ui.com/r/canvas-fractal-grid.json",
-      "dest": "src/components/upstream/cultui/canvas-fractal-grid.tsx",
+      "dest": "registry/upstream/cultui/canvas-fractal-grid.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1211,7 +1211,7 @@
       "category": "webgl-3d",
       "title": "StripeBgGuides",
       "url": "https://cult-ui.com/r/stripe-bg-guides.json",
-      "dest": "src/components/upstream/cultui/stripe-bg-guides.tsx",
+      "dest": "registry/upstream/cultui/stripe-bg-guides.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1222,7 +1222,7 @@
       "category": "device-mocks",
       "title": "AppleIphone17Pro",
       "url": "https://cult-ui.com/r/apple-iphone-17-pro.json",
-      "dest": "src/components/upstream/cultui/apple-iphone-17-pro.tsx",
+      "dest": "registry/upstream/cultui/apple-iphone-17-pro.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1233,7 +1233,7 @@
       "category": "device-mocks",
       "title": "DynamicIsland",
       "url": "https://cult-ui.com/r/dynamic-island.json",
-      "dest": "src/components/upstream/cultui/dynamic-island.tsx",
+      "dest": "registry/upstream/cultui/dynamic-island.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1244,7 +1244,7 @@
       "category": "device-mocks",
       "title": "CircuitBoard",
       "url": "https://cult-ui.com/r/circuit-board.json",
-      "dest": "src/components/upstream/cultui/circuit-board.tsx",
+      "dest": "registry/upstream/cultui/circuit-board.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1255,7 +1255,7 @@
       "category": "device-mocks",
       "title": "Lightboard",
       "url": "https://cult-ui.com/r/lightboard.json",
-      "dest": "src/components/upstream/cultui/lightboard.tsx",
+      "dest": "registry/upstream/cultui/lightboard.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1266,7 +1266,7 @@
       "category": "tactile-cards",
       "title": "DistortedGlass",
       "url": "https://cult-ui.com/r/distorted-glass.json",
-      "dest": "src/components/upstream/cultui/distorted-glass.tsx",
+      "dest": "registry/upstream/cultui/distorted-glass.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1277,7 +1277,7 @@
       "category": "tactile-cards",
       "title": "ShiftCard",
       "url": "https://cult-ui.com/r/shift-card.json",
-      "dest": "src/components/upstream/cultui/shift-card.tsx",
+      "dest": "registry/upstream/cultui/shift-card.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1288,7 +1288,7 @@
       "category": "tactile-cards",
       "title": "ThreeDCarousel",
       "url": "https://cult-ui.com/r/three-d-carousel.json",
-      "dest": "src/components/upstream/cultui/three-d-carousel.tsx",
+      "dest": "registry/upstream/cultui/three-d-carousel.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1299,7 +1299,7 @@
       "category": "kinetic-type",
       "title": "Typewriter",
       "url": "https://cult-ui.com/r/typewriter.json",
-      "dest": "src/components/upstream/cultui/typewriter.tsx",
+      "dest": "registry/upstream/cultui/typewriter.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1310,7 +1310,7 @@
       "category": "webgl-3d",
       "title": "HackerBackground",
       "url": "https://eldoraui.site/r/hacker-background.json",
-      "dest": "src/components/upstream/eldoraui/hacker-background.tsx",
+      "dest": "registry/upstream/eldoraui/hacker-background.tsx",
       "dependencies": []
     },
     {
@@ -1319,7 +1319,7 @@
       "category": "device-mocks",
       "title": "MacbookPro",
       "url": "https://eldoraui.site/r/macbook-pro.json",
-      "dest": "src/components/upstream/eldoraui/macbook-pro.tsx",
+      "dest": "registry/upstream/eldoraui/macbook-pro.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1330,7 +1330,7 @@
       "category": "device-mocks",
       "title": "ClerkOtp",
       "url": "https://eldoraui.site/r/clerk-otp.json",
-      "dest": "src/components/upstream/eldoraui/clerk-otp.tsx",
+      "dest": "registry/upstream/eldoraui/clerk-otp.tsx",
       "dependencies": [
         "motion"
       ]
@@ -1341,7 +1341,7 @@
       "category": "tactile-cards",
       "title": "HolographicCard",
       "url": "https://eldoraui.site/r/holographic-card.json",
-      "dest": "src/components/upstream/eldoraui/holographic-card.tsx",
+      "dest": "registry/upstream/eldoraui/holographic-card.tsx",
       "dependencies": [
         "motion"
       ]

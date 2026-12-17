@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Film, Gauge } from "lucide-react";
-import type { StylePack } from "@registry/style-packs";
+import type { StylePack } from "../style-packs";
 
 export interface ScrubScene {
   id: string;

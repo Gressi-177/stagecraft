@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowUpRight, CheckCircle2, Layers } from "lucide-react";
-import type { StylePack } from "@registry/style-packs";
+import type { StylePack } from "../style-packs";
 
 export interface StackingCardItem {
   num: string;

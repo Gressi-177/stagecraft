@@ -9,11 +9,7 @@
     "noEmit": true,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "resolveJsonModule": true,
-    "paths": {
-      "@registry/*": ["./registry/*"],
-      "@/*": ["./src/*"]
-    }
+    "resolveJsonModule": true
   },
-  "include": ["src", "registry", "vite.config.ts"]
+  "include": ["registry/**/*"]
 }

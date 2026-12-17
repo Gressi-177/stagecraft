@@ -1,7 +1,7 @@
 {
   "name": "stagecraft-ui",
-  "version": "5.0.0",
-  "description": "Stagecraft v5.0 — UI taste, 16 measured real-product DESIGN.md contracts, 5-state task-first screen blueprints, MotionSites scroll choreography, quantitative anti-UI-slop finish gate, and 4-tool local MCP server for coding agents.",
+  "version": "6.0.0",
+  "description": "Stagecraft v6.0 — Internal Team UI Vault: Git-synced SQLite FTS5 knowledge base, orthogonal Style × Layout composer, 6-tool local MCP server, 3-channel library harvester (code, markdown, Playwright URL), and anti-UI-slop finish gate for coding agents.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -9,11 +9,12 @@
   },
   "files": [
     "bin/",
+    "lib/",
+    "vault/",
     "registry/",
     "references/",
     "scripts/",
     "skills/",
-    "public/r/",
     "DESIGN.md",
     "SKILL.md",
     ".claude-plugin/",
@@ -22,13 +23,14 @@
     "README.md"
   ],
   "scripts": {
-    "dev": "vite",
-    "build:registry": "node bin/stagecraft.mjs build-registry",
-    "build": "node bin/stagecraft.mjs build-registry && vite build",
-    "preview": "vite preview",
+    "seed": "node scripts/seed-vault.mjs",
+    "sync": "node bin/stagecraft.mjs sync --rebuild",
+    "stats": "node bin/stagecraft.mjs stats",
+    "mcp": "node bin/stagecraft.mjs mcp",
+    "check": "node bin/stagecraft.mjs check",
+    "audit": "node bin/stagecraft.mjs audit",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/*.test.mjs",
-    "audit": "node bin/stagecraft.mjs audit"
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -40,13 +42,9 @@
     "tailwind-merge": "^3.3.0"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.1.7",
     "@types/node": "^22.15.21",
     "@types/react": "^19.1.5",
     "@types/react-dom": "^19.1.5",
-    "@vitejs/plugin-react": "^4.5.0",
-    "tailwindcss": "^4.1.7",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.5"
+    "typescript": "^5.8.3"
   }
 }

@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useMotionTemplate, useScroll, useSpring, useTransform } from "motion/react";
 import { Compass } from "lucide-react";
-import type { StylePack } from "@registry/style-packs";
+import type { StylePack } from "../style-packs";
 
 export const MOTIONSITES_MOSS_CUTOUT =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261106_031657_baaa3380-5ece-482a-a623-a1838fd7653c.png";

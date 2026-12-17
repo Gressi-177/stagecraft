@@ -1,0 +1,284 @@
+[
+  {
+    "id": "spec:3d-jack-portfolio-hero",
+    "slug": "3d-jack-portfolio-hero",
+    "title": "3d-jack-portfolio-hero",
+    "surface": "landing",
+    "category": "Portfolio",
+    "styleId": "playful-interactive-3d",
+    "layoutId": "hero-centered-stage",
+    "file": "vault/blueprints/specs/3d-jack-portfolio-hero.md",
+    "summary": "Build a 3D Creator portfolio landing page for \"Jack\" using React, TypeScript, Tailwind CSS, Framer Motion, and Lucide React. The page has a dark theme (#0C0C0C background) with the font Kanit (Google Fonts, weights 300-9",
+    "tags": [
+      "3d",
+      "magnetic",
+      "cutout",
+      "playful"
+    ]
+  },
+  {
+    "id": "spec:agent-wave",
+    "slug": "agent-wave",
+    "title": "agent-wave",
+    "surface": "landing",
+    "category": "AI Products",
+    "styleId": "dark-cinematic-ai",
+    "layoutId": "hero-centered-stage",
+    "file": "vault/blueprints/specs/agent-wave.md",
+    "summary": "Recreate this exact single-viewport landing page for **Vesper.ai**. Document title: `Vesper.ai — Operational AI Infrastructure`. `lang=\"en\"`. One HTML file with inline CSS and a small IIFE for the menu + animation fallba",
+    "tags": [
+      "ai",
+      "wave",
+      "black",
+      "serif-italic",
+      "video"
+    ]
+  },
+  {
+    "id": "spec:axon",
+    "slug": "axon",
+    "title": "AXON — Motion research hub: recreation brief",
+    "surface": "landing",
+    "category": "AI Products",
+    "styleId": "gpu-research-futuristic",
+    "layoutId": "hero-gpu-particle-field",
+    "file": "vault/blueprints/specs/axon.md",
+    "summary": "Build a single full-screen dark page: a GPU particle cloud shaped like a sculpted logo form fills the viewport, stirred by the cursor through a fluid simulation, with a thin monospace UI layer on top (brand, tag chips, a",
+    "tags": [
+      "webgl",
+      "particles",
+      "fluid",
+      "research",
+      "threejs"
+    ]
+  },
+  {
+    "id": "spec:facet-glass-hero",
+    "slug": "facet-glass-hero",
+    "title": "Prompt: Facet \"Designed in glass\" hero",
+    "surface": "landing",
+    "category": "3D & Interactive",
+    "styleId": "sculptural-liquid-glass",
+    "layoutId": "hero-centered-stage",
+    "file": "vault/blueprints/specs/facet-glass-hero.md",
+    "summary": "Build a one-screen **WebGL hero for a fictional real-time material studio, Facet**. The page is a dark website shattered into **thick smoked-glass shards** floating on black. The content is printed on the shards. The who",
+    "tags": [
+      "glass",
+      "webgl",
+      "refractive",
+      "3d"
+    ]
+  },
+  {
+    "id": "spec:folio-books-hero",
+    "slug": "folio-books-hero",
+    "title": "Prompt: Folio, 3D bookshop hero with a rising row of books",
+    "surface": "landing",
+    "category": "Editorial",
+    "styleId": "editorial-monochrome-light",
+    "layoutId": "hero-centered-stage",
+    "file": "vault/blueprints/specs/folio-books-hero.md",
+    "summary": "Build a single-screen hero for a fictional independent press and bookshop, **Folio**. Use one HTML file with plain HTML and CSS plus a Three.js module (r160 from jsDelivr through an import map: `three` and `three/addons/",
+    "tags": [
+      "books",
+      "editorial",
+      "gallery",
+      "light"
+    ]
+  },
+  {
+    "id": "spec:freight-scroll-hero",
+    "slug": "freight-scroll-hero",
+    "title": "Prompt: freight scroll hero (\"Logistics that works as hard as you do.\")",
+    "surface": "landing",
+    "category": "3D & Interactive",
+    "styleId": "atmospheric-scroll-story",
+    "layoutId": "hero-scroll-video-scrubber",
+    "file": "vault/blueprints/specs/freight-scroll-hero.md",
+    "summary": "Build a single-file **scroll-driven logistics hero** in plain HTML, CSS and vanilla JS, with no framework and no build step. A sticky, full-viewport top-down aerial video sits behind the content. Scrolling scrubs a conti",
+    "tags": [
+      "scroll",
+      "scrubber",
+      "video",
+      "freight",
+      "logistics"
+    ]
+  },
+  {
+    "id": "spec:honey-bee",
+    "slug": "honey-bee",
+    "title": "honey-bee",
+    "surface": "landing",
+    "category": "Organic",
+    "styleId": "atmospheric-scroll-story",
+    "layoutId": "hero-cutout-fog-parallax",
+    "file": "vault/blueprints/specs/honey-bee.md",
+    "summary": "Build a single, standalone index.html landing page called \"Melli — Master 3D Artistry\". Everything (HTML, CSS, JS) lives in ONE file. No build step, no frameworks. Use three.js 0.160.0 via an import map. Reproduce EXACTL",
+    "tags": [
+      "organic",
+      "honey",
+      "scroll",
+      "warm"
+    ]
+  },
+  {
+    "id": "spec:laptop-portfolio",
+    "slug": "laptop-portfolio",
+    "title": "Haldoren — \"Laptop Dive\" Portfolio Hero: Build Brief",
+    "surface": "landing",
+    "category": "3D & Interactive",
+    "styleId": "motionsites",
+    "layoutId": "hero-bezel-zoom-dive",
+    "file": "vault/blueprints/specs/laptop-portfolio.md",
+    "summary": "Build a single-file (`index.html`, inline CSS and JS, no frameworks, no build step) one-screen portfolio hero for a fictional motion designer, **Haldoren**.",
+    "tags": [
+      "laptop",
+      "bezel",
+      "zoom",
+      "scroll",
+      "portfolio"
+    ]
+  },
+  {
+    "id": "spec:lumen-roof-hero",
+    "slug": "lumen-roof-hero",
+    "title": "Lumen Roof — Morning / Night Fog Hero (exact recreation prompt)",
+    "surface": "landing",
+    "category": "3D & Interactive",
+    "styleId": "atmospheric-scroll-story",
+    "layoutId": "hero-cutout-fog-parallax",
+    "file": "vault/blueprints/specs/lumen-roof-hero.md",
+    "summary": "Give me a single-file, full-viewport solar company hero called **Lumen Roof**. A charcoal farmhouse with solar panels fills the screen under a big centred headline. A glass Morning / Night toggle sits at the bottom. Clic",
+    "tags": [
+      "solar",
+      "fog",
+      "day-night",
+      "cutout",
+      "parallax"
+    ]
+  },
+  {
+    "id": "spec:moss-island",
+    "slug": "moss-island",
+    "title": "Mossline: Floating Moss Island Scroll Fly-In (exact recreation prompt)",
+    "surface": "landing",
+    "category": "Climate",
+    "styleId": "atmospheric-scroll-story",
+    "layoutId": "hero-cutout-fog-parallax",
+    "file": "vault/blueprints/specs/moss-island.md",
+    "summary": "Build a single-file landing page for **Mossline**, a fictional environmental-data company that measures ecosystems with field sensors. The page is one long pinned scroll story followed by a white solutions section.",
+    "tags": [
+      "moss",
+      "cutout",
+      "parallax",
+      "lime",
+      "climate"
+    ]
+  },
+  {
+    "id": "spec:orvante-agency",
+    "slug": "orvante-agency",
+    "title": "Prompt: Orvante branding-agency page (three sections)",
+    "surface": "landing",
+    "category": "Agency",
+    "styleId": "editorial-monochrome-light",
+    "layoutId": "hero-monochrome-portrait",
+    "file": "vault/blueprints/specs/orvante-agency.md",
+    "summary": "Build a single-file, three-section landing page for a fictional branding agency, **Orvante**. Use plain HTML, CSS and vanilla JS, with no framework and no build step. The look is a strict monochrome editorial layout. A l",
+    "tags": [
+      "monochrome",
+      "agency",
+      "portrait",
+      "archivo"
+    ]
+  },
+  {
+    "id": "spec:reelmark-v2",
+    "slug": "reelmark-v2",
+    "title": "Prompt: Reelmark hero",
+    "surface": "landing",
+    "category": "Creator",
+    "styleId": "playful-interactive-3d",
+    "layoutId": "hero-curved-reel-carousel",
+    "file": "vault/blueprints/specs/reelmark-v2.md",
+    "summary": "Build a single-file, one-screen **landing hero for a short-form video creator marketplace**, **Reelmark** (\"Captivate Crowds with Snackable Reels\"). Use plain HTML, CSS and vanilla JS, with no framework and no build step",
+    "tags": [
+      "reels",
+      "carousel",
+      "mint",
+      "video",
+      "caveat"
+    ]
+  },
+  {
+    "id": "spec:smoothie-slider",
+    "slug": "smoothie-slider",
+    "title": "Blendy — smoothie flavour slider hero: exact recreation prompt",
+    "surface": "landing",
+    "category": "Ecommerce",
+    "styleId": "playful-interactive-3d",
+    "layoutId": "hero-pastel-flavour-slider",
+    "file": "vault/blueprints/specs/smoothie-slider.md",
+    "summary": "Build a single-screen landing hero for a fictional smoothie brand called Blendy. It is a full-viewport product slider with four flavours: Berry, Kiwi, Banana and Strawberry. Each flavour floods the whole screen with one ",
+    "tags": [
+      "pastel",
+      "slider",
+      "product",
+      "bottle",
+      "interactive"
+    ]
+  },
+  {
+    "id": "spec:vasari-vhs-hero",
+    "slug": "vasari-vhs-hero",
+    "title": "Prompt: Leon Vasari, VHS filmography shelf hero",
+    "surface": "landing",
+    "category": "Creative",
+    "styleId": "motionsites",
+    "layoutId": "hero-centered-stage",
+    "file": "vault/blueprints/specs/vasari-vhs-hero.md",
+    "summary": "Build a single-screen **filmography hero** for a fictional film director, Leon Vasari. Use plain HTML, CSS and vanilla JavaScript in one file, with no framework, no build step and no libraries.",
+    "tags": [
+      "vhs",
+      "retro",
+      "film",
+      "grain",
+      "dark"
+    ]
+  },
+  {
+    "id": "spec:vell-lookbook",
+    "slug": "vell-lookbook",
+    "title": "Maison Vell — Runway Depth Lookbook (exact recreation prompt)",
+    "surface": "landing",
+    "category": "Fashion",
+    "styleId": "a24",
+    "layoutId": "hero-monochrome-portrait",
+    "file": "vault/blueprints/specs/vell-lookbook.md",
+    "summary": "Give me a single-file, full-viewport fashion page called **Maison Vell**. Six models stand in one line that recedes from the right of the screen into a blurred distance on the left. Dragging, scrolling or pressing the ar",
+    "tags": [
+      "lookbook",
+      "fashion",
+      "editorial",
+      "scroll"
+    ]
+  },
+  {
+    "id": "spec:wild-pill-hero",
+    "slug": "wild-pill-hero",
+    "title": "Prompt: Wild pill hero",
+    "surface": "landing",
+    "category": "3D & Interactive",
+    "styleId": "editorial-monochrome-light",
+    "layoutId": "hero-pill-scroll-portal",
+    "file": "vault/blueprints/specs/wild-pill-hero.md",
+    "summary": "Build a single-file, one-screen **travel hero for a fictional rental brand, Wild**. Use plain HTML, CSS and vanilla JS with no framework and no build step.",
+    "tags": [
+      "pill",
+      "portal",
+      "paper",
+      "svg",
+      "editorial"
+    ]
+  }
+]

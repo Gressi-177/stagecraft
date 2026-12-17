@@ -1,0 +1,983 @@
+[
+  {
+    "id": "attio",
+    "name": "Attio",
+    "surfaceScope": "app",
+    "mode": "light",
+    "pairedStyleId": "editorial-monochrome-light",
+    "tokens": {
+      "background": "#faf9f6",
+      "foreground": "#14161a",
+      "card": "#ffffff",
+      "muted": "#f2f1ec",
+      "mutedForeground": "#5c616b",
+      "border": "#e5e3dc",
+      "primary": "#14161a",
+      "primaryForeground": "#ffffff",
+      "accent": "#2563eb"
+    },
+    "typography": {
+      "headingFont": "Inter, Figtree, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Dense 13px table cells, 14px body, 22px section titles, -0.02em tracking."
+    },
+    "radiusScale": [
+      8,
+      12,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "antiSlopRules": [
+      "Use 1px hairline dividers instead of drop-shadow cards on data tables.",
+      "Keep one cobalt selection accent; never mix emerald and sky buttons on the same toolbar.",
+      "Put the primary actionable queue above any summary numbers."
+    ],
+    "summary": "Warm alabaster Swiss relational CRM canvas with 1px hairline tables, zero decorative shadows, and crisp cobalt focus states.",
+    "tags": [
+      "crm",
+      "b2b",
+      "saas",
+      "light",
+      "hairline",
+      "table",
+      "warm-paper"
+    ]
+  },
+  {
+    "id": "linear",
+    "name": "Linear",
+    "surfaceScope": "app",
+    "mode": "dark",
+    "pairedStyleId": "dark-cinematic-ai",
+    "tokens": {
+      "background": "#090a0d",
+      "foreground": "#f4f5f8",
+      "card": "#111319",
+      "muted": "#171922",
+      "mutedForeground": "#8a90a2",
+      "border": "#222633",
+      "primary": "#f4f5f8",
+      "primaryForeground": "#090a0d",
+      "accent": "#5e6ad2"
+    },
+    "typography": {
+      "headingFont": "Inter, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Tight 13px keyboard-first issue rows, 11px uppercase mono section labels."
+    },
+    "radiusScale": [
+      8,
+      12,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }",
+    "antiSlopRules": [
+      "No neon glow orbs behind cards; depth comes from 1px top specular hairlines.",
+      "Every primary workflow supports Cmd+K / keyboard navigation.",
+      "Never add more than one accent hue per screen."
+    ],
+    "summary": "Graphite dark keyboard-first workspace with specular 1px top bevels, ultra-crisp 13px rows, and muted periwinkle focus.",
+    "tags": [
+      "dark",
+      "saas",
+      "devtools",
+      "keyboard",
+      "cmdk",
+      "graphite",
+      "workspace"
+    ]
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "surfaceScope": "universal",
+    "mode": "light",
+    "pairedStyleId": "editorial-monochrome-light",
+    "tokens": {
+      "background": "#f6f8fa",
+      "foreground": "#0a2540",
+      "card": "#ffffff",
+      "muted": "#edf1f7",
+      "mutedForeground": "#425466",
+      "border": "#e3e8ee",
+      "primary": "#635bff",
+      "primaryForeground": "#ffffff",
+      "accent": "#635bff"
+    },
+    "typography": {
+      "headingFont": "Figtree, Inter, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Tabular numerals on all currency/invoices, crisp 14px body, deep navy #0a2540 ink."
+    },
+    "radiusScale": [
+      8,
+      12,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(10,37,64,0.04); }",
+    "antiSlopRules": [
+      "Always apply font-variant-numeric: tabular-nums on amounts, dates, and percentages.",
+      "Surface failed payments and recovery CTAs at the top of billing screens.",
+      "Avoid loud saturated backgrounds behind dense ledger rows."
+    ],
+    "summary": "Pearl-gray fintech clarity with deep navy ink, crisp tabular financial typography, and tactile single-accent controls.",
+    "tags": [
+      "fintech",
+      "billing",
+      "payments",
+      "light",
+      "stripe",
+      "treasury",
+      "ledger"
+    ]
+  },
+  {
+    "id": "vercel",
+    "name": "Vercel",
+    "surfaceScope": "universal",
+    "mode": "light",
+    "pairedStyleId": "editorial-monochrome-light",
+    "tokens": {
+      "background": "#ffffff",
+      "foreground": "#0a0a0a",
+      "card": "#ffffff",
+      "muted": "#fafafa",
+      "mutedForeground": "#666666",
+      "border": "#eaeaea",
+      "primary": "#0a0a0a",
+      "primaryForeground": "#ffffff",
+      "accent": "#0070f3"
+    },
+    "typography": {
+      "headingFont": "Geist, Inter, system-ui, sans-serif",
+      "bodyFont": "Geist, Inter, system-ui, sans-serif",
+      "monoFont": "Geist Mono, JetBrains Mono, monospace",
+      "scaleNote": "Strict monochrome hierarchy; size and 1px drafting grids carry structure."
+    },
+    "radiusScale": [
+      8,
+      12,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "antiSlopRules": [
+      "Keep 95% of pixels strictly achromatic (#fff / #fafafa / #0a0a0a).",
+      "Reserve #0070f3 strictly for active links and focus rings.",
+      "Never add decorative gradients to monochrome cards."
+    ],
+    "summary": "Strict Swiss monochrome drafting grid with 1px hairlines, crisp Geist typography, and surgical blue focus rings.",
+    "tags": [
+      "devtools",
+      "cloud",
+      "monochrome",
+      "swiss",
+      "light",
+      "minimal"
+    ]
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "surfaceScope": "app",
+    "mode": "light",
+    "pairedStyleId": "editorial-monochrome-light",
+    "tokens": {
+      "background": "#f5f4ef",
+      "foreground": "#1f1e1b",
+      "card": "#ffffff",
+      "muted": "#ebe9e1",
+      "mutedForeground": "#5e5c54",
+      "border": "#dfdCD2",
+      "primary": "#1f1e1b",
+      "primaryForeground": "#ffffff",
+      "accent": "#c96442"
+    },
+    "typography": {
+      "headingFont": "Newsreader, Georgia, serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Warm editorial serif headings paired with calm 14px sans UI and monospace diffs."
+    },
+    "radiusScale": [
+      8,
+      12,
+      24,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "antiSlopRules": [
+      "Never use glowing neon gradients on AI interfaces; keep AI governance calm and readable.",
+      "Show exact tool diffs and blast radius before human Approve/Reject buttons.",
+      "Use terracotta #c96442 sparingly for active focus only."
+    ],
+    "summary": "Warm parchment AI interface pairing calm Newsreader serif headings with clear human-in-the-loop approval and artifact surfaces.",
+    "tags": [
+      "ai",
+      "agent",
+      "approval",
+      "parchment",
+      "editorial",
+      "light",
+      "chat"
+    ]
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "surfaceScope": "app",
+    "mode": "dark",
+    "pairedStyleId": "dark-cinematic-ai",
+    "tokens": {
+      "background": "#0b0c0e",
+      "foreground": "#eceef2",
+      "card": "#121418",
+      "muted": "#181b21",
+      "mutedForeground": "#8b92a1",
+      "border": "#242832",
+      "primary": "#eceef2",
+      "primaryForeground": "#0b0c0e",
+      "accent": "#38bdf8"
+    },
+    "typography": {
+      "headingFont": "Inter, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Code-first dark surfaces with high-contrast monospace diffs and 12px command pills."
+    },
+    "radiusScale": [
+      8,
+      12,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "antiSlopRules": [
+      "Keep diff lines crisp and scannable with monospace alignment.",
+      "Never use decorative emoji or sparkle icons on developer tools.",
+      "Provide explicit keyboard shortcuts and CLI copy affordances."
+    ],
+    "summary": "Developer-grade dark IDE workspace focused on code diffs, terminal logs, and low-latency agent execution traces.",
+    "tags": [
+      "ide",
+      "devtools",
+      "dark",
+      "code",
+      "ai",
+      "terminal"
+    ]
+  },
+  {
+    "id": "raycast",
+    "name": "Raycast",
+    "surfaceScope": "app",
+    "mode": "dark",
+    "pairedStyleId": "sculptural-liquid-glass",
+    "tokens": {
+      "background": "#0c0d10",
+      "foreground": "#f5f6f8",
+      "card": "#15171d",
+      "muted": "#1d2029",
+      "mutedForeground": "#9298a8",
+      "border": "#272b36",
+      "primary": "#ff6363",
+      "primaryForeground": "#ffffff",
+      "accent": "#ff6363"
+    },
+    "typography": {
+      "headingFont": "Inter, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Compact command-bar rows with keycap hints and single coral-red primary accent."
+    },
+    "radiusScale": [
+      8,
+      12,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: rgba(21,23,29,0.86); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.1); }",
+    "antiSlopRules": [
+      "Keep command palettes fast and keyboard-navigable.",
+      "Limit coral-red #ff6363 to primary CTA and active selection.",
+      "Avoid oversized multi-paragraph cards inside launcher UIs."
+    ],
+    "summary": "Translucent dark launcher aesthetics with crisp keycaps, glass surfaces, and surgical coral-red focus.",
+    "tags": [
+      "launcher",
+      "cmdk",
+      "glass",
+      "dark",
+      "productivity"
+    ]
+  },
+  {
+    "id": "fey",
+    "name": "Fey",
+    "surfaceScope": "app",
+    "mode": "dark",
+    "pairedStyleId": "dark-cinematic-ai",
+    "tokens": {
+      "background": "#000000",
+      "foreground": "#f5f5f5",
+      "card": "#0a0a0c",
+      "muted": "#121216",
+      "mutedForeground": "#828591",
+      "border": "#1f2027",
+      "primary": "#d4ff33",
+      "primaryForeground": "#050608",
+      "accent": "#d4ff33"
+    },
+    "typography": {
+      "headingFont": "Inter, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Pure #000000 OLED canvas, tabular price/telemetry ticks, single acid-volt highlight."
+    },
+    "radiusScale": [
+      8,
+      12,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "antiSlopRules": [
+      "True #000000 canvas with subtle 1px #1f2027 hairlines.",
+      "Use #d4ff33 strictly for live telemetry deltas and primary actions.",
+      "Zero decorative blur blobs behind financial charts."
+    ],
+    "summary": "Pure OLED black financial telemetry terminal with surgical acid-volt #d4ff33 highlights and tabular numerals.",
+    "tags": [
+      "oled",
+      "fintech",
+      "trading",
+      "telemetry",
+      "dark",
+      "black"
+    ]
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "surfaceScope": "app",
+    "mode": "light",
+    "pairedStyleId": "editorial-monochrome-light",
+    "tokens": {
+      "background": "#ffffff",
+      "foreground": "#2f3437",
+      "card": "#ffffff",
+      "muted": "#f7f6f3",
+      "mutedForeground": "#787774",
+      "border": "#e9e9e7",
+      "primary": "#2f3437",
+      "primaryForeground": "#ffffff",
+      "accent": "#2383e2"
+    },
+    "typography": {
+      "headingFont": "Inter, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Document-first reading measure (68ch), quiet warm-gray sidebar #f7f6f3."
+    },
+    "radiusScale": [
+      8,
+      12,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "antiSlopRules": [
+      "Keep document canvases uncluttered with generous reading whitespace.",
+      "Use quiet #f7f6f3 wells instead of heavy box shadows.",
+      "Never mix competing accent colors in toolbars."
+    ],
+    "summary": "Calm document-first light workspace with warm #f7f6f3 sidebar wells and unobtrusive editorial typography.",
+    "tags": [
+      "docs",
+      "wiki",
+      "workspace",
+      "light",
+      "calm",
+      "saas"
+    ]
+  },
+  {
+    "id": "clerk",
+    "name": "Clerk",
+    "surfaceScope": "app",
+    "mode": "light",
+    "pairedStyleId": "editorial-monochrome-light",
+    "tokens": {
+      "background": "#fafafa",
+      "foreground": "#131316",
+      "card": "#ffffff",
+      "muted": "#f4f4f5",
+      "mutedForeground": "#5e5f6e",
+      "border": "#e4e4e7",
+      "primary": "#131316",
+      "primaryForeground": "#ffffff",
+      "accent": "#6c47ff"
+    },
+    "typography": {
+      "headingFont": "Inter, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Centered auth cards (max-w-400px), crisp input borders, clear SSO/Passkey hierarchy."
+    },
+    "radiusScale": [
+      8,
+      12,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 8px 28px -12px rgba(19,19,22,0.12); }",
+    "antiSlopRules": [
+      "Surface SSO / Passkey / OTP cleanly with zero marketing fluff on auth screens.",
+      "Show clear inline validation and domain-detected SAML states.",
+      "Keep card padding consistent and symmetrical."
+    ],
+    "summary": "High-trust authentication and identity UI with crisp elevated light cards, clear SSO/OTP states, and violet focus.",
+    "tags": [
+      "auth",
+      "sso",
+      "otp",
+      "passkey",
+      "identity",
+      "light"
+    ]
+  },
+  {
+    "id": "supabase",
+    "name": "Supabase",
+    "surfaceScope": "app",
+    "mode": "dark",
+    "pairedStyleId": "dark-cinematic-ai",
+    "tokens": {
+      "background": "#0c1015",
+      "foreground": "#ededed",
+      "card": "#131920",
+      "muted": "#1a222c",
+      "mutedForeground": "#8b97a6",
+      "border": "#24303e",
+      "primary": "#3ecf8e",
+      "primaryForeground": "#051a11",
+      "accent": "#3ecf8e"
+    },
+    "typography": {
+      "headingFont": "Inter, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "SQL/table-first dark studio with emerald #3ecf8e primary action and mono headers."
+    },
+    "radiusScale": [
+      8,
+      12,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "antiSlopRules": [
+      "Keep database/API tables dense and horizontally scannable.",
+      "Reserve #3ecf8e strictly for primary execution CTA and healthy status dots.",
+      "Provide copyable curl/SQL snippets with instant feedback."
+    ],
+    "summary": "Dark developer database & backend studio with slate surfaces, crisp monospace SQL/JSON panels, and emerald accent.",
+    "tags": [
+      "database",
+      "devtools",
+      "backend",
+      "sql",
+      "dark",
+      "emerald"
+    ]
+  },
+  {
+    "id": "polar",
+    "name": "Polar",
+    "surfaceScope": "universal",
+    "mode": "light",
+    "pairedStyleId": "editorial-monochrome-light",
+    "tokens": {
+      "background": "#f8f9fb",
+      "foreground": "#111318",
+      "card": "#ffffff",
+      "muted": "#eef0f4",
+      "mutedForeground": "#5b6170",
+      "border": "#e2e5ec",
+      "primary": "#111318",
+      "primaryForeground": "#ffffff",
+      "accent": "#2563eb"
+    },
+    "typography": {
+      "headingFont": "Inter, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Transparent developer pricing & seat math with tabular figures and clean 3-tier hierarchy."
+    },
+    "radiusScale": [
+      8,
+      12,
+      24,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "antiSlopRules": [
+      "Keep CTA wording consistent across tiers (no mixing 'Start free' and 'Get started').",
+      "Show transparent seat/usage math live above the fold.",
+      "Highlight at most one recommended plan."
+    ],
+    "summary": "Clean developer monetization & billing aesthetic with transparent tabular pricing cards and soft cool-neutral surfaces.",
+    "tags": [
+      "pricing",
+      "billing",
+      "saas",
+      "monetization",
+      "light"
+    ]
+  },
+  {
+    "id": "flighty",
+    "name": "Flighty",
+    "surfaceScope": "app",
+    "mode": "dark",
+    "pairedStyleId": "atmospheric-scroll-story",
+    "tokens": {
+      "background": "#0b0d12",
+      "foreground": "#f4f6fa",
+      "card": "#131720",
+      "muted": "#1b212e",
+      "mutedForeground": "#8d97ab",
+      "border": "#262f40",
+      "primary": "#f4f6fa",
+      "primaryForeground": "#0b0d12",
+      "accent": "#f59e0b"
+    },
+    "typography": {
+      "headingFont": "Inter, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "High-urgency operational dispatch: crisp amber warning signals, live countdowns, 1-click assignment."
+    },
+    "radiusScale": [
+      8,
+      12,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "antiSlopRules": [
+      "Put urgent exceptions and 1-click owner assignment at top-left above aggregate stats.",
+      "Use amber #f59e0b strictly for delay/SLA warnings.",
+      "Tabular monospace for flight/route codes and ETAs."
+    ],
+    "summary": "High-signal dark operational dispatch UI designed for exception queues, live SLA countdowns, and rapid triage.",
+    "tags": [
+      "ops",
+      "dispatch",
+      "logistics",
+      "queue",
+      "dark",
+      "amber"
+    ]
+  },
+  {
+    "id": "a24",
+    "name": "A24 Editorial",
+    "surfaceScope": "universal",
+    "mode": "light",
+    "pairedStyleId": "editorial-monochrome-light",
+    "tokens": {
+      "background": "#f4f2ec",
+      "foreground": "#171614",
+      "card": "#fbfaf7",
+      "muted": "#e9e6dd",
+      "mutedForeground": "#635f56",
+      "border": "#d8d4c8",
+      "primary": "#171614",
+      "primaryForeground": "#f4f2ec",
+      "accent": "#171614"
+    },
+    "typography": {
+      "headingFont": "Newsreader, Instrument Serif, Georgia, serif",
+      "bodyFont": "Figtree, Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Monumental serif display + uppercase micro-labels (+0.2em tracking), generous paper whitespace."
+    },
+    "radiusScale": [
+      8,
+      12,
+      24,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "antiSlopRules": [
+      "Let typography, photography, and negative space carry 90% of visual weight.",
+      "Keep color palette strictly monochrome paper + ink.",
+      "Avoid glossy drop shadows or neon badges."
+    ],
+    "summary": "Warm limestone & museum-catalog editorial system with serif display typography and quiet hairline framing.",
+    "tags": [
+      "editorial",
+      "luxury",
+      "architecture",
+      "serif",
+      "light",
+      "paper"
+    ]
+  },
+  {
+    "id": "teenage-eng",
+    "name": "Teenage Engineering",
+    "surfaceScope": "universal",
+    "mode": "light",
+    "pairedStyleId": "editorial-monochrome-light",
+    "tokens": {
+      "background": "#efede8",
+      "foreground": "#141413",
+      "card": "#f7f6f2",
+      "muted": "#e4e1d9",
+      "mutedForeground": "#5e5c55",
+      "border": "#cfccc2",
+      "primary": "#ff4d00",
+      "primaryForeground": "#ffffff",
+      "accent": "#ff4d00"
+    },
+    "typography": {
+      "headingFont": "Space Grotesk, Figtree, system-ui, sans-serif",
+      "bodyFont": "Figtree, Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Industrial anodized spec sheets, uppercase mono indices (01/04), single #ff4d00 safety-orange actuator."
+    },
+    "radiusScale": [
+      8,
+      12,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "antiSlopRules": [
+      "Use safety-orange #ff4d00 strictly on primary hardware actuators / CTAs.",
+      "Every technical spec uses aligned monospace key-value grids.",
+      "Zero blurry gradients; keep edges crisp and tactile."
+    ],
+    "summary": "Stockholm industrial hardware & developer console aesthetic: anodized aluminum canvas with #ff4d00 safety-orange actuators.",
+    "tags": [
+      "hardware",
+      "industrial",
+      "devtools",
+      "orange",
+      "light",
+      "spec"
+    ]
+  },
+  {
+    "id": "motionsites",
+    "name": "MotionSites Launch",
+    "surfaceScope": "marketing",
+    "mode": "dark",
+    "pairedStyleId": "linear",
+    "tokens": {
+      "background": "#05070b",
+      "foreground": "#f4f5f7",
+      "card": "#0e1118",
+      "muted": "#161a24",
+      "mutedForeground": "#9299aa",
+      "border": "rgba(255,255,255,0.12)",
+      "primary": "#ffffff",
+      "primaryForeground": "#05070b",
+      "accent": "#38bdf8"
+    },
+    "typography": {
+      "headingFont": "Figtree, Inter Tight, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Oversized 56–84px display headlines strictly on marketing/launch routes; switch to calm app style inside /app."
+    },
+    "radiusScale": [
+      8,
+      12,
+      24,
+      9999
+    ],
+    "materialCss": ".sc-glass { background: rgba(255,255,255,0.06); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.14); }",
+    "antiSlopRules": [
+      "Reserve sticky scroll runways strictly for marketing routes, never inside daily-use /app screens.",
+      "Never place overflow:hidden on an ancestor of position:sticky.",
+      "Always provide prefers-reduced-motion static fallback."
+    ],
+    "summary": "Cinematic dark launch system with edge-matched video heroes, liquid-glass pill nav, and 1 signature scroll move per page.",
+    "tags": [
+      "launch",
+      "marketing",
+      "motion",
+      "scroll",
+      "video",
+      "dark"
+    ]
+  },
+  {
+    "id": "dark-cinematic-ai",
+    "name": "Dark Cinematic AI",
+    "surfaceScope": "marketing",
+    "mode": "dark",
+    "pairedStyleId": "linear",
+    "tokens": {
+      "background": "#000000",
+      "foreground": "#ffffff",
+      "card": "#0a0a0c",
+      "muted": "#141418",
+      "mutedForeground": "#9ca3af",
+      "border": "rgba(255,255,255,0.14)",
+      "primary": "#ffffff",
+      "primaryForeground": "#000000",
+      "accent": "#38bdf8"
+    },
+    "typography": {
+      "headingFont": "Inter, Instrument Serif, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Inter weight 400–500 paired with Instrument Serif Italic strictly on 1–2 accent words; H1 5× body."
+    },
+    "radiusScale": [
+      8,
+      12,
+      24,
+      9999
+    ],
+    "materialCss": ".sc-glass { background: rgba(255,255,255,0.07); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.15); }",
+    "antiSlopRules": [
+      "Edge-match #000000 background to black-edge ambient video; no heavy grey boxes.",
+      "Apply subtle SVG grain (opacity 0.05) to kill video banding.",
+      "Pair with `linear` or `cursor` inside /app."
+    ],
+    "summary": "Pure #000000 enterprise AI infrastructure launch style: ambient wave footage, Instrument Serif italic emphasis, and 3-stat hairline footer.",
+    "tags": [
+      "ai",
+      "saas",
+      "marketing",
+      "dark",
+      "black",
+      "serif-italic",
+      "video"
+    ]
+  },
+  {
+    "id": "gpu-research-futuristic",
+    "name": "GPU Research Futuristic",
+    "surfaceScope": "marketing",
+    "mode": "dark",
+    "pairedStyleId": "cursor",
+    "tokens": {
+      "background": "#000000",
+      "foreground": "#dddddd",
+      "card": "#0a0a0c",
+      "muted": "#1c1c1c",
+      "mutedForeground": "#8a8a8a",
+      "border": "#2a2a2a",
+      "primary": "#e6e6e6",
+      "primaryForeground": "#000000",
+      "accent": "#aa88ff"
+    },
+    "typography": {
+      "headingFont": "Space Grotesk, SF Mono, monospace",
+      "bodyFont": "SF Mono, JetBrains Mono, monospace",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Uppercase 12–13px monospace HUD layer over interactive WebGL particle/fluid canvas."
+    },
+    "radiusScale": [
+      8,
+      12,
+      9999
+    ],
+    "materialCss": ".sc-hud { background: rgba(10,10,12,0.72); border: 1px solid #2a2a2a; }",
+    "antiSlopRules": [
+      "Cap DPR at 2 and reduce particle count on mobile viewports.",
+      "Keep UI chrome thin and monospace so WebGL scene carries the visual.",
+      "Pair with `cursor` or `fey` inside /app."
+    ],
+    "summary": "Deep-tech AI lab aesthetic pairing cursor-reactive WebGL particle fields with thin uppercase monospace HUD overlays.",
+    "tags": [
+      "webgl",
+      "particles",
+      "research",
+      "ai-lab",
+      "dark",
+      "monospace"
+    ]
+  },
+  {
+    "id": "sculptural-liquid-glass",
+    "name": "Sculptural Liquid Glass",
+    "surfaceScope": "marketing",
+    "mode": "dark",
+    "pairedStyleId": "raycast",
+    "tokens": {
+      "background": "#090b10",
+      "foreground": "#f8fafc",
+      "card": "rgba(255,255,255,0.06)",
+      "muted": "rgba(255,255,255,0.10)",
+      "mutedForeground": "#94a3b8",
+      "border": "rgba(255,255,255,0.16)",
+      "primary": "#ffffff",
+      "primaryForeground": "#090b10",
+      "accent": "#7dd3fc"
+    },
+    "typography": {
+      "headingFont": "Figtree, Inter Tight, system-ui, sans-serif",
+      "bodyFont": "Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Single refractive centerpiece (glass shader/3D ring) framed by liquid-glass pill nav and secondary buttons."
+    },
+    "radiusScale": [
+      12,
+      24,
+      9999
+    ],
+    "materialCss": ".sc-liquid-glass { background: rgba(255,255,255,0.07); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.18); box-shadow: inset 0 1px 0 rgba(255,255,255,0.28); }",
+    "antiSlopRules": [
+      "Define ONE glass material class and reuse it everywhere; never stack conflicting borders.",
+      "Allow at most one refractive 3D object per viewport.",
+      "Pair with `raycast` or `linear` inside /app."
+    ],
+    "summary": "Flagship sculptural 3D glass aesthetic with consistent liquid-glass pills, specular inner highlights, and spacious dark staging.",
+    "tags": [
+      "glass",
+      "3d",
+      "refractive",
+      "flagship",
+      "marketing",
+      "dark"
+    ]
+  },
+  {
+    "id": "editorial-monochrome-light",
+    "name": "Editorial Monochrome Light",
+    "surfaceScope": "marketing",
+    "mode": "light",
+    "pairedStyleId": "attio",
+    "tokens": {
+      "background": "#f5f4ef",
+      "foreground": "#141413",
+      "card": "#ffffff",
+      "muted": "#e8e6de",
+      "mutedForeground": "#5e5c55",
+      "border": "#dad7cc",
+      "primary": "#141413",
+      "primaryForeground": "#ffffff",
+      "accent": "#141413"
+    },
+    "typography": {
+      "headingFont": "Inter Tight, Newsreader, system-ui, sans-serif",
+      "bodyFont": "Inter, Figtree, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Off-white paper canvas, tight grotesk display or italic serif contrast, zero decorative colors."
+    },
+    "radiusScale": [
+      8,
+      12,
+      24,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "antiSlopRules": [
+      "Match studio media edge color directly to #f5f4ef/#ffffff so zero overlay box is needed.",
+      "Never inject purple/blue gradients onto light editorial pages.",
+      "Pair with `attio`, `stripe`, or `notion` inside /app."
+    ],
+    "summary": "Stripe/Apple/A24-caliber light studio marketing style built on warm off-white paper, crisp typography, and tactile pill CTAs.",
+    "tags": [
+      "light",
+      "editorial",
+      "studio",
+      "monochrome",
+      "saas",
+      "marketing"
+    ]
+  },
+  {
+    "id": "atmospheric-scroll-story",
+    "name": "Atmospheric Scroll Story",
+    "surfaceScope": "marketing",
+    "mode": "dark",
+    "pairedStyleId": "flighty",
+    "tokens": {
+      "background": "#0b1426",
+      "foreground": "#ffffff",
+      "card": "#121f38",
+      "muted": "#182847",
+      "mutedForeground": "#9db1cc",
+      "border": "rgba(255,255,255,0.14)",
+      "primary": "#e9f2b3",
+      "primaryForeground": "#1c2316",
+      "accent": "#e9f2b3"
+    },
+    "typography": {
+      "headingFont": "Figtree, Archivo, system-ui, sans-serif",
+      "bodyFont": "Figtree, Inter, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Layered cutout/sky parallax or 250vh scroll-scrubbed transformation runway with sparse 2-line titles."
+    },
+    "radiusScale": [
+      8,
+      12,
+      24,
+      9999
+    ],
+    "materialCss": ".sc-dock { background: rgba(11,20,38,0.65); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.22); }",
+    "antiSlopRules": [
+      "Always keep text in the open sky/scrim zone so it never collides with foreground cutouts.",
+      "Provide immediate static fallback for prefers-reduced-motion.",
+      "Pair with `flighty` or `linear` inside /app."
+    ],
+    "summary": "Narrative product transformation style using atmospheric fog/day-night swaps, cutout depth parallax, or scroll-scrubbed video.",
+    "tags": [
+      "scroll",
+      "parallax",
+      "fog",
+      "storytelling",
+      "climate",
+      "hardware",
+      "marketing"
+    ]
+  },
+  {
+    "id": "playful-interactive-3d",
+    "name": "Playful Interactive 3D",
+    "surfaceScope": "marketing",
+    "mode": "light",
+    "pairedStyleId": "polar",
+    "tokens": {
+      "background": "#f5f8ef",
+      "foreground": "#101410",
+      "card": "#ffffff",
+      "muted": "#dae7c7",
+      "mutedForeground": "#5e5e61",
+      "border": "#d2dec0",
+      "primary": "#08482d",
+      "primaryForeground": "#ffffff",
+      "accent": "#08482d"
+    },
+    "typography": {
+      "headingFont": "Inter Tight, Poppins, system-ui, sans-serif",
+      "bodyFont": "Inter, Figtree, system-ui, sans-serif",
+      "monoFont": "JetBrains Mono, ui-monospace, monospace",
+      "scaleNote": "Bold friendly display + optional Caveat hand-drawn annotation + arched video rails or pastel sliders."
+    },
+    "radiusScale": [
+      8,
+      12,
+      24,
+      9999
+    ],
+    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "antiSlopRules": [
+      "Keep pastel palettes flat and deliberate (1 flavour hue per viewport).",
+      "Limit playful hand-drawn notes to 1 micro-annotation near the hero headline.",
+      "Pair with `polar` or `attio` inside /app."
+    ],
+    "summary": "Creator & consumer AI brand aesthetic featuring soft mint/pastel studios, arched video reel rails, and tactile spring interactions.",
+    "tags": [
+      "creator",
+      "consumer",
+      "pastel",
+      "playful",
+      "reels",
+      "light",
+      "marketing"
+    ]
+  }
+]

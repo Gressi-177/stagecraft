@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowDown, ArrowUpRight, MonitorPlay } from "lucide-react";
-import type { StylePack } from "@registry/style-packs";
+import type { StylePack } from "../style-packs";
 
 const DIVE_CASES = [
   {

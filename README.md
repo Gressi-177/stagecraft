@@ -1,32 +1,49 @@
-# Stagecraft v5.0 — UI Taste, Design Contracts & Motion for Coding Agents
+# Stagecraft v6.0 — Internal Team UI Vault
 
-Give Claude Code, Cursor, Codex, and Antigravity **16 measured real-product `DESIGN.md` contracts**, **7 five-state task-first screen blueprints**, **7 MotionSites sticky-runway scroll engines**, a **quantitative anti-UI-slop finish gate** (`stagecraft check`), and a **4-tool local MCP server** (`stagecraft mcp`).
+A lightweight, Git-synced **SQLite FTS5 UI Vault + 6-Tool MCP Server + CLI + Agent Skill** for engineering teams using **Claude Code, Cursor, Antigravity, and Codex**.
 
-## Quick Start
+No web showcase bloat. Zero C++ SQLite build dependencies (uses Node 24's built-in `node:sqlite` + FTS5).
 
-```bash
-npm install
-npm run dev
+## Why This Architecture
+- **Consistency across teammates:** Every repo locks a paired `marketingStyle` + `appStyle` into `.ui-lock.json` + `DESIGN.md`. Every AI agent reads that lock automatically.
+- **Many Layouts × Many Styles (Orthogonal):** **22 measured Styles** (16 product contracts + 6 SaaS/AI launch archetypes) compose cleanly with **30 color-agnostic Layouts** (16 Landing + 14 Internal SaaS App 5-state screens), **16 uncompressed 1,500–3,000-word precision specs**, **58 atomic motion/WebGL/scroll recipes**, **160+ verbatim `.tsx` components**, and **166 hosted media assets**.
+- **Living Team Library (Git-Synced SQLite):** `.cache/vault.db` is gitignored and auto-rebuilds in `<80ms` from `vault/**` + `registry/**`. When any teammate harvests a new component, Markdown spec, or live URL, it writes clean JSON/Markdown into `vault/custom/` — commit & push via Git with zero binary `.db` merge conflicts.
+
+## Connect MCP Server (Claude Code / Cursor / Antigravity)
+
+```json
+{
+  "mcpServers": {
+    "stagecraft": {
+      "command": "node",
+      "args": ["/Users/doantran/dev/personal/stagecraft/bin/stagecraft.mjs", "mcp"]
+    }
+  }
+}
 ```
 
-## CLI & Agent Commands
+## Quick CLI Commands
 
 ```bash
-# Write a measured real-product DESIGN.md contract into your repo
-node bin/stagecraft.mjs contract attio --write DESIGN.md
+# 1. Inspect SQLite vault inventory (auto-bootstraps .cache/vault.db on first run)
+node bin/stagecraft.mjs stats
 
-# Count UI slop defects in your frontend code (0 dependencies)
-node bin/stagecraft.mjs check src/ --radius 8,12,24,9999 --fail-on warning
+# 2. Search across styles, layouts, specs, techniques, components & media (FTS5 BM25)
+node bin/stagecraft.mjs search "crm hairline table" --surface app
+node bin/stagecraft.mjs search "scroll video scrubber" --kind technique
 
-# Install open-code task blueprints, contracts, or MotionSites scroll engines
-node bin/stagecraft.mjs add blueprint:all contracts scroll:all --dir src/components/stagecraft
+# 3. Lock a target project's Design System (.ui-lock.json + DESIGN.md)
+node bin/stagecraft.mjs lock --dir /path/to/repo --name "MySaaS" --marketing dark-cinematic-ai --app linear --accent "#0ea5e9"
 
-# Install Stagecraft skills globally for Claude Code, Cursor, Codex & Antigravity
-node bin/stagecraft.mjs init --global
+# 4. Compose a conflict-free Precision Build Spec (Locked Style × Chosen Layouts)
+node bin/stagecraft.mjs compose --dir /path/to/repo --surface landing --layout hero-split-interactive-demo,section-asymmetric-bento-5,section-roi-slider-pricing --goal "AI workflow platform"
+node bin/stagecraft.mjs compose --dir /path/to/repo --surface app --layout shell-collapsible-sidebar-cmdk,screen-crm-hairline-table
 
-# Start the zero-dependency 4-tool local MCP server
-node bin/stagecraft.mjs mcp
+# 5. Enrich the team vault (3 channels -> vault/custom/ + SQLite FTS5)
+node bin/stagecraft.mjs harvest code ./MyPricing.tsx --id team-pricing --surface landing --extract-layout --tags pricing,saas
+node bin/stagecraft.mjs harvest md ./collected-prompt.md --id kinetic-hero --surface landing --tags hero,scroll
+node bin/stagecraft.mjs harvest url https://linear.app --id linear-ref --surface landing --screenshot
 
-# Run Playwright visual verification + SHA-256 visual-evidence.json receipt
-node bin/stagecraft.mjs audit http://127.0.0.1:5173 .verify/audit
+# 6. Verify code against anti-slop rules + project .ui-lock.json
+node bin/stagecraft.mjs check src/ --project /path/to/repo --fail-on warning
 ```

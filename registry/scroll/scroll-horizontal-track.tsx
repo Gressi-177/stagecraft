@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowUpRight, Play } from "lucide-react";
-import type { StylePack } from "@registry/style-packs";
+import type { StylePack } from "../style-packs";
 
 export interface HorizontalShowreelItem {
   num: string;

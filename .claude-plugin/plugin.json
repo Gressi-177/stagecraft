@@ -1,12 +1,18 @@
 {
-  "name": "stagecraft",
-  "version": "5.0.0",
-  "description": "UI taste, 16 measured DESIGN.md contracts, 5-state task-first blueprints, MotionSites scroll choreography, and quantitative anti-UI-slop finish gate for coding agents.",
-  "license": "MIT",
+  "name": "stagecraft-vault",
+  "version": "6.0.0",
+  "description": "Stagecraft v6.0 Team UI Vault — Git-synced SQLite FTS5 design database, orthogonal Style x Layout composer, 6-tool local MCP server, and 3-channel library harvester.",
   "skills": [
-    "skills/stagecraft-ui",
-    "skills/anti-ui-slop",
-    "skills/motion-choreography",
-    "skills/image-to-ui"
-  ]
+    "./SKILL.md",
+    "./skills/stagecraft-ui/SKILL.md",
+    "./skills/anti-ui-slop/SKILL.md",
+    "./skills/motion-choreography/SKILL.md",
+    "./skills/image-to-ui/SKILL.md"
+  ],
+  "mcpServers": {
+    "stagecraft": {
+      "command": "node",
+      "args": ["./bin/stagecraft.mjs", "mcp"]
+    }
+  }
 }
