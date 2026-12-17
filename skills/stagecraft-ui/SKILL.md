@@ -16,9 +16,9 @@ Build interfaces that feel designed for the specific product, never generic AI b
 - Name the **primary user decision** on the screen (e.g. *assign an owner to a delayed shipment*, *adjust a monthly spend cap*, *approve a paused AI mutation*). Put that actionable task first — never bury it under 4 equal-weight KPI stat cards.
 
 ## 2. Lock a `DESIGN.md` contract
-- If the repo has a `DESIGN.md`, follow it strictly.
-- For a new product without a visual foundation, pick one of the 16 measured product contracts via `npx stagecraft-ui contract <id> --write DESIGN.md` (e.g. `attio`, `linear`, `stripe`, `vercel`, `claude`, `fey`) or MCP `find_design_contract`.
-- Keep calm product UI separated from MotionSites marketing scroll choreography.
+- If the repo already has `.ui-lock.json` / `DESIGN.md`, read it via MCP `lock_project_style({ projectPath, readOnly: true })` and follow it strictly.
+- For a new product without a visual foundation, lock a paired Marketing + App style via MCP `lock_project_style` (e.g. `appStyleId: "attio" | "linear" | "stripe" | "vercel" | "claude" | "fey"`, `marketingStyleId: "dark-cinematic-ai" | "editorial-monochrome-light"`) or CLI `stagecraft lock --dir . --app linear --marketing dark-cinematic-ai`.
+- Compose screens orthogonally via MCP `compose_ui_spec({ projectPath, surface, layoutIds, goal })` so Marketing scroll choreography stays cleanly separated from calm daily-use `/app` UI.
 
 ## 3. Implement all 5 real states
 Every data-driven screen must visibly cover:
@@ -29,8 +29,9 @@ Every data-driven screen must visibly cover:
 5. `success` (clear confirmation + field validation recovery on forms)
 
 ## 4. Run the quantitative finish gate
+Call MCP `verify_ui_consistency({ paths: ["src/"], projectPath: "." })` or run:
 ```bash
-npx stagecraft-ui check src/ --radius 8,12,24,9999 --fail-on warning
-npx stagecraft-ui audit http://127.0.0.1:3000 .verify/audit
+stagecraft check src/ --project . --fail-on warning
+stagecraft audit --url http://127.0.0.1:3000 --out .verify/audit
 ```
 Fix all inert controls, sparkle/purple-gradient clichés, off-scale radii, and overflow before reporting done.
