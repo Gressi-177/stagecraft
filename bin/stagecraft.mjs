@@ -99,7 +99,7 @@ Stagecraft v6.0 — Team UI Vault (SQLite FTS5 + Git Seed + 6-Tool MCP + Harvest
 
 Commands:
   stagecraft stats                                  Show SQLite Vault inventory counts
-  stagecraft ui [--port 4321] [--host 127.0.0.1]    Launch live visual Team Guide & SQLite DB Explorer
+  stagecraft docs [--port 4321] [--host 127.0.0.1]  Launch interactive Team Docs website with animated diagrams
   stagecraft sync [--rebuild]                       Sync/rebuild local .cache/vault.db from vault/ + registry/
   stagecraft search <query> [--kind ...] [--surface landing|app] [--limit 12] [--json]
   stagecraft show <id> [--json]                     Print full spec, technique, style, layout, or .tsx source
@@ -129,7 +129,7 @@ function main() {
 
   const { flags, positionals } = parseFlags(rest);
 
-  if (cmd === "ui" || cmd === "studio") {
+  if (cmd === "docs" || cmd === "ui" || cmd === "studio") {
     startVaultUiServer({
       host: typeof flags.host === "string" ? flags.host : "127.0.0.1",
       port: flags.port ? Number(flags.port) : 4321,

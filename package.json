@@ -23,7 +23,8 @@
     "README.md"
   ],
   "scripts": {
-    "ui": "node bin/stagecraft.mjs ui",
+    "docs": "node bin/stagecraft.mjs docs",
+    "ui": "node bin/stagecraft.mjs docs",
     "seed": "node scripts/seed-vault.mjs",
     "sync": "node bin/stagecraft.mjs sync --rebuild",
     "stats": "node bin/stagecraft.mjs stats",

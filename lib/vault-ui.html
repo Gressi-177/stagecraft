@@ -1,639 +1,1561 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Stagecraft v6.1 — Visual Team Guide &amp; Live SQLite Vault Explorer</title>
+  <title>Stagecraft Docs — Hướng Dẫn Sử Dụng Team UI Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #0c0d10;
-      --surface: #13151b;
-      --surface-2: #191c24;
-      --border: rgba(255,255,255,0.1);
-      --border-strong: rgba(255,255,255,0.2);
-      --ink: #f4f5f8;
-      --muted: #9399aa;
+    :root, [data-theme="dark"] {
+      --bg: #090a0f;
+      --bg-elev: #0f1118;
+      --surface: #131620;
+      --surface-hover: #191d2b;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --ink: #f3f5f9;
+      --ink-soft: #c5ccd9;
+      --muted: #8b94a8;
       --accent: #38bdf8;
-      --accent-ink: #06131c;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-ink: #04131d;
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --err-soft: rgba(239, 68, 68, 0.14);
+      --code-bg: #06070b;
+      --shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
     }
+
+    [data-theme="light"] {
+      --bg: #ffffff;
+      --bg-elev: #f8fafc;
+      --surface: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-ink: #ffffff;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #d97706;
+      --err: #dc2626;
+      --err-soft: rgba(220, 38, 38, 0.1);
+      --code-bg: #0f172a;
+      --shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.16);
+    }
+
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 0;
+    }
     code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
-    button, select, input { font: inherit; color: inherit; }
-    .container { max-width: 1360px; margin: 0 auto; padding: 0 20px; }
-    header { position: sticky; top: 0; z-index: 30; background: rgba(12,13,16,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 58px; flex-wrap: wrap; padding: 8px 0; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; font-size: 15px; }
-    .brand-dot { width: 10px; height: 10px; border-radius: 9999px; background: var(--accent); }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; }
-    .tab { border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 7px 14px; border-radius: 9999px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 150ms; }
-    .tab:hover { color: var(--ink); border-color: var(--border-strong); }
-    .tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .stats-strip { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 11.5px; color: var(--muted); }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9999px; border: 1px solid var(--border); background: var(--surface); font-size: 11px; white-space: nowrap; flex-shrink: 0; }
-    main { padding: 24px 0 64px; }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .hero-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 20px; }
-    h1 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.03em; line-height: 1.12; }
-    h2 { margin: 0 0 10px; font-size: 18px; letter-spacing: -0.02em; }
-    h3 { margin: 0 0 6px; font-size: 15px; }
-    .muted { color: var(--muted); }
-    .grid { display: grid; gap: 16px; }
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
-    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .flow-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
-    .flow-node { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; position: relative; }
-    .step-badge { display: inline-block; padding: 2px 8px; border-radius: 9999px; background: rgba(56,189,248,0.16); color: var(--accent); font-size: 11px; font-weight: 700; margin-bottom: 6px; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-    .input, .select { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 13px; outline: none; }
-    .input:focus, .select:focus { border-color: var(--accent); }
-    .btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--ink); padding: 7px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-    .btn:hover { background: #232734; }
-    .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .btn-primary:hover { opacity: 0.9; background: var(--ink); }
-    .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
-    .swatch { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 3px 8px; border-radius: 9999px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; }
-    .swatch-dot { width: 11px; height: 11px; border-radius: 9999px; border: 1px solid rgba(128,128,128,0.4); }
-    .mini-preview { border-radius: 12px; padding: 14px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; min-height: 152px; }
-    .wireframe { border-radius: 12px; padding: 12px; border: 1px solid var(--border); min-height: 148px; display: flex; flex-direction: column; gap: 8px; }
-    .wf-bar { height: 10px; border-radius: 9999px; opacity: 0.28; }
-    .wf-box { border-radius: 8px; padding: 8px; font-size: 10.5px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; }
-    .video-box { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #050608; border: 1px solid var(--border); }
-    .video-box video, .video-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .safe-tag { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,0.72); color: #fff; font-size: 10.5px; padding: 3px 8px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.2); }
-    .list-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--border); cursor: pointer; }
-    .list-row:hover { background: var(--surface-2); }
-    pre.code { background: #08090c; border: 1px solid var(--border); border-radius: 12px; padding: 14px; overflow: auto; font-size: 12px; line-height: 1.5; max-height: 62vh; margin: 0; white-space: pre-wrap; word-break: break-word; }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.72); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; }
-    .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 920px; max-height: 88vh; overflow: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--ink); color: var(--bg); padding: 9px 14px; border-radius: 9999px; font-size: 12.5px; font-weight: 700; opacity: 0; transform: translateY(8px); transition: 180ms; pointer-events: none; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+
+    /* Top Sticky Docs Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 58px;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1420px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.03em;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .ver-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .search-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      min-width: 190px;
+      justify-content: space-between;
+      transition: 150ms;
+    }
+    .search-trigger:hover { border-color: var(--border-strong); color: var(--ink); }
+    .kbd {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+    }
+    .icon-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: 150ms;
+    }
+    .icon-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .icon-btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .icon-btn-primary:hover { opacity: 0.9; color: var(--bg); }
+    .mobile-menu-btn { display: none; }
+
+    /* 3-Column Mintlify/Fumadocs Shell */
+    .docs-shell {
+      max-width: 1420px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 256px minmax(0, 1fr) 220px;
+      gap: 0;
+      align-items: start;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 58px;
+      height: calc(100vh - 58px);
+      overflow-y: auto;
+      padding: 24px 18px 40px 20px;
+      border-right: 1px solid var(--border);
+    }
+    .nav-group { margin-bottom: 22px; }
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+      padding-left: 10px;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      border-left: 2px solid transparent;
+      transition: 140ms;
+    }
+    .nav-link:hover { color: var(--ink); background: var(--surface); }
+    .nav-link.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+      border-left-color: var(--accent);
+    }
+    .live-db-card {
+      margin-top: 24px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 11.5px;
+    }
+    .live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px var(--ok-soft);
+      margin-right: 6px;
+      animation: pulseDot 2s infinite;
+    }
+
+    /* Main Editorial Column */
+    .doc-content {
+      min-width: 0;
+      padding: 36px 48px 96px;
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .chapter {
+      padding-top: 12px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 44px;
+      scroll-margin-top: 76px;
+    }
+    .chapter:last-child { border-bottom: none; margin-bottom: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .doc-h1 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.12; font-weight: 800; }
+    .doc-h2 { font-size: clamp(21px, 2.4vw, 26px); line-height: 1.22; font-weight: 700; margin-bottom: 10px; }
+    .doc-lead { font-size: 16px; color: var(--ink-soft); margin: 12px 0 0; max-width: 680px; }
+    .doc-p { color: var(--ink-soft); margin: 10px 0 18px; }
+    .inline-code {
+      font-size: 12.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* Callouts */
+    .callout {
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin: 18px 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .callout-accent { border-left: 3px solid var(--accent); background: var(--accent-soft); }
+    .callout-ok { border-left: 3px solid var(--ok); background: var(--ok-soft); }
+
+    /* Prompt / Code Block Windows */
+    .code-win {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: #e5eaf4;
+      overflow: hidden;
+      margin: 16px 0;
+      box-shadow: var(--shadow);
+    }
+    .code-win-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+    .code-win-body {
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .prompt-quote {
+      font-family: "Inter", sans-serif;
+      font-size: 14.5px;
+      color: #f8fafc;
+      line-height: 1.65;
+    }
+    .copy-mini {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: 140ms;
+    }
+    .copy-mini:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Interactive Diagram Containers */
+    .diagram-card {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px;
+      margin: 22px 0;
+      box-shadow: var(--shadow);
+    }
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      padding: 5px 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: 150ms;
+    }
+    .pill-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+    .pill-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .ticker-bar {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    /* Animated SVG Wire & Pulse Styles */
+    .svg-stage { width: 100%; overflow-x: auto; }
+    .svg-stage svg { display: block; width: 100%; height: auto; min-width: 580px; }
+    .wire-base { stroke: var(--border-strong); stroke-width: 2; fill: none; }
+    .wire-flow {
+      stroke: var(--accent);
+      stroke-width: 2.2;
+      fill: none;
+      stroke-dasharray: 7 11;
+      animation: dashFlow 1.2s linear infinite;
+    }
+    .wire-flow-ok {
+      stroke: var(--ok);
+      stroke-width: 2.2;
+      fill: none;
+      stroke-dasharray: 6 10;
+      animation: dashFlow 1.4s linear infinite;
+    }
+    .svg-node rect {
+      fill: var(--bg-elev);
+      stroke: var(--border-strong);
+      stroke-width: 1.5;
+      transition: stroke 260ms, filter 260ms;
+    }
+    .svg-node.is-active rect {
+      stroke: var(--accent);
+      stroke-width: 2.2;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.32));
+    }
+    .svg-node text { fill: var(--ink); font-family: "Inter", sans-serif; }
+    .svg-node .node-sub { fill: var(--muted); font-size: 11px; }
+    .svg-node .node-tag { fill: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; }
+
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.15); }
+    }
+    @keyframes scanSweep {
+      0% { top: 8%; opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.95; }
+      100% { top: 92%; opacity: 0; }
+    }
+    @keyframes shimmerRow {
+      0% { opacity: 0.35; }
+      50% { opacity: 0.85; }
+      100% { opacity: 0.35; }
+    }
+
+    /* Diagram 2: Style x Layout Morphing Trio */
+    .morph-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .morph-screen {
+      border-radius: 12px;
+      padding: 13px;
+      border: 1px solid var(--border);
+      transition: background 380ms ease, color 380ms ease, border-color 380ms ease;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 176px;
+    }
+
+    /* Diagram 3: AI Slop Scanner */
+    .slop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .slop-box {
+      position: relative;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 14px;
+      overflow: hidden;
+    }
+    .laser-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--err), transparent);
+      box-shadow: 0 0 12px var(--err);
+      animation: scanSweep 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .defect-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--err-soft);
+      color: var(--err);
+    }
+    .ok-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .skel-bar {
+      height: 10px;
+      border-radius: 6px;
+      background: var(--border-strong);
+      animation: shimmerRow 1.3s ease-in-out infinite;
+    }
+
+    /* Clean Docs Table & Steps */
+    .docs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 13.5px;
+    }
+    .docs-table th, .docs-table td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .docs-table th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .steps-list { display: flex; flex-direction: column; gap: 14px; margin: 18px 0; }
+    .step-item {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    /* Right Sticky TOC */
+    .toc {
+      position: sticky;
+      top: 58px;
+      height: calc(100vh - 58px);
+      overflow-y: auto;
+      padding: 28px 18px 40px 16px;
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .toc-link {
+      display: block;
+      padding: 5px 0 5px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-left: 1px solid var(--border);
+      transition: 140ms;
+    }
+    .toc-link:hover { color: var(--ink); }
+    .toc-link.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+
+    /* Cmd+K Search Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12vh 16px 24px;
+    }
+    .modal-bg.open { display: flex; }
+    .search-modal {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .search-modal input {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      font-size: 14.5px;
+      outline: none;
+    }
+    .search-hit {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .search-hit:hover { background: var(--surface); }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 80;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 9px 15px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: 180ms;
+      pointer-events: none;
+    }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1180px) {
+      .docs-shell { grid-template-columns: 240px minmax(0, 1fr); }
+      .toc { display: none; }
+      .doc-content { padding: 28px 30px 80px; }
+    }
+    @media (max-width: 860px) {
+      .docs-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        display: none;
+        position: fixed;
+        top: 58px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        background: var(--bg);
+        border-right: none;
+      }
+      .sidebar.open { display: block; }
+      .mobile-menu-btn { display: inline-flex; }
+      .brand { white-space: nowrap; font-size: 14px; }
+      .ver-pill, #topCopyMcpBtn { display: none; }
+      .search-trigger { min-width: 0; }
+      .search-trigger .search-label { display: none; }
+      .doc-content { padding: 24px 18px 72px; }
+      .morph-grid, .slop-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wire-flow, .wire-flow-ok, .laser-line, .live-dot, .skel-bar { animation: none !important; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>Stagecraft Vault</span>
-        <span class="pill mono" id="dbBadge">SQLite FTS5</span>
+  <!-- Sticky Top Docs Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở mục lục">☰</button>
+        <a href="#tong-quan" class="brand">
+          <span class="brand-mark">S</span>
+          <span>Stagecraft Docs</span>
+        </a>
+        <span class="ver-pill mono">v6.2</span>
       </div>
-      <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="guide">Hướng dẫn Team</button>
-        <button class="tab" data-tab="styles">Styles Preview</button>
-        <button class="tab" data-tab="layouts">Layouts × Styles</button>
-        <button class="tab" data-tab="media">Media Video</button>
-        <button class="tab" data-tab="search">Tra cứu FTS5</button>
+
+      <div class="top-actions">
+        <button class="search-trigger" id="openSearchBtn">
+          <span class="search-label">Tìm nhanh trong docs...</span>
+          <span class="kbd mono">⌘K</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn">Sáng / Tối</button>
+        <button class="icon-btn icon-btn-primary" id="topCopyMcpBtn">Copy MCP</button>
       </div>
-      <div class="stats-strip mono" id="statsStrip">Đang tải DB...</div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- TAB 1: VISUAL TEAM GUIDE -->
-    <section class="panel active" id="panel-guide">
-      <div class="hero-box">
-        <span class="step-badge">TEAM UI VAULT · ZERO JARGON</span>
-        <h1>Cả team chỉ cần nói tiếng Việt tự nhiên — AI tự lo Style, Layout &amp; Nhất quán</h1>
-        <p class="muted" style="max-width:780px;margin:0">
-          Không ai trong team phải nhớ mã style hay tên layout. Mọi thành viên chỉ cần mở dự án trong Antigravity / Cursor / Claude Code và chat như nói với designer. MCP <code>stagecraft</code> sẽ tự đọc khóa dự án, tra SQLite FTS5 và kiểm tra lỗi AI Slop ở hậu trường.
+  <div class="docs-shell">
+    <!-- Left Sticky Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-group">
+        <div class="nav-group-title">Bắt đầu</div>
+        <a class="nav-link active" href="#tong-quan">1. Tổng quan &amp; Nguyên lý</a>
+        <a class="nav-link" href="#cai-dat">2. Cài đặt trong 2 phút</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Hướng dẫn thực chiến</div>
+        <a class="nav-link" href="#du-an-moi">3. Khởi tạo dự án mới</a>
+        <a class="nav-link" href="#sua-landing">4. Viết lại Landing có sẵn</a>
+        <a class="nav-link" href="#don-admin">5. Dọn sạch AI Slop Admin</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Mở rộng cho Team</div>
+        <a class="nav-link" href="#lam-giau-kho">6. Làm giàu kho thư viện</a>
+        <a class="nav-link" href="#dong-bo-git">7. Đồng bộ Git không conflict</a>
+        <a class="nav-link" href="#bang-tra-cuu">8. Kho hiện có gì?</a>
+      </div>
+
+      <div class="live-db-card">
+        <div style="font-weight:700;margin-bottom:4px"><span class="live-dot"></span>SQLite FTS5 đang sống</div>
+        <div class="mono" style="color:var(--muted);line-height:1.5" id="sidebarStats">
+          22 Styles · 30 Layouts<br />240 Specs/Code · 166 Media
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Editorial Docs Column -->
+    <main class="doc-content">
+      <!-- CHAPTER 1 -->
+      <section class="chapter" id="tong-quan">
+        <div class="eyebrow">Bắt đầu · Kiến trúc Zero-Jargon</div>
+        <h1 class="doc-h1">Tài liệu dùng Stagecraft cho cả Team</h1>
+        <p class="doc-lead">
+          Một kho tri thức giao diện nội bộ chạy trên <strong>SQLite FTS5 + MCP + Skill</strong>. Thành viên trong team chỉ cần chat bằng tiếng Việt bình thường — AI sẽ tự khóa bảng màu, chọn bố cục, đồng bộ từ Landing vào tới Admin và kiểm tra lỗi AI Slop ở hậu trường.
         </p>
 
-        <div class="flow-row">
-          <div class="flow-node">
-            <span class="step-badge">01 · NGƯỜI DÙNG</span>
-            <h3>Nói yêu cầu tự nhiên</h3>
-            <p class="muted" style="font-size:12.5px;margin:0">"Làm trang quản lý hóa đơn cho admin" hoặc "Học style web https://polar.sh lưu cho team"</p>
-          </div>
-          <div class="flow-node">
-            <span class="step-badge">02 · SKILL + MCP</span>
-            <h3>AI tự dịch &amp; tra DB</h3>
-            <p class="muted" style="font-size:12.5px;margin:0">Tự kích hoạt <code>SKILL.md</code>, đọc <code>.ui-lock.json</code> và tìm kiếm FTS5 trong <code>.cache/vault.db</code>.</p>
-          </div>
-          <div class="flow-node">
-            <span class="step-badge">03 · STYLE × LAYOUT</span>
-            <h3>Trộn Spec chuẩn 100%</h3>
-            <p class="muted" style="font-size:12.5px;margin:0">Gắn đúng màu, font, bo góc của dự án lên Layout đã chọn + ép đủ 5 state (loading/empty/error).</p>
-          </div>
-          <div class="flow-node">
-            <span class="step-badge">04 · GIT SYNC</span>
-            <h3>Làm giàu kho chung</h3>
-            <p class="muted" style="font-size:12.5px;margin:0">Mẫu mới lưu JSON/MD vào <code>vault/custom/</code> → <code>git push/pull</code> là cả team tự sync SQLite, 0 conflict.</p>
-          </div>
-        </div>
-      </div>
-
-      <h2 style="margin-top:24px">5 tình huống dùng thực tế (Copy dán thẳng vào chat)</h2>
-      <div class="grid grid-2" id="usecaseGrid"></div>
-
-      <div class="hero-box" style="margin-top:24px">
-        <div class="toolbar" style="margin-bottom:10px">
+        <div class="callout callout-accent">
           <div>
-            <h2>Cài đặt 1 lần cho thành viên mới (Antigravity / Cursor / Claude Code)</h2>
-            <p class="muted" style="margin:0;font-size:12.5px">Clone repo <code>stagecraft</code> rồi dán đoạn config này vào <code>mcp_config.json</code> (đổi đường dẫn cho khớp máy).</p>
+            <strong>Nguyên tắc cốt lõi:</strong> Không ai trong team cần học thuộc mã style (<code class="inline-code">dark-cinematic-ai</code>) hay tên layout. Bạn cứ nói chuyện như nói với designer — phần dịch sang truy vấn SQLite do Skill &amp; MCP tự lo.
           </div>
-          <button class="btn btn-primary" id="copyMcpBtn">Copy MCP Config</button>
         </div>
-        <pre class="code" id="mcpConfigPre"></pre>
-      </div>
-    </section>
 
-    <!-- TAB 2: LIVE STYLES PREVIEW -->
-    <section class="panel" id="panel-styles">
-      <div class="toolbar">
-        <div style="display:flex;gap:8px;flex-wrap:wrap" id="styleFilters">
-          <button class="tab active" data-sf="all">Tất cả</button>
-          <button class="tab" data-sf="app">SaaS App</button>
-          <button class="tab" data-sf="marketing">Marketing</button>
-          <button class="tab" data-sf="light">Sáng (Light)</button>
-          <button class="tab" data-sf="dark">Tối (Dark)</button>
-        </div>
-        <input class="input" id="styleSearch" placeholder="Lọc style (vd: attio, linear, dark, fintech)..." style="min-width:260px" />
-      </div>
-      <div class="grid grid-3" id="stylesGrid"></div>
-    </section>
+        <!-- ANIMATED DIAGRAM 1: LIVE PACKET PIPELINE -->
+        <div class="diagram-card">
+          <div class="diagram-toolbar">
+            <div class="pill-row" id="pipeTabs">
+              <button class="pill-btn active" data-sc="0">1. Dự án mới</button>
+              <button class="pill-btn" data-sc="1">2. Viết lại Landing</button>
+              <button class="pill-btn" data-sc="2">3. Dọn AI Slop Admin</button>
+              <button class="pill-btn" data-sc="3">4. Học web mẫu từ URL</button>
+            </div>
+            <button class="icon-btn" id="pipePlayBtn" style="height:28px;font-size:11.5px">Tạm dừng</button>
+          </div>
 
-    <!-- TAB 3: LAYOUTS x STYLES MIXER -->
-    <section class="panel" id="panel-layouts">
-      <div class="toolbar">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <button class="tab active" data-lf="all">Tất cả (30)</button>
-          <button class="tab" data-lf="landing">Landing (16)</button>
-          <button class="tab" data-lf="app">SaaS App (14)</button>
-        </div>
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <label class="muted" style="font-size:12.5px">Xem thử với Style:</label>
-          <select class="select" id="layoutStylePicker"></select>
-        </div>
-      </div>
-      <div class="grid grid-3" id="layoutsGrid"></div>
-    </section>
+          <div class="svg-stage">
+            <svg viewBox="0 0 760 190" role="img" aria-label="Sơ đồ luồng xử lý tự động">
+              <defs>
+                <filter id="glowBlue" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+              </defs>
 
-    <!-- TAB 4: LIVE MEDIA VIDEO PREVIEW -->
-    <section class="panel" id="panel-media">
-      <div class="toolbar">
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <input class="input" id="mediaSearch" placeholder="Tìm video/cutout (vd: ai, dark, silk, fintech, villa)..." style="min-width:280px" />
-          <select class="select" id="mediaTone">
-            <option value="all">Tone: Tất cả</option>
-            <option value="dark">Tone tối (Dark)</option>
-            <option value="light">Tone sáng (Light)</option>
-          </select>
-          <select class="select" id="mediaSpace">
-            <option value="all">Vùng trống chữ: Tất cả</option>
-            <option value="top">Trống phía trên (top)</option>
-            <option value="left">Trống bên trái (left)</option>
-            <option value="center">Trống ở giữa (center)</option>
-          </select>
-        </div>
-        <span class="muted mono" id="mediaCount" style="font-size:12px"></span>
-      </div>
-      <div class="grid grid-4" id="mediaGrid"></div>
-    </section>
+              <!-- Curved animated wires -->
+              <path id="w1" class="wire-base" d="M 164 95 C 186 95, 192 95, 212 95" />
+              <path class="wire-flow" d="M 164 95 C 186 95, 192 95, 212 95" />
 
-    <!-- TAB 5: FULL FTS5 DB SEARCH -->
-    <section class="panel" id="panel-search">
-      <div class="toolbar">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1">
-          <input class="input" id="ftsQuery" placeholder="Tìm toàn bộ SQLite FTS5 (vd: liquid glass, scroll scrubber, approval, axon, pricing)..." style="flex:1;min-width:260px" />
-          <select class="select" id="ftsKind">
-            <option value="all">Mọi loại bản ghi</option>
-            <option value="spec">Full Precision Specs (16)</option>
-            <option value="technique">Motion Techniques (58)</option>
-            <option value="component">React/TS Components (166)</option>
-            <option value="style">Styles (22)</option>
-            <option value="layout">Layouts (30)</option>
-            <option value="asset">Media Assets (166)</option>
-          </select>
-          <select class="select" id="ftsSurface">
-            <option value="all">Mọi bề mặt</option>
-            <option value="landing">Landing</option>
-            <option value="app">SaaS App</option>
-          </select>
-        </div>
-      </div>
-      <div class="card" style="padding:0;overflow:hidden" id="ftsResults"></div>
-    </section>
-  </main>
+              <path id="w2" class="wire-base" d="M 356 95 C 378 95, 384 95, 404 95" />
+              <path class="wire-flow" d="M 356 95 C 378 95, 384 95, 404 95" />
 
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-        <div>
-          <span class="pill mono" id="modalKind"></span>
-          <h2 id="modalTitle" style="margin:6px 0 0"></h2>
+              <path id="w3" class="wire-base" d="M 548 95 C 570 95, 576 95, 596 95" />
+              <path class="wire-flow-ok" d="M 548 95 C 570 95, 576 95, 596 95" />
+
+              <!-- Moving glowing packets -->
+              <circle r="4.5" fill="var(--accent)" filter="url(#glowBlue)">
+                <animateMotion dur="1.6s" repeatCount="indefinite" path="M 164 95 L 212 95" />
+              </circle>
+              <circle r="4.5" fill="var(--accent)" filter="url(#glowBlue)">
+                <animateMotion dur="1.6s" begin="0.45s" repeatCount="indefinite" path="M 356 95 L 404 95" />
+              </circle>
+              <circle r="4.5" fill="var(--ok)" filter="url(#glowBlue)">
+                <animateMotion dur="1.6s" begin="0.9s" repeatCount="indefinite" path="M 548 95 L 596 95" />
+              </circle>
+
+              <!-- 4 Nodes -->
+              <g class="svg-node is-active" id="pnode-0" transform="translate(14, 42)">
+                <rect width="150" height="106" rx="14" />
+                <text x="14" y="26" class="node-tag">01 · NGƯỜI DÙNG</text>
+                <text x="14" y="52" font-size="13.5" font-weight="700">Chat tự nhiên</text>
+                <text x="14" y="72" class="node-sub" id="pnode-0-sub">Tiếng Việt đời thường</text>
+                <text x="14" y="90" class="node-sub">Không cần nhớ mã</text>
+              </g>
+
+              <g class="svg-node" id="pnode-1" transform="translate(212, 42)">
+                <rect width="144" height="106" rx="14" />
+                <text x="14" y="26" class="node-tag">02 · IDE AGENT</text>
+                <text x="14" y="52" font-size="13.5" font-weight="700">SKILL tự chạy</text>
+                <text x="14" y="72" class="node-sub" id="pnode-1-sub">Đọc .ui-lock.json</text>
+                <text x="14" y="90" class="node-sub">Antigravity / Cursor</text>
+              </g>
+
+              <g class="svg-node" id="pnode-2" transform="translate(404, 42)">
+                <rect width="144" height="106" rx="14" />
+                <text x="14" y="26" class="node-tag">03 · MCP SERVER</text>
+                <text x="14" y="52" font-size="13.5" font-weight="700">6 Tools chạy ngầm</text>
+                <text x="14" y="72" class="node-sub" id="pnode-2-sub">search &amp; compose</text>
+                <text x="14" y="90" class="node-sub">Kiểm tra AI Slop</text>
+              </g>
+
+              <g class="svg-node" id="pnode-3" transform="translate(596, 42)">
+                <rect width="150" height="106" rx="14" />
+                <text x="14" y="26" class="node-tag" style="fill:var(--ok)">04 · SQLITE + CODE</text>
+                <text x="14" y="52" font-size="13.5" font-weight="700">Đầu ra đồng nhất</text>
+                <text x="14" y="72" class="node-sub" id="pnode-3-sub">FTS5 &lt;5ms + 5 states</text>
+                <text x="14" y="90" class="node-sub">Đúng màu &amp; bo góc</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="ticker-bar">
+            <div><strong style="color:var(--accent)" id="pipeStepLabel">Bước 1/4:</strong> <span id="pipeStepDesc"></span></div>
+            <span class="mono" style="font-size:11.5px;color:var(--muted)" id="pipeToolTag"></span>
+          </div>
         </div>
-        <div style="display:flex;gap:8px">
-          <button class="btn btn-primary" id="modalCopyBtn">Copy nội dung</button>
-          <button class="btn" id="modalCloseBtn">Đóng (Esc)</button>
+      </section>
+
+      <!-- CHAPTER 2 -->
+      <section class="chapter" id="cai-dat">
+        <div class="eyebrow">Bắt đầu · Thiết lập 1 lần</div>
+        <h2 class="doc-h2">2. Cài đặt trong 2 phút cho thành viên mới</h2>
+        <p class="doc-p">
+          Chỉ cần Node.js 22+ hoặc 24 (đã có sẵn <code class="inline-code">node:sqlite</code> — không phải cài thêm thư viện C++ hay Docker).
+        </p>
+
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>Clone repo <code class="inline-code">stagecraft</code> về máy</strong>
+              <p class="doc-p" style="margin:4px 0 0">Lần đầu MCP khởi chạy sẽ tự tạo file <code class="inline-code">.cache/vault.db</code> trong dưới 80ms từ dữ liệu Git.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>Dán cấu hình MCP vào IDE của bạn</strong>
+              <div class="pill-row" style="margin-top:8px" id="ideTabs">
+                <button class="pill-btn active" data-ide="antigravity">Antigravity</button>
+                <button class="pill-btn" data-ide="cursor">Cursor</button>
+                <button class="pill-btn" data-ide="claude">Claude Code</button>
+              </div>
+              <div class="code-win">
+                <div class="code-win-head">
+                  <span class="mono" id="idePathLabel">~/.gemini/config/mcp_config.json</span>
+                  <button class="copy-mini" id="copyIdeBtn">Copy JSON</button>
+                </div>
+                <pre class="code-win-body mono" id="ideCodeBody"></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>Gắn Skill toàn cục (để AI tự hiểu tiếng Việt tự nhiên)</strong>
+              <div class="code-win">
+                <div class="code-win-head">
+                  <span class="mono">Terminal (macOS / Linux)</span>
+                  <button class="copy-mini" data-copy-text="ln -s /Users/doantran/dev/personal/stagecraft ~/.gemini/config/skills/stagecraft">Copy</button>
+                </div>
+                <pre class="code-win-body mono">ln -s /Users/doantran/dev/personal/stagecraft ~/.gemini/config/skills/stagecraft</pre>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      <pre class="code" id="modalBody"></pre>
+      </section>
+
+      <!-- CHAPTER 3 -->
+      <section class="chapter" id="du-an-moi">
+        <div class="eyebrow">Hướng dẫn thực chiến · Khởi tạo</div>
+        <h2 class="doc-h2">3. Khởi tạo dự án mới (Nhiều Layout × Nhất quán 100%)</h2>
+        <p class="doc-p">
+          Bệnh lớn nhất khi nhiều dev cùng dùng AI là mỗi trang ra một màu, một font, một kiểu bo góc. Stagecraft tách riêng <strong>Style (Bảng token)</strong> và <strong>Layout (Khung xương)</strong> rồi khóa chặt vào <code class="inline-code">.ui-lock.json</code> của dự án.
+        </p>
+
+        <!-- ANIMATED DIAGRAM 2: ORTHOGONAL STYLE x LAYOUT MORPH -->
+        <div class="diagram-card">
+          <div class="diagram-toolbar">
+            <div>
+              <strong style="font-size:13.5px">Mô phỏng trực tiếp: 1 Style đã khóa → 3 màn hình khác nhau cùng 1 ngôn ngữ</strong>
+              <div style="font-size:12px;color:var(--muted)">Bấm đổi Style bên phải (hoặc để tự chạy) để thấy cả Landing, CRM Table và Billing đổi đồng bộ tức thì.</div>
+            </div>
+            <div class="pill-row" id="morphTabs">
+              <button class="pill-btn active" data-ms="attio">Attio Light</button>
+              <button class="pill-btn" data-ms="linear">Linear Dark</button>
+              <button class="pill-btn" data-ms="fey">Fey OLED</button>
+              <button class="pill-btn" data-ms="claude">Claude Warm</button>
+            </div>
+          </div>
+
+          <div class="morph-grid" id="morphGrid"></div>
+
+          <div class="ticker-bar">
+            <span class="mono" style="font-size:11.5px" id="morphTokensLine"></span>
+            <span class="ok-chip">100% cùng bảng màu · font · bo góc</span>
+          </div>
+        </div>
+
+        <div class="code-win">
+          <div class="code-win-head">
+            <span>Câu gõ mẫu trong Antigravity (dự án chưa có style)</span>
+            <button class="copy-mini" data-copy-text="Mình chuẩn bị làm web SaaS quản lý bán hàng cho SME, tư vấn 3 hướng giao diện phù hợp rồi làm giúp mình trang giới thiệu trước nhé.">Copy prompt</button>
+          </div>
+          <div class="code-win-body prompt-quote">
+            "Mình chuẩn bị làm web SaaS quản lý bán hàng cho SME, tư vấn 3 hướng giao diện phù hợp rồi làm giúp mình trang giới thiệu trước nhé."
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4 -->
+      <section class="chapter" id="sua-landing">
+        <div class="eyebrow">Hướng dẫn thực chiến · Redesign</div>
+        <h2 class="doc-h2">4. Viết lại Landing Page có sẵn cho đẹp hơn</h2>
+        <p class="doc-p">
+          Khi repo đã có sẵn landing page nhưng nhìn đơn điệu hoặc thiếu điểm nhấn, chỉ cần nhắc AI <strong>giữ nguyên nội dung &amp; link thật</strong>, chỉ đập đi làm lại giao diện, bố cục và chuyển động.
+        </p>
+
+        <div class="code-win">
+          <div class="code-win-head">
+            <span>Câu gõ mẫu — Viết lại Landing Page có sẵn</span>
+            <button class="copy-mini" data-copy-text="Đọc trang landing page hiện tại của repo này. Giữ nguyên toàn bộ thông tin sản phẩm, bảng giá và các route/link điều hướng thật, nhưng thiết kế lại toàn bộ giao diện, bố cục và chuyển động theo phong cách tối hiện đại. Làm xong chạy web lên chụp màn hình desktop và mobile kiểm tra rồi báo tôi.">Copy prompt</button>
+          </div>
+          <div class="code-win-body prompt-quote">
+            "Đọc trang landing page hiện tại của repo này. Giữ nguyên toàn bộ thông tin sản phẩm, bảng giá và các route/link điều hướng thật, nhưng thiết kế lại toàn bộ giao diện, bố cục và chuyển động theo phong cách tối hiện đại. Làm xong chạy web lên chụp màn hình desktop và mobile kiểm tra rồi báo tôi."
+          </div>
+        </div>
+
+        <table class="docs-table">
+          <thead>
+            <tr><th>Phần được giữ nguyên 100%</th><th>Phần Stagecraft nâng cấp tự động</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nội dung sản phẩm, tính năng, bảng giá thật</td>
+              <td>Tỷ lệ chữ Display/Body, khoảng trắng, nhịp lưới 12 cột</td>
+            </tr>
+            <tr>
+              <td>Các link Đăng nhập, Đăng ký, Checkout, API</td>
+              <td>1 hiệu ứng motion chủ đạo + 2 chuyển động phụ từ kho 58 recipes</td>
+            </tr>
+            <tr>
+              <td>Stack hiện tại (Next.js, Vite, Tailwind...)</td>
+              <td>Video nền khớp tone sáng/tối + vùng trống đặt chữ không đè nhau</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- CHAPTER 5 -->
+      <section class="chapter" id="don-admin">
+        <div class="eyebrow">Hướng dẫn thực chiến · Admin SaaS</div>
+        <h2 class="doc-h2">5. Dọn sạch "AI Slop" cho phần Admin (Quy trình 2 nhịp)</h2>
+        <p class="doc-p">
+          Đừng bảo AI sửa cùng lúc 15 trang admin. Hãy đi đúng <strong>2 nhịp</strong>: Nhịp 1 khóa chuẩn &amp; làm sạch khung Sidebar + 1 trang quan trọng nhất để bạn duyệt mắt; Nhịp 2 nhân rộng chuẩn đã khóa sang các trang còn lại.
+        </p>
+
+        <!-- ANIMATED DIAGRAM 3: AI SLOP LASER SCANNER + 5-STATE INTERACTIVE PREVIEW -->
+        <div class="diagram-card">
+          <div class="diagram-toolbar">
+            <div>
+              <strong style="font-size:13.5px">Máy quét AI Slop &amp; Chuẩn 5 trạng thái bắt buộc cho Admin</strong>
+              <div style="font-size:12px;color:var(--muted)">Bên trái quét các lỗi "AI slop" điển hình; bên phải bấm thử 5 trạng thái thật của màn hình sau khi dọn sạch.</div>
+            </div>
+            <div class="pill-row" id="stateTabs">
+              <button class="pill-btn active" data-st="default">Default</button>
+              <button class="pill-btn" data-st="loading">Loading</button>
+              <button class="pill-btn" data-st="empty">Empty</button>
+              <button class="pill-btn" data-st="error">Error</button>
+              <button class="pill-btn" data-st="success">Success</button>
+            </div>
+          </div>
+
+          <div class="slop-grid">
+            <!-- Before: AI Slop with animated laser sweep -->
+            <div class="slop-box">
+              <div class="laser-line"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <span style="font-size:12px;font-weight:700">TRƯỚC — BỊ AI SLOP</span>
+                <span class="defect-chip">Phát hiện 4 lỗi</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px">
+                <div style="padding:7px;border-radius:14px;background:rgba(139,92,246,0.22);border:1px solid rgba(139,92,246,0.4);font-size:10px;text-align:center">KPI 1</div>
+                <div style="padding:7px;border-radius:4px;background:rgba(59,130,246,0.22);border:1px solid rgba(59,130,246,0.4);font-size:10px;text-align:center">KPI 2</div>
+                <div style="padding:7px;border-radius:10px;background:rgba(16,185,129,0.22);border:1px solid rgba(16,185,129,0.4);font-size:10px;text-align:center">KPI 3</div>
+                <div style="padding:7px;border-radius:16px;background:rgba(245,158,11,0.22);border:1px solid rgba(245,158,11,0.4);font-size:10px;text-align:center">KPI 4</div>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px">
+                <span style="padding:3px 8px;border-radius:6px;background:#7c3aed;color:#fff;font-size:10px">AI Magic</span>
+                <span style="padding:3px 8px;border-radius:9999px;background:#10b981;color:#fff;font-size:10px">Save</span>
+                <span style="padding:3px 8px;border-radius:4px;background:#f59e0b;color:#000;font-size:10px">Export</span>
+                <span style="padding:3px 8px;border-radius:8px;background:#ef4444;color:#fff;font-size:10px">Delete</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <span class="defect-chip">✕ 4 thẻ KPI rỗng</span>
+                <span class="defect-chip">✕ Loạn màu nút</span>
+                <span class="defect-chip">✕ Bo góc 4/6/14/16px</span>
+                <span class="defect-chip">✕ Thiếu state lỗi</span>
+              </div>
+            </div>
+
+            <!-- After: Clean Stagecraft 5-State Admin -->
+            <div class="slop-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <span style="font-size:12px;font-weight:700">SAU — CHUẨN STAGECRAFT</span>
+                <span class="ok-chip">0 lỗi · 1 accent</span>
+              </div>
+              <div id="cleanAdminStage" style="min-height:112px;border-radius:10px;border:1px solid var(--border);background:var(--surface);padding:10px;font-size:12px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-win">
+          <div class="code-win-head">
+            <span>Nhịp 1 — Khóa chuẩn &amp; làm lại Sidebar + 1 trang chính</span>
+            <button class="copy-mini" data-copy-text="Phần admin của repo này đang bị AI slop (nhiều màu lộn xộn, thẻ thống kê to rỗng, bo góc thiếu đồng bộ). Hãy khóa một chuẩn thiết kế sáng gọn kiểu Stripe/Attio, làm lại trước khung Sidebar/Header chung và trang Quản lý đơn hàng: giữ nguyên 100% API, state và phân quyền cũ; chỉ giữ 1 màu nhấn; đưa bảng tác vụ lên đầu; đủ 5 trạng thái loading/empty/error/success. Làm xong chụp kiểm tra để tôi duyệt trước khi nhân rộng.">Copy Nhịp 1</button>
+          </div>
+          <div class="code-win-body prompt-quote">
+            "Phần admin của repo này đang bị AI slop. Hãy khóa một chuẩn thiết kế sáng gọn kiểu Stripe/Attio, làm lại trước khung Sidebar/Header chung và trang Quản lý đơn hàng: giữ nguyên 100% API/state cũ; chỉ giữ 1 màu nhấn; đưa bảng tác vụ lên đầu; đủ 5 trạng thái loading/empty/error/success."
+          </div>
+        </div>
+
+        <div class="code-win">
+          <div class="code-win-head">
+            <span>Nhịp 2 — Nhân rộng sang các trang Admin còn lại</span>
+            <button class="copy-mini" data-copy-text="Chuẩn giao diện admin vừa làm ngon rồi đó. Áp đúng chuẩn vừa khóa này để dọn AI slop và đồng bộ lại các trang Khách hàng, Hóa đơn và Cài đặt giúp tôi — giữ nguyên toàn bộ logic API cũ và tự kiểm tra nhất quán trước khi xong.">Copy Nhịp 2</button>
+          </div>
+          <div class="code-win-body prompt-quote">
+            "Chuẩn giao diện admin vừa làm ngon rồi đó. Áp đúng chuẩn vừa khóa này để dọn AI slop và đồng bộ lại các trang Khách hàng, Hóa đơn và Cài đặt giúp tôi — giữ nguyên toàn bộ logic API cũ."
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 6 -->
+      <section class="chapter" id="lam-giau-kho">
+        <div class="eyebrow">Mở rộng cho Team · 3 Kênh Nạp</div>
+        <h2 class="doc-h2">6. Làm giàu kho thư viện ngay khi đang làm việc</h2>
+        <p class="doc-p">
+          Kho SQLite không bao giờ đứng yên. Thấy trang web bên ngoài đẹp, hoặc team vừa code xong một component tâm đắc, cứ bảo thẳng AI lưu lại qua 1 trong 3 đường:
+        </p>
+
+        <table class="docs-table">
+          <thead>
+            <tr><th>Nguồn nạp</th><th>Bạn chỉ cần gõ vào chat</th><th>Hệ thống tự lưu thành</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Từ URL web đẹp</strong></td>
+              <td><em>"Web https://polar.sh này gọn đẹp quá, học style &amp; bố cục lưu lại cho team xài nhé."</em></td>
+              <td>Playwright bóc bảng màu, font, bo góc + khung section → lưu Style + Layout vào <code class="inline-code">vault/custom/</code></td>
+            </tr>
+            <tr>
+              <td><strong>2. Từ code vừa viết</strong></td>
+              <td><em>"Component PricingSection.tsx mình vừa làm ngon rồi, cất vào kho team để mốt tái sử dụng."</em></td>
+              <td>Quét kiểm tra anti-slop → lưu code + khung layout vào <code class="inline-code">vault/custom/blueprints/</code></td>
+            </tr>
+            <tr>
+              <td><strong>3. Từ spec / prompt</strong></td>
+              <td><em>"Nạp file notes/hero-spec.md này vào kho của team giúp mình."</em></td>
+              <td>Tách biến màu + media URL + toàn văn spec → lập chỉ mục FTS5 tức thì</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- CHAPTER 7 -->
+      <section class="chapter" id="dong-bo-git">
+        <div class="eyebrow">Mở rộng cho Team · Git Sync</div>
+        <h2 class="doc-h2">7. Đồng bộ SQLite cho cả team — 0 conflict file <code class="inline-code">.db</code></h2>
+        <p class="doc-p">
+          File <code class="inline-code">.cache/vault.db</code> nằm trong <code class="inline-code">.gitignore</code>. Mọi mẫu mới team nạp vào đều được lưu thành file JSON/Markdown sạch trong <code class="inline-code">vault/custom/</code>. Khi anh em <code class="inline-code">git pull</code>, máy mỗi người tự đồng bộ lại SQLite FTS5 trong dưới 80ms.
+        </p>
+
+        <!-- ANIMATED DIAGRAM 4: GIT TEAM SYNC LOOP -->
+        <div class="diagram-card">
+          <div class="svg-stage">
+            <svg viewBox="0 0 760 170" role="img" aria-label="Sơ đồ đồng bộ Git không conflict">
+              <path class="wire-base" d="M 164 85 L 218 85" />
+              <path class="wire-flow" d="M 164 85 L 218 85" />
+
+              <path class="wire-base" d="M 362 85 L 416 85" />
+              <path class="wire-flow-ok" d="M 362 85 L 416 85" />
+
+              <path class="wire-base" d="M 556 85 L 606 85" />
+              <path class="wire-flow-ok" d="M 556 85 L 606 85" />
+
+              <circle r="4.5" fill="var(--accent)">
+                <animateMotion dur="1.8s" repeatCount="indefinite" path="M 164 85 L 218 85" />
+              </circle>
+              <circle r="4.5" fill="var(--ok)">
+                <animateMotion dur="1.8s" begin="0.5s" repeatCount="indefinite" path="M 362 85 L 416 85" />
+              </circle>
+              <circle r="4.5" fill="var(--ok)">
+                <animateMotion dur="1.8s" begin="1.0s" repeatCount="indefinite" path="M 556 85 L 606 85" />
+              </circle>
+
+              <g class="svg-node is-active" transform="translate(14, 34)">
+                <rect width="150" height="102" rx="14" />
+                <text x="14" y="25" class="node-tag">DEV A · NẠP MẪU</text>
+                <text x="14" y="50" font-size="13" font-weight="700">Lưu URL / Code</text>
+                <text x="14" y="70" class="node-sub">Tự ghi text JSON/MD</text>
+                <text x="14" y="88" class="node-sub">vào vault/custom/</text>
+              </g>
+
+              <g class="svg-node" transform="translate(218, 34)">
+                <rect width="144" height="102" rx="14" />
+                <text x="14" y="25" class="node-tag">GIT REPO CHUNG</text>
+                <text x="14" y="50" font-size="13" font-weight="700">git push / pull</text>
+                <text x="14" y="70" class="node-sub">Review diff dễ đọc</text>
+                <text x="14" y="88" class="node-sub">0 binary conflict</text>
+              </g>
+
+              <g class="svg-node" transform="translate(416, 34)">
+                <rect width="140" height="102" rx="14" />
+                <text x="14" y="25" class="node-tag" style="fill:var(--ok)">DEV B &amp; DEV C</text>
+                <text x="14" y="50" font-size="13" font-weight="700">Mở IDE / MCP</text>
+                <text x="14" y="70" class="node-sub">Tự kiểm tra mtime</text>
+                <text x="14" y="88" class="node-sub">Rebuild &lt;80ms</text>
+              </g>
+
+              <g class="svg-node" transform="translate(606, 34)">
+                <rect width="140" height="102" rx="14" />
+                <text x="14" y="25" class="node-tag" style="fill:var(--ok)">SQLITE LOCAL</text>
+                <text x="14" y="50" font-size="13" font-weight="700">.cache/vault.db</text>
+                <text x="14" y="70" class="node-sub">FTS5 BM25 tức thì</text>
+                <text x="14" y="88" class="node-sub">Có mẫu mới ngay</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 8 -->
+      <section class="chapter" id="bang-tra-cuu">
+        <div class="eyebrow">Tham chiếu nhanh · Kho dữ liệu</div>
+        <h2 class="doc-h2">8. Bên trong kho hiện có những nhóm gì?</h2>
+        <p class="doc-p">
+          Bạn không cần nhớ tên từng mục — bảng dưới đây chỉ để hình dung độ phủ sẵn có trong SQLite khi AI tự tra cứu:
+        </p>
+        <table class="docs-table">
+          <thead>
+            <tr><th>Nhóm dữ liệu</th><th>Số lượng</th><th>Phạm vi áp dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Styles đo chuẩn</strong></td>
+              <td class="mono" id="tblStyles">22</td>
+              <td>Attio, Linear, Stripe, Vercel, Claude, Cursor, Raycast, Fey OLED, Polar, Flighty, A24, Teenage Eng + 6 phong cách Landing AI/SaaS.</td>
+            </tr>
+            <tr>
+              <td><strong>Layouts độc lập màu</strong></td>
+              <td class="mono" id="tblLayouts">30</td>
+              <td>16 bố cục Landing (Split Demo, Scroll Portal, Video Scrubber, Bento 5 ô, ROI Pricing...) &amp; 14 màn hình SaaS Admin (Sidebar, CRM Table, AI Approval, Billing, Auth...).</td>
+            </tr>
+            <tr>
+              <td><strong>Specs, Motion &amp; Code</strong></td>
+              <td class="mono" id="tblBlueprints">240</td>
+              <td>16 bản đặc tả chi tiết 1.500–3.000 chữ, 58 kỹ thuật Motion/WebGL/Scroll, 166 component React/TS zero-alias.</td>
+            </tr>
+            <tr>
+              <td><strong>Media nền đã kiểm tra</strong></td>
+              <td class="mono" id="tblAssets">166</td>
+              <td>Video nền &amp; ảnh cutout tách sẵn theo tone sáng/tối và vùng trống đặt chữ (<code class="inline-code">top / left / center</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- Right Sticky TOC -->
+    <aside class="toc">
+      <div class="toc-title">Trên trang này</div>
+      <a class="toc-link active" href="#tong-quan">Tổng quan &amp; Nguyên lý</a>
+      <a class="toc-link" href="#cai-dat">Cài đặt trong 2 phút</a>
+      <a class="toc-link" href="#du-an-moi">Khởi tạo dự án mới</a>
+      <a class="toc-link" href="#sua-landing">Viết lại Landing có sẵn</a>
+      <a class="toc-link" href="#don-admin">Dọn AI Slop Admin</a>
+      <a class="toc-link" href="#lam-giau-kho">Làm giàu kho thư viện</a>
+      <a class="toc-link" href="#dong-bo-git">Đồng bộ Git cho Team</a>
+      <a class="toc-link" href="#bang-tra-cuu">Kho hiện có gì?</a>
+    </aside>
+  </div>
+
+  <!-- Cmd+K Docs Quick Search Modal -->
+  <div class="modal-bg" id="searchModal">
+    <div class="search-modal">
+      <input id="docSearchInput" placeholder="Tìm chương hướng dẫn hoặc tình huống (vd: admin, landing, git, cài đặt)..." />
+      <div id="docSearchHits"></div>
     </div>
   </div>
 
   <div class="toast" id="toast">Đã copy!</div>
 
   <script>
-    const USE_CASES = [
+    const MCP_CONFIGS = {
+      antigravity: {
+        path: "~/.gemini/config/mcp_config.json",
+        code: JSON.stringify({
+          mcpServers: {
+            stagecraft: {
+              disabled: false,
+              command: "/Users/doantran/.local/share/fnm/aliases/default/bin/node",
+              args: ["/Users/doantran/dev/personal/stagecraft/bin/stagecraft.mjs", "mcp"],
+              env: { NODE_NO_WARNINGS: "1" },
+            },
+          },
+        }, null, 2),
+      },
+      cursor: {
+        path: "~/.cursor/mcp.json",
+        code: JSON.stringify({
+          mcpServers: {
+            stagecraft: {
+              command: "node",
+              args: ["/DUONG_DAN_MAY_BAN/stagecraft/bin/stagecraft.mjs", "mcp"],
+              env: { NODE_NO_WARNINGS: "1" },
+            },
+          },
+        }, null, 2),
+      },
+      claude: {
+        path: "~/.claude.json (hoặc .mcp.json trong repo)",
+        code: JSON.stringify({
+          mcpServers: {
+            stagecraft: {
+              command: "node",
+              args: ["/DUONG_DAN_MAY_BAN/stagecraft/bin/stagecraft.mjs", "mcp"],
+              env: { NODE_NO_WARNINGS: "1" },
+            },
+          },
+        }, null, 2),
+      },
+    };
+
+    const PIPE_SCENARIOS = [
       {
-        badge: "1 · DỰ ÁN MỚI",
-        title: "Chưa biết chọn giao diện kiểu gì",
-        prompt: "Mình chuẩn bị làm SaaS quản lý vận hành cho SME, đề xuất 3 hướng giao diện phù hợp rồi dựng giúp mình trang giới thiệu trước nhé.",
-        behind: "AI tra 22 styles trong SQLite → đưa 3 lựa chọn dễ hiểu → khóa .ui-lock.json + DESIGN.md → ghép Style × Layout + video hợp tone.",
+        nodes: ["Nói nhu cầu SaaS mới", "Gợi ý 3 hướng dễ hiểu", "lock_project_style", "Tạo .ui-lock.json + code"],
+        steps: [
+          { desc: "Bạn gõ: \"Làm SaaS quản lý bán hàng cho SME, tư vấn giao diện rồi dựng landing trước.\"", tool: "Plain Vietnamese" },
+          { desc: "SKILL.md tự kích hoạt → tìm 22 styles trong SQLite và hiện 3 lựa chọn bằng lời dễ hiểu.", tool: "search_vault(kind: 'style')" },
+          { desc: "Sau khi bạn bấm chọn, MCP khóa chặt bảng màu, font, bo góc vào .ui-lock.json + DESIGN.md.", tool: "lock_project_style" },
+          { desc: "Ghép Style đã khóa × Layout + video nền hợp tone, code xong tự rà lỗi AI Slop.", tool: "compose_ui_spec + verify" },
+        ],
       },
       {
-        badge: "2 · VIẾT LẠI LANDING",
-        title: "Repo đã có landing page, muốn đập đi làm lại cho đẹp",
-        prompt: "Đọc landing page hiện tại của repo này. Giữ nguyên nội dung sản phẩm, bảng giá và các link điều hướng thật, nhưng thiết kế lại toàn bộ giao diện, bố cục và chuyển động theo phong cách tối hiện đại, làm xong chụp ảnh desktop + mobile kiểm tra rồi báo tôi.",
-        behind: "Giữ 100% logic/route cũ → áp 1 signature motion + 2 quiet moves từ kho 58 techniques → kiểm tra verify_ui_consistency.",
+        nodes: ["Yêu cầu sửa Landing cũ", "Đọc copy & link thật", "compose_ui_spec", "Landing mới + QA ảnh"],
+        steps: [
+          { desc: "Bạn gõ: \"Giữ nội dung & link thật của repo, thiết kế lại landing page cho sang hơn.\"", tool: "Plain Vietnamese" },
+          { desc: "Agent đọc toàn bộ nội dung, bảng giá và route cũ để không làm gãy tính năng thật.", tool: "Inspect Workspace" },
+          { desc: "MCP chọn 1 motion chủ đạo + 2 chuyển động phụ từ kho 58 recipes và ghép vào bố cục mới.", tool: "compose_ui_spec(landing)" },
+          { desc: "Chạy kiểm tra bo góc, nút bấm sống, chụp desktop & mobile đảm bảo không đè chữ.", tool: "verify_ui_consistency" },
+        ],
       },
       {
-        badge: "3 · DỌN AI SLOP ADMIN",
-        title: "Admin có sẵn bị lòe loẹt, 4 thẻ KPI rỗng",
-        prompt: "Phần admin đang bị kiểu AI slop. Hãy khóa 1 chuẩn sáng gọn kiểu Stripe/Attio, làm lại trước khung Sidebar/Header chung và trang Quản lý đơn hàng (giữ nguyên API/state cũ, đưa bảng tác vụ lên đầu, đủ trạng thái loading/empty/error) để tôi duyệt trước khi nhân rộng.",
-        behind: "Khóa chuẩn bảng 1px hairline + 1 màu accent duy nhất → loại bỏ gradient/sparkle/nút chết → ép đủ 5 trạng thái thật.",
+        nodes: ["Báo Admin bị AI Slop", "Khóa chuẩn bảng 1px", "compose_ui_spec(app)", "Đủ 5 state, 0 màu loạn"],
+        steps: [
+          { desc: "Bạn gõ: \"Admin đang bị AI slop, làm lại trước khung Sidebar và trang Đơn hàng.\"", tool: "Plain Vietnamese" },
+          { desc: "Khóa chuẩn sáng gọn kiểu Stripe/Attio với đúng 1 màu nhấn và đường kẻ 1px sắc nét.", tool: "lock_project_style(app)" },
+          { desc: "Đưa bảng tác vụ chính lên đầu thay vì 4 thẻ KPI rỗng, giữ nguyên 100% API cũ.", tool: "compose_ui_spec(app)" },
+          { desc: "Ép đủ 5 trạng thái thật (default, loading, empty, error có retry, success) + pass finish gate.", tool: "verify_ui_consistency" },
+        ],
       },
       {
-        badge: "4 · HỌC TỪ URL WEB ĐẸP",
-        title: "Lướt thấy web đẹp muốn lưu lại cho cả team",
-        prompt: "Ê trang https://polar.sh này nhìn gọn đẹp quá, học bảng màu, font chữ và bố cục của nó lưu lại vào kho của team để mấy dự án sau xài nhé.",
-        behind: "Playwright tự trích computed tokens + khung section → ghi JSON sạch vào vault/custom/ → git push là cả team có ngay.",
-      },
-      {
-        badge: "5 · CẤT COMPONENT TEAM",
-        title: "Vừa code xong component ngon muốn tái sử dụng",
-        prompt: "Cái bảng giá mình vừa code trong PricingSection.tsx ngon rồi đó, kiểm tra sạch lỗi rồi lưu vào kho của team để mốt tái sử dụng.",
-        behind: "Chạy count-finish.mjs rà lỗi → lưu component + trích layout vào vault/custom/ → lập chỉ mục FTS5 ngay lập tức.",
+        nodes: ["Gửi link web đẹp", "Tự nhận diện URL", "add_to_vault(url)", "Lưu JSON + FTS5 tức thì"],
+        steps: [
+          { desc: "Bạn gõ: \"Web https://polar.sh này đẹp quá, học style & bố cục lưu cho team xài nhé.\"", tool: "Plain Vietnamese" },
+          { desc: "Agent tự nhận diện ý định lưu mẫu — không bắt bạn gõ cờ --id hay --surface.", tool: "SKILL Branch 2" },
+          { desc: "Playwright mở trang ngầm, trích màu nền, chữ, accent, font, bo góc và các tầng section.", tool: "add_to_vault(url)" },
+          { desc: "Ghi file JSON sạch vào vault/custom/ và index SQLite FTS5 ngay trong <80ms.", tool: "SQLite FTS5 Synced" },
+        ],
       },
     ];
 
-    const MCP_SNIPPET = JSON.stringify({
-      mcpServers: {
-        stagecraft: {
-          disabled: false,
-          command: "/Users/doantran/.local/share/fnm/aliases/default/bin/node",
-          args: ["/Users/doantran/dev/personal/stagecraft/bin/stagecraft.mjs", "mcp"],
-          env: { NODE_NO_WARNINGS: "1" },
-        },
-      },
-    }, null, 2);
+    const MORPH_STYLES = {
+      attio: { name: "Attio Light", bg: "#faf9f6", card: "#ffffff", fg: "#14161a", muted: "#5c616b", border: "#e5e3dc", accent: "#2563eb", pFg: "#ffffff", radii: "8 / 12 / 9999px" },
+      linear: { name: "Linear Dark", bg: "#090a0d", card: "#111319", fg: "#f4f5f8", muted: "#8a90a2", border: "#222633", accent: "#5e6ad2", pFg: "#ffffff", radii: "8 / 12 / 9999px" },
+      fey: { name: "Fey OLED", bg: "#000000", card: "#0a0a0c", fg: "#f5f5f5", muted: "#828591", border: "#1f2027", accent: "#d4ff33", pFg: "#050608", radii: "8 / 12 / 9999px" },
+      claude: { name: "Claude Warm", bg: "#f5f4ef", card: "#ffffff", fg: "#1f1e1b", muted: "#5e5c54", border: "#dfdcd2", accent: "#c96442", pFg: "#ffffff", radii: "8 / 12 / 24px" },
+    };
 
-    let allStyles = [];
-    let allLayouts = [];
-    let styleFilter = "all";
-    let layoutFilter = "all";
-    let modalText = "";
+    const DOC_INDEX = [
+      { id: "tong-quan", title: "1. Tổng quan & Nguyên lý (Biểu đồ luồng chạy)", keys: "tong quan kien truc luong hoat dong sqlite mcp" },
+      { id: "cai-dat", title: "2. Cài đặt trong 2 phút (Antigravity / Cursor / Claude)", keys: "cai dat config mcp_config.json skill" },
+      { id: "du-an-moi", title: "3. Khởi tạo dự án mới (Biểu đồ Style × Layout)", keys: "du an moi style layout nhat quan ui-lock" },
+      { id: "sua-landing", title: "4. Viết lại Landing Page có sẵn", keys: "landing page redesign sua giao dien dep" },
+      { id: "don-admin", title: "5. Dọn sạch AI Slop cho Admin (Máy quét 5 states)", keys: "admin ai slop dashboard 5 states loading error" },
+      { id: "lam-giau-kho", title: "6. Làm giàu kho thư viện (URL / Code / Markdown)", keys: "lam giau kho harvest add_to_vault luu web mau" },
+      { id: "dong-bo-git", title: "7. Đồng bộ Git cho cả Team (0 conflict .db)", keys: "git push pull sync dong bo team vault custom" },
+      { id: "bang-tra-cuu", title: "8. Bảng tra cứu nhanh kho dữ liệu", keys: "so luong styles layouts media specs components" },
+    ];
 
-    function toast(msg = "Đã copy!") {
+    function showToast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg;
+      el.textContent = msg || "Đã copy!";
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 1500);
     }
 
-    function copy(text, msg) {
+    function copyText(text, msg) {
       navigator.clipboard?.writeText(text).catch(() => {});
-      toast(msg || "Đã copy vào clipboard!");
+      showToast(msg || "Đã copy vào clipboard!");
     }
 
-    function openModal(kind, title, text) {
-      modalText = text;
-      document.getElementById("modalKind").textContent = kind;
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").textContent = text;
-      document.getElementById("modalBackdrop").classList.add("open");
-    }
+    // 1. Diagram 1: Live Auto-Advancing Pipeline
+    let pipeSc = 0;
+    let pipeStep = 0;
+    let pipePlaying = true;
 
-    function closeModal() {
-      document.getElementById("modalBackdrop").classList.remove("open");
-    }
-
-    function esc(s) {
-      return String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    }
-
-    // Tabs
-    document.querySelectorAll(".tabs .tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tabs .tab").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
-        if (btn.dataset.tab === "media" && !window._mediaLoaded) loadMedia();
-        if (btn.dataset.tab === "search" && !window._ftsLoaded) runFts();
+    function renderPipeline() {
+      const sc = PIPE_SCENARIOS[pipeSc];
+      sc.nodes.forEach((sub, i) => {
+        document.getElementById(`pnode-${i}-sub`).textContent = sub;
+        document.getElementById(`pnode-${i}`).classList.toggle("is-active", i === pipeStep);
       });
-    });
-
-    // Render Guide Use Cases
-    document.getElementById("mcpConfigPre").textContent = MCP_SNIPPET;
-    document.getElementById("copyMcpBtn").onclick = () => copy(MCP_SNIPPET, "Đã copy MCP config!");
-    document.getElementById("usecaseGrid").innerHTML = USE_CASES.map((u, i) => `
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-          <span class="step-badge" style="margin:0">${esc(u.badge)}</span>
-          <button class="btn" data-copy-uc="${i}">Copy câu mẫu</button>
-        </div>
-        <h3>${esc(u.title)}</h3>
-        <div style="background:var(--surface-2);border-left:3px solid var(--accent);padding:10px 12px;border-radius:8px;font-size:13px">
-          "${esc(u.prompt)}"
-        </div>
-        <p class="muted" style="font-size:12px;margin:0"><strong>Hệ thống tự xử lý:</strong> ${esc(u.behind)}</p>
-      </div>
-    `).join("");
-    document.querySelectorAll("[data-copy-uc]").forEach((b) => {
-      b.onclick = () => copy(USE_CASES[Number(b.dataset.copyUc)].prompt, "Đã copy câu prompt tự nhiên!");
-    });
-
-    // Render Live Style Preview Cards
-    function renderStyles() {
-      const q = (document.getElementById("styleSearch").value || "").toLowerCase().trim();
-      const filtered = allStyles.filter((s) => {
-        if (styleFilter === "app" && s.surfaceScope !== "app" && s.surfaceScope !== "universal") return false;
-        if (styleFilter === "marketing" && s.surfaceScope !== "marketing" && s.surfaceScope !== "universal") return false;
-        if (styleFilter === "light" && s.mode !== "light") return false;
-        if (styleFilter === "dark" && s.mode !== "dark") return false;
-        if (q && !(s.name + " " + s.id + " " + s.summary + " " + s.tags.join(" ")).toLowerCase().includes(q)) return false;
-        return true;
-      });
-      document.getElementById("stylesGrid").innerHTML = filtered.map((s) => {
-        const t = s.tokens;
-        const rCard = (s.radiusScale[1] || 12) + "px";
-        const rBtn = (s.radiusScale[s.radiusScale.length - 1] || 9999) + "px";
-        return `
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-              <div>
-                <strong>${esc(s.name)}</strong>
-                <span class="muted mono" style="font-size:11px;margin-left:6px">${esc(s.id)}</span>
-              </div>
-              <span class="pill mono">${esc(s.surfaceScope)} · ${esc(s.mode)}</span>
-            </div>
-
-            <div class="mini-preview" style="background:${t.background};color:${t.foreground};border-color:${t.border};font-family:${t.bodyFont || s.typography.bodyFont}">
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;opacity:0.75">
-                <span style="font-weight:700">${esc(s.name)} UI</span>
-                <span style="font-size:10px;padding:2px 7px;border-radius:9999px;background:${t.muted};color:${t.mutedForeground}">Radii ${s.radiusScale.join("/")}</span>
-              </div>
-              <div style="background:${t.card};border:1px solid ${t.border};border-radius:${rCard};padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px">
-                <div>
-                  <div style="font-weight:700;font-size:13px;font-family:${s.typography.headingFont}">Primary Task Queue</div>
-                  <div style="font-size:11px;color:${t.mutedForeground}">1px hairline · single accent</div>
-                </div>
-                <span style="background:${t.primary};color:${t.primaryForeground};border-radius:${rBtn};padding:5px 10px;font-size:11px;font-weight:700;white-space:nowrap">Action</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:${t.mutedForeground}">
-                <span style="width:7px;height:7px;border-radius:9999px;background:${t.accent};display:inline-block"></span>
-                <span>Accent ${esc(t.accent)} · Paired: ${esc(s.pairedStyleId || "self")}</span>
-              </div>
-            </div>
-
-            <p class="muted" style="font-size:12px;margin:0">${esc(s.summary)}</p>
-            <div class="swatches">
-              ${[["bg", t.background], ["card", t.card], ["ink", t.foreground], ["accent", t.accent]].map(([k, v]) => `
-                <button class="swatch mono" data-copy-hex="${esc(v)}"><span class="swatch-dot" style="background:${v}"></span>${k} ${esc(v)}</button>
-              `).join("")}
-            </div>
-            <div style="display:flex;gap:8px;margin-top:auto">
-              <button class="btn" data-inspect-style="${esc(s.id)}">Xem DESIGN.md</button>
-              <button class="btn" data-try-style="${esc(s.id)}">Thử với Layouts →</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      document.querySelectorAll("[data-copy-hex]").forEach((b) => {
-        b.onclick = () => copy(b.dataset.copyHex, "Đã copy mã màu " + b.dataset.copyHex);
-      });
-      document.querySelectorAll("[data-inspect-style]").forEach((b) => {
-        b.onclick = async () => {
-          const data = await fetch("/api/item?id=" + encodeURIComponent(b.dataset.inspectStyle)).then((r) => r.json());
-          openModal("STYLE CONTRACT", data.item.name, JSON.stringify(data.item, null, 2));
-        };
-      });
-      document.querySelectorAll("[data-try-style]").forEach((b) => {
-        b.onclick = () => {
-          document.getElementById("layoutStylePicker").value = b.dataset.tryStyle;
-          renderLayouts();
-          document.querySelector('.tab[data-tab="layouts"]').click();
-        };
-      });
+      document.getElementById("pipeStepLabel").textContent = `Bước ${pipeStep + 1}/4:`;
+      document.getElementById("pipeStepDesc").textContent = sc.steps[pipeStep].desc;
+      document.getElementById("pipeToolTag").textContent = sc.steps[pipeStep].tool;
     }
 
-    // Visual Wireframe Builder for Any Layout dressed in Active Style
-    function buildWireframe(layout, style) {
-      const t = style.tokens;
-      const boxStyle = `background:${t.card};border:1px solid ${t.border};color:${t.foreground};`;
-      const accentBox = `background:${t.accent};color:${t.primaryForeground};`;
-      const mutedBox = `background:${t.muted};color:${t.mutedForeground};border:1px solid ${t.border};`;
-      const id = layout.id;
+    setInterval(() => {
+      if (!pipePlaying) return;
+      pipeStep = (pipeStep + 1) % 4;
+      renderPipeline();
+    }, 2400);
 
-      if (id.includes("split") || id.includes("walkthrough") || id.includes("sandbox") || id.includes("onboarding") || id.includes("auth-split")) {
-        return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1">
-          <div class="wf-box" style="${boxStyle}flex-direction:column;gap:4px"><span>Copy / Controls</span><span style="${accentBox}padding:2px 8px;border-radius:9999px;font-size:9.5px">Primary CTA</span></div>
-          <div class="wf-box" style="${mutedBox}">Interactive Demo / Visual</div>
-        </div>`;
-      }
-      if (id.includes("bento")) {
-        return `<div style="display:grid;grid-template-columns:7fr 5fr;gap:6px;flex:1">
-          <div class="wf-box" style="${boxStyle}">7-col Live Widget</div>
-          <div class="wf-box" style="${mutedBox}">5-col Telemetry</div>
-          <div style="grid-column:span 2;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
-            <div class="wf-box" style="${boxStyle}">Cell 3</div><div class="wf-box" style="${boxStyle}">Cell 4</div><div class="wf-box" style="${boxStyle}">Cell 5</div>
-          </div>
-        </div>`;
-      }
-      if (id.includes("sidebar") || id.includes("crm") || id.includes("ops") || id.includes("approval") || id.includes("trace")) {
-        return `<div style="display:grid;grid-template-columns:3fr 9fr;gap:8px;flex:1">
-          <div class="wf-box" style="${mutedBox}">Views / Rail</div>
-          <div class="wf-box" style="${boxStyle}flex-direction:column;gap:5px;align-items:stretch;padding:8px">
-            <div style="display:flex;justify-content:space-between;font-size:9.5px"><span>Task / Hairline Table</span><span style="color:${t.accent}">Action</span></div>
-            <div style="height:1px;background:${t.border}"></div>
-            <div style="height:8px;border-radius:4px;background:${t.muted}"></div>
-            <div style="height:8px;border-radius:4px;background:${t.muted}"></div>
-          </div>
-        </div>`;
-      }
-      if (id.includes("pricing") || id.includes("comparison") || id.includes("kanban")) {
-        return `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;flex:1">
-          <div class="wf-box" style="${boxStyle}">Col 1</div>
-          <div class="wf-box" style="${boxStyle}border-color:${t.accent}">Col 2 (Focus)</div>
-          <div class="wf-box" style="${boxStyle}">Col 3</div>
-        </div>`;
-      }
-      if (id.includes("scroll") || id.includes("portal") || id.includes("dive") || id.includes("parallax")) {
-        return `<div class="wf-box" style="${mutedBox}flex:1;flex-direction:column;gap:6px">
-          <span style="font-size:9.5px;opacity:0.7">STICKY RUNWAY · 210–250vh</span>
-          <div style="${boxStyle}padding:8px 18px;border-radius:9999px">Expanding Visual / Scrub Stage</div>
-        </div>`;
-      }
-      return `<div class="wf-box" style="${boxStyle}flex:1;flex-direction:column;gap:6px">
-        <span>${esc(layout.slot.toUpperCase())}</span>
-        <span style="${accentBox}padding:2px 10px;border-radius:9999px;font-size:9.5px">Focused CTA</span>
-      </div>`;
-    }
-
-    function renderLayouts() {
-      const styleId = document.getElementById("layoutStylePicker").value || (allStyles[0]?.id || "attio");
-      const activeStyle = allStyles.find((s) => s.id === styleId) || allStyles[0];
-      if (!activeStyle) return;
-      const t = activeStyle.tokens;
-      const filtered = allLayouts.filter((l) => layoutFilter === "all" || l.surface === layoutFilter);
-
-      document.getElementById("layoutsGrid").innerHTML = filtered.map((l) => `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-            <strong style="font-size:13.5px">${esc(l.title)}</strong>
-            <span class="pill mono">${esc(l.surface)} · ${esc(l.slot)}</span>
-          </div>
-          <div class="wireframe" style="background:${t.background};color:${t.foreground};border-color:${t.border}">
-            ${buildWireframe(l, activeStyle)}
-          </div>
-          <p class="muted" style="font-size:12px;margin:0">${esc(l.summary)}</p>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto">
-            <span class="mono muted" style="font-size:10.5px">States: ${esc(l.requiredStates.join("/"))}</span>
-            <button class="btn btn-primary" data-compose-layout="${esc(l.id)}" data-compose-surface="${esc(l.surface)}">Ghép Spec Live</button>
-          </div>
-        </div>
-      `).join("");
-
-      document.querySelectorAll("[data-compose-layout]").forEach((b) => {
-        b.onclick = async () => {
-          const lid = b.dataset.composeLayout;
-          const surf = b.dataset.composeSurface;
-          const sid = document.getElementById("layoutStylePicker").value;
-          const data = await fetch(`/api/compose?surface=${encodeURIComponent(surf)}&style=${encodeURIComponent(sid)}&layouts=${encodeURIComponent(lid)}`).then((r) => r.json());
-          openModal(`COMPOSED SPEC (${sid} × ${lid})`, `Build Spec sẵn sàng cho AI Agent`, data.specMarkdown);
-        };
-      });
-    }
-
-    // Load Media Preview Grid
-    async function loadMedia() {
-      window._mediaLoaded = true;
-      const q = document.getElementById("mediaSearch").value || "";
-      const tone = document.getElementById("mediaTone").value;
-      const textSpace = document.getElementById("mediaSpace").value;
-      const data = await fetch(`/api/assets?q=${encodeURIComponent(q)}&tone=${tone}&textSpace=${textSpace}&limit=48`).then((r) => r.json());
-      document.getElementById("mediaCount").textContent = `${data.assets.length} media hiển thị`;
-      document.getElementById("mediaGrid").innerHTML = data.assets.map((a) => `
-        <div class="card" style="padding:12px">
-          <div class="video-box">
-            ${a.mediaType.includes("video")
-              ? `<video src="${esc(a.url)}" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()"></video>`
-              : `<img src="${esc(a.url)}" alt="${esc(a.title)}" loading="lazy" />`}
-            <span class="safe-tag mono">${esc(a.tone)} · text: ${esc(a.textSpace)}</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-            <strong style="font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.title)}</strong>
-            <button class="btn" data-copy-url="${esc(a.url)}">Copy URL</button>
-          </div>
-          <p class="muted" style="font-size:11.5px;margin:0">${esc(a.description)}</p>
-        </div>
-      `).join("");
-      document.querySelectorAll("[data-copy-url]").forEach((b) => {
-        b.onclick = () => copy(b.dataset.copyUrl, "Đã copy Media URL!");
-      });
-    }
-
-    // Full FTS5 Search
-    async function runFts() {
-      window._ftsLoaded = true;
-      const q = document.getElementById("ftsQuery").value || "";
-      const kind = document.getElementById("ftsKind").value;
-      const surface = document.getElementById("ftsSurface").value;
-      const data = await fetch(`/api/search?q=${encodeURIComponent(q)}&kind=${kind}&surface=${surface}&limit=40`).then((r) => r.json());
-      const box = document.getElementById("ftsResults");
-      if (data.results.length === 0) {
-        box.innerHTML = `<div style="padding:24px;text-align:center" class="muted">Không tìm thấy bản ghi khớp từ khóa.</div>`;
-        return;
-      }
-      box.innerHTML = data.results.map((r) => `
-        <div class="list-row" data-open-id="${esc(r.id)}">
-          <div style="min-width:0">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <span class="pill mono">${esc(r.kind)}</span>
-              <strong>${esc(r.title)}</strong>
-              <span class="mono muted" style="font-size:11px">${esc(r.id)}</span>
-            </div>
-            <p class="muted" style="font-size:12px;margin:4px 0 0">${esc(r.summary)}</p>
-          </div>
-          <span class="btn">Xem chi tiết</span>
-        </div>
-      `).join("");
-      document.querySelectorAll("[data-open-id]").forEach((row) => {
-        row.onclick = async () => {
-          const data = await fetch("/api/item?id=" + encodeURIComponent(row.dataset.openId)).then((r) => r.json());
-          const body = data.item?.content || JSON.stringify(data.item, null, 2);
-          openModal(data.kind.toUpperCase(), data.item?.title || data.item?.name || row.dataset.openId, body);
-        };
-      });
-    }
-
-    // Event bindings
-    document.querySelectorAll("#styleFilters .tab").forEach((b) => {
+    document.querySelectorAll("#pipeTabs .pill-btn").forEach((b) => {
       b.onclick = () => {
-        document.querySelectorAll("#styleFilters .tab").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll("#pipeTabs .pill-btn").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
-        styleFilter = b.dataset.sf;
-        renderStyles();
+        pipeSc = Number(b.dataset.sc);
+        pipeStep = 0;
+        renderPipeline();
       };
     });
-    document.getElementById("styleSearch").oninput = renderStyles;
-
-    document.querySelectorAll("[data-lf]").forEach((b) => {
-      b.onclick = () => {
-        document.querySelectorAll("[data-lf]").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        layoutFilter = b.dataset.lf;
-        renderLayouts();
-      };
-    });
-    document.getElementById("layoutStylePicker").onchange = renderLayouts;
-
-    document.getElementById("mediaSearch").oninput = loadMedia;
-    document.getElementById("mediaTone").onchange = loadMedia;
-    document.getElementById("mediaSpace").onchange = loadMedia;
-
-    document.getElementById("ftsQuery").oninput = runFts;
-    document.getElementById("ftsKind").onchange = runFts;
-    document.getElementById("ftsSurface").onchange = runFts;
-
-    document.getElementById("modalCloseBtn").onclick = closeModal;
-    document.getElementById("modalCopyBtn").onclick = () => copy(modalText, "Đã copy toàn bộ nội dung!");
-    document.getElementById("modalBackdrop").onclick = (e) => {
-      if (e.target.id === "modalBackdrop") closeModal();
+    document.getElementById("pipePlayBtn").onclick = () => {
+      pipePlaying = !pipePlaying;
+      document.getElementById("pipePlayBtn").textContent = pipePlaying ? "Tạm dừng" : "Chạy tiếp";
     };
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
+
+    // 2. IDE Config Switcher
+    let activeIde = "antigravity";
+    function renderIde() {
+      const c = MCP_CONFIGS[activeIde];
+      document.getElementById("idePathLabel").textContent = c.path;
+      document.getElementById("ideCodeBody").textContent = c.code;
+    }
+    document.querySelectorAll("#ideTabs .pill-btn").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#ideTabs .pill-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        activeIde = b.dataset.ide;
+        renderIde();
+      };
+    });
+    document.getElementById("copyIdeBtn").onclick = () => copyText(MCP_CONFIGS[activeIde].code, "Đã copy MCP config!");
+    document.getElementById("topCopyMcpBtn").onclick = () => copyText(MCP_CONFIGS.antigravity.code, "Đã copy MCP config Antigravity!");
+
+    // 3. Diagram 2: Orthogonal Style x Layout Auto-Morphing Trio
+    const morphKeys = Object.keys(MORPH_STYLES);
+    let morphIdx = 0;
+    let morphUserPicked = false;
+
+    function renderMorph(key) {
+      const s = MORPH_STYLES[key] || MORPH_STYLES.attio;
+      document.querySelectorAll("#morphTabs .pill-btn").forEach((x) => x.classList.toggle("active", x.dataset.ms === key));
+      document.getElementById("morphTokensLine").textContent =
+        `Style: ${s.name} · bg ${s.bg} · accent ${s.accent} · radii ${s.radii}`;
+
+      document.getElementById("morphGrid").innerHTML = `
+        <div class="morph-screen" style="background:${s.bg};color:${s.fg};border-color:${s.border}">
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:${s.muted}"><span>01 · LANDING HERO</span><span class="mono">split</span></div>
+          <div style="font-weight:800;font-size:15px;line-height:1.18">Ship faster with zero UI drift.</div>
+          <div style="font-size:11px;color:${s.muted}">Cùng font, cùng bảng màu &amp; bo góc.</div>
+          <div style="margin-top:auto;display:flex;gap:6px">
+            <span style="padding:4px 10px;border-radius:9999px;background:${s.accent};color:${s.pFg};font-size:10.5px;font-weight:700">Bắt đầu ngay</span>
+            <span style="padding:4px 10px;border-radius:9999px;border:1px solid ${s.border};font-size:10.5px">Xem demo</span>
+          </div>
+        </div>
+
+        <div class="morph-screen" style="background:${s.bg};color:${s.fg};border-color:${s.border}">
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:${s.muted}"><span>02 · ADMIN CRM</span><span class="mono">1px table</span></div>
+          <div style="border-radius:10px;border:1px solid ${s.border};background:${s.card};padding:8px;display:flex;flex-direction:column;gap:6px;flex:1">
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600"><span>Orbit Cloud</span><span style="color:${s.accent}">$48,000</span></div>
+            <div style="height:1px;background:${s.border}"></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px"><span>Kestrel Fin</span><span style="color:${s.muted}">$31,200</span></div>
+            <div style="height:1px;background:${s.border}"></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px"><span>Lumen Solar</span><span style="color:${s.muted}">$62,000</span></div>
+          </div>
+        </div>
+
+        <div class="morph-screen" style="background:${s.bg};color:${s.fg};border-color:${s.border}">
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:${s.muted}"><span>03 · BILLING CAP</span><span class="mono">5 states</span></div>
+          <div style="border-radius:10px;border:1px solid ${s.border};background:${s.card};padding:9px;display:flex;flex-direction:column;gap:7px;flex:1">
+            <div style="display:flex;justify-content:space-between;font-size:11px"><span>Mức dùng tháng</span><span class="mono" style="font-weight:700">74%</span></div>
+            <div style="height:6px;border-radius:9999px;background:${s.border};overflow:hidden"><div style="width:74%;height:100%;background:${s.accent}"></div></div>
+            <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:10.5px;color:${s.muted}">Hạn mức $500</span>
+              <span style="padding:3px 9px;border-radius:9999px;background:${s.accent};color:${s.pFg};font-size:10px;font-weight:700">Lưu</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll("#morphTabs .pill-btn").forEach((b) => {
+      b.onclick = () => {
+        morphUserPicked = true;
+        renderMorph(b.dataset.ms);
+      };
+    });
+    setInterval(() => {
+      if (morphUserPicked) return;
+      morphIdx = (morphIdx + 1) % morphKeys.length;
+      renderMorph(morphKeys[morphIdx]);
+    }, 3400);
+
+    // 4. Diagram 3: Clean Admin 5-State Interactive Preview
+    function renderCleanState(st) {
+      const box = document.getElementById("cleanAdminStage");
+      if (st === "loading") {
+        box.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;padding:4px 0">
+          <div class="skel-bar" style="width:45%"></div>
+          <div class="skel-bar" style="width:100%"></div>
+          <div class="skel-bar" style="width:88%"></div>
+          <div class="skel-bar" style="width:72%"></div>
+        </div>`;
+      } else if (st === "empty") {
+        box.innerHTML = `<div style="text-align:center;padding:14px 6px">
+          <div style="font-weight:700">Chưa có đơn hàng nào trễ hạn</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:4px">Tất cả tuyến giao đang đúng SLA — không phải lỗi mạng.</div>
+        </div>`;
+      } else if (st === "error") {
+        box.innerHTML = `<div style="padding:8px;border-radius:8px;background:var(--err-soft);display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <div><div style="font-weight:700;color:var(--err)">Không tải được danh sách</div><div style="font-size:11px;color:var(--ink-soft)">API timeout (504)</div></div>
+          <button class="pill-btn active" onclick="renderCleanState('default')">Thử lại</button>
+        </div>`;
+      } else if (st === "success") {
+        box.innerHTML = `<div style="padding:10px;border-radius:8px;background:var(--ok-soft);color:var(--ok);font-weight:600">
+          ✓ Đã gán người phụ trách cho đơn #DH-4821 và gửi thông báo thành công.
+        </div>`;
+      } else {
+        box.innerHTML = `<div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;border-bottom:1px solid var(--border)">
+            <span><strong>#DH-4821</strong> · Trễ 24 phút</span>
+            <span style="padding:2px 9px;border-radius:9999px;background:var(--accent);color:var(--accent-ink);font-size:10.5px;font-weight:700">Nhận xử lý</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;border-bottom:1px solid var(--border)">
+            <span><strong>#DH-4829</strong> · Trễ 12 phút</span>
+            <span style="padding:2px 9px;border-radius:9999px;border:1px solid var(--border-strong);font-size:10.5px">Nhận xử lý</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted)">Bảng 1px hairline · Tác vụ chính nằm ngay trên đầu</div>
+        </div>`;
+      }
+    }
+    window.renderCleanState = renderCleanState;
+    document.querySelectorAll("#stateTabs .pill-btn").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#stateTabs .pill-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        renderCleanState(b.dataset.st);
+      };
     });
 
-    // Boot
-    async function boot() {
-      const [stats, sData, lData] = await Promise.all([
-        fetch("/api/stats").then((r) => r.json()),
-        fetch("/api/styles").then((r) => r.json()),
-        fetch("/api/layouts").then((r) => r.json()),
-      ]);
-      allStyles = sData.styles || [];
-      allLayouts = lData.layouts || [];
-      const total = stats.styles + stats.layouts + stats.blueprintsTotal + stats.assets;
-      document.getElementById("statsStrip").textContent =
-        `${stats.styles} Styles · ${stats.layouts} Layouts · ${stats.blueprintsTotal} Specs/Code · ${stats.assets} Media (${total} bản ghi)`;
+    // 5. Generic copy buttons
+    document.querySelectorAll("[data-copy-text]").forEach((b) => {
+      b.onclick = () => copyText(b.dataset.copyText, "Đã copy câu mẫu!");
+    });
 
-      const picker = document.getElementById("layoutStylePicker");
-      picker.innerHTML = allStyles
-        .map((s) => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.mode)} · ${esc(s.surfaceScope)})</option>`)
-        .join("");
+    // 6. Theme toggle + Mobile sidebar + Cmd+K Search + Scroll Spy
+    document.getElementById("themeToggleBtn").onclick = () => {
+      const html = document.documentElement;
+      html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+    };
 
-      renderStyles();
-      renderLayouts();
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("mobileMenuBtn").onclick = () => sidebar.classList.toggle("open");
+    sidebar.querySelectorAll("a").forEach((a) => {
+      a.onclick = () => sidebar.classList.remove("open");
+    });
+
+    const searchModal = document.getElementById("searchModal");
+    const docSearchInput = document.getElementById("docSearchInput");
+    function renderHits() {
+      const q = (docSearchInput.value || "").toLowerCase().trim();
+      const hits = DOC_INDEX.filter((d) => !q || (d.title + " " + d.keys).toLowerCase().includes(q));
+      document.getElementById("docSearchHits").innerHTML = hits.map((h) => `
+        <div class="search-hit" data-jump="${h.id}">
+          <span>${h.title}</span>
+          <span class="mono" style="font-size:11px;color:var(--muted)">#${h.id}</span>
+        </div>
+      `).join("");
+      document.querySelectorAll("[data-jump]").forEach((el) => {
+        el.onclick = () => {
+          searchModal.classList.remove("open");
+          document.getElementById(el.dataset.jump)?.scrollIntoView({ behavior: "smooth" });
+        };
+      });
     }
-    boot();
+    document.getElementById("openSearchBtn").onclick = () => {
+      searchModal.classList.add("open");
+      docSearchInput.value = "";
+      renderHits();
+      docSearchInput.focus();
+    };
+    searchModal.onclick = (e) => { if (e.target === searchModal) searchModal.classList.remove("open"); };
+    docSearchInput.oninput = renderHits;
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        document.getElementById("openSearchBtn").click();
+      } else if (e.key === "Escape") {
+        searchModal.classList.remove("open");
+      }
+    });
+
+    // Scroll spy for left nav & right TOC
+    const chapters = [...document.querySelectorAll(".chapter")];
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          document.querySelectorAll(".nav-link, .toc-link").forEach((a) => {
+            a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
+          });
+        }
+      }
+    }, { rootMargin: "-20% 0px -65% 0px" });
+    chapters.forEach((c) => observer.observe(c));
+
+    // Fetch live SQLite stats
+    fetch("/api/stats").then((r) => r.json()).then((s) => {
+      document.getElementById("sidebarStats").innerHTML =
+        `${s.styles} Styles · ${s.layouts} Layouts<br />${s.blueprintsTotal} Specs/Code · ${s.assets} Media`;
+      document.getElementById("tblStyles").textContent = s.styles;
+      document.getElementById("tblLayouts").textContent = s.layouts;
+      document.getElementById("tblBlueprints").textContent = s.blueprintsTotal;
+      document.getElementById("tblAssets").textContent = s.assets;
+    }).catch(() => {});
+
+    // Init
+    renderPipeline();
+    renderIde();
+    renderMorph("attio");
+    renderCleanState("default");
   </script>
 </body>
 </html>

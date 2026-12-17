@@ -400,7 +400,7 @@ test("6. Live SQLite Vault Web Explorer (stagecraft ui) serves HTML + live DB pr
     const htmlRes = await fetch(`${started.url}/`);
     assert.equal(htmlRes.status, 200);
     const html = await htmlRes.text();
-    assert.match(html, /Stagecraft Vault/);
+    assert.match(html, /Stagecraft Docs/);
 
     const stats = await fetch(`${started.url}/api/stats`).then((r) => r.json());
     assert.ok(stats.styles >= 22);
