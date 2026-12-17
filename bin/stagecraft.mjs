@@ -16,6 +16,7 @@ import { lockProjectStyle, readProjectLock, renderPairedDesignMd } from "../lib/
 import { composeUiSpec } from "../lib/composer.mjs";
 import { harvestCode, harvestMarkdown, harvestUrl } from "../lib/harvester.mjs";
 import { startMcpServer } from "../lib/mcp-server.mjs";
+import { startVaultUiServer } from "../lib/vault-ui-server.mjs";
 
 function parseFlags(argv) {
   const flags = {};
@@ -98,6 +99,7 @@ Stagecraft v6.0 — Team UI Vault (SQLite FTS5 + Git Seed + 6-Tool MCP + Harvest
 
 Commands:
   stagecraft stats                                  Show SQLite Vault inventory counts
+  stagecraft ui [--port 4321] [--host 127.0.0.1]    Launch live visual Team Guide & SQLite DB Explorer
   stagecraft sync [--rebuild]                       Sync/rebuild local .cache/vault.db from vault/ + registry/
   stagecraft search <query> [--kind ...] [--surface landing|app] [--limit 12] [--json]
   stagecraft show <id> [--json]                     Print full spec, technique, style, layout, or .tsx source
@@ -126,6 +128,14 @@ function main() {
   }
 
   const { flags, positionals } = parseFlags(rest);
+
+  if (cmd === "ui" || cmd === "studio") {
+    startVaultUiServer({
+      host: typeof flags.host === "string" ? flags.host : "127.0.0.1",
+      port: flags.port ? Number(flags.port) : 4321,
+    });
+    return;
+  }
 
   if (cmd === "sync") {
     const db = openVaultDb({ autoSync: true, forceSync: Boolean(flags.rebuild) });

@@ -384,3 +384,48 @@ test("5. Anti-slop finish gate & external zero-alias consumer-compile pass clean
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("6. Live SQLite Vault Web Explorer (stagecraft ui) serves HTML + live DB preview APIs", async () => {
+  const { env, cleanup } = makeIsolatedEnv();
+  const prevDb = process.env.STAGECRAFT_DB_PATH;
+  const prevCustom = process.env.STAGECRAFT_CUSTOM_DIR;
+  process.env.STAGECRAFT_DB_PATH = env.STAGECRAFT_DB_PATH;
+  process.env.STAGECRAFT_CUSTOM_DIR = env.STAGECRAFT_CUSTOM_DIR;
+  let server;
+  try {
+    const { startVaultUiServer } = await import("../lib/vault-ui-server.mjs");
+    const started = await startVaultUiServer({ port: 0, quiet: true });
+    server = started.server;
+
+    const htmlRes = await fetch(`${started.url}/`);
+    assert.equal(htmlRes.status, 200);
+    const html = await htmlRes.text();
+    assert.match(html, /Stagecraft Vault/);
+
+    const stats = await fetch(`${started.url}/api/stats`).then((r) => r.json());
+    assert.ok(stats.styles >= 22);
+    assert.ok(stats.layouts >= 30);
+
+    const styles = await fetch(`${started.url}/api/styles`).then((r) => r.json());
+    assert.ok(styles.styles.length >= 22);
+
+    const layouts = await fetch(`${started.url}/api/layouts`).then((r) => r.json());
+    assert.ok(layouts.layouts.length >= 30);
+
+    const search = await fetch(`${started.url}/api/search?q=liquid+glass&kind=technique`).then((r) => r.json());
+    assert.ok(search.count >= 1);
+
+    const composed = await fetch(
+      `${started.url}/api/compose?surface=app&style=attio&layouts=screen-crm-hairline-table`,
+    ).then((r) => r.json());
+    assert.equal(composed.style.id, "attio");
+    assert.match(composed.specMarkdown, /5-State Contract/);
+  } finally {
+    if (server) await new Promise((resolve) => server.close(resolve));
+    if (prevDb === undefined) delete process.env.STAGECRAFT_DB_PATH;
+    else process.env.STAGECRAFT_DB_PATH = prevDb;
+    if (prevCustom === undefined) delete process.env.STAGECRAFT_CUSTOM_DIR;
+    else process.env.STAGECRAFT_CUSTOM_DIR = prevCustom;
+    cleanup();
+  }
+});

@@ -24,7 +24,12 @@ No web showcase bloat. Zero C++ SQLite build dependencies (uses Node 24's built-
 
 ## Quick CLI Commands
 
+> **Visual Team Guide & Live DB Preview:** See [TEAM-GUIDE.md](./TEAM-GUIDE.md) or launch the local SQLite Explorer with `npm run ui` (`http://127.0.0.1:4321`).
+
 ```bash
+# 0. Open the live Visual Team Guide & SQLite DB Preview Explorer
+npm run ui
+
 # 1. Inspect SQLite vault inventory (auto-bootstraps .cache/vault.db on first run)
 node bin/stagecraft.mjs stats
 

@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stagecraft v6.1 — Visual Team Guide &amp; Live SQLite Vault Explorer</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface: #13151b;
+      --surface-2: #191c24;
+      --border: rgba(255,255,255,0.1);
+      --border-strong: rgba(255,255,255,0.2);
+      --ink: #f4f5f8;
+      --muted: #9399aa;
+      --accent: #38bdf8;
+      --accent-ink: #06131c;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5; }
+    code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    button, select, input { font: inherit; color: inherit; }
+    .container { max-width: 1360px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 30; background: rgba(12,13,16,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 58px; flex-wrap: wrap; padding: 8px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; font-size: 15px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 9999px; background: var(--accent); }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; }
+    .tab { border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 7px 14px; border-radius: 9999px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 150ms; }
+    .tab:hover { color: var(--ink); border-color: var(--border-strong); }
+    .tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .stats-strip { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 11.5px; color: var(--muted); }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9999px; border: 1px solid var(--border); background: var(--surface); font-size: 11px; white-space: nowrap; flex-shrink: 0; }
+    main { padding: 24px 0 64px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .hero-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 20px; }
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.03em; line-height: 1.12; }
+    h2 { margin: 0 0 10px; font-size: 18px; letter-spacing: -0.02em; }
+    h3 { margin: 0 0 6px; font-size: 15px; }
+    .muted { color: var(--muted); }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .flow-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
+    .flow-node { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; position: relative; }
+    .step-badge { display: inline-block; padding: 2px 8px; border-radius: 9999px; background: rgba(56,189,248,0.16); color: var(--accent); font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .input, .select { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 13px; outline: none; }
+    .input:focus, .select:focus { border-color: var(--accent); }
+    .btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--ink); padding: 7px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .btn:hover { background: #232734; }
+    .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn-primary:hover { opacity: 0.9; background: var(--ink); }
+    .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+    .swatch { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 3px 8px; border-radius: 9999px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; }
+    .swatch-dot { width: 11px; height: 11px; border-radius: 9999px; border: 1px solid rgba(128,128,128,0.4); }
+    .mini-preview { border-radius: 12px; padding: 14px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; min-height: 152px; }
+    .wireframe { border-radius: 12px; padding: 12px; border: 1px solid var(--border); min-height: 148px; display: flex; flex-direction: column; gap: 8px; }
+    .wf-bar { height: 10px; border-radius: 9999px; opacity: 0.28; }
+    .wf-box { border-radius: 8px; padding: 8px; font-size: 10.5px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; }
+    .video-box { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #050608; border: 1px solid var(--border); }
+    .video-box video, .video-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .safe-tag { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,0.72); color: #fff; font-size: 10.5px; padding: 3px 8px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.2); }
+    .list-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .list-row:hover { background: var(--surface-2); }
+    pre.code { background: #08090c; border: 1px solid var(--border); border-radius: 12px; padding: 14px; overflow: auto; font-size: 12px; line-height: 1.5; max-height: 62vh; margin: 0; white-space: pre-wrap; word-break: break-word; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.72); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 920px; max-height: 88vh; overflow: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--ink); color: var(--bg); padding: 9px 14px; border-radius: 9999px; font-size: 12.5px; font-weight: 700; opacity: 0; transform: translateY(8px); transition: 180ms; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Stagecraft Vault</span>
+        <span class="pill mono" id="dbBadge">SQLite FTS5</span>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="guide">Hướng dẫn Team</button>
+        <button class="tab" data-tab="styles">Styles Preview</button>
+        <button class="tab" data-tab="layouts">Layouts × Styles</button>
+        <button class="tab" data-tab="media">Media Video</button>
+        <button class="tab" data-tab="search">Tra cứu FTS5</button>
+      </div>
+      <div class="stats-strip mono" id="statsStrip">Đang tải DB...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: VISUAL TEAM GUIDE -->
+    <section class="panel active" id="panel-guide">
+      <div class="hero-box">
+        <span class="step-badge">TEAM UI VAULT · ZERO JARGON</span>
+        <h1>Cả team chỉ cần nói tiếng Việt tự nhiên — AI tự lo Style, Layout &amp; Nhất quán</h1>
+        <p class="muted" style="max-width:780px;margin:0">
+          Không ai trong team phải nhớ mã style hay tên layout. Mọi thành viên chỉ cần mở dự án trong Antigravity / Cursor / Claude Code và chat như nói với designer. MCP <code>stagecraft</code> sẽ tự đọc khóa dự án, tra SQLite FTS5 và kiểm tra lỗi AI Slop ở hậu trường.
+        </p>
+
+        <div class="flow-row">
+          <div class="flow-node">
+            <span class="step-badge">01 · NGƯỜI DÙNG</span>
+            <h3>Nói yêu cầu tự nhiên</h3>
+            <p class="muted" style="font-size:12.5px;margin:0">"Làm trang quản lý hóa đơn cho admin" hoặc "Học style web https://polar.sh lưu cho team"</p>
+          </div>
+          <div class="flow-node">
+            <span class="step-badge">02 · SKILL + MCP</span>
+            <h3>AI tự dịch &amp; tra DB</h3>
+            <p class="muted" style="font-size:12.5px;margin:0">Tự kích hoạt <code>SKILL.md</code>, đọc <code>.ui-lock.json</code> và tìm kiếm FTS5 trong <code>.cache/vault.db</code>.</p>
+          </div>
+          <div class="flow-node">
+            <span class="step-badge">03 · STYLE × LAYOUT</span>
+            <h3>Trộn Spec chuẩn 100%</h3>
+            <p class="muted" style="font-size:12.5px;margin:0">Gắn đúng màu, font, bo góc của dự án lên Layout đã chọn + ép đủ 5 state (loading/empty/error).</p>
+          </div>
+          <div class="flow-node">
+            <span class="step-badge">04 · GIT SYNC</span>
+            <h3>Làm giàu kho chung</h3>
+            <p class="muted" style="font-size:12.5px;margin:0">Mẫu mới lưu JSON/MD vào <code>vault/custom/</code> → <code>git push/pull</code> là cả team tự sync SQLite, 0 conflict.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:24px">5 tình huống dùng thực tế (Copy dán thẳng vào chat)</h2>
+      <div class="grid grid-2" id="usecaseGrid"></div>
+
+      <div class="hero-box" style="margin-top:24px">
+        <div class="toolbar" style="margin-bottom:10px">
+          <div>
+            <h2>Cài đặt 1 lần cho thành viên mới (Antigravity / Cursor / Claude Code)</h2>
+            <p class="muted" style="margin:0;font-size:12.5px">Clone repo <code>stagecraft</code> rồi dán đoạn config này vào <code>mcp_config.json</code> (đổi đường dẫn cho khớp máy).</p>
+          </div>
+          <button class="btn btn-primary" id="copyMcpBtn">Copy MCP Config</button>
+        </div>
+        <pre class="code" id="mcpConfigPre"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE STYLES PREVIEW -->
+    <section class="panel" id="panel-styles">
+      <div class="toolbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap" id="styleFilters">
+          <button class="tab active" data-sf="all">Tất cả</button>
+          <button class="tab" data-sf="app">SaaS App</button>
+          <button class="tab" data-sf="marketing">Marketing</button>
+          <button class="tab" data-sf="light">Sáng (Light)</button>
+          <button class="tab" data-sf="dark">Tối (Dark)</button>
+        </div>
+        <input class="input" id="styleSearch" placeholder="Lọc style (vd: attio, linear, dark, fintech)..." style="min-width:260px" />
+      </div>
+      <div class="grid grid-3" id="stylesGrid"></div>
+    </section>
+
+    <!-- TAB 3: LAYOUTS x STYLES MIXER -->
+    <section class="panel" id="panel-layouts">
+      <div class="toolbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="tab active" data-lf="all">Tất cả (30)</button>
+          <button class="tab" data-lf="landing">Landing (16)</button>
+          <button class="tab" data-lf="app">SaaS App (14)</button>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <label class="muted" style="font-size:12.5px">Xem thử với Style:</label>
+          <select class="select" id="layoutStylePicker"></select>
+        </div>
+      </div>
+      <div class="grid grid-3" id="layoutsGrid"></div>
+    </section>
+
+    <!-- TAB 4: LIVE MEDIA VIDEO PREVIEW -->
+    <section class="panel" id="panel-media">
+      <div class="toolbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input class="input" id="mediaSearch" placeholder="Tìm video/cutout (vd: ai, dark, silk, fintech, villa)..." style="min-width:280px" />
+          <select class="select" id="mediaTone">
+            <option value="all">Tone: Tất cả</option>
+            <option value="dark">Tone tối (Dark)</option>
+            <option value="light">Tone sáng (Light)</option>
+          </select>
+          <select class="select" id="mediaSpace">
+            <option value="all">Vùng trống chữ: Tất cả</option>
+            <option value="top">Trống phía trên (top)</option>
+            <option value="left">Trống bên trái (left)</option>
+            <option value="center">Trống ở giữa (center)</option>
+          </select>
+        </div>
+        <span class="muted mono" id="mediaCount" style="font-size:12px"></span>
+      </div>
+      <div class="grid grid-4" id="mediaGrid"></div>
+    </section>
+
+    <!-- TAB 5: FULL FTS5 DB SEARCH -->
+    <section class="panel" id="panel-search">
+      <div class="toolbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1">
+          <input class="input" id="ftsQuery" placeholder="Tìm toàn bộ SQLite FTS5 (vd: liquid glass, scroll scrubber, approval, axon, pricing)..." style="flex:1;min-width:260px" />
+          <select class="select" id="ftsKind">
+            <option value="all">Mọi loại bản ghi</option>
+            <option value="spec">Full Precision Specs (16)</option>
+            <option value="technique">Motion Techniques (58)</option>
+            <option value="component">React/TS Components (166)</option>
+            <option value="style">Styles (22)</option>
+            <option value="layout">Layouts (30)</option>
+            <option value="asset">Media Assets (166)</option>
+          </select>
+          <select class="select" id="ftsSurface">
+            <option value="all">Mọi bề mặt</option>
+            <option value="landing">Landing</option>
+            <option value="app">SaaS App</option>
+          </select>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden" id="ftsResults"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <span class="pill mono" id="modalKind"></span>
+          <h2 id="modalTitle" style="margin:6px 0 0"></h2>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary" id="modalCopyBtn">Copy nội dung</button>
+          <button class="btn" id="modalCloseBtn">Đóng (Esc)</button>
+        </div>
+      </div>
+      <pre class="code" id="modalBody"></pre>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Đã copy!</div>
+
+  <script>
+    const USE_CASES = [
+      {
+        badge: "1 · DỰ ÁN MỚI",
+        title: "Chưa biết chọn giao diện kiểu gì",
+        prompt: "Mình chuẩn bị làm SaaS quản lý vận hành cho SME, đề xuất 3 hướng giao diện phù hợp rồi dựng giúp mình trang giới thiệu trước nhé.",
+        behind: "AI tra 22 styles trong SQLite → đưa 3 lựa chọn dễ hiểu → khóa .ui-lock.json + DESIGN.md → ghép Style × Layout + video hợp tone.",
+      },
+      {
+        badge: "2 · VIẾT LẠI LANDING",
+        title: "Repo đã có landing page, muốn đập đi làm lại cho đẹp",
+        prompt: "Đọc landing page hiện tại của repo này. Giữ nguyên nội dung sản phẩm, bảng giá và các link điều hướng thật, nhưng thiết kế lại toàn bộ giao diện, bố cục và chuyển động theo phong cách tối hiện đại, làm xong chụp ảnh desktop + mobile kiểm tra rồi báo tôi.",
+        behind: "Giữ 100% logic/route cũ → áp 1 signature motion + 2 quiet moves từ kho 58 techniques → kiểm tra verify_ui_consistency.",
+      },
+      {
+        badge: "3 · DỌN AI SLOP ADMIN",
+        title: "Admin có sẵn bị lòe loẹt, 4 thẻ KPI rỗng",
+        prompt: "Phần admin đang bị kiểu AI slop. Hãy khóa 1 chuẩn sáng gọn kiểu Stripe/Attio, làm lại trước khung Sidebar/Header chung và trang Quản lý đơn hàng (giữ nguyên API/state cũ, đưa bảng tác vụ lên đầu, đủ trạng thái loading/empty/error) để tôi duyệt trước khi nhân rộng.",
+        behind: "Khóa chuẩn bảng 1px hairline + 1 màu accent duy nhất → loại bỏ gradient/sparkle/nút chết → ép đủ 5 trạng thái thật.",
+      },
+      {
+        badge: "4 · HỌC TỪ URL WEB ĐẸP",
+        title: "Lướt thấy web đẹp muốn lưu lại cho cả team",
+        prompt: "Ê trang https://polar.sh này nhìn gọn đẹp quá, học bảng màu, font chữ và bố cục của nó lưu lại vào kho của team để mấy dự án sau xài nhé.",
+        behind: "Playwright tự trích computed tokens + khung section → ghi JSON sạch vào vault/custom/ → git push là cả team có ngay.",
+      },
+      {
+        badge: "5 · CẤT COMPONENT TEAM",
+        title: "Vừa code xong component ngon muốn tái sử dụng",
+        prompt: "Cái bảng giá mình vừa code trong PricingSection.tsx ngon rồi đó, kiểm tra sạch lỗi rồi lưu vào kho của team để mốt tái sử dụng.",
+        behind: "Chạy count-finish.mjs rà lỗi → lưu component + trích layout vào vault/custom/ → lập chỉ mục FTS5 ngay lập tức.",
+      },
+    ];
+
+    const MCP_SNIPPET = JSON.stringify({
+      mcpServers: {
+        stagecraft: {
+          disabled: false,
+          command: "/Users/doantran/.local/share/fnm/aliases/default/bin/node",
+          args: ["/Users/doantran/dev/personal/stagecraft/bin/stagecraft.mjs", "mcp"],
+          env: { NODE_NO_WARNINGS: "1" },
+        },
+      },
+    }, null, 2);
+
+    let allStyles = [];
+    let allLayouts = [];
+    let styleFilter = "all";
+    let layoutFilter = "all";
+    let modalText = "";
+
+    function toast(msg = "Đã copy!") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1500);
+    }
+
+    function copy(text, msg) {
+      navigator.clipboard?.writeText(text).catch(() => {});
+      toast(msg || "Đã copy vào clipboard!");
+    }
+
+    function openModal(kind, title, text) {
+      modalText = text;
+      document.getElementById("modalKind").textContent = kind;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").textContent = text;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    // Tabs
+    document.querySelectorAll(".tabs .tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tabs .tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "media" && !window._mediaLoaded) loadMedia();
+        if (btn.dataset.tab === "search" && !window._ftsLoaded) runFts();
+      });
+    });
+
+    // Render Guide Use Cases
+    document.getElementById("mcpConfigPre").textContent = MCP_SNIPPET;
+    document.getElementById("copyMcpBtn").onclick = () => copy(MCP_SNIPPET, "Đã copy MCP config!");
+    document.getElementById("usecaseGrid").innerHTML = USE_CASES.map((u, i) => `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span class="step-badge" style="margin:0">${esc(u.badge)}</span>
+          <button class="btn" data-copy-uc="${i}">Copy câu mẫu</button>
+        </div>
+        <h3>${esc(u.title)}</h3>
+        <div style="background:var(--surface-2);border-left:3px solid var(--accent);padding:10px 12px;border-radius:8px;font-size:13px">
+          "${esc(u.prompt)}"
+        </div>
+        <p class="muted" style="font-size:12px;margin:0"><strong>Hệ thống tự xử lý:</strong> ${esc(u.behind)}</p>
+      </div>
+    `).join("");
+    document.querySelectorAll("[data-copy-uc]").forEach((b) => {
+      b.onclick = () => copy(USE_CASES[Number(b.dataset.copyUc)].prompt, "Đã copy câu prompt tự nhiên!");
+    });
+
+    // Render Live Style Preview Cards
+    function renderStyles() {
+      const q = (document.getElementById("styleSearch").value || "").toLowerCase().trim();
+      const filtered = allStyles.filter((s) => {
+        if (styleFilter === "app" && s.surfaceScope !== "app" && s.surfaceScope !== "universal") return false;
+        if (styleFilter === "marketing" && s.surfaceScope !== "marketing" && s.surfaceScope !== "universal") return false;
+        if (styleFilter === "light" && s.mode !== "light") return false;
+        if (styleFilter === "dark" && s.mode !== "dark") return false;
+        if (q && !(s.name + " " + s.id + " " + s.summary + " " + s.tags.join(" ")).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById("stylesGrid").innerHTML = filtered.map((s) => {
+        const t = s.tokens;
+        const rCard = (s.radiusScale[1] || 12) + "px";
+        const rBtn = (s.radiusScale[s.radiusScale.length - 1] || 9999) + "px";
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <div>
+                <strong>${esc(s.name)}</strong>
+                <span class="muted mono" style="font-size:11px;margin-left:6px">${esc(s.id)}</span>
+              </div>
+              <span class="pill mono">${esc(s.surfaceScope)} · ${esc(s.mode)}</span>
+            </div>
+
+            <div class="mini-preview" style="background:${t.background};color:${t.foreground};border-color:${t.border};font-family:${t.bodyFont || s.typography.bodyFont}">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;opacity:0.75">
+                <span style="font-weight:700">${esc(s.name)} UI</span>
+                <span style="font-size:10px;padding:2px 7px;border-radius:9999px;background:${t.muted};color:${t.mutedForeground}">Radii ${s.radiusScale.join("/")}</span>
+              </div>
+              <div style="background:${t.card};border:1px solid ${t.border};border-radius:${rCard};padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <div>
+                  <div style="font-weight:700;font-size:13px;font-family:${s.typography.headingFont}">Primary Task Queue</div>
+                  <div style="font-size:11px;color:${t.mutedForeground}">1px hairline · single accent</div>
+                </div>
+                <span style="background:${t.primary};color:${t.primaryForeground};border-radius:${rBtn};padding:5px 10px;font-size:11px;font-weight:700;white-space:nowrap">Action</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:${t.mutedForeground}">
+                <span style="width:7px;height:7px;border-radius:9999px;background:${t.accent};display:inline-block"></span>
+                <span>Accent ${esc(t.accent)} · Paired: ${esc(s.pairedStyleId || "self")}</span>
+              </div>
+            </div>
+
+            <p class="muted" style="font-size:12px;margin:0">${esc(s.summary)}</p>
+            <div class="swatches">
+              ${[["bg", t.background], ["card", t.card], ["ink", t.foreground], ["accent", t.accent]].map(([k, v]) => `
+                <button class="swatch mono" data-copy-hex="${esc(v)}"><span class="swatch-dot" style="background:${v}"></span>${k} ${esc(v)}</button>
+              `).join("")}
+            </div>
+            <div style="display:flex;gap:8px;margin-top:auto">
+              <button class="btn" data-inspect-style="${esc(s.id)}">Xem DESIGN.md</button>
+              <button class="btn" data-try-style="${esc(s.id)}">Thử với Layouts →</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-copy-hex]").forEach((b) => {
+        b.onclick = () => copy(b.dataset.copyHex, "Đã copy mã màu " + b.dataset.copyHex);
+      });
+      document.querySelectorAll("[data-inspect-style]").forEach((b) => {
+        b.onclick = async () => {
+          const data = await fetch("/api/item?id=" + encodeURIComponent(b.dataset.inspectStyle)).then((r) => r.json());
+          openModal("STYLE CONTRACT", data.item.name, JSON.stringify(data.item, null, 2));
+        };
+      });
+      document.querySelectorAll("[data-try-style]").forEach((b) => {
+        b.onclick = () => {
+          document.getElementById("layoutStylePicker").value = b.dataset.tryStyle;
+          renderLayouts();
+          document.querySelector('.tab[data-tab="layouts"]').click();
+        };
+      });
+    }
+
+    // Visual Wireframe Builder for Any Layout dressed in Active Style
+    function buildWireframe(layout, style) {
+      const t = style.tokens;
+      const boxStyle = `background:${t.card};border:1px solid ${t.border};color:${t.foreground};`;
+      const accentBox = `background:${t.accent};color:${t.primaryForeground};`;
+      const mutedBox = `background:${t.muted};color:${t.mutedForeground};border:1px solid ${t.border};`;
+      const id = layout.id;
+
+      if (id.includes("split") || id.includes("walkthrough") || id.includes("sandbox") || id.includes("onboarding") || id.includes("auth-split")) {
+        return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1">
+          <div class="wf-box" style="${boxStyle}flex-direction:column;gap:4px"><span>Copy / Controls</span><span style="${accentBox}padding:2px 8px;border-radius:9999px;font-size:9.5px">Primary CTA</span></div>
+          <div class="wf-box" style="${mutedBox}">Interactive Demo / Visual</div>
+        </div>`;
+      }
+      if (id.includes("bento")) {
+        return `<div style="display:grid;grid-template-columns:7fr 5fr;gap:6px;flex:1">
+          <div class="wf-box" style="${boxStyle}">7-col Live Widget</div>
+          <div class="wf-box" style="${mutedBox}">5-col Telemetry</div>
+          <div style="grid-column:span 2;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+            <div class="wf-box" style="${boxStyle}">Cell 3</div><div class="wf-box" style="${boxStyle}">Cell 4</div><div class="wf-box" style="${boxStyle}">Cell 5</div>
+          </div>
+        </div>`;
+      }
+      if (id.includes("sidebar") || id.includes("crm") || id.includes("ops") || id.includes("approval") || id.includes("trace")) {
+        return `<div style="display:grid;grid-template-columns:3fr 9fr;gap:8px;flex:1">
+          <div class="wf-box" style="${mutedBox}">Views / Rail</div>
+          <div class="wf-box" style="${boxStyle}flex-direction:column;gap:5px;align-items:stretch;padding:8px">
+            <div style="display:flex;justify-content:space-between;font-size:9.5px"><span>Task / Hairline Table</span><span style="color:${t.accent}">Action</span></div>
+            <div style="height:1px;background:${t.border}"></div>
+            <div style="height:8px;border-radius:4px;background:${t.muted}"></div>
+            <div style="height:8px;border-radius:4px;background:${t.muted}"></div>
+          </div>
+        </div>`;
+      }
+      if (id.includes("pricing") || id.includes("comparison") || id.includes("kanban")) {
+        return `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;flex:1">
+          <div class="wf-box" style="${boxStyle}">Col 1</div>
+          <div class="wf-box" style="${boxStyle}border-color:${t.accent}">Col 2 (Focus)</div>
+          <div class="wf-box" style="${boxStyle}">Col 3</div>
+        </div>`;
+      }
+      if (id.includes("scroll") || id.includes("portal") || id.includes("dive") || id.includes("parallax")) {
+        return `<div class="wf-box" style="${mutedBox}flex:1;flex-direction:column;gap:6px">
+          <span style="font-size:9.5px;opacity:0.7">STICKY RUNWAY · 210–250vh</span>
+          <div style="${boxStyle}padding:8px 18px;border-radius:9999px">Expanding Visual / Scrub Stage</div>
+        </div>`;
+      }
+      return `<div class="wf-box" style="${boxStyle}flex:1;flex-direction:column;gap:6px">
+        <span>${esc(layout.slot.toUpperCase())}</span>
+        <span style="${accentBox}padding:2px 10px;border-radius:9999px;font-size:9.5px">Focused CTA</span>
+      </div>`;
+    }
+
+    function renderLayouts() {
+      const styleId = document.getElementById("layoutStylePicker").value || (allStyles[0]?.id || "attio");
+      const activeStyle = allStyles.find((s) => s.id === styleId) || allStyles[0];
+      if (!activeStyle) return;
+      const t = activeStyle.tokens;
+      const filtered = allLayouts.filter((l) => layoutFilter === "all" || l.surface === layoutFilter);
+
+      document.getElementById("layoutsGrid").innerHTML = filtered.map((l) => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong style="font-size:13.5px">${esc(l.title)}</strong>
+            <span class="pill mono">${esc(l.surface)} · ${esc(l.slot)}</span>
+          </div>
+          <div class="wireframe" style="background:${t.background};color:${t.foreground};border-color:${t.border}">
+            ${buildWireframe(l, activeStyle)}
+          </div>
+          <p class="muted" style="font-size:12px;margin:0">${esc(l.summary)}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto">
+            <span class="mono muted" style="font-size:10.5px">States: ${esc(l.requiredStates.join("/"))}</span>
+            <button class="btn btn-primary" data-compose-layout="${esc(l.id)}" data-compose-surface="${esc(l.surface)}">Ghép Spec Live</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-compose-layout]").forEach((b) => {
+        b.onclick = async () => {
+          const lid = b.dataset.composeLayout;
+          const surf = b.dataset.composeSurface;
+          const sid = document.getElementById("layoutStylePicker").value;
+          const data = await fetch(`/api/compose?surface=${encodeURIComponent(surf)}&style=${encodeURIComponent(sid)}&layouts=${encodeURIComponent(lid)}`).then((r) => r.json());
+          openModal(`COMPOSED SPEC (${sid} × ${lid})`, `Build Spec sẵn sàng cho AI Agent`, data.specMarkdown);
+        };
+      });
+    }
+
+    // Load Media Preview Grid
+    async function loadMedia() {
+      window._mediaLoaded = true;
+      const q = document.getElementById("mediaSearch").value || "";
+      const tone = document.getElementById("mediaTone").value;
+      const textSpace = document.getElementById("mediaSpace").value;
+      const data = await fetch(`/api/assets?q=${encodeURIComponent(q)}&tone=${tone}&textSpace=${textSpace}&limit=48`).then((r) => r.json());
+      document.getElementById("mediaCount").textContent = `${data.assets.length} media hiển thị`;
+      document.getElementById("mediaGrid").innerHTML = data.assets.map((a) => `
+        <div class="card" style="padding:12px">
+          <div class="video-box">
+            ${a.mediaType.includes("video")
+              ? `<video src="${esc(a.url)}" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()"></video>`
+              : `<img src="${esc(a.url)}" alt="${esc(a.title)}" loading="lazy" />`}
+            <span class="safe-tag mono">${esc(a.tone)} · text: ${esc(a.textSpace)}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <strong style="font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.title)}</strong>
+            <button class="btn" data-copy-url="${esc(a.url)}">Copy URL</button>
+          </div>
+          <p class="muted" style="font-size:11.5px;margin:0">${esc(a.description)}</p>
+        </div>
+      `).join("");
+      document.querySelectorAll("[data-copy-url]").forEach((b) => {
+        b.onclick = () => copy(b.dataset.copyUrl, "Đã copy Media URL!");
+      });
+    }
+
+    // Full FTS5 Search
+    async function runFts() {
+      window._ftsLoaded = true;
+      const q = document.getElementById("ftsQuery").value || "";
+      const kind = document.getElementById("ftsKind").value;
+      const surface = document.getElementById("ftsSurface").value;
+      const data = await fetch(`/api/search?q=${encodeURIComponent(q)}&kind=${kind}&surface=${surface}&limit=40`).then((r) => r.json());
+      const box = document.getElementById("ftsResults");
+      if (data.results.length === 0) {
+        box.innerHTML = `<div style="padding:24px;text-align:center" class="muted">Không tìm thấy bản ghi khớp từ khóa.</div>`;
+        return;
+      }
+      box.innerHTML = data.results.map((r) => `
+        <div class="list-row" data-open-id="${esc(r.id)}">
+          <div style="min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="pill mono">${esc(r.kind)}</span>
+              <strong>${esc(r.title)}</strong>
+              <span class="mono muted" style="font-size:11px">${esc(r.id)}</span>
+            </div>
+            <p class="muted" style="font-size:12px;margin:4px 0 0">${esc(r.summary)}</p>
+          </div>
+          <span class="btn">Xem chi tiết</span>
+        </div>
+      `).join("");
+      document.querySelectorAll("[data-open-id]").forEach((row) => {
+        row.onclick = async () => {
+          const data = await fetch("/api/item?id=" + encodeURIComponent(row.dataset.openId)).then((r) => r.json());
+          const body = data.item?.content || JSON.stringify(data.item, null, 2);
+          openModal(data.kind.toUpperCase(), data.item?.title || data.item?.name || row.dataset.openId, body);
+        };
+      });
+    }
+
+    // Event bindings
+    document.querySelectorAll("#styleFilters .tab").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#styleFilters .tab").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        styleFilter = b.dataset.sf;
+        renderStyles();
+      };
+    });
+    document.getElementById("styleSearch").oninput = renderStyles;
+
+    document.querySelectorAll("[data-lf]").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("[data-lf]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        layoutFilter = b.dataset.lf;
+        renderLayouts();
+      };
+    });
+    document.getElementById("layoutStylePicker").onchange = renderLayouts;
+
+    document.getElementById("mediaSearch").oninput = loadMedia;
+    document.getElementById("mediaTone").onchange = loadMedia;
+    document.getElementById("mediaSpace").onchange = loadMedia;
+
+    document.getElementById("ftsQuery").oninput = runFts;
+    document.getElementById("ftsKind").onchange = runFts;
+    document.getElementById("ftsSurface").onchange = runFts;
+
+    document.getElementById("modalCloseBtn").onclick = closeModal;
+    document.getElementById("modalCopyBtn").onclick = () => copy(modalText, "Đã copy toàn bộ nội dung!");
+    document.getElementById("modalBackdrop").onclick = (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    };
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // Boot
+    async function boot() {
+      const [stats, sData, lData] = await Promise.all([
+        fetch("/api/stats").then((r) => r.json()),
+        fetch("/api/styles").then((r) => r.json()),
+        fetch("/api/layouts").then((r) => r.json()),
+      ]);
+      allStyles = sData.styles || [];
+      allLayouts = lData.layouts || [];
+      const total = stats.styles + stats.layouts + stats.blueprintsTotal + stats.assets;
+      document.getElementById("statsStrip").textContent =
+        `${stats.styles} Styles · ${stats.layouts} Layouts · ${stats.blueprintsTotal} Specs/Code · ${stats.assets} Media (${total} bản ghi)`;
+
+      const picker = document.getElementById("layoutStylePicker");
+      picker.innerHTML = allStyles
+        .map((s) => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.mode)} · ${esc(s.surfaceScope)})</option>`)
+        .join("");
+
+      renderStyles();
+      renderLayouts();
+    }
+    boot();
+  </script>
+</body>
+</html>
