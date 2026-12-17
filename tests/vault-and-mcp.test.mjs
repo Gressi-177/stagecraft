@@ -401,6 +401,8 @@ test("6. Live SQLite Vault Web Explorer (stagecraft ui) serves HTML + live DB pr
     assert.equal(htmlRes.status, 200);
     const html = await htmlRes.text();
     assert.match(html, /Stagecraft Docs/);
+    assert.match(html, /Semantic Radar/);
+    assert.match(html, /"user-chat"/);
 
     const stats = await fetch(`${started.url}/api/stats`).then((r) => r.json());
     assert.ok(stats.styles >= 22);
@@ -428,12 +430,9 @@ test("6. Live SQLite Vault Web Explorer (stagecraft ui) serves HTML + live DB pr
     assert.equal(fpIr.healthChecks.length, 4);
     assert.ok(fpIr.stats.styles >= 22);
 
-    const fpRes = await fetch(`${started.url}/floorplan`);
-    assert.equal(fpRes.status, 200);
-    const fpHtml = await fpRes.text();
-    assert.match(fpHtml, /Floorplan/);
-    assert.match(fpHtml, /Semantic Radar/);
-    assert.match(fpHtml, /"user-chat"/);
+    const fpRes = await fetch(`${started.url}/floorplan`, { redirect: "manual" });
+    assert.equal(fpRes.status, 302);
+    assert.equal(fpRes.headers.get("location"), "/#ban-do-kien-truc");
   } finally {
     if (server) await new Promise((resolve) => server.close(resolve));
     if (prevDb === undefined) delete process.env.STAGECRAFT_DB_PATH;
@@ -458,18 +457,19 @@ test("7. Cloudflare Worker static bundle builds and serves Docs + Floorplan + JS
 
     const docsRes = await worker.fetch(new Request("https://stagecraft.vietdoan.workers.dev/"));
     assert.equal(docsRes.status, 200);
-    assert.match(await docsRes.text(), /Stagecraft Docs/);
+    const docsText = await docsRes.text();
+    assert.match(docsText, /Stagecraft Docs/);
+    assert.match(docsText, /Semantic Radar/);
+    assert.match(docsText, /"user-chat"/);
 
     const fpRes = await worker.fetch(new Request("https://stagecraft.vietdoan.workers.dev/floorplan"));
-    assert.equal(fpRes.status, 200);
-    const fpText = await fpRes.text();
-    assert.match(fpText, /Semantic Radar/);
-    assert.match(fpText, /"user-chat"/);
+    assert.equal(fpRes.status, 302);
 
     const statsRes = await worker.fetch(new Request("https://stagecraft.vietdoan.workers.dev/api/stats"));
     assert.equal(statsRes.status, 200);
     const statsJson = await statsRes.json();
     assert.ok(statsJson.styles >= 22);
+    assert.equal(statsJson.dbPath, ".cache/vault.db");
 
     const irRes = await worker.fetch(new Request("https://stagecraft.vietdoan.workers.dev/api/floorplan"));
     assert.equal(irRes.status, 200);

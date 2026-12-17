@@ -2,12 +2,14 @@
 // Stagecraft v6.0 — Deterministic Git-Tracked Vault Seed Generator.
 // Populates vault/{styles,layouts,blueprints,assets,custom} from verified local sources.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VAULT_DIR = path.join(REPO_ROOT, "vault");
-const MS_SKILL_DIR = "/Users/doantran/.agents/skills/motionsites-web-builder";
+const MS_SKILL_DIR =
+  process.env.STAGECRAFT_UPSTREAM_DIR || path.join(os.homedir(), ".agents", "skills", "motionsites-web-builder");
 
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });

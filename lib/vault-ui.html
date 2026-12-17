@@ -1,542 +1,368 @@
 <!doctype html>
 <html lang="vi" data-theme="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Stagecraft Docs — Hướng Dẫn Sử Dụng Team UI Vault</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stagecraft Docs — Tài liệu &amp; Bản đồ Kiến trúc Tương tác</title>
+  <meta name="description" content="Git-synced SQLite FTS5 UI Vault, Orthogonal Style x Layout Composer, 6-Tool MCP Server &amp; Archify x Floorplan Interactive Architecture Docs." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root, [data-theme="dark"] {
-      --bg: #090a0f;
-      --bg-elev: #0f1118;
-      --surface: #131620;
-      --surface-hover: #191d2b;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --ink: #f3f5f9;
-      --ink-soft: #c5ccd9;
-      --muted: #8b94a8;
+    :root {
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+
+      /* Docs Dark Theme (Mintlify / Fumadocs Grade) */
+      --bg: #090b10;
+      --bg-elev: #0f131b;
+      --surface: #131824;
+      --surface-2: #192030;
+      --ink: #f4f6fb;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --accent-ink: #04131d;
-      --ok: #10b981;
-      --ok-soft: rgba(16, 185, 129, 0.14);
-      --warn: #f59e0b;
-      --err: #ef4444;
-      --err-soft: rgba(239, 68, 68, 0.14);
-      --code-bg: #06070b;
-      --shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-ink: #031524;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --err: #fb7185;
+      --err-soft: rgba(251, 113, 133, 0.15);
+      --code-bg: #0d111a;
+      --shadow: 0 20px 44px -24px rgba(0, 0, 0, 0.8);
     }
 
-    [data-theme="light"] {
+    html[data-theme="light"] {
       --bg: #ffffff;
       --bg-elev: #f8fafc;
       --surface: #f8fafc;
-      --surface-hover: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
+      --surface-2: #f1f5f9;
       --ink: #0f172a;
       --ink-soft: #334155;
       --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.22);
       --accent: #0284c7;
-      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-soft: rgba(2, 132, 199, 0.10);
       --accent-ink: #ffffff;
       --ok: #059669;
-      --ok-soft: rgba(5, 150, 105, 0.12);
+      --ok-soft: rgba(5, 150, 105, 0.11);
       --warn: #d97706;
-      --err: #dc2626;
-      --err-soft: rgba(220, 38, 38, 0.1);
+      --err: #e11d48;
+      --err-soft: rgba(225, 29, 72, 0.10);
       --code-bg: #0f172a;
-      --shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.16);
+      --shadow: 0 18px 36px -22px rgba(15, 23, 42, 0.18);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 15px;
-      line-height: 1.68;
+      font-family: var(--sans);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, h4 {
-      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      margin: 0;
-    }
-    code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; cursor: pointer; }
+    body.fp-fs-lock { overflow: hidden; }
+    a { color: inherit; }
+    button { font-family: inherit; cursor: pointer; color: inherit; }
+    .mono { font-family: var(--mono); }
 
     /* Top Sticky Docs Header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 60;
       height: 58px;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1420px;
+      max-width: 1480px;
       height: 100%;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 800;
       font-size: 15px;
-      letter-spacing: -0.03em;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
     }
     .brand-mark {
       width: 26px;
       height: 26px;
       border-radius: 8px;
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: linear-gradient(135deg, #22d3ee, #34d399);
+      color: #020617;
       display: grid;
       place-items: center;
+      font-family: var(--mono);
       font-weight: 800;
       font-size: 13px;
     }
     .ver-pill {
       font-size: 11px;
-      font-weight: 600;
       padding: 2px 8px;
-      border-radius: 9999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
     }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .top-actions { display: flex; align-items: center; gap: 7px; }
     .search-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
       height: 34px;
-      padding: 0 12px;
-      border-radius: 10px;
+      min-width: 200px;
+      padding: 0 10px 0 12px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
       font-size: 12.5px;
-      min-width: 190px;
+      display: inline-flex;
+      align-items: center;
       justify-content: space-between;
-      transition: 150ms;
+      gap: 10px;
     }
     .search-trigger:hover { border-color: var(--border-strong); color: var(--ink); }
     .kbd {
       font-size: 10.5px;
       padding: 1px 6px;
-      border-radius: 6px;
+      border-radius: 5px;
       border: 1px solid var(--border);
       background: var(--bg);
-      color: var(--muted);
     }
     .icon-btn {
       height: 34px;
       padding: 0 11px;
-      border-radius: 10px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink-soft);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      text-decoration: none;
       white-space: nowrap;
-      transition: 150ms;
+      transition: 140ms;
     }
     .icon-btn:hover { border-color: var(--border-strong); color: var(--ink); }
     .icon-btn-primary {
       background: var(--ink);
       color: var(--bg);
       border-color: var(--ink);
+      font-weight: 700;
     }
     .icon-btn-primary:hover { opacity: 0.9; color: var(--bg); }
     .mobile-menu-btn { display: none; }
 
-    /* 3-Column Mintlify/Fumadocs Shell */
+    /* 3-Column Mintlify Docs Shell */
     .docs-shell {
-      max-width: 1420px;
+      max-width: 1480px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 256px minmax(0, 1fr) 220px;
-      gap: 0;
+      grid-template-columns: 252px minmax(0, 1fr) 208px;
       align-items: start;
     }
-
-    /* Left Sidebar */
     .sidebar {
       position: sticky;
       top: 58px;
       height: calc(100vh - 58px);
       overflow-y: auto;
-      padding: 24px 18px 40px 20px;
+      padding: 20px 14px 28px;
       border-right: 1px solid var(--border);
     }
-    .nav-group { margin-bottom: 22px; }
+    .nav-group { margin-bottom: 18px; }
     .nav-group-title {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 8px;
-      padding-left: 10px;
+      padding: 0 10px 6px;
     }
     .nav-link {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 10px;
+      display: block;
+      padding: 6.5px 10px;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
-      color: var(--muted);
-      border-left: 2px solid transparent;
-      transition: 140ms;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: 130ms;
     }
-    .nav-link:hover { color: var(--ink); background: var(--surface); }
+    .nav-link:hover { background: var(--surface); color: var(--ink); }
     .nav-link.active {
-      color: var(--accent);
       background: var(--accent-soft);
-      font-weight: 600;
-      border-left-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
     }
     .live-db-card {
-      margin-top: 24px;
+      margin-top: 14px;
       padding: 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
-      font-size: 11.5px;
+      font-size: 12px;
     }
     .live-dot {
       display: inline-block;
       width: 7px;
       height: 7px;
-      border-radius: 9999px;
+      border-radius: 50%;
       background: var(--ok);
-      box-shadow: 0 0 0 3px var(--ok-soft);
       margin-right: 6px;
-      animation: pulseDot 2s infinite;
+      box-shadow: 0 0 8px var(--ok);
     }
 
-    /* Main Editorial Column */
+    /* Center Reading Column */
     .doc-content {
       min-width: 0;
-      padding: 36px 48px 96px;
-      max-width: 880px;
+      padding: 34px 42px 96px;
+      max-width: 1020px;
       width: 100%;
       margin: 0 auto;
     }
     .chapter {
-      padding-top: 12px;
       padding-bottom: 52px;
+      margin-bottom: 52px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 44px;
       scroll-margin-top: 76px;
     }
-    .chapter:last-child { border-bottom: none; margin-bottom: 0; }
+    .chapter:last-child { border-bottom: none; }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
+      font-family: var(--mono);
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    .doc-h1 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.12; font-weight: 800; }
-    .doc-h2 { font-size: clamp(21px, 2.4vw, 26px); line-height: 1.22; font-weight: 700; margin-bottom: 10px; }
-    .doc-lead { font-size: 16px; color: var(--ink-soft); margin: 12px 0 0; max-width: 680px; }
-    .doc-p { color: var(--ink-soft); margin: 10px 0 18px; }
+    .doc-h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .doc-h2 {
+      margin: 0 0 12px;
+      font-size: clamp(21px, 2.4vw, 27px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+    }
+    .doc-lead {
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      margin: 0 0 18px;
+      max-width: 78ch;
+    }
+    .doc-p {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin: 0 0 16px;
+    }
     .inline-code {
-      font-size: 12.5px;
+      font-family: var(--mono);
+      font-size: 0.88em;
       padding: 2px 6px;
       border-radius: 6px;
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      background: var(--surface);
       color: var(--ink);
     }
-
-    /* Callouts */
     .callout {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      margin: 18px 0;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
       font-size: 13.5px;
-      color: var(--ink-soft);
+      margin: 16px 0 22px;
     }
-    .callout-accent { border-left: 3px solid var(--accent); background: var(--accent-soft); }
-    .callout-ok { border-left: 3px solid var(--ok); background: var(--ok-soft); }
+    .jump-map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      transition: 140ms;
+    }
+    .jump-map-btn:hover { background: var(--accent); color: var(--accent-ink); }
 
-    /* Prompt / Code Block Windows */
+    /* Code Windows & Prompts */
     .code-win {
-      border-radius: 12px;
+      border-radius: 13px;
+      overflow: hidden;
       border: 1px solid var(--border);
       background: var(--code-bg);
-      color: #e5eaf4;
-      overflow: hidden;
-      margin: 16px 0;
-      box-shadow: var(--shadow);
+      color: #e2e8f0;
+      margin: 14px 0;
     }
     .code-win-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      padding: 9px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.03);
+      padding: 8px 13px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
       font-size: 11.5px;
       color: #94a3b8;
     }
     .code-win-body {
-      padding: 14px 16px;
-      font-size: 13px;
+      padding: 13px 15px;
+      font-size: 12.5px;
       line-height: 1.6;
       overflow-x: auto;
       margin: 0;
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .prompt-quote {
-      font-family: "Inter", sans-serif;
-      font-size: 14.5px;
-      color: #f8fafc;
-      line-height: 1.65;
-    }
+    .prompt-quote { font-family: var(--sans); font-size: 14px; color: #f8fafc; line-height: 1.6; }
     .copy-mini {
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
       color: #f8fafc;
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 11.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: 140ms;
-    }
-    .copy-mini:hover { background: rgba(255, 255, 255, 0.16); }
-
-    /* Interactive Diagram Containers */
-    .diagram-card {
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 18px;
-      margin: 22px 0;
-      box-shadow: var(--shadow);
-    }
-    .diagram-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill-btn {
-      padding: 5px 12px;
-      border-radius: 9999px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: 150ms;
-    }
-    .pill-btn:hover { color: var(--ink); border-color: var(--border-strong); }
-    .pill-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-    .ticker-bar {
-      margin-top: 14px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-    }
-
-    /* Animated SVG Wire & Pulse Styles */
-    .svg-stage { width: 100%; overflow-x: auto; }
-    .svg-stage svg { display: block; width: 100%; height: auto; min-width: 580px; }
-    .wire-base { stroke: var(--border-strong); stroke-width: 2; fill: none; }
-    .wire-flow {
-      stroke: var(--accent);
-      stroke-width: 2.2;
-      fill: none;
-      stroke-dasharray: 7 11;
-      animation: dashFlow 1.2s linear infinite;
-    }
-    .wire-flow-ok {
-      stroke: var(--ok);
-      stroke-width: 2.2;
-      fill: none;
-      stroke-dasharray: 6 10;
-      animation: dashFlow 1.4s linear infinite;
-    }
-    .svg-node rect {
-      fill: var(--bg-elev);
-      stroke: var(--border-strong);
-      stroke-width: 1.5;
-      transition: stroke 260ms, filter 260ms;
-    }
-    .svg-node.is-active rect {
-      stroke: var(--accent);
-      stroke-width: 2.2;
-      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.32));
-    }
-    .svg-node text { fill: var(--ink); font-family: "Inter", sans-serif; }
-    .svg-node .node-sub { fill: var(--muted); font-size: 11px; }
-    .svg-node .node-tag { fill: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; }
-
-    @keyframes dashFlow {
-      from { stroke-dashoffset: 36; }
-      to { stroke-dashoffset: 0; }
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.65; transform: scale(1.15); }
-    }
-    @keyframes scanSweep {
-      0% { top: 8%; opacity: 0; }
-      15% { opacity: 0.95; }
-      85% { opacity: 0.95; }
-      100% { top: 92%; opacity: 0; }
-    }
-    @keyframes shimmerRow {
-      0% { opacity: 0.35; }
-      50% { opacity: 0.85; }
-      100% { opacity: 0.35; }
-    }
-
-    /* Diagram 2: Style x Layout Morphing Trio */
-    .morph-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .morph-screen {
-      border-radius: 12px;
-      padding: 13px;
-      border: 1px solid var(--border);
-      transition: background 380ms ease, color 380ms ease, border-color 380ms ease;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      min-height: 176px;
-    }
-
-    /* Diagram 3: AI Slop Scanner */
-    .slop-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .slop-box {
-      position: relative;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      padding: 14px;
-      overflow: hidden;
-    }
-    .laser-line {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--err), transparent);
-      box-shadow: 0 0 12px var(--err);
-      animation: scanSweep 2.8s ease-in-out infinite;
-      pointer-events: none;
-    }
-    .defect-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      border-radius: 7px;
+      padding: 3px 10px;
       font-size: 11px;
       font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      background: var(--err-soft);
-      color: var(--err);
+      white-space: nowrap;
     }
-    .ok-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      background: var(--ok-soft);
-      color: var(--ok);
-    }
-    .skel-bar {
-      height: 10px;
-      border-radius: 6px;
-      background: var(--border-strong);
-      animation: shimmerRow 1.3s ease-in-out infinite;
-    }
+    .copy-mini:hover { background: rgba(255,255,255,.18); }
 
-    /* Clean Docs Table & Steps */
-    .docs-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 16px 0;
-      font-size: 13.5px;
-    }
-    .docs-table th, .docs-table td {
-      text-align: left;
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    .docs-table th {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      background: var(--surface);
-    }
-    .steps-list { display: flex; flex-direction: column; gap: 14px; margin: 18px 0; }
+    /* Steps, Tables, Diagrams */
+    .steps-list { display: flex; flex-direction: column; gap: 16px; margin: 18px 0; }
     .step-item {
       display: grid;
       grid-template-columns: 30px minmax(0, 1fr);
@@ -546,15 +372,202 @@
     .step-num {
       width: 28px;
       height: 28px;
-      border-radius: 9999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 12px;
       display: grid;
       place-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
       margin-top: 2px;
+    }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 16px 0; }
+    .docs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .docs-table th, .docs-table td {
+      text-align: left;
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .docs-table th {
+      background: var(--surface);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .diagram-card {
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      margin: 20px 0;
+      box-shadow: var(--shadow);
+    }
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: 140ms;
+    }
+    .pill-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+    .pill-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .ticker-bar {
+      margin-top: 12px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .ok-chip {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .defect-chip {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--err-soft);
+      color: var(--err);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Chapter 3 Morph + Connected Lock Hub */
+    .lock-hub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 12px;
+    }
+    .lock-wires-svg { width: 100%; height: 40px; display: block; }
+    .wire-base { fill: none; stroke: var(--border-strong); stroke-width: 2; }
+    .wire-flow { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-dasharray: 6 10; animation: wireMove 1.4s linear infinite; }
+    .wire-flow-ok { fill: none; stroke: var(--ok); stroke-width: 2.2; stroke-dasharray: 6 10; animation: wireMove 1.4s linear infinite; }
+    @keyframes wireMove { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+    .morph-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .morph-screen {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 12px;
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: background 260ms, color 260ms, border-color 260ms;
+    }
+
+    /* Chapter 5 Health Check + 5-State Admin */
+    .slop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .slop-box {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 13px;
+    }
+    .health-list { display: flex; flex-direction: column; gap: 7px; }
+    .health-item {
+      text-align: left;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: 140ms;
+    }
+    .health-item:hover { border-color: var(--border-strong); }
+    .health-item.active { border-color: var(--err); background: var(--err-soft); }
+    .sev-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.2);
+      color: var(--err);
+    }
+    .sev-pill.med { background: rgba(251, 191, 36, 0.2); color: var(--warn); }
+    .skel-bar {
+      height: 11px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--surface-2) 25%, var(--border-strong) 50%, var(--surface-2) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite;
+    }
+    @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+    /* Chapter 7 Git SVG */
+    .svg-stage { width: 100%; overflow-x: auto; }
+    .svg-stage svg { width: 100%; min-width: 640px; height: auto; display: block; }
+    .svg-node rect { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; transition: 180ms; }
+    .svg-node.is-active rect { stroke: var(--accent); stroke-width: 2.2; }
+    .svg-node text { fill: var(--ink); font-family: var(--sans); }
+    .svg-node .node-tag { font-family: var(--mono); font-size: 10px; fill: var(--accent); font-weight: 700; }
+    .svg-node .node-sub { font-size: 11px; fill: var(--muted); }
+    .git-node-btn { cursor: pointer; }
+    .git-receipt {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12.5px;
+    }
+
+    /* Chapter 8 MCP Grid */
+    .mcp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+    .mcp-card {
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     /* Right Sticky TOC */
@@ -563,10 +576,10 @@
       top: 58px;
       height: calc(100vh - 58px);
       overflow-y: auto;
-      padding: 28px 18px 40px 16px;
+      padding: 24px 14px;
     }
     .toc-title {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -575,32 +588,391 @@
     }
     .toc-link {
       display: block;
-      padding: 5px 0 5px 12px;
-      font-size: 12.5px;
+      padding: 4.5px 0 4.5px 10px;
+      border-left: 2px solid transparent;
+      font-size: 12px;
       color: var(--muted);
-      border-left: 1px solid var(--border);
-      transition: 140ms;
+      text-decoration: none;
     }
     .toc-link:hover { color: var(--ink); }
-    .toc-link.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+    .toc-link.active { border-left-color: var(--accent); color: var(--accent); font-weight: 600; }
 
-    /* Cmd+K Search Modal */
+    /* =====================================================================
+       NATIVE IN-DOM ARCHIFY x FLOORPLAN INTERACTIVE CONSOLE (ZERO IFRAME)
+       ===================================================================== */
+    .fp-console {
+      --fp-bg: #020617;
+      --fp-bg-rgb: 2, 6, 23;
+      --fp-grid: #1e293b;
+      --fp-surface: #0f172a;
+      --fp-hover: #162038;
+      --fp-raise: #1e293b;
+      --fp-elev: rgba(15, 23, 42, .92);
+      --fp-ink: #f8fafc;
+      --fp-ink-2: #cbd5e1;
+      --fp-muted: #94a3b8;
+      --fp-dim: #64748b;
+      --fp-border: rgba(148, 163, 184, .2);
+      --fp-border-strong: rgba(148, 163, 184, .36);
+      --fp-r-card: 16px;
+      --fp-shadow-card: 0 1px 0 rgba(255,255,255,.04) inset, 0 14px 30px -18px rgba(0,0,0,.95);
+      --fp-shadow-float: 0 16px 40px rgba(0,0,0,.45);
+      --c-chat: #22d3ee;
+      --c-skill: #fbbf24;
+      --c-mcp: #34d399;
+      --c-sqlite: #a78bfa;
+      --c-composer: #38bdf8;
+      --c-harvester: #fb923c;
+      --c-antislop: #fb7185;
+      --c-git: #94a3b8;
+      --fp-chat-w: 300px;
+      --fp-insp-w: 332px;
+
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: 610px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--fp-bg);
+      color: var(--fp-ink);
+      box-shadow: var(--shadow);
+      margin: 18px 0 8px;
+      scroll-margin-top: 72px;
+    }
+    .fp-console[data-preset="blueprint"] {
+      --fp-bg: #071528;
+      --fp-bg-rgb: 7, 21, 40;
+      --fp-grid: rgba(56, 189, 248, .22);
+      --fp-surface: #0c213d;
+      --fp-hover: #122d52;
+      --fp-raise: #163661;
+      --fp-elev: rgba(12, 33, 61, .94);
+      --fp-border: rgba(56, 189, 248, .3);
+      --fp-border-strong: rgba(56, 189, 248, .55);
+      --fp-r-card: 5px;
+      --fp-shadow-card: none;
+    }
+    .fp-console[data-preset="light"] {
+      --fp-bg: #f8fafc;
+      --fp-bg-rgb: 248, 250, 252;
+      --fp-grid: #cbd5e1;
+      --fp-surface: #ffffff;
+      --fp-hover: #f8fafc;
+      --fp-raise: #f1f5f9;
+      --fp-elev: rgba(255, 255, 255, .94);
+      --fp-ink: #0f172a;
+      --fp-ink-2: #334155;
+      --fp-muted: #475569;
+      --fp-dim: #64748b;
+      --fp-border: rgba(15, 23, 42, .12);
+      --fp-border-strong: rgba(15, 23, 42, .25);
+      --fp-shadow-card: 0 1px 2px rgba(15,23,42,.05), 0 12px 24px -18px rgba(15,23,42,.22);
+      --c-chat: #0891b2;
+      --c-skill: #d97706;
+      --c-mcp: #059669;
+      --c-sqlite: #7c3aed;
+      --c-composer: #0284c7;
+      --c-harvester: #ea580c;
+      --c-antislop: #e11d48;
+      --c-git: #475569;
+    }
+    .fp-console.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      height: 100vh;
+      width: 100vw;
+      margin: 0;
+      border-radius: 0;
+      border: 0;
+      --fp-chat-w: 348px;
+      --fp-insp-w: 356px;
+    }
+
+    /* Simulated Chat Pane inside Console */
+    .fp-chat {
+      width: var(--fp-chat-w);
+      flex: none;
+      height: 100%;
+      background: var(--fp-surface);
+      border-right: 1px solid var(--fp-border);
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .fp-console.chat-hidden .fp-chat { display: none; }
+    .fp-chat-head {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--fp-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .fp-chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .fp-msg-user {
+      align-self: flex-end;
+      max-width: 92%;
+      background: var(--fp-raise);
+      border: 1px solid var(--fp-border);
+      border-radius: 12px 12px 4px 12px;
+      padding: 8px 11px;
+      line-height: 1.45;
+    }
+    .fp-msg-ai { color: var(--fp-ink-2); line-height: 1.5; }
+    .fp-msg-ai strong { color: var(--fp-ink); }
+    .fp-tools {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(var(--fp-bg-rgb), .55);
+      border: 1px solid var(--fp-border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11.5px;
+    }
+    .fp-tool-row { display: flex; gap: 6px; align-items: baseline; color: var(--fp-ink-2); }
+    .fp-tool-row .sub { margin-left: auto; color: var(--fp-muted); font-family: var(--mono); font-size: 10px; }
+    .fp-chips { display: flex; flex-direction: column; gap: 6px; }
+    .fp-chip {
+      text-align: left;
+      background: transparent;
+      border: 1px solid var(--fp-border);
+      border-radius: 10px;
+      padding: 7.5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fp-ink);
+      transition: 140ms;
+    }
+    .fp-chip:hover { background: var(--fp-raise); border-color: var(--fp-border-strong); }
+    .fp-chip.active { border-color: var(--c-chat); background: color-mix(in srgb, var(--c-chat) 12%, transparent); }
+    .fp-chip.danger { border-color: color-mix(in srgb, #fb7185 45%, transparent); color: #fb7185; font-weight: 600; }
+
+    /* Spatial Stage inside Console */
+    .fp-stage {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--fp-bg);
+      background-image: radial-gradient(var(--fp-grid) 1.1px, transparent 1.1px);
+      background-size: 24px 24px;
+    }
+    .fp-console[data-preset="blueprint"] .fp-stage {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, .08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, .08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    #canvasSvg { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; touch-action: none; }
+    #canvasSvg.panning { cursor: grabbing; }
+    #viewport { transform-origin: 0 0; }
+    #viewport.anim { transition: transform .5s var(--ease); }
+
+    .fp-toolbar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      pointer-events: none;
+      transition: right .3s var(--ease);
+    }
+    .fp-console.inspector-open .fp-toolbar { right: calc(var(--fp-insp-w) + 10px); }
+    .fp-tb-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      pointer-events: auto;
+      background: var(--fp-elev);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--fp-border);
+      border-radius: 10px;
+      padding: 3px;
+      box-shadow: var(--fp-shadow-float);
+    }
+    .fp-btn {
+      height: 29px;
+      padding: 0 9px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--fp-ink-2);
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .fp-btn:hover { background: var(--fp-raise); color: var(--fp-ink); }
+    .fp-btn.active { background: color-mix(in srgb, var(--c-chat) 18%, transparent); color: var(--c-chat); border-color: color-mix(in srgb, var(--c-chat) 42%, transparent); }
+    .fp-btn.primary { background: var(--c-chat); color: #020617; font-weight: 700; }
+    .fp-btn.danger { color: #fb7185; }
+    .fp-btn.danger.active { background: rgba(251, 113, 133, .16); border-color: rgba(251, 113, 133, .45); }
+    .fp-seg { display: inline-flex; background: rgba(var(--fp-bg-rgb), .55); border-radius: 7px; padding: 2px; gap: 2px; }
+    .fp-seg button { border: 0; background: transparent; height: 25px; padding: 0 8px; border-radius: 5px; font-size: 11px; font-weight: 600; color: var(--fp-muted); }
+    .fp-seg button.on { background: var(--fp-raise); color: var(--fp-ink); }
+    .fp-badge {
+      min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+      background: #fb7185; color: #020617; font-family: var(--mono); font-size: 10px; font-weight: 800; display: inline-grid; place-items: center;
+    }
+
+    .fp-flow-bar, .fp-route-bar {
+      position: absolute;
+      top: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 13;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--fp-elev);
+      border: 1px solid color-mix(in srgb, var(--c-chat) 45%, transparent);
+      border-radius: 999px;
+      padding: 5px 10px 5px 12px;
+      font-size: 12px;
+      box-shadow: var(--fp-shadow-float);
+      max-width: calc(100% - 24px);
+    }
+    .fp-flow-bar.show, .fp-route-bar.show { display: flex; }
+
+    /* SVG <foreignObject> Floorplan Cards */
+    .fp-node foreignObject { overflow: visible; pointer-events: none; }
+    .fp-card {
+      pointer-events: auto;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--fp-r-card);
+      background: var(--fp-surface);
+      border: 1.5px solid var(--fp-border);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: var(--fp-shadow-card);
+      transition: transform .22s var(--ease), border-color .2s, box-shadow .22s, opacity .22s;
+    }
+    .fp-node:hover .fp-card { background: var(--fp-hover); border-color: color-mix(in srgb, var(--nc) 68%, transparent); transform: translateY(-2px); }
+    .fp-node.selected .fp-card, .fp-node.flow-active .fp-card {
+      border-color: var(--nc);
+      box-shadow: 0 0 0 1.5px var(--nc), 0 0 0 6px color-mix(in srgb, var(--nc) 16%, transparent), var(--fp-shadow-card);
+    }
+    .fp-node.flash .fp-card { animation: cardFlash .8s ease 2; }
+    @keyframes cardFlash { 50% { box-shadow: 0 0 0 2px #fb7185, 0 0 0 11px rgba(251, 113, 133, .28); } }
+    #canvasSvg.dim .fp-node:not(.hl) { opacity: .23; }
+    #canvasSvg.dim .fp-edge:not(.hl) { opacity: .14; }
+    .fp-head { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .fp-ico {
+      width: 28px; height: 28px; border-radius: 8px; flex: none; display: grid; place-items: center;
+      color: var(--nc); background: color-mix(in srgb, var(--nc) 15%, transparent); border: 1px solid color-mix(in srgb, var(--nc) 28%, transparent);
+    }
+    .fp-ico svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .fp-title { font-size: 13.5px; font-weight: 700; line-height: 1.28; color: var(--fp-ink); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .fp-console.dev-lens .fp-title { font-family: var(--mono); font-size: 12px; }
+    .fp-desc { font-size: 11.8px; line-height: 1.46; color: var(--fp-muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .fp-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 3px; }
+    .fp-meta { font-family: var(--mono); font-size: 10px; color: var(--fp-ink-2); background: rgba(var(--fp-bg-rgb), .55); border: 1px solid var(--fp-border); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .fp-rw { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; color: #34d399; background: rgba(52,211,153,.14); border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+    .fp-rw::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .fp-drill-hint { font-size: 10px; font-weight: 600; color: var(--nc); opacity: .8; white-space: nowrap; }
+    .fp-anote { padding: 5px 8px; border-radius: 9px; background: color-mix(in srgb, var(--nc) 16%, transparent); border: 1px solid color-mix(in srgb, var(--nc) 42%, transparent); font-size: 11px; line-height: 1.35; font-weight: 600; color: var(--fp-ink); }
+    .fp-health-flag { position: absolute; top: -9px; right: 10px; background: #fb7185; color: #020617; font-family: var(--mono); font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    #canvasSvg.lod-low .fp-desc, #canvasSvg.lod-low .fp-drill-hint { display: none; }
+    #canvasSvg.lod-low .fp-title { font-size: 18px; -webkit-line-clamp: 3; }
+
+    .edge-path { fill: none; stroke-width: 2; transition: opacity .22s; }
+    .edge-flow { fill: none; stroke-width: 2.6; stroke-dasharray: 7 11; animation: edgeDash 1.4s linear infinite; pointer-events: none; }
+    @keyframes edgeDash { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+    .edge-pill-bg { fill: var(--fp-surface); stroke: var(--fp-border-strong); stroke-width: 1; }
+    .edge-pill-txt { fill: var(--fp-ink); font-family: var(--mono); font-size: 10px; font-weight: 600; }
+
+    /* Semantic Radar & Camera Controls */
+    .fp-radar-dock {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 11;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      transition: right .3s var(--ease);
+    }
+    .fp-console.inspector-open .fp-radar-dock { right: calc(var(--fp-insp-w) + 12px); }
+    .fp-radar-box {
+      width: 158px;
+      background: var(--fp-elev);
+      border: 1px solid var(--fp-border);
+      border-radius: 11px;
+      padding: 6px;
+      box-shadow: var(--fp-shadow-float);
+    }
+    .fp-radar-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: .08em; color: var(--fp-muted); margin-bottom: 4px; }
+    #radarSvg { width: 144px; height: 84px; display: block; border-radius: 6px; background: rgba(var(--fp-bg-rgb), .72); border: 1px solid var(--fp-border); cursor: crosshair; }
+    .fp-cam { display: flex; gap: 3px; background: var(--fp-elev); border: 1px solid var(--fp-border); border-radius: 9px; padding: 3px; }
+    .fp-cam button { height: 26px; min-width: 26px; padding: 0 7px; border: 0; border-radius: 6px; background: transparent; color: var(--fp-ink-2); font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
+    .fp-cam button:hover { background: var(--fp-raise); color: var(--fp-ink); }
+
+    /* Right Slide-Over Evidence & Health Inspector */
+    .fp-inspector {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: var(--fp-insp-w);
+      background: var(--fp-surface);
+      border-left: 1px solid var(--fp-border);
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .28s var(--ease);
+      box-shadow: -10px 0 32px rgba(0,0,0,.35);
+    }
+    .fp-console.inspector-open .fp-inspector { transform: translateX(0); }
+    .fp-insp-head { padding: 12px 14px; border-bottom: 1px solid var(--fp-border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .fp-insp-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; font-size: 12.5px; }
+    .fp-sec-lbl { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--fp-muted); margin-bottom: 5px; }
+    .fp-ev-pill { font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 999px; background: rgba(52,211,153,.13); border: 1px solid rgba(52,211,153,.35); color: #34d399; }
+    .fp-rel-btn { width: 100%; text-align: left; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--fp-border); background: var(--fp-raise); color: var(--fp-ink); font-size: 11.5px; display: flex; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+    .fp-prompt-box { padding: 9px 11px; border-radius: 9px; background: rgba(var(--fp-bg-rgb), .6); border: 1px solid var(--fp-border); line-height: 1.48; }
+    .fp-health-card { padding: 11px; border-radius: 12px; border: 1px solid var(--fp-border); background: rgba(var(--fp-bg-rgb), .52); display: flex; flex-direction: column; gap: 7px; }
+
+    /* Cmd+K Docs Search Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
-      z-index: 70;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(6px);
+      z-index: 150;
+      background: rgba(2, 6, 23, .62);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: flex-start;
       justify-content: center;
-      padding: 12vh 16px 24px;
+      padding-top: 12vh;
     }
     .modal-bg.open { display: flex; }
     .search-modal {
-      width: 100%;
-      max-width: 560px;
-      border-radius: 16px;
+      width: min(560px, calc(100% - 28px));
+      border-radius: 15px;
       border: 1px solid var(--border-strong);
       background: var(--bg-elev);
       overflow: hidden;
@@ -609,7 +981,7 @@
     .search-modal input {
       width: 100%;
       padding: 14px 16px;
-      border: none;
+      border: 0;
       border-bottom: 1px solid var(--border);
       background: transparent;
       color: var(--ink);
@@ -620,9 +992,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 16px;
+      padding: 10px 16px;
       border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
     }
     .search-hit:hover { background: var(--surface); }
@@ -631,11 +1003,11 @@
       position: fixed;
       right: 20px;
       bottom: 20px;
-      z-index: 80;
+      z-index: 200;
       background: var(--ink);
       color: var(--bg);
       padding: 9px 15px;
-      border-radius: 9999px;
+      border-radius: 999px;
       font-size: 12.5px;
       font-weight: 700;
       opacity: 0;
@@ -645,115 +1017,37 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 1180px) {
-      .docs-shell { grid-template-columns: 240px minmax(0, 1fr); }
+    @media (max-width: 1220px) {
+      .docs-shell { grid-template-columns: 236px minmax(0, 1fr); }
       .toc { display: none; }
-      .doc-content { padding: 28px 30px 80px; }
+      .doc-content { padding: 28px 26px 80px; }
     }
     @media (max-width: 860px) {
       .docs-shell { grid-template-columns: 1fr; }
       .sidebar {
         display: none;
         position: fixed;
-        top: 58px;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 50;
+        top: 58px; left: 0; right: 0; bottom: 0;
+        z-index: 55;
         background: var(--bg);
         border-right: none;
       }
       .sidebar.open { display: block; }
       .mobile-menu-btn { display: inline-flex; }
-      .brand { white-space: nowrap; font-size: 14px; }
-      .ver-pill, #topCopyMcpBtn, #topFloorplanBtn { display: none; }
+      .brand { font-size: 14px; }
+      .ver-pill, #topCopyMcpBtn, #topGithubBtn, #topFsBtn { display: none; }
       .search-trigger { min-width: 0; }
       .search-trigger .search-label { display: none; }
-      .doc-content { padding: 24px 18px 72px; min-width: 0; overflow-x: clip; }
-      .morph-grid, .slop-grid { grid-template-columns: 1fr; }
+      .doc-content { padding: 22px 16px 72px; min-width: 0; overflow-x: clip; }
+      .morph-grid, .slop-grid, .mcp-grid { grid-template-columns: 1fr; }
+      .fp-console { height: 500px; }
+      .fp-chat { position: absolute; inset: 0 auto 0 0; width: min(300px, 88%); box-shadow: 12px 0 32px rgba(0,0,0,.5); }
+      .fp-radar-box, .fp-hide-sm { display: none; }
+      .fp-console.inspector-open .fp-toolbar, .fp-console.inspector-open .fp-radar-dock { right: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .wire-flow, .wire-flow-ok, .laser-line, .live-dot, .skel-bar { animation: none !important; }
-    }
-
-    /* v6.3 Archify x Floorplan Embedded Enhancements */
-    .fp-embed-shell {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border-strong);
-      background: #020617;
-      box-shadow: var(--shadow);
-      margin: 20px 0 8px;
-    }
-    .fp-embed-frame {
-      width: 100%;
-      height: 560px;
-      border: 0;
-      display: block;
-    }
-    @media (max-width: 860px) {
-      .fp-embed-frame { height: 460px; }
-    }
-    .lock-hub {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      font-size: 12px;
-    }
-    .lock-wires-svg {
-      width: 100%;
-      height: 44px;
-      display: block;
-    }
-    .health-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .health-item {
-      text-align: left;
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: 150ms;
-    }
-    .health-item:hover { border-color: var(--border-strong); }
-    .health-item.active {
-      border-color: var(--err);
-      background: var(--err-soft);
-    }
-    .sev-pill {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(244, 63, 94, 0.2);
-      color: var(--err);
-    }
-    .sev-pill.med {
-      background: rgba(245, 158, 11, 0.2);
-      color: var(--warn);
-    }
-    .git-node-btn { cursor: pointer; }
-    .git-receipt {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 12px;
-      line-height: 1.55;
+      .wire-flow, .wire-flow-ok, .edge-flow, .skel-bar, .fp-node.flash .fp-card { animation: none !important; }
+      #viewport.anim { transition: none !important; }
     }
   </style>
 </head>
@@ -761,13 +1055,13 @@
   <!-- Sticky Top Docs Header -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex;align-items:center;gap:9px">
         <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở mục lục">☰</button>
         <a href="#tong-quan" class="brand">
           <span class="brand-mark">S</span>
           <span>Stagecraft Docs</span>
         </a>
-        <span class="ver-pill mono">v6.3</span>
+        <span class="ver-pill mono">v6.4</span>
       </div>
 
       <div class="top-actions">
@@ -775,139 +1069,238 @@
           <span class="search-label">Tìm nhanh trong docs...</span>
           <span class="kbd mono">⌘K</span>
         </button>
-        <a class="icon-btn" id="topFloorplanBtn" href="/floorplan" style="text-decoration:none;border-color:var(--accent);color:var(--accent)">🗺️ Floorplan</a>
+        <button class="icon-btn" id="topFsBtn" title="Phóng to bản đồ tương tác (F)">🗺️ Bản đồ (F)</button>
         <button class="icon-btn" id="themeToggleBtn">Sáng / Tối</button>
+        <a class="icon-btn" id="topGithubBtn" href="https://github.com/Gressi-177/stagecraft" target="_blank" rel="noopener">GitHub ↗</a>
         <button class="icon-btn icon-btn-primary" id="topCopyMcpBtn">Copy MCP</button>
       </div>
     </div>
   </header>
 
   <div class="docs-shell">
-    <!-- Left Sticky Sidebar -->
+    <!-- Left Sticky Navigation Sidebar -->
     <aside class="sidebar" id="sidebar">
       <div class="nav-group">
         <div class="nav-group-title">Bắt đầu</div>
-        <a class="nav-link active" href="#tong-quan">1. Tổng quan &amp; Nguyên lý</a>
+        <a class="nav-link active" href="#tong-quan">1. Tổng quan &amp; Bản đồ sống</a>
         <a class="nav-link" href="#cai-dat">2. Cài đặt trong 2 phút</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Hướng dẫn thực chiến</div>
-        <a class="nav-link" href="#du-an-moi">3. Khởi tạo dự án mới</a>
+        <a class="nav-link" href="#du-an-moi">3. Khởi tạo dự án SaaS mới</a>
         <a class="nav-link" href="#sua-landing">4. Viết lại Landing có sẵn</a>
-        <a class="nav-link" href="#don-admin">5. Dọn sạch AI Slop Admin</a>
+        <a class="nav-link" href="#don-admin">5. Dọn AI Slop Admin (2 nhịp)</a>
+        <a class="nav-link" href="#lam-giau-kho">6. Làm giàu kho 3 kênh</a>
+        <a class="nav-link" href="#dong-bo-git">7. Đồng bộ Git 0-conflict</a>
       </div>
       <div class="nav-group">
-        <div class="nav-group-title">Mở rộng cho Team</div>
-        <a class="nav-link" href="#lam-giau-kho">6. Làm giàu kho thư viện</a>
-        <a class="nav-link" href="#dong-bo-git">7. Đồng bộ Git không conflict</a>
-        <a class="nav-link" href="#bang-tra-cuu">8. Kho hiện có gì?</a>
+        <div class="nav-group-title">Tham chiếu kỹ thuật</div>
+        <a class="nav-link" href="#tham-chieu-mcp">8. Chi tiết 6 công cụ MCP</a>
+        <a class="nav-link" href="#tham-chieu-cli">9. Bảng lệnh CLI đầy đủ</a>
+        <a class="nav-link" href="#bang-tra-cuu">10. Kho SQLite hiện có</a>
       </div>
 
       <div class="live-db-card">
-        <div style="font-weight:700;margin-bottom:4px"><span class="live-dot"></span>SQLite FTS5 đang sống</div>
+        <div style="font-weight:700;margin-bottom:4px"><span class="live-dot"></span>SQLite FTS5 Vault</div>
         <div class="mono" style="color:var(--muted);line-height:1.5" id="sidebarStats">
           22 Styles · 30 Layouts<br />240 Specs/Code · 166 Media
         </div>
       </div>
     </aside>
 
-    <!-- Center Editorial Docs Column -->
+    <!-- Center Editorial Documentation Column -->
     <main class="doc-content">
-      <!-- CHAPTER 1 -->
+      <!-- CHAPTER 1: OVERVIEW + UNIFIED NATIVE ARCHIFY x FLOORPLAN CONSOLE -->
       <section class="chapter" id="tong-quan">
-        <div class="eyebrow">Bắt đầu · Kiến trúc Zero-Jargon</div>
-        <h1 class="doc-h1">Tài liệu dùng Stagecraft cho cả Team</h1>
+        <div class="eyebrow">Open-Source · Zero-Jargon UI Architecture</div>
+        <h1 class="doc-h1">Stagecraft — Tài liệu &amp; Bản đồ Kiến trúc Tương tác</h1>
         <p class="doc-lead">
-          Một kho tri thức giao diện nội bộ chạy trên <strong>SQLite FTS5 + MCP + Skill</strong>. Thành viên trong team chỉ cần chat bằng tiếng Việt bình thường — AI sẽ tự khóa bảng màu, chọn bố cục, đồng bộ từ Landing vào tới Admin và kiểm tra lỗi AI Slop ở hậu trường.
+          Một kho tri thức giao diện chạy trên <strong>SQLite FTS5 + 6-Tool MCP + Auto-Skill</strong> cho <strong>Antigravity, Cursor, Claude Code và Codex</strong>. Bạn chỉ cần chat bằng ngôn ngữ tự nhiên — hệ thống tự khóa bảng màu, ghép bố cục, đồng bộ từ Landing vào tới Admin và quét sạch lỗi AI Slop ở hậu trường.
         </p>
 
-        <div class="callout callout-accent">
+        <div class="callout">
           <div>
-            <strong>Nguyên tắc cốt lõi:</strong> Không ai trong team cần học thuộc mã style (<code class="inline-code">dark-cinematic-ai</code>) hay tên layout. Bạn cứ nói chuyện như nói với designer — phần dịch sang truy vấn SQLite do Skill &amp; MCP tự lo.
+            <strong>Nguyên tắc Zero-Jargon:</strong> Không ai cần học thuộc mã style (<code class="inline-code">dark-cinematic-ai</code>) hay tên layout. Nói chuyện như nói với designer — phần dịch sang truy vấn SQLite do <code class="inline-code">SKILL.md</code> &amp; MCP tự lo.
           </div>
         </div>
 
-        <!-- ARCHIFY x FLOORPLAN INTERACTIVE SPATIAL STAGE -->
-        <div class="fp-embed-shell">
-          <iframe
-            class="fp-embed-frame"
-            src="/floorplan?embed=1"
-            title="Bản đồ kiến trúc tương tác Stagecraft Floorplan × Archify"
-            loading="eager"
-          ></iframe>
-        </div>
-        <div class="ticker-bar" style="margin-top:8px;margin-bottom:16px">
-          <div style="font-size:12px;color:var(--muted)">
-            <strong>Mẹo tương tác:</strong> Kéo nền để di chuyển · <strong>Nhấp đúp vào bất kỳ khối nào</strong> để zoom vào bên trong (3 cột) · Chuyển <strong>💬 Tiếng Việt ↔ ⌨️ Góc Dev</strong> · Bấm kịch bản bên dưới bản đồ để xem luồng chạy từng bước.
+        <!-- NATIVE IN-DOM ARCHIFY x FLOORPLAN CONSOLE (NO IFRAME) -->
+        <div class="fp-console" id="ban-do-kien-truc" data-preset="signal">
+          <!-- Left Simulated Team Chat Pane -->
+          <aside class="fp-chat" id="fpChatPane" aria-label="Mô phỏng hội thoại">
+            <div class="fp-chat-head">
+              <div>
+                <div>Thử đóng vai người dùng</div>
+                <div class="mono" style="font-size:10px;color:var(--fp-muted)" id="fpChatStats">22 styles · 30 layouts</div>
+              </div>
+              <div style="display:flex;gap:3px">
+                <button class="fp-btn" id="fpReplayBtn" title="Chạy lại">↺</button>
+                <button class="fp-btn" id="fpHideChatBtn" title="Thu gọn khung chat">✕</button>
+              </div>
+            </div>
+            <div class="fp-chat-log" id="fpChatLog"></div>
+          </aside>
+
+          <!-- Right Spatial Floorplan Stage -->
+          <div class="fp-stage" id="fpStage">
+            <div class="fp-toolbar">
+              <div class="fp-tb-group">
+                <button class="fp-btn" id="fpShowChatBtn" style="display:none">💬 Chat</button>
+                <button class="fp-btn primary" id="fpDrillUpBtn" style="display:none">← Bản đồ tổng (Esc)</button>
+                <div class="fp-seg" id="fpLensToggle" role="group" aria-label="Chế độ ngôn ngữ">
+                  <button class="on" data-lens="plain">💬 Tiếng Việt</button>
+                  <button data-lens="dev">⌨️ Góc Dev</button>
+                </div>
+              </div>
+
+              <div class="fp-tb-group">
+                <button class="fp-btn fp-hide-sm" id="fpPresetBtn" title="Đổi giao diện bản đồ">🎨 Signal Flow</button>
+                <button class="fp-btn fp-hide-sm" id="fpRouteBtn" title="Dò đường đi A → B">🧭 Dò đường</button>
+                <button class="fp-btn danger" id="fpHealthBtn" title="Chẩn đoán AI Slop">
+                  🩺 Health <span class="fp-badge" id="fpHealthCount">4</span>
+                </button>
+                <button class="fp-btn fp-hide-sm" id="fpExportBtn" title="Xuất 1 file HTML độc lập">⬇ HTML</button>
+                <button class="fp-btn primary" id="fpFullscreenBtn" title="Phóng toàn màn hình (F)">⤢ Toàn màn hình</button>
+              </div>
+            </div>
+
+            <!-- Guided Flow Bar -->
+            <div class="fp-flow-bar" id="fpFlowBar">
+              <span class="mono" style="background:var(--c-chat);color:#020617;padding:2px 8px;border-radius:999px;font-weight:800;font-size:10.5px" id="fpFlowTag">Bước 1/5</span>
+              <strong style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px" id="fpFlowTitle">...</strong>
+              <button class="fp-btn" id="fpFlowPrev" style="height:24px;padding:0 6px">◀</button>
+              <button class="fp-btn" id="fpFlowPlay" style="height:24px;padding:0 6px">⏸</button>
+              <button class="fp-btn" id="fpFlowNext" style="height:24px;padding:0 6px">▶</button>
+              <button class="fp-btn" id="fpFlowExit" style="height:24px;padding:0 6px">✕</button>
+            </div>
+
+            <!-- Route Probe Bar -->
+            <div class="fp-route-bar" id="fpRouteBar">
+              <span id="fpRouteText">🧭 Chọn khối bắt đầu (A)...</span>
+              <button class="fp-btn" id="fpRouteClear" style="height:23px;padding:0 7px">Thoát</button>
+            </div>
+
+            <!-- Pan/Zoom SVG Stage -->
+            <svg id="canvasSvg" role="img" aria-label="Bản đồ kiến trúc tương tác Stagecraft">
+              <defs id="svgDefs"></defs>
+              <g id="viewport" class="anim">
+                <g id="layerZones"></g>
+                <g id="layerEdges"></g>
+                <g id="layerNodes"></g>
+                <g id="layerEdgeLabels"></g>
+              </g>
+            </svg>
+
+            <!-- Semantic Radar Minimap & Camera Controls -->
+            <div class="fp-radar-dock">
+              <div class="fp-radar-box">
+                <div class="fp-radar-head">
+                  <span>Semantic Radar</span>
+                  <span id="fpZoomPct">100%</span>
+                </div>
+                <svg id="radarSvg" viewBox="0 0 1480 860" preserveAspectRatio="xMidYMid meet"></svg>
+              </div>
+              <div class="fp-cam">
+                <button id="fpZoomOut" title="Thu nhỏ">−</button>
+                <button id="fpZoomFit" title="Vừa khung">Fit</button>
+                <button id="fpZoomIn" title="Phóng to">+</button>
+              </div>
+            </div>
+
+            <!-- Right Slide-Over Evidence & Health Inspector -->
+            <aside class="fp-inspector" id="fpInspector" aria-label="Chi tiết bằng chứng">
+              <div class="fp-insp-head">
+                <strong id="fpInspTitle" style="font-size:13.5px">Chi tiết khối</strong>
+                <button class="fp-btn" id="fpCloseInsp" style="height:26px;padding:0 7px">✕</button>
+              </div>
+              <div class="fp-insp-body" id="fpInspBody"></div>
+            </aside>
           </div>
-          <a class="pill-btn active" href="/floorplan" style="text-decoration:none">⤢ Mở Toàn Màn Hình + Chat</a>
+        </div>
+
+        <div class="ticker-bar">
+          <span style="color:var(--muted)">
+            <strong>Mẹo:</strong> Chọn 1 tình huống bên khung chat trái · <strong>Nhấp đúp thẻ</strong> để zoom 3 cột vào bên trong · Giữ <code class="inline-code">Ctrl/⌘ + cuộn</code> (hoặc bấm <strong>⤢ Toàn màn hình</strong>) để phóng to/thu nhỏ.
+          </span>
+          <span class="ok-chip">1 trang duy nhất · 0 iframe</span>
         </div>
       </section>
 
-      <!-- CHAPTER 2 -->
+      <!-- CHAPTER 2: 2-MINUTE SETUP -->
       <section class="chapter" id="cai-dat">
-        <div class="eyebrow">Bắt đầu · Thiết lập 1 lần</div>
-        <h2 class="doc-h2">2. Cài đặt trong 2 phút cho thành viên mới</h2>
+        <div class="eyebrow">Bắt đầu · Thiết lập 1 lần duy nhất</div>
+        <h2 class="doc-h2">2. Cài đặt trong 2 phút (Antigravity · Cursor · Claude Code · Codex)</h2>
         <p class="doc-p">
-          Chỉ cần Node.js 22+ hoặc 24 (đã có sẵn <code class="inline-code">node:sqlite</code> — không phải cài thêm thư viện C++ hay Docker).
+          Chỉ yêu cầu <strong>Node.js 22.5+ hoặc 24</strong> (có sẵn <code class="inline-code">node:sqlite</code> built-in — không cần biên dịch C++, không cần Docker).
         </p>
 
         <div class="steps-list">
           <div class="step-item">
             <div class="step-num">1</div>
             <div>
-              <strong>Clone repo <code class="inline-code">stagecraft</code> về máy</strong>
-              <p class="doc-p" style="margin:4px 0 0">Lần đầu MCP khởi chạy sẽ tự tạo file <code class="inline-code">.cache/vault.db</code> trong dưới 80ms từ dữ liệu Git.</p>
+              <strong>Clone repo mở từ GitHub về máy</strong>
+              <div class="code-win">
+                <div class="code-win-head">
+                  <span class="mono">Terminal</span>
+                  <button class="copy-mini" data-copy-text="git clone https://github.com/Gressi-177/stagecraft.git && cd stagecraft && npm test">Copy</button>
+                </div>
+                <pre class="code-win-body mono">git clone https://github.com/Gressi-177/stagecraft.git &amp;&amp; cd stagecraft &amp;&amp; npm test</pre>
+              </div>
+              <p class="doc-p" style="margin:4px 0 0">Lần chạy đầu sẽ tự tạo <code class="inline-code">.cache/vault.db</code> từ dữ liệu JSON trong dưới 80ms.</p>
             </div>
           </div>
+
           <div class="step-item">
             <div class="step-num">2</div>
             <div>
-              <strong>Dán cấu hình MCP vào IDE của bạn</strong>
+              <strong>Gắn MCP Server vào IDE bạn đang dùng</strong>
               <div class="pill-row" style="margin-top:8px" id="ideTabs">
                 <button class="pill-btn active" data-ide="antigravity">Antigravity</button>
                 <button class="pill-btn" data-ide="cursor">Cursor</button>
                 <button class="pill-btn" data-ide="claude">Claude Code</button>
+                <button class="pill-btn" data-ide="codex">Codex CLI</button>
               </div>
               <div class="code-win">
                 <div class="code-win-head">
                   <span class="mono" id="idePathLabel">~/.gemini/config/mcp_config.json</span>
-                  <button class="copy-mini" id="copyIdeBtn">Copy JSON</button>
+                  <button class="copy-mini" id="copyIdeBtn">Copy</button>
                 </div>
                 <pre class="code-win-body mono" id="ideCodeBody"></pre>
               </div>
             </div>
           </div>
+
           <div class="step-item">
             <div class="step-num">3</div>
             <div>
-              <strong>Gắn Skill toàn cục (để AI tự hiểu tiếng Việt tự nhiên)</strong>
+              <strong>Gắn Auto-Skill (để AI tự hiểu ngôn ngữ tự nhiên)</strong>
               <div class="code-win">
                 <div class="code-win-head">
-                  <span class="mono">Terminal (macOS / Linux)</span>
-                  <button class="copy-mini" data-copy-text="ln -s /Users/doantran/dev/personal/stagecraft ~/.gemini/config/skills/stagecraft">Copy</button>
+                  <span class="mono">Chạy bên trong thư mục vừa clone</span>
+                  <button class="copy-mini" data-copy-text='ln -s "$(pwd)" ~/.gemini/config/skills/stagecraft'>Copy</button>
                 </div>
-                <pre class="code-win-body mono">ln -s /Users/doantran/dev/personal/stagecraft ~/.gemini/config/skills/stagecraft</pre>
+                <pre class="code-win-body mono">ln -s "$(pwd)" ~/.gemini/config/skills/stagecraft</pre>
               </div>
+              <p class="doc-p" style="margin:4px 0 0">Với Claude Code và Cursor, repo đã tích hợp sẵn manifest <code class="inline-code">.claude-plugin/plugin.json</code> và <code class="inline-code">.cursor-plugin/plugin.json</code>.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- CHAPTER 3 -->
+      <!-- CHAPTER 3: NEW SAAS PROJECT + CONNECTED LOCK HUB -->
       <section class="chapter" id="du-an-moi">
-        <div class="eyebrow">Hướng dẫn thực chiến · Khởi tạo</div>
+        <div class="eyebrow">Hướng dẫn thực chiến · Khởi tạo dự án</div>
         <h2 class="doc-h2">3. Khởi tạo dự án mới (Nhiều Layout × Nhất quán 100%)</h2>
         <p class="doc-p">
-          Bệnh lớn nhất khi nhiều dev cùng dùng AI là mỗi trang ra một màu, một font, một kiểu bo góc. Stagecraft tách riêng <strong>Style (Bảng token)</strong> và <strong>Layout (Khung xương)</strong> rồi khóa chặt vào <code class="inline-code">.ui-lock.json</code> của dự án.
+          Bệnh phổ biến nhất khi dùng AI là mỗi màn hình ra một bảng màu, một font, một kiểu bo góc. Stagecraft tách độc lập <strong>Style (Bảng token)</strong> khỏi <strong>Layout (Khung xương DOM)</strong> và khóa chặt vào <code class="inline-code">.ui-lock.json</code> + <code class="inline-code">DESIGN.md</code> ngay trong repo dự án.
         </p>
+        <button class="jump-map-btn" data-jump-node="project-lock" data-jump-drill="0">📍 Xem khối Project Lock trên bản đồ tương tác</button>
 
-        <!-- ANIMATED DIAGRAM 2: ORTHOGONAL STYLE x LAYOUT MORPH -->
         <div class="diagram-card">
           <div class="diagram-toolbar">
             <div>
-              <strong style="font-size:13.5px">Mô phỏng trực tiếp: 1 Style đã khóa → 3 màn hình khác nhau cùng 1 ngôn ngữ</strong>
-              <div style="font-size:12px;color:var(--muted)">Bấm đổi Style bên phải (hoặc để tự chạy) để thấy cả Landing, CRM Table và Billing đổi đồng bộ tức thì.</div>
+              <strong style="font-size:13.5px">Mô phỏng trực tiếp: 1 hồ sơ khóa .ui-lock.json → 3 màn hình SaaS đồng bộ</strong>
+              <div style="font-size:12px;color:var(--muted)">Bấm chuyển phong cách bên phải để thấy Landing Hero, Admin CRM 1px Table và Billing đổi đồng bộ tức thì.</div>
             </div>
             <div class="pill-row" id="morphTabs">
               <button class="pill-btn active" data-ms="attio">Attio Light</button>
@@ -917,22 +1310,21 @@
             </div>
           </div>
 
-          <!-- Connected Project Lock Hub -> 3 SaaS Screens Topology -->
           <div class="lock-hub">
             <div style="display:flex;align-items:center;gap:8px">
               <span class="live-dot"></span>
-              <strong>.stagecraft/project-lock.json</strong>
-              <span style="color:var(--muted)">→ Phát tín hiệu token đồng bộ tới toàn bộ màn hình</span>
+              <strong class="mono">.ui-lock.json</strong>
+              <span style="color:var(--muted)">→ Cấp phát token màu, font &amp; bo góc tới mọi màn hình</span>
             </div>
-            <span class="mono" style="font-size:11px;color:var(--accent)" id="lockHubBadge">attio · 1px hairline</span>
+            <span class="mono" style="font-size:11px;color:var(--accent)" id="lockHubBadge">attio · accent #2563eb</span>
           </div>
-          <svg class="lock-wires-svg" viewBox="0 0 720 44" preserveAspectRatio="none" aria-hidden="true">
-            <path class="wire-base" d="M 360 0 C 360 22, 120 18, 120 44" />
-            <path class="wire-flow" d="M 360 0 C 360 22, 120 18, 120 44" />
-            <path class="wire-base" d="M 360 0 L 360 44" />
-            <path class="wire-flow" d="M 360 0 L 360 44" />
-            <path class="wire-base" d="M 360 0 C 360 22, 600 18, 600 44" />
-            <path class="wire-flow-ok" d="M 360 0 C 360 22, 600 18, 600 44" />
+          <svg class="lock-wires-svg" viewBox="0 0 720 40" preserveAspectRatio="none" aria-hidden="true">
+            <path class="wire-base" d="M 360 0 C 360 20, 120 16, 120 40" />
+            <path class="wire-flow" d="M 360 0 C 360 20, 120 16, 120 40" />
+            <path class="wire-base" d="M 360 0 L 360 40" />
+            <path class="wire-flow" d="M 360 0 L 360 40" />
+            <path class="wire-base" d="M 360 0 C 360 20, 600 16, 600 40" />
+            <path class="wire-flow-ok" d="M 360 0 C 360 20, 600 16, 600 40" />
           </svg>
 
           <div class="morph-grid" id="morphGrid"></div>
@@ -945,26 +1337,26 @@
 
         <div class="code-win">
           <div class="code-win-head">
-            <span>Câu gõ mẫu trong Antigravity (dự án chưa có style)</span>
-            <button class="copy-mini" data-copy-text="Mình chuẩn bị làm web SaaS quản lý bán hàng cho SME, tư vấn 3 hướng giao diện phù hợp rồi làm giúp mình trang giới thiệu trước nhé.">Copy prompt</button>
+            <span>Câu prompt tiếng Việt mẫu (dự án chưa có style)</span>
+            <button class="copy-mini" data-copy-text="Mình chuẩn bị làm web SaaS quản lý bán hàng cho SME, tư vấn 3 hướng giao diện phù hợp rồi khóa style và làm giúp mình trang giới thiệu trước nhé.">Copy prompt</button>
           </div>
           <div class="code-win-body prompt-quote">
-            "Mình chuẩn bị làm web SaaS quản lý bán hàng cho SME, tư vấn 3 hướng giao diện phù hợp rồi làm giúp mình trang giới thiệu trước nhé."
+            "Mình chuẩn bị làm web SaaS quản lý bán hàng cho SME, tư vấn 3 hướng giao diện phù hợp rồi khóa style và làm giúp mình trang giới thiệu trước nhé."
           </div>
         </div>
       </section>
 
-      <!-- CHAPTER 4 -->
+      <!-- CHAPTER 4: REWRITE EXISTING LANDING PAGE -->
       <section class="chapter" id="sua-landing">
-        <div class="eyebrow">Hướng dẫn thực chiến · Redesign</div>
-        <h2 class="doc-h2">4. Viết lại Landing Page có sẵn cho đẹp hơn</h2>
+        <div class="eyebrow">Hướng dẫn thực chiến · Redesign không phá nghiệp vụ</div>
+        <h2 class="doc-h2">4. Viết lại Landing Page có sẵn cho sắc nét hơn</h2>
         <p class="doc-p">
-          Khi repo đã có sẵn landing page nhưng nhìn đơn điệu hoặc thiếu điểm nhấn, chỉ cần nhắc AI <strong>giữ nguyên nội dung &amp; link thật</strong>, chỉ đập đi làm lại giao diện, bố cục và chuyển động.
+          Khi repo đã có trang chủ nhưng giao diện còn đơn điệu, chỉ cần nhắc AI <strong>giữ nguyên 100% copy sản phẩm, bảng giá và route thật</strong> — Stagecraft sẽ tự nâng cấp khung lưới, tỷ lệ chữ, motion có kiểm soát và media nền khớp tone.
         </p>
 
         <div class="code-win">
           <div class="code-win-head">
-            <span>Câu gõ mẫu — Viết lại Landing Page có sẵn</span>
+            <span>Câu prompt mẫu — Viết lại Landing Page có sẵn</span>
             <button class="copy-mini" data-copy-text="Đọc trang landing page hiện tại của repo này. Giữ nguyên toàn bộ thông tin sản phẩm, bảng giá và các route/link điều hướng thật, nhưng thiết kế lại toàn bộ giao diện, bố cục và chuyển động theo phong cách tối hiện đại. Làm xong chạy web lên chụp màn hình desktop và mobile kiểm tra rồi báo tôi.">Copy prompt</button>
           </div>
           <div class="code-win-body prompt-quote">
@@ -972,41 +1364,34 @@
           </div>
         </div>
 
-        <table class="docs-table">
-          <thead>
-            <tr><th>Phần được giữ nguyên 100%</th><th>Phần Stagecraft nâng cấp tự động</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Nội dung sản phẩm, tính năng, bảng giá thật</td>
-              <td>Tỷ lệ chữ Display/Body, khoảng trắng, nhịp lưới 12 cột</td>
-            </tr>
-            <tr>
-              <td>Các link Đăng nhập, Đăng ký, Checkout, API</td>
-              <td>1 hiệu ứng motion chủ đạo + 2 chuyển động phụ từ kho 58 recipes</td>
-            </tr>
-            <tr>
-              <td>Stack hiện tại (Next.js, Vite, Tailwind...)</td>
-              <td>Video nền khớp tone sáng/tối + vùng trống đặt chữ không đè nhau</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr><th>Phần giữ nguyên 100%</th><th>Phần Stagecraft nâng cấp tự động</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Nội dung sản phẩm, tính năng, bảng giá thật</td><td>Tỷ lệ chữ Display/Body, khoảng thở, nhịp lưới 12 cột</td></tr>
+              <tr><td>Route Đăng nhập, Đăng ký, Checkout, API</td><td>1 chuyển động chủ đạo + 2 micro-motion từ 58 recipes</td></tr>
+              <tr><td>Stack hiện tại (Next.js, Vite, Astro, Tailwind)</td><td>Media nền khớp tone sáng/tối &amp; vùng trống đặt chữ sạch</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
-      <!-- CHAPTER 5 -->
+      <!-- CHAPTER 5: ADMIN ANTI-SLOP 2-PASS CLEANUP -->
       <section class="chapter" id="don-admin">
-        <div class="eyebrow">Hướng dẫn thực chiến · Admin SaaS</div>
+        <div class="eyebrow">Hướng dẫn thực chiến · Admin &amp; Workspace SaaS</div>
         <h2 class="doc-h2">5. Dọn sạch "AI Slop" cho phần Admin (Quy trình 2 nhịp)</h2>
         <p class="doc-p">
-          Đừng bảo AI sửa cùng lúc 15 trang admin. Hãy đi đúng <strong>2 nhịp</strong>: Nhịp 1 khóa chuẩn &amp; làm sạch khung Sidebar + 1 trang quan trọng nhất để bạn duyệt mắt; Nhịp 2 nhân rộng chuẩn đã khóa sang các trang còn lại.
+          Đừng bảo AI sửa cùng lúc 15 trang admin. Đi đúng <strong>2 nhịp</strong>: Nhịp 1 khóa chuẩn &amp; làm sạch khung Sidebar + 1 trang cốt lõi để duyệt mắt; Nhịp 2 nhân rộng chuẩn đã khóa sang mọi trang còn lại.
         </p>
+        <button class="jump-map-btn" data-jump-node="anti-slop-gate" data-jump-drill="1">📍 Mở bên trong Cổng Anti-Slop (6 chốt kiểm định)</button>
 
-        <!-- ANIMATED DIAGRAM 3: AI SLOP LASER SCANNER + 5-STATE INTERACTIVE PREVIEW -->
         <div class="diagram-card">
           <div class="diagram-toolbar">
             <div>
-              <strong style="font-size:13.5px">Máy quét AI Slop &amp; Chuẩn 5 trạng thái bắt buộc cho Admin</strong>
-              <div style="font-size:12px;color:var(--muted)">Bên trái quét các lỗi "AI slop" điển hình; bên phải bấm thử 5 trạng thái thật của màn hình sau khi dọn sạch.</div>
+              <strong style="font-size:13.5px">🩺 Health Check AI Slop &amp; Hợp đồng 5 trạng thái bắt buộc</strong>
+              <div style="font-size:12px;color:var(--muted)">Chọn 1 lỗi bên trái để lấy prompt sửa; bấm 5 tab bên phải để kiểm thử chuẩn màn hình Admin sạch.</div>
             </div>
             <div class="pill-row" id="stateTabs">
               <button class="pill-btn active" data-st="default">Default</button>
@@ -1018,26 +1403,24 @@
           </div>
 
           <div class="slop-grid">
-            <!-- Left: Floorplan Health Check Interactive Diagnosis Board -->
             <div class="slop-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                <span style="font-size:12px;font-weight:700">🩺 HEALTH CHECK — BẮT 4 LỖI AI SLOP</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+                <span style="font-size:12px;font-weight:700">4 LỖI AI SLOP KINH ĐIỂN</span>
                 <span class="defect-chip">Bấm để soi lỗi</span>
               </div>
               <div class="health-list" id="docsHealthList"></div>
               <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px">
-                <span style="font-size:11.5px;color:var(--muted)" id="docsHealthHint">Chọn 1 lỗi để copy câu prompt sửa ngay.</span>
+                <span style="font-size:11.5px;color:var(--muted)" id="docsHealthHint">Chọn 1 lỗi để copy prompt sửa ngay.</span>
                 <button class="pill-btn active" id="docsHealthCopyBtn" style="font-size:11px;padding:4px 10px">Copy Prompt Sửa</button>
               </div>
             </div>
 
-            <!-- Right: Clean Stagecraft 5-State Admin -->
             <div class="slop-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                <span style="font-size:12px;font-weight:700">SAU — CHUẨN STAGECRAFT (5 TRẠNG THÁI)</span>
-                <span class="ok-chip">0 lỗi · 1px hairline</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+                <span style="font-size:12px;font-weight:700">SAU — CHUẨN 1PX HAIRLINE (5 STATES)</span>
+                <span class="ok-chip">0 lỗi · 1 accent</span>
               </div>
-              <div id="cleanAdminStage" style="min-height:176px;border-radius:10px;border:1px solid var(--border);background:var(--surface);padding:12px;font-size:12px"></div>
+              <div id="cleanAdminStage" style="min-height:192px;border-radius:10px;border:1px solid var(--border);background:var(--surface);padding:12px;font-size:12px"></div>
             </div>
           </div>
         </div>
@@ -1045,7 +1428,7 @@
         <div class="code-win">
           <div class="code-win-head">
             <span>Nhịp 1 — Khóa chuẩn &amp; làm lại Sidebar + 1 trang chính</span>
-            <button class="copy-mini" data-copy-text="Phần admin của repo này đang bị AI slop (nhiều màu lộn xộn, thẻ thống kê to rỗng, bo góc thiếu đồng bộ). Hãy khóa một chuẩn thiết kế sáng gọn kiểu Stripe/Attio, làm lại trước khung Sidebar/Header chung và trang Quản lý đơn hàng: giữ nguyên 100% API, state và phân quyền cũ; chỉ giữ 1 màu nhấn; đưa bảng tác vụ lên đầu; đủ 5 trạng thái loading/empty/error/success. Làm xong chụp kiểm tra để tôi duyệt trước khi nhân rộng.">Copy Nhịp 1</button>
+            <button class="copy-mini" data-copy-text="Phần admin của repo này đang bị AI slop (nhiều màu lộn xộn, thẻ thống kê to rỗng, bo góc thiếu đồng bộ). Hãy khóa một chuẩn thiết kế sáng gọn kiểu Stripe/Attio, làm lại trước khung Sidebar/Header chung và trang Quản lý đơn hàng: giữ nguyên 100% API, state và phân quyền cũ; chỉ giữ 1 màu nhấn; đưa bảng tác vụ lên đầu; đủ 5 trạng thái loading/empty/error/success.">Copy Nhịp 1</button>
           </div>
           <div class="code-win-body prompt-quote">
             "Phần admin của repo này đang bị AI slop. Hãy khóa một chuẩn thiết kế sáng gọn kiểu Stripe/Attio, làm lại trước khung Sidebar/Header chung và trang Quản lý đơn hàng: giữ nguyên 100% API/state cũ; chỉ giữ 1 màu nhấn; đưa bảng tác vụ lên đầu; đủ 5 trạng thái loading/empty/error/success."
@@ -1063,68 +1446,49 @@
         </div>
       </section>
 
-      <!-- CHAPTER 6 -->
+      <!-- CHAPTER 6: 3-CHANNEL HARVESTER -->
       <section class="chapter" id="lam-giau-kho">
-        <div class="eyebrow">Mở rộng cho Team · 3 Kênh Nạp</div>
-        <h2 class="doc-h2">6. Làm giàu kho thư viện ngay khi đang làm việc</h2>
+        <div class="eyebrow">Mở rộng thư viện · 3 Kênh Thu Hoạch</div>
+        <h2 class="doc-h2">6. Làm giàu kho tri thức qua 3 kênh (Harvester)</h2>
         <p class="doc-p">
-          Kho SQLite không bao giờ đứng yên. Thấy trang web bên ngoài đẹp, hoặc team vừa code xong một component tâm đắc, cứ bảo thẳng AI lưu lại qua 1 trong 3 đường:
+          Kho SQLite lớn dần theo từng dự án. Thấy trang web đẹp, component React tâm đắc hay quy chuẩn thiết kế hay — chỉ cần nhắn AI nạp vào kho qua 1 trong 3 kênh:
         </p>
+        <button class="jump-map-btn" data-jump-node="harvester" data-jump-drill="1">📍 Mở bên trong Harvester 3 kênh trên bản đồ</button>
 
-        <table class="docs-table">
-          <thead>
-            <tr><th>Nguồn nạp</th><th>Bạn chỉ cần gõ vào chat</th><th>Hệ thống tự lưu thành</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>1. Từ URL web đẹp</strong></td>
-              <td><em>"Web https://polar.sh này gọn đẹp quá, học style &amp; bố cục lưu lại cho team xài nhé."</em></td>
-              <td>Playwright bóc bảng màu, font, bo góc + khung section → lưu Style + Layout vào <code class="inline-code">vault/custom/</code></td>
-            </tr>
-            <tr>
-              <td><strong>2. Từ code vừa viết</strong></td>
-              <td><em>"Component PricingSection.tsx mình vừa làm ngon rồi, cất vào kho team để mốt tái sử dụng."</em></td>
-              <td>Quét kiểm tra anti-slop → lưu code + khung layout vào <code class="inline-code">vault/custom/blueprints/</code></td>
-            </tr>
-            <tr>
-              <td><strong>3. Từ spec / prompt</strong></td>
-              <td><em>"Nạp file notes/hero-spec.md này vào kho của team giúp mình."</em></td>
-              <td>Tách biến màu + media URL + toàn văn spec → lập chỉ mục FTS5 tức thì</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="diagram-card">
+          <div class="diagram-toolbar">
+            <strong style="font-size:13.5px">Xem trực tiếp đầu vào → đầu ra JSON của 3 kênh nạp</strong>
+            <div class="pill-row" id="harvTabs">
+              <button class="pill-btn active" data-hv="url">1. Từ URL sống (Playwright)</button>
+              <button class="pill-btn" data-hv="code">2. Từ Code TSX/HTML</button>
+              <button class="pill-btn" data-hv="md">3. Từ Markdown / Prompt</button>
+            </div>
+          </div>
+          <div id="harvStage"></div>
+        </div>
       </section>
 
-      <!-- CHAPTER 7 -->
+      <!-- CHAPTER 7: GIT ZERO-CONFLICT SYNC -->
       <section class="chapter" id="dong-bo-git">
-        <div class="eyebrow">Mở rộng cho Team · Git Sync</div>
-        <h2 class="doc-h2">7. Đồng bộ SQLite cho cả team — 0 conflict file <code class="inline-code">.db</code></h2>
+        <div class="eyebrow">Làm việc nhóm · Kiến trúc Git + SQLite</div>
+        <h2 class="doc-h2">7. Đồng bộ Git cho nhiều người không bao giờ đụng độ .db</h2>
         <p class="doc-p">
-          File <code class="inline-code">.cache/vault.db</code> nằm trong <code class="inline-code">.gitignore</code>. Mọi mẫu mới team nạp vào đều được lưu thành file JSON/Markdown sạch trong <code class="inline-code">vault/custom/</code>. Khi anh em <code class="inline-code">git pull</code>, máy mỗi người tự đồng bộ lại SQLite FTS5 trong dưới 80ms.
+          Git chỉ lưu file văn bản sạch (<code class="inline-code">vault/*.json</code> và <code class="inline-code">vault/custom/*.json</code>). File nhị phân <code class="inline-code">.cache/vault.db</code> nằm trong <code class="inline-code">.gitignore</code> và tự kiểm tra <code class="inline-code">mtime</code> để rebuild trong dưới <strong>80ms</strong>.
         </p>
 
-        <!-- ANIMATED DIAGRAM 4: GIT TEAM SYNC LOOP -->
         <div class="diagram-card">
+          <div class="diagram-toolbar">
+            <strong style="font-size:13.5px">Bấm vào từng trạm để xem bằng chứng file thực tế</strong>
+            <span class="ok-chip">0% binary merge conflict</span>
+          </div>
           <div class="svg-stage">
-            <svg viewBox="0 0 760 170" role="img" aria-label="Sơ đồ đồng bộ Git không conflict">
+            <svg viewBox="0 0 760 170" role="img" aria-label="Sơ đồ đồng bộ Git không xung đột">
               <path class="wire-base" d="M 164 85 L 218 85" />
               <path class="wire-flow" d="M 164 85 L 218 85" />
-
               <path class="wire-base" d="M 362 85 L 416 85" />
-              <path class="wire-flow-ok" d="M 362 85 L 416 85" />
-
+              <path class="wire-flow" d="M 362 85 L 416 85" />
               <path class="wire-base" d="M 556 85 L 606 85" />
               <path class="wire-flow-ok" d="M 556 85 L 606 85" />
-
-              <circle r="4.5" fill="var(--accent)">
-                <animateMotion dur="1.8s" repeatCount="indefinite" path="M 164 85 L 218 85" />
-              </circle>
-              <circle r="4.5" fill="var(--ok)">
-                <animateMotion dur="1.8s" begin="0.5s" repeatCount="indefinite" path="M 362 85 L 416 85" />
-              </circle>
-              <circle r="4.5" fill="var(--ok)">
-                <animateMotion dur="1.8s" begin="1.0s" repeatCount="indefinite" path="M 556 85 L 606 85" />
-              </circle>
 
               <g class="svg-node is-active git-node-btn" data-git-step="0" transform="translate(14, 34)">
                 <rect width="150" height="102" rx="14" />
@@ -1163,61 +1527,157 @@
         </div>
       </section>
 
-      <!-- CHAPTER 8 -->
-      <section class="chapter" id="bang-tra-cuu">
-        <div class="eyebrow">Tham chiếu nhanh · Kho dữ liệu</div>
-        <h2 class="doc-h2">8. Bên trong kho hiện có những nhóm gì?</h2>
+      <!-- CHAPTER 8: COMPLETE 6 MCP TOOLS REFERENCE -->
+      <section class="chapter" id="tham-chieu-mcp">
+        <div class="eyebrow">Tham chiếu kỹ thuật · JSON-RPC 2.0</div>
+        <h2 class="doc-h2">8. Chi tiết 6 công cụ MCP chạy ngầm</h2>
         <p class="doc-p">
-          Bạn không cần nhớ tên từng mục — bảng dưới đây chỉ để hình dung độ phủ sẵn có trong SQLite khi AI tự tra cứu:
+          MCP Server tại <code class="inline-code">lib/mcp-server.mjs</code> cung cấp đúng 6 công cụ cô đọng, độ trễ dưới 15ms qua stdio:
         </p>
-        <table class="docs-table">
-          <thead>
-            <tr><th>Nhóm dữ liệu</th><th>Số lượng</th><th>Phạm vi áp dụng</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Styles đo chuẩn</strong></td>
-              <td class="mono" id="tblStyles">22</td>
-              <td>Attio, Linear, Stripe, Vercel, Claude, Cursor, Raycast, Fey OLED, Polar, Flighty, A24, Teenage Eng + 6 phong cách Landing AI/SaaS.</td>
-            </tr>
-            <tr>
-              <td><strong>Layouts độc lập màu</strong></td>
-              <td class="mono" id="tblLayouts">30</td>
-              <td>16 bố cục Landing (Split Demo, Scroll Portal, Video Scrubber, Bento 5 ô, ROI Pricing...) &amp; 14 màn hình SaaS Admin (Sidebar, CRM Table, AI Approval, Billing, Auth...).</td>
-            </tr>
-            <tr>
-              <td><strong>Specs, Motion &amp; Code</strong></td>
-              <td class="mono" id="tblBlueprints">240</td>
-              <td>16 bản đặc tả chi tiết 1.500–3.000 chữ, 58 kỹ thuật Motion/WebGL/Scroll, 166 component React/TS zero-alias.</td>
-            </tr>
-            <tr>
-              <td><strong>Media nền đã kiểm tra</strong></td>
-              <td class="mono" id="tblAssets">166</td>
-              <td>Video nền &amp; ảnh cutout tách sẵn theo tone sáng/tối và vùng trống đặt chữ (<code class="inline-code">top / left / center</code>).</td>
-            </tr>
-          </tbody>
-        </table>
+        <button class="jump-map-btn" data-jump-node="mcp-server" data-jump-drill="1">📍 Mở bên trong Trạm MCP (6 Tools) trên bản đồ</button>
+
+        <div class="mcp-grid">
+          <div class="mcp-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong class="mono" style="color:var(--accent)">lock_project_style</strong>
+              <span class="ok-chip">Khóa ADN</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--ink-soft)">Khóa hoặc đọc cặp <code class="inline-code">marketingStyleId</code> + <code class="inline-code">appStyleId</code>, màu accent, font và bo góc vào <code class="inline-code">.ui-lock.json</code> + <code class="inline-code">DESIGN.md</code>.</div>
+          </div>
+          <div class="mcp-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong class="mono" style="color:var(--accent)">search_vault</strong>
+              <span class="ok-chip">FTS5 BM25</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--ink-soft)">Truy vấn toàn văn siêu tốc theo <code class="inline-code">query</code>, <code class="inline-code">kind</code> (<code class="inline-code">style|layout|spec|technique|component|asset</code>) và <code class="inline-code">surface</code>.</div>
+          </div>
+          <div class="mcp-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong class="mono" style="color:var(--accent)">compose_ui_spec</strong>
+              <span class="ok-chip">Style × Layout</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--ink-soft)">Ghép trực giao bảng màu đã khóa với 1–N khung bố cục, trả về bản đặc tả Markdown kèm hợp đồng 5 trạng thái.</div>
+          </div>
+          <div class="mcp-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong class="mono" style="color:var(--accent)">get_vault_item</strong>
+              <span class="ok-chip">Chi tiết đầy đủ</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--ink-soft)">Đọc toàn bộ nội dung gốc (mã React `.tsx`, spec 2.000 chữ, token màu hoặc URL media) của một ID cụ thể.</div>
+          </div>
+          <div class="mcp-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong class="mono" style="color:var(--accent)">add_to_vault</strong>
+              <span class="ok-chip">Harvester 3 kênh</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--ink-soft)">Thu hoạch mẫu mới từ <code class="inline-code">url</code> (Playwright), <code class="inline-code">code</code> (TSX/HTML) hoặc <code class="inline-code">markdown</code> vào <code class="inline-code">vault/custom/</code> và tự sync SQLite.</div>
+          </div>
+          <div class="mcp-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong class="mono" style="color:var(--accent)">verify_ui_consistency</strong>
+              <span class="ok-chip">Anti-Slop Gate</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--ink-soft)">Quét mã nguồn phát hiện màu tím AI mặc định, link chết <code class="inline-code">href="#"</code>, bo góc lệch <code class="inline-code">.ui-lock.json</code> và lỗi độ hoàn thiện.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 9: COMPLETE CLI REFERENCE -->
+      <section class="chapter" id="tham-chieu-cli">
+        <div class="eyebrow">Tham chiếu kỹ thuật · Terminal CLI</div>
+        <h2 class="doc-h2">9. Bảng lệnh CLI đầy đủ</h2>
+        <p class="doc-p">Mọi tính năng của MCP đều có thể chạy trực tiếp từ terminal hoặc CI/CD qua <code class="inline-code">bin/stagecraft.mjs</code>:</p>
+
+        <div class="code-win">
+          <div class="code-win-head">
+            <span class="mono">Stagecraft CLI Cheatsheet</span>
+            <button class="copy-mini" data-copy-text="npm run docs">Copy lệnh mở Docs</button>
+          </div>
+          <pre class="code-win-body mono"># Mở trang Docs &amp; Bản đồ tương tác cục bộ (http://127.0.0.1:4321)
+npm run docs
+
+# Xem thống kê kho SQLite &amp; đồng bộ lại từ vault/*.json
+node bin/stagecraft.mjs stats
+node bin/stagecraft.mjs sync --rebuild
+
+# Tìm kiếm FTS5 BM25 trong kho
+node bin/stagecraft.mjs search "crm hairline table" --surface app
+node bin/stagecraft.mjs search "scroll video" --kind technique
+
+# Khóa Design System (.ui-lock.json + DESIGN.md) &amp; ghép đặc tả
+node bin/stagecraft.mjs lock --dir /path/to/repo --name "MySaaS" --app linear --accent "#38bdf8"
+node bin/stagecraft.mjs compose --dir /path/to/repo --surface app --layout screen-crm-hairline-table
+
+# Làm giàu kho qua 3 kênh (URL / Code / Markdown)
+node bin/stagecraft.mjs harvest url https://linear.app --id linear-ref --surface landing
+node bin/stagecraft.mjs harvest code ./MyPricing.tsx --id pricing-clean --surface landing --extract-layout
+node bin/stagecraft.mjs harvest md ./notes.md --id hero-spec --surface landing
+
+# Quét cổng Anti-Slop &amp; build gói Cloudflare Worker tĩnh
+node bin/stagecraft.mjs check src/ --project /path/to/repo --fail-on warning
+npm run build:cf</pre>
+        </div>
+      </section>
+
+      <!-- CHAPTER 10: LIVE SQLITE INVENTORY -->
+      <section class="chapter" id="bang-tra-cuu">
+        <div class="eyebrow">Tham chiếu dữ liệu · SQLite FTS5 Inventory</div>
+        <h2 class="doc-h2">10. Bên trong kho hiện có những gì?</h2>
+        <p class="doc-p">
+          Toàn bộ dữ liệu dưới đây được lập chỉ mục BM25 trong <code class="inline-code">.cache/vault.db</code> và tự cập nhật mỗi khi có mẫu mới trong <code class="inline-code">vault/custom/</code>:
+        </p>
+        <div class="table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr><th>Nhóm dữ liệu</th><th>Số lượng</th><th>Phạm vi áp dụng</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Styles đo chuẩn</strong></td>
+                <td class="mono" id="tblStyles">22</td>
+                <td>Attio, Linear, Stripe, Vercel, Claude, Cursor, Raycast, Fey OLED, Polar, Flighty, A24, Teenage Eng + 6 phong cách Landing AI/SaaS.</td>
+              </tr>
+              <tr>
+                <td><strong>Layouts độc lập màu</strong></td>
+                <td class="mono" id="tblLayouts">30</td>
+                <td>16 bố cục Landing (Split Demo, Scroll Portal, Video Scrubber, Bento 5 ô, ROI Pricing...) &amp; 14 màn hình SaaS Admin (Sidebar, CRM Table, AI Approval, Billing, Auth...).</td>
+              </tr>
+              <tr>
+                <td><strong>Specs, Motion &amp; Code</strong></td>
+                <td class="mono" id="tblBlueprints">240</td>
+                <td>16 bản đặc tả chi tiết 1.500–3.000 chữ, 58 kỹ thuật Motion/WebGL/Scroll, 166 component React/TS zero-alias.</td>
+              </tr>
+              <tr>
+                <td><strong>Media nền đã kiểm tra</strong></td>
+                <td class="mono" id="tblAssets">166</td>
+                <td>Video nền &amp; ảnh cutout tách sẵn theo tone sáng/tối và vùng trống đặt chữ (<code class="inline-code">top / left / center</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
     </main>
 
-    <!-- Right Sticky TOC -->
+    <!-- Right Sticky Scroll-Spy TOC -->
     <aside class="toc">
       <div class="toc-title">Trên trang này</div>
-      <a class="toc-link active" href="#tong-quan">Tổng quan &amp; Nguyên lý</a>
-      <a class="toc-link" href="#cai-dat">Cài đặt trong 2 phút</a>
-      <a class="toc-link" href="#du-an-moi">Khởi tạo dự án mới</a>
-      <a class="toc-link" href="#sua-landing">Viết lại Landing có sẵn</a>
-      <a class="toc-link" href="#don-admin">Dọn AI Slop Admin</a>
-      <a class="toc-link" href="#lam-giau-kho">Làm giàu kho thư viện</a>
-      <a class="toc-link" href="#dong-bo-git">Đồng bộ Git cho Team</a>
-      <a class="toc-link" href="#bang-tra-cuu">Kho hiện có gì?</a>
+      <a class="toc-link active" href="#tong-quan">1. Tổng quan &amp; Bản đồ</a>
+      <a class="toc-link" href="#cai-dat">2. Cài đặt 2 phút</a>
+      <a class="toc-link" href="#du-an-moi">3. Khởi tạo SaaS mới</a>
+      <a class="toc-link" href="#sua-landing">4. Viết lại Landing</a>
+      <a class="toc-link" href="#don-admin">5. Dọn AI Slop Admin</a>
+      <a class="toc-link" href="#lam-giau-kho">6. Harvester 3 kênh</a>
+      <a class="toc-link" href="#dong-bo-git">7. Đồng bộ Git</a>
+      <a class="toc-link" href="#tham-chieu-mcp">8. 6 công cụ MCP</a>
+      <a class="toc-link" href="#tham-chieu-cli">9. Bảng lệnh CLI</a>
+      <a class="toc-link" href="#bang-tra-cuu">10. Kho SQLite</a>
     </aside>
   </div>
 
-  <!-- Cmd+K Docs Quick Search Modal -->
+  <!-- Cmd+K Quick Search Modal -->
   <div class="modal-bg" id="searchModal">
     <div class="search-modal">
-      <input id="docSearchInput" placeholder="Tìm chương hướng dẫn hoặc tình huống (vd: admin, landing, git, cài đặt)..." />
+      <input id="docSearchInput" placeholder="Tìm chương hướng dẫn, khối kiến trúc, công cụ MCP hoặc lệnh CLI..." />
       <div id="docSearchHits"></div>
     </div>
   </div>
@@ -1225,6 +1685,19 @@
   <div class="toast" id="toast">Đã copy!</div>
 
   <script>
+    window.__STAGECRAFT_IR__ = /*__STAGECRAFT_IR_INJECT__*/ null;
+
+    const ICONS = {
+      chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>',
+      plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v4a6 6 0 0 1-12 0V8z"/>',
+      db: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',
+      layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+      radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="12" x2="18.5" y2="5.5"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+      git: '<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 9v9a3 3 0 0 0 3 3h6"/><path d="M18 9v6"/>',
+    };
+
     const MCP_CONFIGS = {
       antigravity: {
         path: "~/.gemini/config/mcp_config.json",
@@ -1232,186 +1705,782 @@
           mcpServers: {
             stagecraft: {
               disabled: false,
-              command: "/Users/doantran/.local/share/fnm/aliases/default/bin/node",
-              args: ["/Users/doantran/dev/personal/stagecraft/bin/stagecraft.mjs", "mcp"],
+              command: "node",
+              args: ["/ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs", "mcp"],
               env: { NODE_NO_WARNINGS: "1" },
             },
           },
         }, null, 2),
       },
       cursor: {
-        path: "~/.cursor/mcp.json",
+        path: "~/.cursor/mcp.json (hoặc .cursor/mcp.json)",
         code: JSON.stringify({
           mcpServers: {
             stagecraft: {
               command: "node",
-              args: ["/DUONG_DAN_MAY_BAN/stagecraft/bin/stagecraft.mjs", "mcp"],
+              args: ["/ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs", "mcp"],
               env: { NODE_NO_WARNINGS: "1" },
             },
           },
         }, null, 2),
       },
       claude: {
-        path: "~/.claude.json (hoặc .mcp.json trong repo)",
-        code: JSON.stringify({
-          mcpServers: {
-            stagecraft: {
-              command: "node",
-              args: ["/DUONG_DAN_MAY_BAN/stagecraft/bin/stagecraft.mjs", "mcp"],
-              env: { NODE_NO_WARNINGS: "1" },
-            },
-          },
-        }, null, 2),
+        path: "Terminal — Claude Code CLI",
+        code: "claude mcp add stagecraft -- node /ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs mcp",
+      },
+      codex: {
+        path: "~/.codex/config.toml",
+        code: '[mcp_servers.stagecraft]\ncommand = "node"\nargs = ["/ABSOLUTE/PATH/TO/stagecraft/bin/stagecraft.mjs", "mcp"]\nenv = { NODE_NO_WARNINGS = "1" }',
       },
     };
 
-    const PIPE_SCENARIOS = [
-      {
-        nodes: ["Nói nhu cầu SaaS mới", "Gợi ý 3 hướng dễ hiểu", "lock_project_style", "Tạo .ui-lock.json + code"],
-        steps: [
-          { desc: "Bạn gõ: \"Làm SaaS quản lý bán hàng cho SME, tư vấn giao diện rồi dựng landing trước.\"", tool: "Plain Vietnamese" },
-          { desc: "SKILL.md tự kích hoạt → tìm 22 styles trong SQLite và hiện 3 lựa chọn bằng lời dễ hiểu.", tool: "search_vault(kind: 'style')" },
-          { desc: "Sau khi bạn bấm chọn, MCP khóa chặt bảng màu, font, bo góc vào .ui-lock.json + DESIGN.md.", tool: "lock_project_style" },
-          { desc: "Ghép Style đã khóa × Layout + video nền hợp tone, code xong tự rà lỗi AI Slop.", tool: "compose_ui_spec + verify" },
-        ],
-      },
-      {
-        nodes: ["Yêu cầu sửa Landing cũ", "Đọc copy & link thật", "compose_ui_spec", "Landing mới + QA ảnh"],
-        steps: [
-          { desc: "Bạn gõ: \"Giữ nội dung & link thật của repo, thiết kế lại landing page cho sang hơn.\"", tool: "Plain Vietnamese" },
-          { desc: "Agent đọc toàn bộ nội dung, bảng giá và route cũ để không làm gãy tính năng thật.", tool: "Inspect Workspace" },
-          { desc: "MCP chọn 1 motion chủ đạo + 2 chuyển động phụ từ kho 58 recipes và ghép vào bố cục mới.", tool: "compose_ui_spec(landing)" },
-          { desc: "Chạy kiểm tra bo góc, nút bấm sống, chụp desktop & mobile đảm bảo không đè chữ.", tool: "verify_ui_consistency" },
-        ],
-      },
-      {
-        nodes: ["Báo Admin bị AI Slop", "Khóa chuẩn bảng 1px", "compose_ui_spec(app)", "Đủ 5 state, 0 màu loạn"],
-        steps: [
-          { desc: "Bạn gõ: \"Admin đang bị AI slop, làm lại trước khung Sidebar và trang Đơn hàng.\"", tool: "Plain Vietnamese" },
-          { desc: "Khóa chuẩn sáng gọn kiểu Stripe/Attio với đúng 1 màu nhấn và đường kẻ 1px sắc nét.", tool: "lock_project_style(app)" },
-          { desc: "Đưa bảng tác vụ chính lên đầu thay vì 4 thẻ KPI rỗng, giữ nguyên 100% API cũ.", tool: "compose_ui_spec(app)" },
-          { desc: "Ép đủ 5 trạng thái thật (default, loading, empty, error có retry, success) + pass finish gate.", tool: "verify_ui_consistency" },
-        ],
-      },
-      {
-        nodes: ["Gửi link web đẹp", "Tự nhận diện URL", "add_to_vault(url)", "Lưu JSON + FTS5 tức thì"],
-        steps: [
-          { desc: "Bạn gõ: \"Web https://polar.sh này đẹp quá, học style & bố cục lưu cho team xài nhé.\"", tool: "Plain Vietnamese" },
-          { desc: "Agent tự nhận diện ý định lưu mẫu — không bắt bạn gõ cờ --id hay --surface.", tool: "SKILL Branch 2" },
-          { desc: "Playwright mở trang ngầm, trích màu nền, chữ, accent, font, bo góc và các tầng section.", tool: "add_to_vault(url)" },
-          { desc: "Ghi file JSON sạch vào vault/custom/ và index SQLite FTS5 ngay trong <80ms.", tool: "SQLite FTS5 Synced" },
-        ],
-      },
-    ];
-
     const MORPH_STYLES = {
-      attio: { name: "Attio Light", bg: "#faf9f6", card: "#ffffff", fg: "#14161a", muted: "#5c616b", border: "#e5e3dc", accent: "#2563eb", pFg: "#ffffff", radii: "8 / 12 / 9999px" },
+      attio: { name: "Attio Light", bg: "#ffffff", card: "#f8fafc", fg: "#0f172a", muted: "#64748b", border: "#e2e8f0", accent: "#2563eb", pFg: "#ffffff", radii: "8 / 12 / 9999px" },
       linear: { name: "Linear Dark", bg: "#090a0d", card: "#111319", fg: "#f4f5f8", muted: "#8a90a2", border: "#222633", accent: "#5e6ad2", pFg: "#ffffff", radii: "8 / 12 / 9999px" },
       fey: { name: "Fey OLED", bg: "#000000", card: "#0a0a0c", fg: "#f5f5f5", muted: "#828591", border: "#1f2027", accent: "#d4ff33", pFg: "#050608", radii: "8 / 12 / 9999px" },
       claude: { name: "Claude Warm", bg: "#f5f4ef", card: "#ffffff", fg: "#1f1e1b", muted: "#5e5c54", border: "#dfdcd2", accent: "#c96442", pFg: "#ffffff", radii: "8 / 12 / 24px" },
     };
 
+    const HARVESTER_CHANNELS = {
+      url: {
+        prompt: '"Web https://linear.app này rất gọn đẹp, học bảng màu, font và bo góc rồi lưu vào kho với tên linear-ref nhé."',
+        cli: "node bin/stagecraft.mjs harvest url https://linear.app --id linear-ref --surface landing",
+        out: 'vault/custom/styles/linear-ref.json\n{\n  "id": "custom-style:linear-ref",\n  "mode": "dark",\n  "tokens": { "bg": "#08090a", "border": "#222326", "accent": "#5e6ad2" },\n  "source": "playwright-live-url"\n}',
+      },
+      code: {
+        prompt: '"Component PricingSection.tsx mình vừa hoàn thiện xong, lưu vào kho để các dự án sau tái sử dụng."',
+        cli: "node bin/stagecraft.mjs harvest code ./PricingSection.tsx --id pricing-clean --surface landing --extract-layout",
+        out: 'vault/custom/blueprints/pricing-clean.json\n{\n  "id": "custom-code:pricing-clean",\n  "surface": "landing",\n  "antiSlopPassed": true,\n  "extractedLayoutId": "custom-layout:pricing-clean"\n}',
+      },
+      md: {
+        prompt: '"Ghi nhớ quy chuẩn thiết kế trang Onboarding 3 bước này vào kho để lần sau AI gọi ra dùng."',
+        cli: "node bin/stagecraft.mjs harvest md ./onboarding-spec.md --id onboarding-3step --surface app --tags onboarding",
+        out: 'vault/custom/blueprints/onboarding-3step.json\n{\n  "id": "custom-md:onboarding-3step",\n  "surface": "app",\n  "indexedIn": "vault_fts (BM25 <5ms)"\n}',
+      },
+    };
+
+    const DOCS_HEALTH_ITEMS = [
+      { sev: "CAO", med: false, title: "Màu tím AI mặc định & chữ gradient lòe loẹt", detail: "Gây cảm giác demo sinh tự động. Stagecraft khóa 1 màu nhấn duy nhất theo .ui-lock.json.", prompt: "Bỏ hết màu tím gradient AI và bóng phát sáng thừa ở trang này. Dùng đúng bảng màu .ui-lock.json với 1 màu nhấn duy nhất." },
+      { sev: "CAO", med: false, title: "Trang Admin lệch màu & font so với trang Landing", detail: "Landing sang trọng nhưng vào Admin lại rời rạc. Khóa cặp paired landing ↔ app để khớp 100%.", prompt: "Đồng bộ lại toàn bộ trang Admin theo đúng bảng màu, phông chữ và bo góc đã khóa với trang Landing." },
+      { sev: "CAO", med: false, title: "Bảng dữ liệu thiếu Loading / Empty / Error / Success", detail: "Màn hình trắng tinh khi mạng chậm hoặc không có đơn hàng. Bấm thử 5 tab bên phải để xem chuẩn.", prompt: "Bổ sung đủ 5 trạng thái cho bảng dữ liệu này: Default, Loading skeleton, Empty có CTA, Error có nút thử lại, và Success toast." },
+      { sev: "TRUNG BÌNH", med: true, title: "Card lồng card 3 lớp & đổ bóng nặng gây rối mắt", detail: "Chuyển sang cấu trúc phẳng dùng đường kẻ 1px hairline và số liệu căn thẳng hàng tabular-nums.", prompt: "Bỏ kiểu card lồng card và đổ bóng nặng ở màn hình này, chuyển sang bố cục phẳng dùng đường kẻ 1px hairline gọn mắt." },
+    ];
+
+    const GIT_RECEIPTS = [
+      { tag: "BẰNG CHỨNG · DEV A", text: 'File mới được ghi sạch vào <code class="inline-code">vault/custom/styles/linear-ref.json</code> (~1.8KB text) — review diff rõ ràng trên PR.' },
+      { tag: "BẰNG CHỨNG · GIT REPO", text: 'File <code class="inline-code">.gitignore</code> chặn hoàn toàn <code class="inline-code">.cache/vault.db</code>. Cả team push/pull đồng thời <strong>0% merge conflict</strong>.' },
+      { tag: "BẰNG CHỨNG · DEV B/C", text: 'Hàm <code class="inline-code">ensureVaultSynced()</code> kiểm tra <code class="inline-code">mtime</code> thư mục <code class="inline-code">vault/</code> và tự nạp lại trong <strong>&lt;80ms</strong>.' },
+      { tag: "BẰNG CHỨNG · SQLITE LOCAL", text: 'Bảng ảo <code class="inline-code">vault_fts (FTS5 BM25)</code> lập chỉ mục tức thì — câu chat tiếp theo tìm thấy ngay mẫu vừa pull.' },
+    ];
+
     const DOC_INDEX = [
-      { id: "tong-quan", title: "1. Tổng quan & Nguyên lý (Biểu đồ luồng chạy)", keys: "tong quan kien truc luong hoat dong sqlite mcp" },
-      { id: "cai-dat", title: "2. Cài đặt trong 2 phút (Antigravity / Cursor / Claude)", keys: "cai dat config mcp_config.json skill" },
-      { id: "du-an-moi", title: "3. Khởi tạo dự án mới (Biểu đồ Style × Layout)", keys: "du an moi style layout nhat quan ui-lock" },
-      { id: "sua-landing", title: "4. Viết lại Landing Page có sẵn", keys: "landing page redesign sua giao dien dep" },
-      { id: "don-admin", title: "5. Dọn sạch AI Slop cho Admin (Máy quét 5 states)", keys: "admin ai slop dashboard 5 states loading error" },
-      { id: "lam-giau-kho", title: "6. Làm giàu kho thư viện (URL / Code / Markdown)", keys: "lam giau kho harvest add_to_vault luu web mau" },
-      { id: "dong-bo-git", title: "7. Đồng bộ Git cho cả Team (0 conflict .db)", keys: "git push pull sync dong bo team vault custom" },
-      { id: "bang-tra-cuu", title: "8. Bảng tra cứu nhanh kho dữ liệu", keys: "so luong styles layouts media specs components" },
+      { id: "tong-quan", title: "1. Tổng quan & Bản đồ kiến trúc tương tác", keys: "tong quan ban do floorplan archify kien truc" },
+      { id: "cai-dat", title: "2. Cài đặt trong 2 phút (4 IDE)", keys: "cai dat antigravity cursor claude codex mcp_config" },
+      { id: "du-an-moi", title: "3. Khởi tạo dự án SaaS mới (Style × Layout)", keys: "du an moi style layout ui-lock nhat quan" },
+      { id: "sua-landing", title: "4. Viết lại Landing Page có sẵn", keys: "landing page redesign sua giao dien" },
+      { id: "don-admin", title: "5. Dọn AI Slop cho Admin (2 nhịp + 5 states)", keys: "admin ai slop health check 5 states loading empty error" },
+      { id: "lam-giau-kho", title: "6. Làm giàu kho 3 kênh (Harvester)", keys: "harvester url playwright code markdown add_to_vault" },
+      { id: "dong-bo-git", title: "7. Đồng bộ Git không conflict .db", keys: "git push pull sync dong bo vault custom" },
+      { id: "tham-chieu-mcp", title: "8. Chi tiết 6 công cụ MCP", keys: "mcp tools lock_project_style search_vault compose_ui_spec verify_ui_consistency" },
+      { id: "tham-chieu-cli", title: "9. Bảng lệnh CLI đầy đủ", keys: "cli terminal stagecraft stats sync check build cf" },
+      { id: "bang-tra-cuu", title: "10. Kho dữ liệu SQLite hiện có", keys: "sqlite styles layouts blueprints media assets" },
     ];
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg || "Đã copy!";
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 1500);
+      setTimeout(() => el.classList.remove("show"), 1600);
     }
-
     function copyText(text, msg) {
       navigator.clipboard?.writeText(text).catch(() => {});
-      showToast(msg || "Đã copy vào clipboard!");
+      showToast(msg || "Đã copy!");
+    }
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    // 1. Chapter 5 Interactive Floorplan Health Check & Chapter 7 Evidence Route
-    const DOCS_HEALTH_ITEMS = [
-      {
-        sev: "CAO",
-        med: false,
-        title: "Màu tím AI mặc định & chữ gradient lòe loẹt",
-        detail: "Gây cảm giác demo sinh tự động. Stagecraft khóa 1 màu nhấn duy nhất theo Project Lock.",
-        prompt: "Bỏ hết màu tím gradient AI và bóng phát sáng thừa ở trang này. Dùng đúng bảng màu Project Lock với 1 màu nhấn duy nhất.",
-      },
-      {
-        sev: "CAO",
-        med: false,
-        title: "Trang Admin lệch màu & font so với trang Landing",
-        detail: "Landing sang trọng nhưng vào Admin lại rời rạc. Khóa cặp paired landing ↔ app để khớp 100%.",
-        prompt: "Đồng bộ lại toàn bộ trang Admin theo đúng bảng màu, phông chữ và bo góc đã khóa với trang Landing.",
-      },
-      {
-        sev: "CAO",
-        med: false,
-        title: "Bảng dữ liệu thiếu Loading / Empty / Error / Success",
-        detail: "Màn hình trắng tinh khi mạng chậm hoặc không có đơn hàng. Bấm thử 5 tab bên phải để xem chuẩn.",
-        prompt: "Bổ sung đủ 5 trạng thái cho bảng dữ liệu này: Default, Loading skeleton, Empty có CTA, Error có nút thử lại, và Success toast.",
-      },
-      {
-        sev: "TRUNG BÌNH",
-        med: true,
-        title: "Card lồng card 3 lớp & đổ bóng nặng gây rối mắt",
-        detail: "Chuyển sang cấu trúc phẳng dùng đường kẻ 1px hairline và số liệu căn thẳng hàng tabular-nums.",
-        prompt: "Bỏ kiểu card lồng card và đổ bóng nặng ở màn hình này, chuyển sang bố cục phẳng dùng đường kẻ 1px hairline gọn mắt.",
-      },
-    ];
-    let activeHealthIdx = 0;
+    // =========================================================================
+    // ARCHIFY x FLOORPLAN ENGINE (NATIVE IN-DOM)
+    // =========================================================================
+    const fpConsole = document.getElementById("ban-do-kien-truc");
+    const svg = document.getElementById("canvasSvg");
+    const viewport = document.getElementById("viewport");
+    const layerZones = document.getElementById("layerZones");
+    const layerEdges = document.getElementById("layerEdges");
+    const layerNodes = document.getElementById("layerNodes");
+    const layerEdgeLabels = document.getElementById("layerEdgeLabels");
+    const svgDefs = document.getElementById("svgDefs");
+    const radarSvg = document.getElementById("radarSvg");
 
-    function renderDocsHealth() {
-      const list = document.getElementById("docsHealthList");
-      if (!list) return;
-      list.innerHTML = DOCS_HEALTH_ITEMS.map((h, i) => `
-        <button class="health-item ${i === activeHealthIdx ? "active" : ""}" data-hidx="${i}">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-            <strong style="font-size:12px">${h.title}</strong>
-            <span class="sev-pill ${h.med ? "med" : ""}">${h.sev}</span>
-          </div>
-          <div style="font-size:11.5px;color:var(--muted)">${h.detail}</div>
-        </button>
+    const PRESETS = [
+      { id: "signal", label: "🎨 Signal Flow" },
+      { id: "blueprint", label: "📐 Blueprint" },
+      { id: "light", label: "☀️ Light" },
+    ];
+
+    const fp = {
+      ir: null,
+      lens: "plain",
+      presetIdx: 0,
+      fullscreen: false,
+      viewMode: "macro",
+      drillNodeId: null,
+      selectedNodeId: null,
+      hoveredNodeId: null,
+      healthMode: false,
+      routeProbe: { active: false, from: null, to: null, pathNodes: [], pathEdges: [] },
+      flow: { active: null, stepIdx: 0, playing: false, timer: null },
+      camera: { x: 0, y: 0, scale: 1 },
+      dragging: false,
+      dragStart: { x: 0, y: 0, cx: 0, cy: 0 },
+    };
+
+    function getNode(id) { return fp.ir.nodes.find((n) => n.id === id); }
+
+    function applyCamera(animate = true) {
+      viewport.classList.toggle("anim", animate);
+      viewport.setAttribute("transform", `translate(${fp.camera.x.toFixed(1)}, ${fp.camera.y.toFixed(1)}) scale(${fp.camera.scale.toFixed(3)})`);
+      svg.classList.toggle("lod-low", fp.viewMode === "macro" && fp.camera.scale < 0.62);
+      document.getElementById("fpZoomPct").textContent = `${Math.round(fp.camera.scale * 100)}%`;
+      renderRadarViewport();
+    }
+
+    function fitToStage(w = 1480, h = 860, animate = true) {
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const padTop = fp.flow.active || fp.routeProbe.active ? 98 : 58;
+      const padBottom = 22;
+      const inspW = fpConsole.classList.contains("inspector-open") && rect.width > 720 ? (fp.fullscreen ? 356 : 332) : 0;
+      const availW = Math.max(220, rect.width - inspW - 28);
+      const availH = Math.max(200, rect.height - padTop - padBottom);
+      const scale = Math.min(availW / w, availH / h, 1.06);
+      const x = (rect.width - inspW - w * scale) / 2;
+      const y = padTop + (availH - h * scale) / 2;
+      fp.camera = { x, y, scale };
+      applyCamera(animate);
+    }
+
+    function flyToNode(nodeId, targetScale = 0.96) {
+      const n = getNode(nodeId);
+      if (!n || fp.viewMode !== "macro") return;
+      const rect = svg.getBoundingClientRect();
+      const inspW = fpConsole.classList.contains("inspector-open") && rect.width > 720 ? (fp.fullscreen ? 356 : 332) : 0;
+      const scale = Math.min(targetScale, Math.max(0.72, (rect.width - inspW) / 1100));
+      fp.camera = {
+        x: (rect.width - inspW) / 2 - (n.x + n.w / 2) * scale,
+        y: rect.height / 2 - (n.y + n.h / 2) * scale + 16,
+        scale,
+      };
+      applyCamera(true);
+    }
+
+    function edgePathD(from, to) {
+      if (from.id === "anti-slop-gate" && to.id === "user-chat") {
+        const sx = from.x + from.w / 2, sy = from.y + from.h;
+        const tx = to.x + to.w / 2, ty = to.y + to.h;
+        return { d: `M ${sx} ${sy} C ${sx} ${sy + 54}, ${tx} ${ty + 180}, ${tx} ${ty}`, lx: (sx + tx) / 2, ly: Math.max(sy, ty) + 44 };
+      }
+      if (Math.abs(from.x - to.x) < 40) {
+        if (Math.abs(from.y - to.y) > 320) {
+          const gx = from.x - 26;
+          return { d: `M ${from.x} ${from.y + from.h / 2} C ${gx - 18} ${from.y + from.h / 2}, ${gx - 18} ${to.y + to.h / 2}, ${to.x} ${to.y + to.h / 2}`, lx: gx - 10, ly: (from.y + to.y + from.h) / 2 };
+        }
+        const down = to.y > from.y;
+        const sx = from.x + from.w / 2, sy = down ? from.y + from.h : from.y;
+        const tx = to.x + to.w / 2, ty = down ? to.y : to.y + to.h;
+        return { d: `M ${sx} ${sy} C ${sx} ${(sy + ty) / 2}, ${tx} ${(sy + ty) / 2}, ${tx} ${ty}`, lx: sx + 8, ly: (sy + ty) / 2 };
+      }
+      const sx = from.x + from.w, sy = from.y + from.h / 2;
+      const tx = to.x, ty = to.y + to.h / 2;
+      const dx = Math.max(55, Math.abs(tx - sx) * 0.45);
+      return { d: `M ${sx} ${sy} C ${sx + dx} ${sy}, ${tx - dx} ${ty}, ${tx} ${ty}`, lx: (sx + tx) / 2, ly: (sy + ty) / 2 - 8 };
+    }
+
+    function renderMacro() {
+      fp.viewMode = "macro";
+      fp.drillNodeId = null;
+      document.getElementById("fpDrillUpBtn").style.display = "none";
+
+      layerZones.innerHTML = fp.ir.zones.map((z) => `
+        <g>
+          <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="22"
+            fill="rgba(var(--fp-bg-rgb), 0.34)" stroke="var(--fp-border)" stroke-width="1.2" stroke-dasharray="5 5" />
+          <text x="${z.x + 18}" y="${z.y + 26}" fill="${z.accent}" font-family="var(--mono)" font-size="11" font-weight="700" letter-spacing="0.1em">${z.code} · ${esc(z.title)}</text>
+          <text x="${z.x + 18}" y="${z.y + 42}" fill="var(--fp-dim)" font-family="var(--mono)" font-size="10">${esc(z.subtitle)}</text>
+        </g>
       `).join("");
-      document.getElementById("docsHealthHint").textContent = `Đang chọn lỗi #${activeHealthIdx + 1}: sẵn sàng copy câu sửa.`;
-      list.querySelectorAll("[data-hidx]").forEach((b) => {
+
+      const labels = [];
+      layerEdges.innerHTML = fp.ir.edges.map((e) => {
+        const { d, lx, ly } = edgePathD(getNode(e.from), getNode(e.to));
+        const lbl = fp.lens === "dev" ? e.devLabel : e.plainLabel;
+        const pw = Math.min(188, Math.max(96, lbl.length * 6.5 + 18));
+        labels.push(`
+          <g class="fp-edge-lbl" data-edge-lbl="${e.id}" transform="translate(${lx - pw / 2}, ${ly - 10})" style="opacity:0;pointer-events:none;transition:opacity .2s">
+            <rect class="edge-pill-bg" width="${pw}" height="20" rx="10" />
+            <text class="edge-pill-txt" x="${pw / 2}" y="13.5" text-anchor="middle">${esc(lbl)}</text>
+          </g>
+        `);
+        return `
+          <g class="fp-edge" data-edge-id="${e.id}">
+            <path class="edge-path" d="${d}" stroke="var(--c-${e.kind})" stroke-opacity="0.52" marker-end="url(#arr-${e.kind})" />
+            <path class="edge-flow" d="${d}" stroke="var(--c-${e.kind})" style="opacity:0" />
+          </g>
+        `;
+      }).join("");
+      layerEdgeLabels.innerHTML = labels.join("");
+
+      const hByNode = {};
+      fp.ir.healthChecks.forEach((h) => { hByNode[h.nodeId] = (hByNode[h.nodeId] || 0) + 1; });
+      const activeStep = fp.flow.active ? fp.flow.active.steps[fp.flow.stepIdx] : null;
+
+      layerNodes.innerHTML = fp.ir.nodes.map((n) => {
+        const pal = fp.ir.semanticPalette[n.category];
+        const title = fp.lens === "dev" ? n.devTitle : n.plainTitle;
+        const desc = fp.lens === "dev" ? n.devDesc : n.plainDesc;
+        const stepNote = activeStep && activeStep.nodeId === n.id ? `<div class="fp-anote">${esc(activeStep.note)}</div>` : "";
+        const hFlag = fp.healthMode && hByNode[n.id] ? `<span class="fp-health-flag">🩺 ${hByNode[n.id]} lỗi</span>` : "";
+        return `
+          <g class="fp-node" data-node-id="${n.id}" style="--nc:var(--c-${n.category})">
+            <foreignObject x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="fp-card">
+                ${hFlag}
+                <div class="fp-head">
+                  <div class="fp-ico"><svg viewBox="0 0 24 24">${ICONS[pal.icon] || ICONS.layers}</svg></div>
+                  <div class="fp-title">${esc(title)}</div>
+                </div>
+                <div class="fp-desc">${esc(desc)}</div>
+                ${stepNote}
+                <div class="fp-foot">
+                  <span class="fp-meta">${esc(n.meta)}</span>
+                  ${n.recent ? `<span class="fp-rw">${esc(n.recent)}</span>` : `<span class="fp-drill-hint">Mở bên trong →</span>`}
+                </div>
+              </div>
+            </foreignObject>
+          </g>
+        `;
+      }).join("");
+
+      layerNodes.querySelectorAll(".fp-node").forEach((el) => {
+        const id = el.dataset.nodeId;
+        el.onmouseenter = () => { if (!fp.flow.active && !fp.routeProbe.active) { fp.hoveredNodeId = id; applyHighlights(); } };
+        el.onmouseleave = () => { if (fp.hoveredNodeId === id) { fp.hoveredNodeId = null; applyHighlights(); } };
+        el.onclick = (ev) => {
+          ev.stopPropagation();
+          if (fp.routeProbe.active) { handleRoutePick(id); return; }
+          fp.selectedNodeId = id;
+          fp.healthMode = false;
+          document.getElementById("fpHealthBtn").classList.remove("active");
+          applyHighlights();
+          openNodeInspector(id);
+        };
+        el.ondblclick = (ev) => { ev.stopPropagation(); renderDrillDown(id); };
+      });
+
+      applyHighlights();
+      renderRadar();
+    }
+
+    function renderDrillDown(nodeId) {
+      const target = getNode(nodeId);
+      if (!target) return;
+      stopFlow(false);
+      fp.viewMode = "drill";
+      fp.drillNodeId = nodeId;
+      document.getElementById("fpDrillUpBtn").style.display = "inline-flex";
+
+      const incoming = fp.ir.edges.filter((e) => e.to === nodeId).map((e) => ({ edge: e, node: getNode(e.from) }));
+      const outgoing = fp.ir.edges.filter((e) => e.from === nodeId).map((e) => ({ edge: e, node: getNode(e.to) }));
+      const pal = fp.ir.semanticPalette[target.category];
+
+      layerZones.innerHTML = `
+        <g>
+          <text x="52" y="44" fill="var(--c-chat)" font-family="var(--mono)" font-size="11.5" font-weight="700">AI GỌI TỚI KHỐI NÀY (${incoming.length})</text>
+          <path d="M 44 56 L 44 48 L 320 48 L 320 56" fill="none" stroke="var(--fp-border-strong)" stroke-width="1.5" />
+          <text x="392" y="44" fill="var(--c-${target.category})" font-family="var(--mono)" font-size="11.5" font-weight="700">BÊN TRONG: ${esc(target.interiorTitle.toUpperCase())}</text>
+          <path d="M 384 56 L 384 48 L 936 48 L 936 56" fill="none" stroke="var(--c-${target.category})" stroke-width="1.8" />
+          <rect x="384" y="68" width="552" height="632" rx="22" fill="rgba(var(--fp-bg-rgb), 0.42)" stroke="var(--c-${target.category})" stroke-opacity="0.38" stroke-width="1.5" stroke-dasharray="6 5" />
+          <text x="1008" y="44" fill="var(--c-mcp)" font-family="var(--mono)" font-size="11.5" font-weight="700">KHỐI NÀY GỌI ĐI ĐÂU (${outgoing.length})</text>
+          <path d="M 1000 56 L 1000 48 L 1276 48 L 1276 56" fill="none" stroke="var(--fp-border-strong)" stroke-width="1.5" />
+        </g>
+      `;
+
+      const edgesSvg = [];
+      const nodesSvg = [];
+
+      incoming.forEach((item, idx) => {
+        const y = 110 + idx * 180;
+        const p = fp.ir.semanticPalette[item.node.category];
+        edgesSvg.push(`<path class="edge-path" d="M 320 ${y + 62} C 352 ${y + 62}, 352 380, 384 380" stroke="var(--c-${item.edge.kind})" stroke-opacity="0.7" marker-end="url(#arr-${item.edge.kind})" />`);
+        edgesSvg.push(`<path class="edge-flow" d="M 320 ${y + 62} C 352 ${y + 62}, 352 380, 384 380" stroke="var(--c-${item.edge.kind})" />`);
+        nodesSvg.push(`
+          <g class="fp-node" data-jump-drill="${item.node.id}" style="--nc:var(--c-${item.node.category})">
+            <foreignObject x="44" y="${y}" width="276" height="128">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="fp-card">
+                <div class="fp-head"><div class="fp-ico"><svg viewBox="0 0 24 24">${ICONS[p.icon] || ICONS.layers}</svg></div><div class="fp-title">${esc(fp.lens === "dev" ? item.node.devTitle : item.node.plainTitle)}</div></div>
+                <div class="fp-foot"><span class="fp-meta">${esc(fp.lens === "dev" ? item.edge.devLabel : item.edge.plainLabel)}</span><span class="fp-drill-hint">Mở →</span></div>
+              </div>
+            </foreignObject>
+          </g>
+        `);
+      });
+
+      const items = target.interior || [];
+      const twoCol = items.length > 4;
+      items.forEach((it, idx) => {
+        const col = twoCol ? idx % 2 : 0;
+        const row = twoCol ? Math.floor(idx / 2) : idx;
+        const cw = twoCol ? 248 : 504, ch = twoCol ? 168 : 132;
+        const cx = 408 + col * (cw + 16), cy = 92 + row * (ch + 16);
+        nodesSvg.push(`
+          <g class="fp-node" style="--nc:var(--c-${target.category})">
+            <foreignObject x="${cx}" y="${cy}" width="${cw}" height="${ch}">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="fp-card">
+                <div class="fp-head"><div class="fp-ico"><svg viewBox="0 0 24 24">${ICONS[pal.icon] || ICONS.layers}</svg></div><div class="fp-title">${esc(it.title)}</div></div>
+                <div class="fp-desc" style="-webkit-line-clamp:3">${esc(it.desc)}</div>
+                <div class="fp-foot"><span class="fp-meta">${esc(it.dev)}</span></div>
+              </div>
+            </foreignObject>
+          </g>
+        `);
+      });
+
+      outgoing.forEach((item, idx) => {
+        const y = 110 + idx * 180;
+        const p = fp.ir.semanticPalette[item.node.category];
+        edgesSvg.push(`<path class="edge-path" d="M 936 380 C 968 380, 968 ${y + 62}, 1000 ${y + 62}" stroke="var(--c-${item.edge.kind})" stroke-opacity="0.7" marker-end="url(#arr-${item.edge.kind})" />`);
+        edgesSvg.push(`<path class="edge-flow" d="M 936 380 C 968 380, 968 ${y + 62}, 1000 ${y + 62}" stroke="var(--c-${item.edge.kind})" />`);
+        nodesSvg.push(`
+          <g class="fp-node" data-jump-drill="${item.node.id}" style="--nc:var(--c-${item.node.category})">
+            <foreignObject x="1000" y="${y}" width="276" height="128">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="fp-card">
+                <div class="fp-head"><div class="fp-ico"><svg viewBox="0 0 24 24">${ICONS[p.icon] || ICONS.layers}</svg></div><div class="fp-title">${esc(fp.lens === "dev" ? item.node.devTitle : item.node.plainTitle)}</div></div>
+                <div class="fp-foot"><span class="fp-meta">${esc(fp.lens === "dev" ? item.edge.devLabel : item.edge.plainLabel)}</span><span class="fp-drill-hint">Mở →</span></div>
+              </div>
+            </foreignObject>
+          </g>
+        `);
+      });
+
+      layerEdges.innerHTML = edgesSvg.join("");
+      layerNodes.innerHTML = nodesSvg.join("");
+      layerEdgeLabels.innerHTML = "";
+      svg.classList.remove("dim");
+
+      layerNodes.querySelectorAll("[data-jump-drill]").forEach((el) => {
+        el.onclick = () => renderDrillDown(el.dataset.jumpDrill);
+      });
+
+      openNodeInspector(nodeId);
+      fitToStage(1320, 740, true);
+      renderRadar();
+    }
+
+    function applyHighlights() {
+      if (fp.viewMode !== "macro") return;
+      const aNodes = new Set(), aEdges = new Set();
+      let dim = false;
+
+      if (fp.routeProbe.active && fp.routeProbe.pathNodes.length) {
+        dim = true;
+        fp.routeProbe.pathNodes.forEach((n) => aNodes.add(n));
+        fp.routeProbe.pathEdges.forEach((e) => aEdges.add(e));
+      } else if (fp.flow.active) {
+        dim = true;
+        const st = fp.flow.active.steps[fp.flow.stepIdx];
+        aNodes.add(st.nodeId);
+        if (st.edgeId) {
+          aEdges.add(st.edgeId);
+          const ed = fp.ir.edges.find((x) => x.id === st.edgeId);
+          if (ed) { aNodes.add(ed.from); aNodes.add(ed.to); }
+        }
+      } else if (fp.selectedNodeId || fp.hoveredNodeId) {
+        dim = true;
+        const focusId = fp.selectedNodeId || fp.hoveredNodeId;
+        aNodes.add(focusId);
+        for (const e of fp.ir.edges) {
+          if (e.from === focusId || e.to === focusId) {
+            aEdges.add(e.id); aNodes.add(e.from); aNodes.add(e.to);
+          }
+        }
+      }
+
+      svg.classList.toggle("dim", dim);
+      layerNodes.querySelectorAll(".fp-node").forEach((el) => {
+        const id = el.dataset.nodeId;
+        el.classList.toggle("hl", !dim || aNodes.has(id));
+        el.classList.toggle("selected", id === fp.selectedNodeId);
+        const st = fp.flow.active ? fp.flow.active.steps[fp.flow.stepIdx] : null;
+        el.classList.toggle("flow-active", Boolean(st && st.nodeId === id));
+      });
+      layerEdges.querySelectorAll(".fp-edge").forEach((el) => {
+        const id = el.dataset.edgeId;
+        el.classList.toggle("hl", !dim || aEdges.has(id));
+        const flowPath = el.querySelector(".edge-flow");
+        if (flowPath) flowPath.style.opacity = dim && aEdges.has(id) ? "0.95" : "0";
+      });
+      layerEdgeLabels.querySelectorAll(".fp-edge-lbl").forEach((el) => {
+        el.style.opacity = dim && aEdges.has(el.dataset.edgeLbl) ? "1" : "0";
+      });
+    }
+
+    function openNodeInspector(nodeId) {
+      const n = getNode(nodeId);
+      if (!n) return;
+      const pal = fp.ir.semanticPalette[n.category];
+      const inc = fp.ir.edges.filter((e) => e.to === nodeId);
+      const out = fp.ir.edges.filter((e) => e.from === nodeId);
+
+      document.getElementById("fpInspTitle").textContent = n.plainTitle;
+      document.getElementById("fpInspBody").innerHTML = `
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="fp-ev-pill" style="color:var(--c-${n.category});border-color:color-mix(in srgb,var(--c-${n.category}) 40%,transparent);background:color-mix(in srgb,var(--c-${n.category}) 14%,transparent)">${esc(pal.label)}</span>
+          <span class="fp-meta">${esc(n.meta)}</span>
+        </div>
+        <div><div class="fp-sec-lbl">Giải thích dễ hiểu</div><div style="color:var(--fp-ink-2)">${esc(n.plainDesc)}</div></div>
+        <div><div class="fp-sec-lbl">Kỹ thuật (Dev)</div><div class="mono" style="font-size:11px;color:var(--fp-muted)">${esc(n.devTitle)}<br/>${esc(n.devDesc)}</div></div>
+        <div><div class="fp-sec-lbl">Bằng chứng file thật</div><div style="display:flex;flex-wrap:wrap;gap:5px">${n.evidence.map((f) => `<span class="fp-ev-pill">${esc(f)}</span>`).join("")}</div></div>
+        <button class="fp-btn primary" id="fpInspDrill" style="justify-content:center;height:34px">🔍 Mở xem bên trong (${n.interior.length} thành phần)</button>
+        <div>
+          <div class="fp-sec-lbl">Prompt tiếng Việt mẫu</div>
+          <div class="fp-prompt-box">${esc(n.samplePrompt)}</div>
+          <button class="fp-btn" id="fpInspCopy" style="margin-top:6px;border-color:var(--fp-border)">📋 Copy câu mẫu</button>
+        </div>
+        <div>
+          <div class="fp-sec-lbl">Kết nối (${inc.length} vào · ${out.length} ra)</div>
+          ${inc.map((e) => `<button class="fp-rel-btn" data-fp-jump="${e.from}"><span>← ${esc(getNode(e.from).plainTitle)}</span><span class="mono" style="font-size:10px;color:var(--c-chat)">${esc(e.plainLabel)}</span></button>`).join("")}
+          ${out.map((e) => `<button class="fp-rel-btn" data-fp-jump="${e.to}"><span>→ ${esc(getNode(e.to).plainTitle)}</span><span class="mono" style="font-size:10px;color:var(--c-mcp)">${esc(e.plainLabel)}</span></button>`).join("")}
+        </div>
+      `;
+      fpConsole.classList.add("inspector-open");
+      document.getElementById("fpInspDrill").onclick = () => renderDrillDown(nodeId);
+      document.getElementById("fpInspCopy").onclick = () => copyText(n.samplePrompt);
+      document.querySelectorAll("[data-fp-jump]").forEach((b) => {
         b.onclick = () => {
-          activeHealthIdx = Number(b.dataset.hidx);
-          renderDocsHealth();
+          if (fp.viewMode !== "macro") renderMacro();
+          fp.selectedNodeId = b.dataset.fpJump;
+          applyHighlights();
+          flyToNode(b.dataset.fpJump);
+          openNodeInspector(b.dataset.fpJump);
         };
       });
     }
-    const copyHealthBtn = document.getElementById("docsHealthCopyBtn");
-    if (copyHealthBtn) {
-      copyHealthBtn.onclick = () => copyText(DOCS_HEALTH_ITEMS[activeHealthIdx].prompt, "Đã copy prompt sửa lỗi AI Slop!");
+
+    function openHealthConsole() {
+      stopFlow(false);
+      if (fp.viewMode !== "macro") renderMacro();
+      fp.healthMode = true;
+      fp.selectedNodeId = null;
+      document.getElementById("fpHealthBtn").classList.add("active");
+      renderMacro();
+
+      document.getElementById("fpInspTitle").textContent = "🩺 Chẩn đoán AI Slop";
+      document.getElementById("fpInspBody").innerHTML = fp.ir.healthChecks.map((h) => `
+        <div class="fp-health-card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="sev-pill ${h.severityKey === "medium" ? "med" : ""}">${esc(h.severity)}</span>
+            <span class="mono" style="font-size:10.5px;color:var(--fp-muted)">${esc(h.screen)}</span>
+          </div>
+          <strong style="font-size:12.5px">${esc(h.title)}</strong>
+          <div style="font-size:11.5px;color:var(--fp-muted)">${esc(h.symptom)}</div>
+          <div style="font-size:11.5px;color:#34d399">✓ ${esc(h.cleanFix)}</div>
+          <div style="display:flex;gap:6px">
+            <button class="fp-btn" style="border-color:var(--fp-border);flex:1;justify-content:center" data-fp-show="${h.nodeId}">📍 Xem bản đồ</button>
+            <button class="fp-btn primary" style="flex:1;justify-content:center" data-fp-fix="${esc(h.fixPrompt)}">📋 Copy Sửa</button>
+          </div>
+        </div>
+      `).join("");
+      fpConsole.classList.add("inspector-open");
+      fitToStage(1480, 860, true);
+
+      document.querySelectorAll("[data-fp-show]").forEach((b) => {
+        b.onclick = () => {
+          fp.selectedNodeId = b.dataset.fpShow;
+          applyHighlights();
+          flyToNode(b.dataset.fpShow, 1.0);
+          const el = layerNodes.querySelector(`[data-node-id="${b.dataset.fpShow}"]`);
+          if (el) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+        };
+      });
+      document.querySelectorAll("[data-fp-fix]").forEach((b) => {
+        b.onclick = () => copyText(b.dataset.fpFix, "Đã copy prompt sửa AI Slop!");
+      });
     }
 
-    const GIT_RECEIPTS = [
-      { tag: "BẰNG CHỨNG · DEV A", text: 'File mới được ghi sạch vào <code class="inline-code">vault/custom/styles/linear-ref.json</code> (văn bản thuần ~1.8KB) — dễ đọc diff trên PR.' },
-      { tag: "BẰNG CHỨNG · GIT REPO", text: 'File <code class="inline-code">.gitignore</code> chặn hoàn toàn <code class="inline-code">.cache/vault.db</code>. Cả team push/pull đồng thời <strong>0% merge conflict</strong>.' },
-      { tag: "BẰNG CHỨNG · DEV B/C", text: 'Hàm <code class="inline-code">ensureVaultSynced()</code> so sánh <code class="inline-code">mtime</code> thư mục <code class="inline-code">vault/</code> và tự nạp lại trong <strong>&lt;80ms</strong>.' },
-      { tag: "BẰNG CHỨNG · SQLITE LOCAL", text: 'Bảng ảo <code class="inline-code">vault_fts (FTS5 BM25)</code> lập chỉ mục tức thì — câu chat tiếp theo tìm thấy ngay mẫu vừa pull.' },
-    ];
-    function renderGitReceipt(idx) {
-      const box = document.getElementById("gitReceiptBox");
-      if (!box) return;
-      document.querySelectorAll(".git-node-btn").forEach((g) => {
-        g.classList.toggle("is-active", Number(g.dataset.gitStep) === idx);
-      });
-      const r = GIT_RECEIPTS[idx] || GIT_RECEIPTS[0];
-      box.innerHTML = `<span class="mono" style="font-size:10.5px;color:var(--accent);font-weight:700">${r.tag}</span> · ${r.text}`;
+    function startFlow(flowId) {
+      const f = fp.ir.guidedFlows.find((x) => x.id === flowId);
+      if (!f) return;
+      fp.healthMode = false;
+      document.getElementById("fpHealthBtn").classList.remove("active");
+      clearRouteProbe();
+      fp.selectedNodeId = null;
+      fp.flow = { active: f, stepIdx: 0, playing: true, timer: null };
+      renderFlowStep();
+      scheduleFlowNext();
     }
-    document.querySelectorAll(".git-node-btn").forEach((g) => {
-      g.onclick = () => renderGitReceipt(Number(g.dataset.gitStep));
+    function renderFlowStep() {
+      const f = fp.flow.active;
+      if (!f) return;
+      const st = f.steps[fp.flow.stepIdx];
+      renderMacro();
+      document.getElementById("fpFlowBar").classList.add("show");
+      document.getElementById("fpFlowTag").textContent = `Bước ${fp.flow.stepIdx + 1}/${f.steps.length}`;
+      document.getElementById("fpFlowTitle").textContent = st.title;
+      document.getElementById("fpFlowPlay").textContent = fp.flow.playing ? "⏸" : "▶";
+      flyToNode(st.nodeId, 0.94);
+      applyHighlights();
+    }
+    function scheduleFlowNext() {
+      clearTimeout(fp.flow.timer);
+      if (!fp.flow.active || !fp.flow.playing) return;
+      fp.flow.timer = setTimeout(() => {
+        if (!fp.flow.active || !fp.flow.playing) return;
+        if (fp.flow.stepIdx < fp.flow.active.steps.length - 1) {
+          fp.flow.stepIdx++;
+          renderFlowStep();
+          scheduleFlowNext();
+        } else {
+          fp.flow.playing = false;
+          document.getElementById("fpFlowPlay").textContent = "▶";
+        }
+      }, 3200);
+    }
+    function stopFlow(refit = true) {
+      clearTimeout(fp.flow.timer);
+      fp.flow.active = null;
+      fp.flow.playing = false;
+      document.getElementById("fpFlowBar").classList.remove("show");
+      if (fp.viewMode === "macro") {
+        renderMacro();
+        if (refit) fitToStage(1480, 860, true);
+      }
+    }
+
+    function toggleRouteProbe() {
+      if (fp.routeProbe.active) { clearRouteProbe(); return; }
+      stopFlow(false);
+      if (fp.viewMode !== "macro") renderMacro();
+      fp.selectedNodeId = null;
+      fp.routeProbe = { active: true, from: null, to: null, pathNodes: [], pathEdges: [] };
+      document.getElementById("fpRouteBtn").classList.add("active");
+      document.getElementById("fpRouteBar").classList.add("show");
+      document.getElementById("fpRouteText").textContent = "🧭 Chọn khối BẮT ĐẦU (A)...";
+      applyHighlights();
+    }
+    function clearRouteProbe() {
+      fp.routeProbe = { active: false, from: null, to: null, pathNodes: [], pathEdges: [] };
+      document.getElementById("fpRouteBtn").classList.remove("active");
+      document.getElementById("fpRouteBar").classList.remove("show");
+      applyHighlights();
+    }
+    function handleRoutePick(nodeId) {
+      if (!fp.routeProbe.from) {
+        fp.routeProbe.from = nodeId;
+        fp.routeProbe.pathNodes = [nodeId];
+        document.getElementById("fpRouteText").textContent = `🧭 Từ "${getNode(nodeId).plainTitle}" → Chọn khối ĐÍCH (B)...`;
+        applyHighlights();
+        return;
+      }
+      const q = [[fp.routeProbe.from, []]], seen = new Set([fp.routeProbe.from]);
+      let found = null;
+      while (q.length) {
+        const [cur, path] = q.shift();
+        if (cur === nodeId) { found = path; break; }
+        for (const e of fp.ir.edges) {
+          if (e.from === cur && !seen.has(e.to)) { seen.add(e.to); q.push([e.to, [...path, e]]); }
+        }
+      }
+      if (found && found.length) {
+        fp.routeProbe.pathEdges = found.map((e) => e.id);
+        fp.routeProbe.pathNodes = [fp.routeProbe.from, ...found.map((e) => e.to)];
+        document.getElementById("fpRouteText").textContent = `✓ Lộ trình ${found.length} chặng: ${getNode(fp.routeProbe.from).plainTitle} → ${getNode(nodeId).plainTitle}`;
+      } else {
+        fp.routeProbe.pathNodes = [fp.routeProbe.from, nodeId];
+        fp.routeProbe.pathEdges = [];
+        document.getElementById("fpRouteText").textContent = `Không có đường 1 chiều tới "${getNode(nodeId).plainTitle}". Chọn lại A.`;
+        fp.routeProbe.from = null;
+      }
+      applyHighlights();
+    }
+
+    function renderRadar() {
+      if (fp.viewMode !== "macro") {
+        radarSvg.innerHTML = `<text x="740" y="450" text-anchor="middle" fill="var(--fp-muted)" font-size="92" font-family="var(--mono)">DRILL-DOWN</text>`;
+        return;
+      }
+      radarSvg.innerHTML = fp.ir.nodes.map((n) => `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="28" fill="var(--c-${n.category})" fill-opacity="0.74" />`).join("") +
+        `<rect id="radarVp" x="0" y="0" width="1480" height="860" fill="none" stroke="var(--fp-ink)" stroke-width="26" rx="20" />`;
+      renderRadarViewport();
+    }
+    function renderRadarViewport() {
+      const vp = document.getElementById("radarVp");
+      if (!vp || fp.viewMode !== "macro") return;
+      const r = svg.getBoundingClientRect();
+      if (!r.width) return;
+      vp.setAttribute("x", Math.max(-200, -fp.camera.x / fp.camera.scale));
+      vp.setAttribute("y", Math.max(-200, -fp.camera.y / fp.camera.scale));
+      vp.setAttribute("width", Math.min(2000, r.width / fp.camera.scale));
+      vp.setAttribute("height", Math.min(1400, r.height / fp.camera.scale));
+    }
+
+    function renderChatHome() {
+      const log = document.getElementById("fpChatLog");
+      log.innerHTML = `<div class="fp-msg-ai">Chọn thử <strong>1 tình huống thực tế</strong> bên dưới — bản đồ bên phải sẽ tự chiếu đường đi từng bước.</div><div class="fp-chips" id="fpChatChips"></div>`;
+      renderChatChips();
+    }
+    function renderChatChips(activeId = null) {
+      const wrap = document.getElementById("fpChatChips") || (() => {
+        const d = document.createElement("div");
+        d.className = "fp-chips"; d.id = "fpChatChips";
+        document.getElementById("fpChatLog").appendChild(d);
+        return d;
+      })();
+      wrap.innerHTML = fp.ir.guidedFlows.map((f) => `<button class="fp-chip ${activeId === f.id ? "active" : ""}" data-run-flow="${f.id}">${esc(f.chip)}</button>`).join("") +
+        `<button class="fp-chip danger" id="fpChatHealth">🩺 Xem 4 lỗi AI Slop hay bị bắt nhất</button>`;
+      wrap.querySelectorAll("[data-run-flow]").forEach((b) => {
+        b.onclick = () => {
+          const f = fp.ir.guidedFlows.find((x) => x.id === b.dataset.runFlow);
+          const log = document.getElementById("fpChatLog");
+          wrap.remove();
+          log.insertAdjacentHTML("beforeend", `
+            <div class="fp-msg-user">${esc(f.prompt)}</div>
+            <div class="fp-tools">${f.toolSteps.map(([t, s]) => `<div class="fp-tool-row"><span style="color:#34d399;font-weight:700">✓</span><span>${esc(t)}</span><span class="sub">${esc(s)}</span></div>`).join("")}</div>
+            <div class="fp-msg-ai">${f.answer.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</div>
+          `);
+          renderChatChips(f.id);
+          log.scrollTop = log.scrollHeight;
+          startFlow(f.id);
+        };
+      });
+      document.getElementById("fpChatHealth").onclick = () => openHealthConsole();
+    }
+
+    function toggleFullscreen(forceVal) {
+      fp.fullscreen = typeof forceVal === "boolean" ? forceVal : !fp.fullscreen;
+      fpConsole.classList.toggle("is-fullscreen", fp.fullscreen);
+      document.body.classList.toggle("fp-fs-lock", fp.fullscreen);
+      document.getElementById("fpFullscreenBtn").textContent = fp.fullscreen ? "✕ Thu gọn (Esc)" : "⤢ Toàn màn hình";
+      setTimeout(() => fitToStage(fp.viewMode === "drill" ? 1320 : 1480, fp.viewMode === "drill" ? 740 : 860, true), 40);
+    }
+
+    function focusMapNode(nodeId, drill = false) {
+      fpConsole.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => {
+        if (drill) renderDrillDown(nodeId);
+        else {
+          if (fp.viewMode !== "macro") renderMacro();
+          fp.selectedNodeId = nodeId;
+          applyHighlights();
+          flyToNode(nodeId, 1.0);
+          openNodeInspector(nodeId);
+        }
+      }, 280);
+    }
+
+    // Pan & Zoom events (no scroll-trap when inline)
+    svg.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".fp-card")) return;
+      fp.dragging = true;
+      svg.classList.add("panning");
+      fp.dragStart = { x: e.clientX, y: e.clientY, cx: fp.camera.x, cy: fp.camera.y };
+      svg.setPointerCapture(e.pointerId);
+    });
+    svg.addEventListener("pointermove", (e) => {
+      if (!fp.dragging) return;
+      fp.camera.x = fp.dragStart.cx + (e.clientX - fp.dragStart.x);
+      fp.camera.y = fp.dragStart.cy + (e.clientY - fp.dragStart.y);
+      applyCamera(false);
+    });
+    svg.addEventListener("pointerup", () => { fp.dragging = false; svg.classList.remove("panning"); });
+    svg.addEventListener("wheel", (e) => {
+      if (!fp.fullscreen && !e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const r = svg.getBoundingClientRect();
+      const mx = e.clientX - r.left, my = e.clientY - r.top;
+      const ns = Math.min(2.1, Math.max(0.38, fp.camera.scale * (e.deltaY < 0 ? 1.12 : 0.89)));
+      fp.camera.x = mx - (mx - fp.camera.x) * (ns / fp.camera.scale);
+      fp.camera.y = my - (my - fp.camera.y) * (ns / fp.camera.scale);
+      fp.camera.scale = ns;
+      applyCamera(false);
+    }, { passive: false });
+    svg.addEventListener("click", (e) => {
+      if (e.target === svg && !fp.routeProbe.active) {
+        fp.selectedNodeId = null;
+        fpConsole.classList.remove("inspector-open");
+        applyHighlights();
+      }
+    });
+    radarSvg.addEventListener("click", (e) => {
+      if (fp.viewMode !== "macro") return;
+      const r = radarSvg.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+      fp.camera.x = sr.width / 2 - (((e.clientX - r.left) / r.width) * 1480) * fp.camera.scale;
+      fp.camera.y = sr.height / 2 - (((e.clientY - r.top) / r.height) * 860) * fp.camera.scale;
+      applyCamera(true);
     });
 
-    // 2. IDE Config Switcher
+    // Console Buttons
+    document.getElementById("fpZoomIn").onclick = () => { fp.camera.scale = Math.min(2.1, fp.camera.scale * 1.18); applyCamera(true); };
+    document.getElementById("fpZoomOut").onclick = () => { fp.camera.scale = Math.max(0.38, fp.camera.scale * 0.84); applyCamera(true); };
+    document.getElementById("fpZoomFit").onclick = () => fitToStage(fp.viewMode === "drill" ? 1320 : 1480, fp.viewMode === "drill" ? 740 : 860, true);
+    document.getElementById("fpDrillUpBtn").onclick = () => { renderMacro(); fitToStage(1480, 860, true); };
+    document.getElementById("fpCloseInsp").onclick = () => {
+      fpConsole.classList.remove("inspector-open");
+      fp.selectedNodeId = null;
+      fp.healthMode = false;
+      document.getElementById("fpHealthBtn").classList.remove("active");
+      if (fp.viewMode === "macro") { renderMacro(); fitToStage(1480, 860, true); }
+    };
+    document.getElementById("fpHealthBtn").onclick = () => openHealthConsole();
+    document.getElementById("fpRouteBtn").onclick = () => toggleRouteProbe();
+    document.getElementById("fpRouteClear").onclick = () => clearRouteProbe();
+    document.getElementById("fpFullscreenBtn").onclick = () => toggleFullscreen();
+    document.getElementById("topFsBtn").onclick = () => toggleFullscreen(true);
+    document.getElementById("fpPresetBtn").onclick = () => {
+      fp.presetIdx = (fp.presetIdx + 1) % PRESETS.length;
+      fpConsole.dataset.preset = PRESETS[fp.presetIdx].id;
+      document.getElementById("fpPresetBtn").textContent = PRESETS[fp.presetIdx].label;
+    };
+    document.querySelectorAll("#fpLensToggle button").forEach((b) => {
+      b.onclick = () => {
+        fp.lens = b.dataset.lens;
+        fpConsole.classList.toggle("dev-lens", fp.lens === "dev");
+        document.querySelectorAll("#fpLensToggle button").forEach((x) => x.classList.toggle("on", x === b));
+        if (fp.viewMode === "drill") renderDrillDown(fp.drillNodeId); else renderMacro();
+      };
+    });
+    document.getElementById("fpHideChatBtn").onclick = () => {
+      fpConsole.classList.add("chat-hidden");
+      document.getElementById("fpShowChatBtn").style.display = "inline-flex";
+      setTimeout(() => fitToStage(fp.viewMode === "drill" ? 1320 : 1480, fp.viewMode === "drill" ? 740 : 860, true), 50);
+    };
+    document.getElementById("fpShowChatBtn").onclick = () => {
+      fpConsole.classList.remove("chat-hidden");
+      document.getElementById("fpShowChatBtn").style.display = "none";
+      setTimeout(() => fitToStage(fp.viewMode === "drill" ? 1320 : 1480, fp.viewMode === "drill" ? 740 : 860, true), 50);
+    };
+    document.getElementById("fpReplayBtn").onclick = () => { stopFlow(true); renderChatHome(); };
+    document.getElementById("fpFlowPrev").onclick = () => { if (!fp.flow.active) return; fp.flow.playing = false; fp.flow.stepIdx = Math.max(0, fp.flow.stepIdx - 1); renderFlowStep(); };
+    document.getElementById("fpFlowNext").onclick = () => { if (!fp.flow.active) return; fp.flow.playing = false; fp.flow.stepIdx = Math.min(fp.flow.active.steps.length - 1, fp.flow.stepIdx + 1); renderFlowStep(); };
+    document.getElementById("fpFlowPlay").onclick = () => { if (!fp.flow.active) return; fp.flow.playing = !fp.flow.playing; document.getElementById("fpFlowPlay").textContent = fp.flow.playing ? "⏸" : "▶"; if (fp.flow.playing) scheduleFlowNext(); };
+    document.getElementById("fpFlowExit").onclick = () => stopFlow(true);
+    document.getElementById("fpExportBtn").onclick = () => {
+      const blob = new Blob(["<!doctype html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "stagecraft-docs-floorplan.html";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      showToast("Đã xuất 1 file HTML độc lập!");
+    };
+
+    document.querySelectorAll("[data-jump-node]").forEach((b) => {
+      b.onclick = () => focusMapNode(b.dataset.jumpNode, b.dataset.jumpDrill === "1");
+    });
+
+    // =========================================================================
+    // DOCS INTERACTIVE CHAPTERS (2, 3, 5, 6, 7, Search, Scroll Spy)
+    // =========================================================================
     let activeIde = "antigravity";
     function renderIde() {
       const c = MCP_CONFIGS[activeIde];
@@ -1426,36 +2495,30 @@
         renderIde();
       };
     });
-    document.getElementById("copyIdeBtn").onclick = () => copyText(MCP_CONFIGS[activeIde].code, "Đã copy MCP config!");
-    document.getElementById("topCopyMcpBtn").onclick = () => copyText(MCP_CONFIGS.antigravity.code, "Đã copy MCP config Antigravity!");
+    document.getElementById("copyIdeBtn").onclick = () => copyText(MCP_CONFIGS[activeIde].code, "Đã copy cấu hình IDE!");
+    document.getElementById("topCopyMcpBtn").onclick = () => copyText(MCP_CONFIGS.antigravity.code, "Đã copy MCP config!");
 
-    // 3. Diagram 2: Orthogonal Style x Layout Auto-Morphing Trio
+    // Chapter 3: Orthogonal Style x Layout Morph
     const morphKeys = Object.keys(MORPH_STYLES);
-    let morphIdx = 0;
-    let morphUserPicked = false;
-
+    let morphIdx = 0, morphPicked = false;
     function renderMorph(key) {
       const s = MORPH_STYLES[key] || MORPH_STYLES.attio;
       document.querySelectorAll("#morphTabs .pill-btn").forEach((x) => x.classList.toggle("active", x.dataset.ms === key));
-      document.getElementById("morphTokensLine").textContent =
-        `Style: ${s.name} · bg ${s.bg} · accent ${s.accent} · radii ${s.radii}`;
-      const hubBadge = document.getElementById("lockHubBadge");
-      if (hubBadge) hubBadge.textContent = `${key} · accent ${s.accent}`;
-
+      document.getElementById("morphTokensLine").textContent = `Style: ${s.name} · bg ${s.bg} · accent ${s.accent} · radii ${s.radii}`;
+      document.getElementById("lockHubBadge").textContent = `${key} · accent ${s.accent}`;
       document.getElementById("morphGrid").innerHTML = `
         <div class="morph-screen" style="background:${s.bg};color:${s.fg};border-color:${s.border}">
-          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:${s.muted}"><span>01 · LANDING HERO</span><span class="mono">split</span></div>
-          <div style="font-weight:800;font-size:15px;line-height:1.18">Ship faster with zero UI drift.</div>
-          <div style="font-size:11px;color:${s.muted}">Cùng font, cùng bảng màu &amp; bo góc.</div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:${s.muted}"><span>01 · LANDING HERO</span><span class="mono">split</span></div>
+          <div style="font-weight:800;font-size:14.5px;line-height:1.18">Ship faster with zero UI drift.</div>
+          <div style="font-size:11px;color:${s.muted}">Cùng font, bảng màu &amp; bo góc.</div>
           <div style="margin-top:auto;display:flex;gap:6px">
-            <span style="padding:4px 10px;border-radius:9999px;background:${s.accent};color:${s.pFg};font-size:10.5px;font-weight:700">Bắt đầu ngay</span>
-            <span style="padding:4px 10px;border-radius:9999px;border:1px solid ${s.border};font-size:10.5px">Xem demo</span>
+            <span style="padding:4px 10px;border-radius:999px;background:${s.accent};color:${s.pFg};font-size:10px;font-weight:700">Bắt đầu</span>
+            <span style="padding:4px 10px;border-radius:999px;border:1px solid ${s.border};font-size:10px">Demo</span>
           </div>
         </div>
-
         <div class="morph-screen" style="background:${s.bg};color:${s.fg};border-color:${s.border}">
-          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:${s.muted}"><span>02 · ADMIN CRM</span><span class="mono">1px table</span></div>
-          <div style="border-radius:10px;border:1px solid ${s.border};background:${s.card};padding:8px;display:flex;flex-direction:column;gap:6px;flex:1">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:${s.muted}"><span>02 · ADMIN CRM</span><span class="mono">1px table</span></div>
+          <div style="border-radius:9px;border:1px solid ${s.border};background:${s.card};padding:8px;display:flex;flex-direction:column;gap:5px;flex:1">
             <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600"><span>Orbit Cloud</span><span style="color:${s.accent}">$48,000</span></div>
             <div style="height:1px;background:${s.border}"></div>
             <div style="display:flex;justify-content:space-between;font-size:11px"><span>Kestrel Fin</span><span style="color:${s.muted}">$31,200</span></div>
@@ -1463,68 +2526,60 @@
             <div style="display:flex;justify-content:space-between;font-size:11px"><span>Lumen Solar</span><span style="color:${s.muted}">$62,000</span></div>
           </div>
         </div>
-
         <div class="morph-screen" style="background:${s.bg};color:${s.fg};border-color:${s.border}">
-          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:${s.muted}"><span>03 · BILLING CAP</span><span class="mono">5 states</span></div>
-          <div style="border-radius:10px;border:1px solid ${s.border};background:${s.card};padding:9px;display:flex;flex-direction:column;gap:7px;flex:1">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:${s.muted}"><span>03 · BILLING CAP</span><span class="mono">5 states</span></div>
+          <div style="border-radius:9px;border:1px solid ${s.border};background:${s.card};padding:9px;display:flex;flex-direction:column;gap:7px;flex:1">
             <div style="display:flex;justify-content:space-between;font-size:11px"><span>Mức dùng tháng</span><span class="mono" style="font-weight:700">74%</span></div>
-            <div style="height:6px;border-radius:9999px;background:${s.border};overflow:hidden"><div style="width:74%;height:100%;background:${s.accent}"></div></div>
+            <div style="height:6px;border-radius:999px;background:${s.border};overflow:hidden"><div style="width:74%;height:100%;background:${s.accent}"></div></div>
             <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
-              <span style="font-size:10.5px;color:${s.muted}">Hạn mức $500</span>
-              <span style="padding:3px 9px;border-radius:9999px;background:${s.accent};color:${s.pFg};font-size:10px;font-weight:700">Lưu</span>
+              <span style="font-size:10px;color:${s.muted}">Hạn mức $500</span>
+              <span style="padding:3px 9px;border-radius:999px;background:${s.accent};color:${s.pFg};font-size:10px;font-weight:700">Lưu</span>
             </div>
           </div>
         </div>
       `;
     }
-
     document.querySelectorAll("#morphTabs .pill-btn").forEach((b) => {
-      b.onclick = () => {
-        morphUserPicked = true;
-        renderMorph(b.dataset.ms);
-      };
+      b.onclick = () => { morphPicked = true; renderMorph(b.dataset.ms); };
     });
-    setInterval(() => {
-      if (morphUserPicked) return;
-      morphIdx = (morphIdx + 1) % morphKeys.length;
-      renderMorph(morphKeys[morphIdx]);
-    }, 3400);
+    setInterval(() => { if (!morphPicked) { morphIdx = (morphIdx + 1) % morphKeys.length; renderMorph(morphKeys[morphIdx]); } }, 3600);
 
-    // 4. Diagram 3: Clean Admin 5-State Interactive Preview
+    // Chapter 5: Health Check + 5-State Admin
+    let activeHealthIdx = 0;
+    function renderDocsHealth() {
+      const list = document.getElementById("docsHealthList");
+      list.innerHTML = DOCS_HEALTH_ITEMS.map((h, i) => `
+        <button class="health-item ${i === activeHealthIdx ? "active" : ""}" data-hidx="${i}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <strong style="font-size:12px">${h.title}</strong>
+            <span class="sev-pill ${h.med ? "med" : ""}">${h.sev}</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted)">${h.detail}</div>
+        </button>
+      `).join("");
+      document.getElementById("docsHealthHint").textContent = `Đang chọn lỗi #${activeHealthIdx + 1}: sẵn sàng copy câu sửa.`;
+      list.querySelectorAll("[data-hidx]").forEach((b) => {
+        b.onclick = () => { activeHealthIdx = Number(b.dataset.hidx); renderDocsHealth(); };
+      });
+    }
+    document.getElementById("docsHealthCopyBtn").onclick = () => copyText(DOCS_HEALTH_ITEMS[activeHealthIdx].prompt, "Đã copy prompt sửa AI Slop!");
+
     function renderCleanState(st) {
       const box = document.getElementById("cleanAdminStage");
       if (st === "loading") {
-        box.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;padding:4px 0">
-          <div class="skel-bar" style="width:45%"></div>
-          <div class="skel-bar" style="width:100%"></div>
-          <div class="skel-bar" style="width:88%"></div>
-          <div class="skel-bar" style="width:72%"></div>
-        </div>`;
+        box.innerHTML = `<div style="display:flex;flex-direction:column;gap:11px;padding:6px 0"><div class="skel-bar" style="width:48%"></div><div class="skel-bar" style="width:100%"></div><div class="skel-bar" style="width:86%"></div><div class="skel-bar" style="width:70%"></div></div>`;
       } else if (st === "empty") {
-        box.innerHTML = `<div style="text-align:center;padding:14px 6px">
-          <div style="font-weight:700">Chưa có đơn hàng nào trễ hạn</div>
-          <div style="font-size:11.5px;color:var(--muted);margin-top:4px">Tất cả tuyến giao đang đúng SLA — không phải lỗi mạng.</div>
-        </div>`;
+        box.innerHTML = `<div style="text-align:center;padding:24px 8px"><strong>Chưa có đơn hàng nào trễ hạn</strong><div style="font-size:11.5px;color:var(--muted);margin-top:5px">Tất cả tuyến giao đang đúng SLA — có CTA rõ ràng thay vì màn hình trắng.</div></div>`;
       } else if (st === "error") {
-        box.innerHTML = `<div style="padding:8px;border-radius:8px;background:var(--err-soft);display:flex;justify-content:space-between;align-items:center;gap:10px">
-          <div><div style="font-weight:700;color:var(--err)">Không tải được danh sách</div><div style="font-size:11px;color:var(--ink-soft)">API timeout (504)</div></div>
-          <button class="pill-btn active" onclick="renderCleanState('default')">Thử lại</button>
-        </div>`;
+        box.innerHTML = `<div style="padding:10px;border-radius:9px;background:var(--err-soft);display:flex;justify-content:space-between;align-items:center;gap:10px"><div><strong style="color:var(--err)">Không tải được danh sách</strong><div style="font-size:11px;color:var(--ink-soft)">API timeout (504)</div></div><button class="pill-btn active" onclick="renderCleanState('default')">Thử lại</button></div>`;
       } else if (st === "success") {
-        box.innerHTML = `<div style="padding:10px;border-radius:8px;background:var(--ok-soft);color:var(--ok);font-weight:600">
-          ✓ Đã gán người phụ trách cho đơn #DH-4821 và gửi thông báo thành công.
-        </div>`;
+        box.innerHTML = `<div style="padding:12px;border-radius:9px;background:var(--ok-soft);color:var(--ok);font-weight:600">✓ Đã gán người phụ trách cho đơn #DH-4821 và gửi thông báo thành công.</div>`;
       } else {
-        box.innerHTML = `<div style="display:flex;flex-direction:column;gap:7px">
-          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;border-bottom:1px solid var(--border)">
-            <span><strong>#DH-4821</strong> · Trễ 24 phút</span>
-            <span style="padding:2px 9px;border-radius:9999px;background:var(--accent);color:var(--accent-ink);font-size:10.5px;font-weight:700">Nhận xử lý</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;border-bottom:1px solid var(--border)">
-            <span><strong>#DH-4829</strong> · Trễ 12 phút</span>
-            <span style="padding:2px 9px;border-radius:9999px;border:1px solid var(--border-strong);font-size:10.5px">Nhận xử lý</span>
-          </div>
-          <div style="font-size:11px;color:var(--muted)">Bảng 1px hairline · Tác vụ chính nằm ngay trên đầu</div>
+        box.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:7px;border-bottom:1px solid var(--border)"><span><strong>#DH-4821</strong> · Trễ 24 phút</span><span style="padding:2px 9px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:10.5px;font-weight:700">Nhận xử lý</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:7px;border-bottom:1px solid var(--border)"><span><strong>#DH-4829</strong> · Trễ 12 phút</span><span style="padding:2px 9px;border-radius:999px;border:1px solid var(--border-strong);font-size:10.5px">Nhận xử lý</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:7px;border-bottom:1px solid var(--border)"><span><strong>#DH-4834</strong> · Đang chờ duyệt</span><span style="padding:2px 9px;border-radius:999px;border:1px solid var(--border-strong);font-size:10.5px">Xem nhanh</span></div>
+          <div style="font-size:11px;color:var(--muted)">Bảng 1px hairline · Số liệu tabular-nums · 1 màu nhấn duy nhất</div>
         </div>`;
       }
     }
@@ -1537,22 +2592,48 @@
       };
     });
 
-    // 5. Generic copy buttons
-    document.querySelectorAll("[data-copy-text]").forEach((b) => {
-      b.onclick = () => copyText(b.dataset.copyText, "Đã copy câu mẫu!");
+    // Chapter 6: Harvester 3-Channel Explorer
+    function renderHarvester(key) {
+      const h = HARVESTER_CHANNELS[key] || HARVESTER_CHANNELS.url;
+      document.querySelectorAll("#harvTabs .pill-btn").forEach((x) => x.classList.toggle("active", x.dataset.hv === key));
+      document.getElementById("harvStage").innerHTML = `
+        <div class="code-win" style="margin-top:0">
+          <div class="code-win-head"><span>1. Bạn nhắn trong IDE</span><button class="copy-mini" id="copyHarvPrompt">Copy prompt</button></div>
+          <div class="code-win-body prompt-quote">${esc(h.prompt)}</div>
+        </div>
+        <div class="code-win">
+          <div class="code-win-head"><span class="mono">2. Lệnh tương đương (CLI / MCP)</span><button class="copy-mini" id="copyHarvCli">Copy lệnh</button></div>
+          <pre class="code-win-body mono">${esc(h.cli)}</pre>
+        </div>
+        <div class="code-win" style="margin-bottom:0">
+          <div class="code-win-head"><span class="mono">3. File JSON sạch sinh ra (sẵn sàng commit Git)</span></div>
+          <pre class="code-win-body mono">${esc(h.out)}</pre>
+        </div>
+      `;
+      document.getElementById("copyHarvPrompt").onclick = () => copyText(h.prompt.replace(/^"|"$/g, ""));
+      document.getElementById("copyHarvCli").onclick = () => copyText(h.cli);
+    }
+    document.querySelectorAll("#harvTabs .pill-btn").forEach((b) => {
+      b.onclick = () => renderHarvester(b.dataset.hv);
     });
 
-    // 6. Theme toggle + Mobile sidebar + Cmd+K Search + Scroll Spy
-    document.getElementById("themeToggleBtn").onclick = () => {
-      const html = document.documentElement;
-      html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
-    };
+    // Chapter 7: Git Evidence Receipts
+    function renderGitReceipt(idx) {
+      document.querySelectorAll(".git-node-btn").forEach((g) => g.classList.toggle("is-active", Number(g.dataset.gitStep) === idx));
+      const r = GIT_RECEIPTS[idx] || GIT_RECEIPTS[0];
+      document.getElementById("gitReceiptBox").innerHTML = `<span class="mono" style="font-size:10.5px;color:var(--accent);font-weight:700">${r.tag}</span> · ${r.text}`;
+    }
+    document.querySelectorAll(".git-node-btn").forEach((g) => { g.onclick = () => renderGitReceipt(Number(g.dataset.gitStep)); });
 
+    // Generic copy, Theme toggle, Mobile drawer, Cmd+K search, Scroll spy
+    document.querySelectorAll("[data-copy-text]").forEach((b) => { b.onclick = () => copyText(b.dataset.copyText); });
+    document.getElementById("themeToggleBtn").onclick = () => {
+      const h = document.documentElement;
+      h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark";
+    };
     const sidebar = document.getElementById("sidebar");
     document.getElementById("mobileMenuBtn").onclick = () => sidebar.classList.toggle("open");
-    sidebar.querySelectorAll("a").forEach((a) => {
-      a.onclick = () => sidebar.classList.remove("open");
-    });
+    sidebar.querySelectorAll("a").forEach((a) => { a.onclick = () => sidebar.classList.remove("open"); });
 
     const searchModal = document.getElementById("searchModal");
     const docSearchInput = document.getElementById("docSearchInput");
@@ -1561,64 +2642,83 @@
       const hits = DOC_INDEX.filter((d) => !q || (d.title + " " + d.keys).toLowerCase().includes(q));
       document.getElementById("docSearchHits").innerHTML = hits.map((h) => `
         <div class="search-hit" data-jump="${h.id}">
-          <span>${h.title}</span>
-          <span class="mono" style="font-size:11px;color:var(--muted)">#${h.id}</span>
+          <span>${h.title}</span><span class="mono" style="font-size:11px;color:var(--muted)">#${h.id}</span>
         </div>
       `).join("");
       document.querySelectorAll("[data-jump]").forEach((el) => {
-        el.onclick = () => {
-          searchModal.classList.remove("open");
-          document.getElementById(el.dataset.jump)?.scrollIntoView({ behavior: "smooth" });
-        };
+        el.onclick = () => { searchModal.classList.remove("open"); document.getElementById(el.dataset.jump)?.scrollIntoView({ behavior: "smooth" }); };
       });
     }
-    document.getElementById("openSearchBtn").onclick = () => {
-      searchModal.classList.add("open");
-      docSearchInput.value = "";
-      renderHits();
-      docSearchInput.focus();
-    };
+    document.getElementById("openSearchBtn").onclick = () => { searchModal.classList.add("open"); docSearchInput.value = ""; renderHits(); docSearchInput.focus(); };
     searchModal.onclick = (e) => { if (e.target === searchModal) searchModal.classList.remove("open"); };
     docSearchInput.oninput = renderHits;
+
     window.addEventListener("keydown", (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        document.getElementById("openSearchBtn").click();
-      } else if (e.key === "Escape") {
-        searchModal.classList.remove("open");
+      const tag = e.target && e.target.tagName;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("openSearchBtn").click(); return; }
+      if (tag === "INPUT" || tag === "TEXTAREA") { if (e.key === "Escape") searchModal.classList.remove("open"); return; }
+      if (e.key === "f" || e.key === "F") { e.preventDefault(); toggleFullscreen(); }
+      else if (e.key === "Escape") {
+        if (searchModal.classList.contains("open")) searchModal.classList.remove("open");
+        else if (fp.routeProbe.active) clearRouteProbe();
+        else if (fp.viewMode === "drill") { renderMacro(); fitToStage(1480, 860, true); }
+        else if (fp.flow.active) stopFlow(true);
+        else if (fpConsole.classList.contains("inspector-open")) document.getElementById("fpCloseInsp").click();
+        else if (fp.fullscreen) toggleFullscreen(false);
       }
     });
 
-    // Scroll spy for left nav & right TOC
     const chapters = [...document.querySelectorAll(".chapter")];
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
           const id = entry.target.id;
-          document.querySelectorAll(".nav-link, .toc-link").forEach((a) => {
-            a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
-          });
+          document.querySelectorAll(".nav-link, .toc-link").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
         }
       }
-    }, { rootMargin: "-20% 0px -65% 0px" });
+    }, { rootMargin: "-18% 0px -68% 0px" });
     chapters.forEach((c) => observer.observe(c));
 
-    // Fetch live SQLite stats
-    fetch("/api/stats").then((r) => r.json()).then((s) => {
-      document.getElementById("sidebarStats").innerHTML =
-        `${s.styles} Styles · ${s.layouts} Layouts<br />${s.blueprintsTotal} Specs/Code · ${s.assets} Media`;
+    window.addEventListener("resize", () => {
+      if (fp.ir) fitToStage(fp.viewMode === "drill" ? 1320 : 1480, fp.viewMode === "drill" ? 740 : 860, false);
+    });
+
+    // Boot everything
+    async function boot() {
+      renderIde();
+      renderMorph("attio");
+      renderDocsHealth();
+      renderCleanState("default");
+      renderHarvester("url");
+      renderGitReceipt(0);
+
+      fp.ir = window.__STAGECRAFT_IR__ || await fetch("/api/floorplan").then((r) => r.json());
+      const s = fp.ir.stats;
+      document.getElementById("sidebarStats").innerHTML = `${s.styles} Styles · ${s.layouts} Layouts<br />${s.blueprintsTotal} Specs/Code · ${s.assets} Media`;
+      document.getElementById("fpChatStats").textContent = `${s.styles} styles · ${s.layouts} layouts · ${s.blueprintsTotal} specs`;
+      document.getElementById("fpHealthCount").textContent = fp.ir.healthChecks.length;
       document.getElementById("tblStyles").textContent = s.styles;
       document.getElementById("tblLayouts").textContent = s.layouts;
       document.getElementById("tblBlueprints").textContent = s.blueprintsTotal;
       document.getElementById("tblAssets").textContent = s.assets;
-    }).catch(() => {});
 
-    // Init
-    renderDocsHealth();
-    renderGitReceipt(0);
-    renderIde();
-    renderMorph("attio");
-    renderCleanState("default");
+      if (window.innerWidth <= 860) {
+        fpConsole.classList.add("chat-hidden");
+        document.getElementById("fpShowChatBtn").style.display = "inline-flex";
+      }
+
+      svgDefs.innerHTML = Object.keys(fp.ir.semanticPalette).map((c) => `
+        <marker id="arr-${c}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1 1.5L9 5L1 8.5z" fill="var(--c-${c})" />
+        </marker>
+      `).join("");
+
+      renderChatHome();
+      renderMacro();
+      fitToStage(1480, 860, false);
+    }
+
+    boot();
   </script>
 </body>
 </html>

@@ -1,9 +1,32 @@
 {
   "name": "stagecraft-ui",
   "version": "6.0.0",
-  "description": "Stagecraft v6.0 — Internal Team UI Vault: Git-synced SQLite FTS5 knowledge base, orthogonal Style × Layout composer, 6-tool local MCP server, 3-channel library harvester (code, markdown, Playwright URL), and anti-UI-slop finish gate for coding agents.",
+  "description": "Stagecraft — Git-synced SQLite FTS5 UI Vault, orthogonal Style x Layout composer, 6-tool local MCP server, 3-channel library harvester, anti-UI-slop finish gate, and unified interactive architecture docs for AI coding agents.",
   "license": "MIT",
   "type": "module",
+  "homepage": "https://stagecraft.vietdoan.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Gressi-177/stagecraft.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Gressi-177/stagecraft/issues"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "keywords": [
+    "mcp",
+    "sqlite",
+    "fts5",
+    "design-system",
+    "ui-vault",
+    "claude-code",
+    "cursor",
+    "antigravity",
+    "ai-agents",
+    "anti-slop"
+  ],
   "bin": {
     "stagecraft": "./bin/stagecraft.mjs"
   },
@@ -20,11 +43,12 @@
     ".claude-plugin/",
     ".cursor-plugin/",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "CONTRIBUTING.md",
+    "TEAM-GUIDE.md"
   ],
   "scripts": {
     "docs": "node bin/stagecraft.mjs docs",
-    "floorplan": "node bin/stagecraft.mjs floorplan",
     "build:cf": "node scripts/build-cloudflare.mjs",
     "ui": "node bin/stagecraft.mjs docs",
     "seed": "node scripts/seed-vault.mjs",
