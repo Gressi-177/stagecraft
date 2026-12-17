@@ -666,14 +666,94 @@
       .sidebar.open { display: block; }
       .mobile-menu-btn { display: inline-flex; }
       .brand { white-space: nowrap; font-size: 14px; }
-      .ver-pill, #topCopyMcpBtn { display: none; }
+      .ver-pill, #topCopyMcpBtn, #topFloorplanBtn { display: none; }
       .search-trigger { min-width: 0; }
       .search-trigger .search-label { display: none; }
-      .doc-content { padding: 24px 18px 72px; }
+      .doc-content { padding: 24px 18px 72px; min-width: 0; overflow-x: clip; }
       .morph-grid, .slop-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       .wire-flow, .wire-flow-ok, .laser-line, .live-dot, .skel-bar { animation: none !important; }
+    }
+
+    /* v6.3 Archify x Floorplan Embedded Enhancements */
+    .fp-embed-shell {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #020617;
+      box-shadow: var(--shadow);
+      margin: 20px 0 8px;
+    }
+    .fp-embed-frame {
+      width: 100%;
+      height: 560px;
+      border: 0;
+      display: block;
+    }
+    @media (max-width: 860px) {
+      .fp-embed-frame { height: 460px; }
+    }
+    .lock-hub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 12px;
+    }
+    .lock-wires-svg {
+      width: 100%;
+      height: 44px;
+      display: block;
+    }
+    .health-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .health-item {
+      text-align: left;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: 150ms;
+    }
+    .health-item:hover { border-color: var(--border-strong); }
+    .health-item.active {
+      border-color: var(--err);
+      background: var(--err-soft);
+    }
+    .sev-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.2);
+      color: var(--err);
+    }
+    .sev-pill.med {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--warn);
+    }
+    .git-node-btn { cursor: pointer; }
+    .git-receipt {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+      line-height: 1.55;
     }
   </style>
 </head>
@@ -687,7 +767,7 @@
           <span class="brand-mark">S</span>
           <span>Stagecraft Docs</span>
         </a>
-        <span class="ver-pill mono">v6.2</span>
+        <span class="ver-pill mono">v6.3</span>
       </div>
 
       <div class="top-actions">
@@ -695,6 +775,7 @@
           <span class="search-label">Tìm nhanh trong docs...</span>
           <span class="kbd mono">⌘K</span>
         </button>
+        <a class="icon-btn" id="topFloorplanBtn" href="/floorplan" style="text-decoration:none;border-color:var(--accent);color:var(--accent)">🗺️ Floorplan</a>
         <button class="icon-btn" id="themeToggleBtn">Sáng / Tối</button>
         <button class="icon-btn icon-btn-primary" id="topCopyMcpBtn">Copy MCP</button>
       </div>
@@ -746,87 +827,20 @@
           </div>
         </div>
 
-        <!-- ANIMATED DIAGRAM 1: LIVE PACKET PIPELINE -->
-        <div class="diagram-card">
-          <div class="diagram-toolbar">
-            <div class="pill-row" id="pipeTabs">
-              <button class="pill-btn active" data-sc="0">1. Dự án mới</button>
-              <button class="pill-btn" data-sc="1">2. Viết lại Landing</button>
-              <button class="pill-btn" data-sc="2">3. Dọn AI Slop Admin</button>
-              <button class="pill-btn" data-sc="3">4. Học web mẫu từ URL</button>
-            </div>
-            <button class="icon-btn" id="pipePlayBtn" style="height:28px;font-size:11.5px">Tạm dừng</button>
+        <!-- ARCHIFY x FLOORPLAN INTERACTIVE SPATIAL STAGE -->
+        <div class="fp-embed-shell">
+          <iframe
+            class="fp-embed-frame"
+            src="/floorplan?embed=1"
+            title="Bản đồ kiến trúc tương tác Stagecraft Floorplan × Archify"
+            loading="eager"
+          ></iframe>
+        </div>
+        <div class="ticker-bar" style="margin-top:8px;margin-bottom:16px">
+          <div style="font-size:12px;color:var(--muted)">
+            <strong>Mẹo tương tác:</strong> Kéo nền để di chuyển · <strong>Nhấp đúp vào bất kỳ khối nào</strong> để zoom vào bên trong (3 cột) · Chuyển <strong>💬 Tiếng Việt ↔ ⌨️ Góc Dev</strong> · Bấm kịch bản bên dưới bản đồ để xem luồng chạy từng bước.
           </div>
-
-          <div class="svg-stage">
-            <svg viewBox="0 0 760 190" role="img" aria-label="Sơ đồ luồng xử lý tự động">
-              <defs>
-                <filter id="glowBlue" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="3" result="blur" />
-                  <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-                </filter>
-              </defs>
-
-              <!-- Curved animated wires -->
-              <path id="w1" class="wire-base" d="M 164 95 C 186 95, 192 95, 212 95" />
-              <path class="wire-flow" d="M 164 95 C 186 95, 192 95, 212 95" />
-
-              <path id="w2" class="wire-base" d="M 356 95 C 378 95, 384 95, 404 95" />
-              <path class="wire-flow" d="M 356 95 C 378 95, 384 95, 404 95" />
-
-              <path id="w3" class="wire-base" d="M 548 95 C 570 95, 576 95, 596 95" />
-              <path class="wire-flow-ok" d="M 548 95 C 570 95, 576 95, 596 95" />
-
-              <!-- Moving glowing packets -->
-              <circle r="4.5" fill="var(--accent)" filter="url(#glowBlue)">
-                <animateMotion dur="1.6s" repeatCount="indefinite" path="M 164 95 L 212 95" />
-              </circle>
-              <circle r="4.5" fill="var(--accent)" filter="url(#glowBlue)">
-                <animateMotion dur="1.6s" begin="0.45s" repeatCount="indefinite" path="M 356 95 L 404 95" />
-              </circle>
-              <circle r="4.5" fill="var(--ok)" filter="url(#glowBlue)">
-                <animateMotion dur="1.6s" begin="0.9s" repeatCount="indefinite" path="M 548 95 L 596 95" />
-              </circle>
-
-              <!-- 4 Nodes -->
-              <g class="svg-node is-active" id="pnode-0" transform="translate(14, 42)">
-                <rect width="150" height="106" rx="14" />
-                <text x="14" y="26" class="node-tag">01 · NGƯỜI DÙNG</text>
-                <text x="14" y="52" font-size="13.5" font-weight="700">Chat tự nhiên</text>
-                <text x="14" y="72" class="node-sub" id="pnode-0-sub">Tiếng Việt đời thường</text>
-                <text x="14" y="90" class="node-sub">Không cần nhớ mã</text>
-              </g>
-
-              <g class="svg-node" id="pnode-1" transform="translate(212, 42)">
-                <rect width="144" height="106" rx="14" />
-                <text x="14" y="26" class="node-tag">02 · IDE AGENT</text>
-                <text x="14" y="52" font-size="13.5" font-weight="700">SKILL tự chạy</text>
-                <text x="14" y="72" class="node-sub" id="pnode-1-sub">Đọc .ui-lock.json</text>
-                <text x="14" y="90" class="node-sub">Antigravity / Cursor</text>
-              </g>
-
-              <g class="svg-node" id="pnode-2" transform="translate(404, 42)">
-                <rect width="144" height="106" rx="14" />
-                <text x="14" y="26" class="node-tag">03 · MCP SERVER</text>
-                <text x="14" y="52" font-size="13.5" font-weight="700">6 Tools chạy ngầm</text>
-                <text x="14" y="72" class="node-sub" id="pnode-2-sub">search &amp; compose</text>
-                <text x="14" y="90" class="node-sub">Kiểm tra AI Slop</text>
-              </g>
-
-              <g class="svg-node" id="pnode-3" transform="translate(596, 42)">
-                <rect width="150" height="106" rx="14" />
-                <text x="14" y="26" class="node-tag" style="fill:var(--ok)">04 · SQLITE + CODE</text>
-                <text x="14" y="52" font-size="13.5" font-weight="700">Đầu ra đồng nhất</text>
-                <text x="14" y="72" class="node-sub" id="pnode-3-sub">FTS5 &lt;5ms + 5 states</text>
-                <text x="14" y="90" class="node-sub">Đúng màu &amp; bo góc</text>
-              </g>
-            </svg>
-          </div>
-
-          <div class="ticker-bar">
-            <div><strong style="color:var(--accent)" id="pipeStepLabel">Bước 1/4:</strong> <span id="pipeStepDesc"></span></div>
-            <span class="mono" style="font-size:11.5px;color:var(--muted)" id="pipeToolTag"></span>
-          </div>
+          <a class="pill-btn active" href="/floorplan" style="text-decoration:none">⤢ Mở Toàn Màn Hình + Chat</a>
         </div>
       </section>
 
@@ -902,6 +916,24 @@
               <button class="pill-btn" data-ms="claude">Claude Warm</button>
             </div>
           </div>
+
+          <!-- Connected Project Lock Hub -> 3 SaaS Screens Topology -->
+          <div class="lock-hub">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="live-dot"></span>
+              <strong>.stagecraft/project-lock.json</strong>
+              <span style="color:var(--muted)">→ Phát tín hiệu token đồng bộ tới toàn bộ màn hình</span>
+            </div>
+            <span class="mono" style="font-size:11px;color:var(--accent)" id="lockHubBadge">attio · 1px hairline</span>
+          </div>
+          <svg class="lock-wires-svg" viewBox="0 0 720 44" preserveAspectRatio="none" aria-hidden="true">
+            <path class="wire-base" d="M 360 0 C 360 22, 120 18, 120 44" />
+            <path class="wire-flow" d="M 360 0 C 360 22, 120 18, 120 44" />
+            <path class="wire-base" d="M 360 0 L 360 44" />
+            <path class="wire-flow" d="M 360 0 L 360 44" />
+            <path class="wire-base" d="M 360 0 C 360 22, 600 18, 600 44" />
+            <path class="wire-flow-ok" d="M 360 0 C 360 22, 600 18, 600 44" />
+          </svg>
 
           <div class="morph-grid" id="morphGrid"></div>
 
@@ -986,40 +1018,26 @@
           </div>
 
           <div class="slop-grid">
-            <!-- Before: AI Slop with animated laser sweep -->
+            <!-- Left: Floorplan Health Check Interactive Diagnosis Board -->
             <div class="slop-box">
-              <div class="laser-line"></div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                <span style="font-size:12px;font-weight:700">TRƯỚC — BỊ AI SLOP</span>
-                <span class="defect-chip">Phát hiện 4 lỗi</span>
+                <span style="font-size:12px;font-weight:700">🩺 HEALTH CHECK — BẮT 4 LỖI AI SLOP</span>
+                <span class="defect-chip">Bấm để soi lỗi</span>
               </div>
-              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px">
-                <div style="padding:7px;border-radius:14px;background:rgba(139,92,246,0.22);border:1px solid rgba(139,92,246,0.4);font-size:10px;text-align:center">KPI 1</div>
-                <div style="padding:7px;border-radius:4px;background:rgba(59,130,246,0.22);border:1px solid rgba(59,130,246,0.4);font-size:10px;text-align:center">KPI 2</div>
-                <div style="padding:7px;border-radius:10px;background:rgba(16,185,129,0.22);border:1px solid rgba(16,185,129,0.4);font-size:10px;text-align:center">KPI 3</div>
-                <div style="padding:7px;border-radius:16px;background:rgba(245,158,11,0.22);border:1px solid rgba(245,158,11,0.4);font-size:10px;text-align:center">KPI 4</div>
-              </div>
-              <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px">
-                <span style="padding:3px 8px;border-radius:6px;background:#7c3aed;color:#fff;font-size:10px">AI Magic</span>
-                <span style="padding:3px 8px;border-radius:9999px;background:#10b981;color:#fff;font-size:10px">Save</span>
-                <span style="padding:3px 8px;border-radius:4px;background:#f59e0b;color:#000;font-size:10px">Export</span>
-                <span style="padding:3px 8px;border-radius:8px;background:#ef4444;color:#fff;font-size:10px">Delete</span>
-              </div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px">
-                <span class="defect-chip">✕ 4 thẻ KPI rỗng</span>
-                <span class="defect-chip">✕ Loạn màu nút</span>
-                <span class="defect-chip">✕ Bo góc 4/6/14/16px</span>
-                <span class="defect-chip">✕ Thiếu state lỗi</span>
+              <div class="health-list" id="docsHealthList"></div>
+              <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <span style="font-size:11.5px;color:var(--muted)" id="docsHealthHint">Chọn 1 lỗi để copy câu prompt sửa ngay.</span>
+                <button class="pill-btn active" id="docsHealthCopyBtn" style="font-size:11px;padding:4px 10px">Copy Prompt Sửa</button>
               </div>
             </div>
 
-            <!-- After: Clean Stagecraft 5-State Admin -->
+            <!-- Right: Clean Stagecraft 5-State Admin -->
             <div class="slop-box">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                <span style="font-size:12px;font-weight:700">SAU — CHUẨN STAGECRAFT</span>
-                <span class="ok-chip">0 lỗi · 1 accent</span>
+                <span style="font-size:12px;font-weight:700">SAU — CHUẨN STAGECRAFT (5 TRẠNG THÁI)</span>
+                <span class="ok-chip">0 lỗi · 1px hairline</span>
               </div>
-              <div id="cleanAdminStage" style="min-height:112px;border-radius:10px;border:1px solid var(--border);background:var(--surface);padding:10px;font-size:12px"></div>
+              <div id="cleanAdminStage" style="min-height:176px;border-radius:10px;border:1px solid var(--border);background:var(--surface);padding:12px;font-size:12px"></div>
             </div>
           </div>
         </div>
@@ -1108,7 +1126,7 @@
                 <animateMotion dur="1.8s" begin="1.0s" repeatCount="indefinite" path="M 556 85 L 606 85" />
               </circle>
 
-              <g class="svg-node is-active" transform="translate(14, 34)">
+              <g class="svg-node is-active git-node-btn" data-git-step="0" transform="translate(14, 34)">
                 <rect width="150" height="102" rx="14" />
                 <text x="14" y="25" class="node-tag">DEV A · NẠP MẪU</text>
                 <text x="14" y="50" font-size="13" font-weight="700">Lưu URL / Code</text>
@@ -1116,7 +1134,7 @@
                 <text x="14" y="88" class="node-sub">vào vault/custom/</text>
               </g>
 
-              <g class="svg-node" transform="translate(218, 34)">
+              <g class="svg-node git-node-btn" data-git-step="1" transform="translate(218, 34)">
                 <rect width="144" height="102" rx="14" />
                 <text x="14" y="25" class="node-tag">GIT REPO CHUNG</text>
                 <text x="14" y="50" font-size="13" font-weight="700">git push / pull</text>
@@ -1124,7 +1142,7 @@
                 <text x="14" y="88" class="node-sub">0 binary conflict</text>
               </g>
 
-              <g class="svg-node" transform="translate(416, 34)">
+              <g class="svg-node git-node-btn" data-git-step="2" transform="translate(416, 34)">
                 <rect width="140" height="102" rx="14" />
                 <text x="14" y="25" class="node-tag" style="fill:var(--ok)">DEV B &amp; DEV C</text>
                 <text x="14" y="50" font-size="13" font-weight="700">Mở IDE / MCP</text>
@@ -1132,7 +1150,7 @@
                 <text x="14" y="88" class="node-sub">Rebuild &lt;80ms</text>
               </g>
 
-              <g class="svg-node" transform="translate(606, 34)">
+              <g class="svg-node git-node-btn" data-git-step="3" transform="translate(606, 34)">
                 <rect width="140" height="102" rx="14" />
                 <text x="14" y="25" class="node-tag" style="fill:var(--ok)">SQLITE LOCAL</text>
                 <text x="14" y="50" font-size="13" font-weight="700">.cache/vault.db</text>
@@ -1141,6 +1159,7 @@
               </g>
             </svg>
           </div>
+          <div class="git-receipt" id="gitReceiptBox"></div>
         </div>
       </section>
 
@@ -1315,41 +1334,82 @@
       showToast(msg || "Đã copy vào clipboard!");
     }
 
-    // 1. Diagram 1: Live Auto-Advancing Pipeline
-    let pipeSc = 0;
-    let pipeStep = 0;
-    let pipePlaying = true;
+    // 1. Chapter 5 Interactive Floorplan Health Check & Chapter 7 Evidence Route
+    const DOCS_HEALTH_ITEMS = [
+      {
+        sev: "CAO",
+        med: false,
+        title: "Màu tím AI mặc định & chữ gradient lòe loẹt",
+        detail: "Gây cảm giác demo sinh tự động. Stagecraft khóa 1 màu nhấn duy nhất theo Project Lock.",
+        prompt: "Bỏ hết màu tím gradient AI và bóng phát sáng thừa ở trang này. Dùng đúng bảng màu Project Lock với 1 màu nhấn duy nhất.",
+      },
+      {
+        sev: "CAO",
+        med: false,
+        title: "Trang Admin lệch màu & font so với trang Landing",
+        detail: "Landing sang trọng nhưng vào Admin lại rời rạc. Khóa cặp paired landing ↔ app để khớp 100%.",
+        prompt: "Đồng bộ lại toàn bộ trang Admin theo đúng bảng màu, phông chữ và bo góc đã khóa với trang Landing.",
+      },
+      {
+        sev: "CAO",
+        med: false,
+        title: "Bảng dữ liệu thiếu Loading / Empty / Error / Success",
+        detail: "Màn hình trắng tinh khi mạng chậm hoặc không có đơn hàng. Bấm thử 5 tab bên phải để xem chuẩn.",
+        prompt: "Bổ sung đủ 5 trạng thái cho bảng dữ liệu này: Default, Loading skeleton, Empty có CTA, Error có nút thử lại, và Success toast.",
+      },
+      {
+        sev: "TRUNG BÌNH",
+        med: true,
+        title: "Card lồng card 3 lớp & đổ bóng nặng gây rối mắt",
+        detail: "Chuyển sang cấu trúc phẳng dùng đường kẻ 1px hairline và số liệu căn thẳng hàng tabular-nums.",
+        prompt: "Bỏ kiểu card lồng card và đổ bóng nặng ở màn hình này, chuyển sang bố cục phẳng dùng đường kẻ 1px hairline gọn mắt.",
+      },
+    ];
+    let activeHealthIdx = 0;
 
-    function renderPipeline() {
-      const sc = PIPE_SCENARIOS[pipeSc];
-      sc.nodes.forEach((sub, i) => {
-        document.getElementById(`pnode-${i}-sub`).textContent = sub;
-        document.getElementById(`pnode-${i}`).classList.toggle("is-active", i === pipeStep);
+    function renderDocsHealth() {
+      const list = document.getElementById("docsHealthList");
+      if (!list) return;
+      list.innerHTML = DOCS_HEALTH_ITEMS.map((h, i) => `
+        <button class="health-item ${i === activeHealthIdx ? "active" : ""}" data-hidx="${i}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong style="font-size:12px">${h.title}</strong>
+            <span class="sev-pill ${h.med ? "med" : ""}">${h.sev}</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted)">${h.detail}</div>
+        </button>
+      `).join("");
+      document.getElementById("docsHealthHint").textContent = `Đang chọn lỗi #${activeHealthIdx + 1}: sẵn sàng copy câu sửa.`;
+      list.querySelectorAll("[data-hidx]").forEach((b) => {
+        b.onclick = () => {
+          activeHealthIdx = Number(b.dataset.hidx);
+          renderDocsHealth();
+        };
       });
-      document.getElementById("pipeStepLabel").textContent = `Bước ${pipeStep + 1}/4:`;
-      document.getElementById("pipeStepDesc").textContent = sc.steps[pipeStep].desc;
-      document.getElementById("pipeToolTag").textContent = sc.steps[pipeStep].tool;
+    }
+    const copyHealthBtn = document.getElementById("docsHealthCopyBtn");
+    if (copyHealthBtn) {
+      copyHealthBtn.onclick = () => copyText(DOCS_HEALTH_ITEMS[activeHealthIdx].prompt, "Đã copy prompt sửa lỗi AI Slop!");
     }
 
-    setInterval(() => {
-      if (!pipePlaying) return;
-      pipeStep = (pipeStep + 1) % 4;
-      renderPipeline();
-    }, 2400);
-
-    document.querySelectorAll("#pipeTabs .pill-btn").forEach((b) => {
-      b.onclick = () => {
-        document.querySelectorAll("#pipeTabs .pill-btn").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        pipeSc = Number(b.dataset.sc);
-        pipeStep = 0;
-        renderPipeline();
-      };
+    const GIT_RECEIPTS = [
+      { tag: "BẰNG CHỨNG · DEV A", text: 'File mới được ghi sạch vào <code class="inline-code">vault/custom/styles/linear-ref.json</code> (văn bản thuần ~1.8KB) — dễ đọc diff trên PR.' },
+      { tag: "BẰNG CHỨNG · GIT REPO", text: 'File <code class="inline-code">.gitignore</code> chặn hoàn toàn <code class="inline-code">.cache/vault.db</code>. Cả team push/pull đồng thời <strong>0% merge conflict</strong>.' },
+      { tag: "BẰNG CHỨNG · DEV B/C", text: 'Hàm <code class="inline-code">ensureVaultSynced()</code> so sánh <code class="inline-code">mtime</code> thư mục <code class="inline-code">vault/</code> và tự nạp lại trong <strong>&lt;80ms</strong>.' },
+      { tag: "BẰNG CHỨNG · SQLITE LOCAL", text: 'Bảng ảo <code class="inline-code">vault_fts (FTS5 BM25)</code> lập chỉ mục tức thì — câu chat tiếp theo tìm thấy ngay mẫu vừa pull.' },
+    ];
+    function renderGitReceipt(idx) {
+      const box = document.getElementById("gitReceiptBox");
+      if (!box) return;
+      document.querySelectorAll(".git-node-btn").forEach((g) => {
+        g.classList.toggle("is-active", Number(g.dataset.gitStep) === idx);
+      });
+      const r = GIT_RECEIPTS[idx] || GIT_RECEIPTS[0];
+      box.innerHTML = `<span class="mono" style="font-size:10.5px;color:var(--accent);font-weight:700">${r.tag}</span> · ${r.text}`;
+    }
+    document.querySelectorAll(".git-node-btn").forEach((g) => {
+      g.onclick = () => renderGitReceipt(Number(g.dataset.gitStep));
     });
-    document.getElementById("pipePlayBtn").onclick = () => {
-      pipePlaying = !pipePlaying;
-      document.getElementById("pipePlayBtn").textContent = pipePlaying ? "Tạm dừng" : "Chạy tiếp";
-    };
 
     // 2. IDE Config Switcher
     let activeIde = "antigravity";
@@ -1379,6 +1439,8 @@
       document.querySelectorAll("#morphTabs .pill-btn").forEach((x) => x.classList.toggle("active", x.dataset.ms === key));
       document.getElementById("morphTokensLine").textContent =
         `Style: ${s.name} · bg ${s.bg} · accent ${s.accent} · radii ${s.radii}`;
+      const hubBadge = document.getElementById("lockHubBadge");
+      if (hubBadge) hubBadge.textContent = `${key} · accent ${s.accent}`;
 
       document.getElementById("morphGrid").innerHTML = `
         <div class="morph-screen" style="background:${s.bg};color:${s.fg};border-color:${s.border}">
@@ -1552,7 +1614,8 @@
     }).catch(() => {});
 
     // Init
-    renderPipeline();
+    renderDocsHealth();
+    renderGitReceipt(0);
     renderIde();
     renderMorph("attio");
     renderCleanState("default");

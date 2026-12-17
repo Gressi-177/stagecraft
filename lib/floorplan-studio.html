@@ -1,0 +1,2017 @@
+<!doctype html>
+<html lang="vi" data-preset="signal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stagecraft Floorplan × Archify — Bản Đồ Kiến Trúc Tương Tác</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+
+      /* Archify Signal Flow (Dark Default) */
+      --bg: #020617;
+      --bg-rgb: 2, 6, 23;
+      --grid: #1e293b;
+      --surface: #0f172a;
+      --surface-hover: #162038;
+      --raise: #1e293b;
+      --elev: rgba(15, 23, 42, .9);
+      --ink: #f8fafc;
+      --ink-2: #cbd5e1;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --border: rgba(148, 163, 184, .18);
+      --border-strong: rgba(148, 163, 184, .34);
+      --r-card: 18px;
+      --r-ctl: 10px;
+      --shadow-card: 0 1px 0 rgba(255,255,255,.04) inset, 0 16px 36px -20px rgba(0,0,0,.95);
+      --shadow-float: 0 18px 48px rgba(0,0,0,.42);
+
+      /* 7 Strict Archify Semantic Signal Colors */
+      --c-chat: #22d3ee;
+      --c-skill: #fbbf24;
+      --c-mcp: #34d399;
+      --c-sqlite: #a78bfa;
+      --c-composer: #38bdf8;
+      --c-harvester: #fb923c;
+      --c-antislop: #fb7185;
+      --c-git: #94a3b8;
+
+      --sev-high: #fb7185;
+      --sev-med: #fbbf24;
+      --ok: #34d399;
+      --chat-w: 350px;
+      --insp-w: 356px;
+    }
+
+    html[data-preset="blueprint"] {
+      --bg: #071528;
+      --bg-rgb: 7, 21, 40;
+      --grid: rgba(56, 189, 248, .22);
+      --surface: #0c213d;
+      --surface-hover: #122d52;
+      --raise: #163661;
+      --elev: rgba(12, 33, 61, .94);
+      --border: rgba(56, 189, 248, .28);
+      --border-strong: rgba(56, 189, 248, .55);
+      --r-card: 5px;
+      --r-ctl: 4px;
+      --shadow-card: none;
+      --shadow-float: 0 12px 28px rgba(2, 10, 24, .55);
+    }
+
+    html[data-preset="light"] {
+      --bg: #f8fafc;
+      --bg-rgb: 248, 250, 252;
+      --grid: #cbd5e1;
+      --surface: #ffffff;
+      --surface-hover: #f8fafc;
+      --raise: #f1f5f9;
+      --elev: rgba(255, 255, 255, .94);
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #475569;
+      --dim: #64748b;
+      --border: rgba(15, 23, 42, .12);
+      --border-strong: rgba(15, 23, 42, .24);
+      --shadow-card: 0 1px 2px rgba(15,23,42,.05), 0 12px 26px -18px rgba(15,23,42,.22);
+      --shadow-float: 0 18px 42px rgba(15,23,42,.14);
+      --c-chat: #0891b2;
+      --c-skill: #d97706;
+      --c-mcp: #059669;
+      --c-sqlite: #7c3aed;
+      --c-composer: #0284c7;
+      --c-harvester: #ea580c;
+      --c-antislop: #e11d48;
+      --c-git: #475569;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font-family: inherit; cursor: pointer; color: inherit; }
+    .mono { font-family: var(--mono); }
+
+    /* Shell */
+    .studio-shell {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    /* Left Simulated Team Chat Pane (Floorplan Live Demo pattern) */
+    .chat-pane {
+      width: var(--chat-w);
+      flex: none;
+      height: 100%;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+      transition: margin-left .3s var(--ease);
+    }
+    body.chat-collapsed .chat-pane,
+    body.embed-mode .chat-pane {
+      display: none;
+    }
+    .chat-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chat-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .brand-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--c-chat), var(--c-mcp));
+      color: #020617;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg-user {
+      align-self: flex-end;
+      max-width: 90%;
+      background: var(--raise);
+      border: 1px solid var(--border);
+      border-radius: 14px 14px 4px 14px;
+      padding: 10px 13px;
+      font-size: 13px;
+      line-height: 1.5;
+      animation: msgIn .26s var(--ease) both;
+    }
+    .msg-ai {
+      font-size: 13px;
+      line-height: 1.58;
+      color: var(--ink-2);
+      animation: msgIn .26s var(--ease) both;
+    }
+    .msg-ai strong { color: var(--ink); }
+    .tool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(var(--bg-rgb), .55);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      animation: msgIn .26s var(--ease) both;
+    }
+    .tool-step {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      color: var(--ink-2);
+    }
+    .tool-step .ok-ic { color: var(--ok); font-weight: 700; flex: none; }
+    .tool-step .sub { color: var(--muted); font-size: 11px; margin-left: auto; font-family: var(--mono); }
+    .map-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--c-chat);
+      padding-top: 2px;
+    }
+    .chips-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .chip-btn {
+      text-align: left;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--ink);
+      transition: 160ms var(--ease);
+    }
+    .chip-btn:hover {
+      background: var(--raise);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .chip-btn.active {
+      border-color: var(--c-chat);
+      background: color-mix(in srgb, var(--c-chat) 12%, transparent);
+    }
+    .chip-btn.health-chip {
+      border-color: color-mix(in srgb, var(--sev-high) 45%, transparent);
+      color: var(--sev-high);
+      font-weight: 600;
+    }
+    .chat-foot {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    @keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    /* Main Spatial Stage */
+    .stage-wrap {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--grid) 1.15px, transparent 1.15px);
+      background-size: 24px 24px;
+    }
+    html[data-preset="blueprint"] .stage-wrap {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, .08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, .08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    #canvasSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    #canvasSvg.panning { cursor: grabbing; }
+    #viewport { transform-origin: 0 0; }
+    #viewport.anim { transition: transform .52s var(--ease); }
+
+    /* Top Floating Instrument Toolbar (Archify Evidence Console + Floorplan controls) */
+    .toolbar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      flex-wrap: wrap;
+      transition: right .3s var(--ease);
+    }
+    body.inspector-open .toolbar { right: calc(var(--insp-w) + 12px); }
+    .tb-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+      background: var(--elev);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: var(--shadow-float);
+    }
+    .tb-btn {
+      height: 32px;
+      padding: 0 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: 140ms var(--ease);
+    }
+    .tb-btn:hover { background: var(--raise); color: var(--ink); }
+    .tb-btn.active {
+      background: color-mix(in srgb, var(--c-chat) 18%, transparent);
+      color: var(--c-chat);
+      border-color: color-mix(in srgb, var(--c-chat) 42%, transparent);
+    }
+    .tb-btn.danger {
+      color: var(--sev-high);
+    }
+    .tb-btn.danger.active {
+      background: color-mix(in srgb, var(--sev-high) 16%, transparent);
+      border-color: color-mix(in srgb, var(--sev-high) 45%, transparent);
+    }
+    .tb-btn.primary {
+      background: var(--c-chat);
+      color: #020617;
+      font-weight: 700;
+    }
+    .tb-btn.primary:hover { filter: brightness(1.06); color: #020617; }
+    .seg-toggle {
+      display: inline-flex;
+      background: rgba(var(--bg-rgb), .55);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-toggle button {
+      border: 0;
+      background: transparent;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: 140ms;
+    }
+    .seg-toggle button.on {
+      background: var(--raise);
+      color: var(--ink);
+    }
+    .badge-pill {
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--sev-high);
+      color: #020617;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      font-family: var(--mono);
+    }
+
+    /* Embed compact scenario strip */
+    .embed-strip {
+      display: none;
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 14;
+      background: var(--elev);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      gap: 6px;
+      flex-wrap: wrap;
+      max-width: calc(100% - 210px);
+      box-shadow: var(--shadow-float);
+    }
+    body.embed-mode .embed-strip { display: flex; }
+
+    /* Floating Guided Flow Playback Bar */
+    .flow-bar {
+      position: absolute;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 16;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--elev);
+      backdrop-filter: blur(14px);
+      border: 1px solid color-mix(in srgb, var(--c-chat) 42%, transparent);
+      border-radius: 999px;
+      padding: 6px 10px 6px 14px;
+      box-shadow: var(--shadow-float);
+      max-width: calc(100% - 28px);
+    }
+    .flow-bar.show { display: flex; }
+    .flow-step-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #020617;
+      background: var(--c-chat);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .flow-step-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 340px;
+    }
+
+    /* Route Probe Banner */
+    .route-banner {
+      position: absolute;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 16;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--elev);
+      border: 1px solid color-mix(in srgb, var(--c-mcp) 45%, transparent);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      box-shadow: var(--shadow-float);
+    }
+    .route-banner.show { display: flex; }
+
+    /* Floorplan <foreignObject> Rich Cards */
+    .fp-node foreignObject { overflow: visible; pointer-events: none; }
+    .fp-card {
+      pointer-events: auto;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--r-card);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform .24s var(--ease), border-color .2s, box-shadow .24s, opacity .25s;
+    }
+    .fp-node:hover .fp-card {
+      background: var(--surface-hover);
+      border-color: color-mix(in srgb, var(--nc) 68%, transparent);
+      transform: translateY(-2px);
+    }
+    .fp-node.selected .fp-card,
+    .fp-node.flow-active .fp-card {
+      border-color: var(--nc);
+      box-shadow: 0 0 0 1.5px var(--nc), 0 0 0 6px color-mix(in srgb, var(--nc) 15%, transparent), var(--shadow-card);
+    }
+    .fp-node.flash .fp-card {
+      animation: cardFlash .85s ease 2;
+    }
+    @keyframes cardFlash {
+      50% { box-shadow: 0 0 0 2px var(--sev-high), 0 0 0 12px color-mix(in srgb, var(--sev-high) 24%, transparent); }
+    }
+    #canvasSvg.dim .fp-node:not(.hl) { opacity: .23; }
+    #canvasSvg.dim .fp-edge:not(.hl) { opacity: .14; }
+
+    .fp-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .fp-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      color: var(--nc);
+      background: color-mix(in srgb, var(--nc) 15%, transparent);
+      border: 1px solid color-mix(in srgb, var(--nc) 28%, transparent);
+    }
+    .fp-ico svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .fp-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -.015em;
+      color: var(--ink);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    body.dev-lens .fp-title { font-family: var(--mono); font-size: 12.5px; }
+    .fp-desc {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--muted);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .fp-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 4px;
+    }
+    .fp-meta {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-2);
+      background: rgba(var(--bg-rgb), .52);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .fp-rw {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ok);
+      background: color-mix(in srgb, var(--ok) 14%, transparent);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .fp-rw::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .fp-drill-hint {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--nc);
+      opacity: .75;
+      white-space: nowrap;
+    }
+    .fp-anote {
+      margin-top: 2px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--nc) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--nc) 40%, transparent);
+      font-size: 11px;
+      line-height: 1.38;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .fp-health-flag {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      background: var(--sev-high);
+      color: #020617;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(251, 113, 133, .4);
+    }
+
+    /* Floorplan Semantic LOD when zoomed far out */
+    #canvasSvg.lod-low .fp-desc,
+    #canvasSvg.lod-low .fp-drill-hint { display: none; }
+    #canvasSvg.lod-low .fp-title { font-size: 19px; -webkit-line-clamp: 3; }
+
+    /* Edges */
+    .edge-path {
+      fill: none;
+      stroke-width: 2;
+      transition: opacity .25s, stroke-width .2s;
+    }
+    .edge-flow {
+      fill: none;
+      stroke-width: 2.6;
+      stroke-dasharray: 7 11;
+      animation: edgeDash 1.4s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes edgeDash { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+    .edge-pill-bg {
+      fill: var(--surface);
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .edge-pill-txt {
+      fill: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* Semantic Radar Minimap & Camera Controls (Archify) */
+    .radar-dock {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 14;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      transition: right .3s var(--ease);
+    }
+    body.inspector-open .radar-dock { right: calc(var(--insp-w) + 14px); }
+    .radar-box {
+      width: 174px;
+      background: var(--elev);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px;
+      box-shadow: var(--shadow-float);
+    }
+    .radar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    #radarSvg {
+      width: 158px;
+      height: 92px;
+      display: block;
+      border-radius: 7px;
+      background: rgba(var(--bg-rgb), .75);
+      border: 1px solid var(--border);
+      cursor: crosshair;
+    }
+    .cam-controls {
+      display: flex;
+      gap: 4px;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      box-shadow: var(--shadow-float);
+    }
+    .cam-btn {
+      height: 28px;
+      min-width: 28px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cam-btn:hover { background: var(--raise); color: var(--ink); }
+
+    /* Right Slide-Over Evidence & Health Inspector (Archify Evidence Console) */
+    .inspector {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--insp-w);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 22;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .3s var(--ease);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, .35);
+    }
+    body.inspector-open .inspector { transform: translateX(0); }
+    .insp-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .insp-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .insp-sec-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .evidence-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ev-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--c-mcp) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--c-mcp) 34%, transparent);
+      color: var(--c-mcp);
+    }
+    .rel-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--raise);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .rel-btn:hover { border-color: var(--border-strong); }
+    .prompt-box {
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: rgba(var(--bg-rgb), .65);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .health-card {
+      padding: 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(var(--bg-rgb), .52);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sev-chip {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .sev-high { background: color-mix(in srgb, var(--sev-high) 20%, transparent); color: var(--sev-high); }
+    .sev-medium { background: color-mix(in srgb, var(--sev-med) 20%, transparent); color: var(--sev-med); }
+
+    /* Quick Finder Modal */
+    .finder-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(2, 6, 23, .62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 12vh;
+    }
+    .finder-modal.open { display: flex; }
+    .finder-box {
+      width: min(560px, calc(100% - 28px));
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-float);
+    }
+    .finder-input {
+      width: 100%;
+      padding: 15px 18px;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      font-size: 14.5px;
+      outline: none;
+    }
+    .finder-hits { max-height: 52vh; overflow-y: auto; }
+    .finder-hit {
+      padding: 11px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .finder-hit:hover { background: var(--raise); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 10px);
+      z-index: 60;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 180ms;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 860px) {
+      .chat-pane {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: min(330px, 88vw);
+        box-shadow: 12px 0 36px rgba(0, 0, 0, .5);
+      }
+      .inspector { width: min(340px, 92vw); }
+      .radar-box { display: none; }
+      body.inspector-open .radar-dock { right: 14px; }
+      .tb-hide-sm { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .edge-flow, .fp-node.flash .fp-card { animation: none !important; }
+      #viewport.anim { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Left Simulated Team Chat (Floorplan Demo pattern) -->
+    <aside class="chat-pane" id="chatPane" aria-label="Mô phỏng hội thoại thành viên Team">
+      <div class="chat-head">
+        <div class="chat-brand">
+          <span class="brand-dot">S</span>
+          <div>
+            <div>Thử đóng vai Team</div>
+            <div class="mono" style="font-size:10.5px;color:var(--muted)" id="chatLiveStats">22 styles · 30 layouts</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="tb-btn" id="replayChatBtn" title="Chạy lại">↺</button>
+          <button class="tb-btn" id="collapseChatBtn" title="Ẩn khung chat">✕</button>
+        </div>
+      </div>
+      <div class="chat-log" id="chatLog"></div>
+      <div class="chat-foot">
+        <span>Nhấp đúp vào thẻ để mở bên trong</span>
+        <span class="mono" style="color:var(--c-chat)">Archify × Floorplan</span>
+      </div>
+    </aside>
+
+    <!-- Spatial Floorplan Stage -->
+    <main class="stage-wrap" id="stageWrap">
+      <!-- Top Floating Instrument Toolbar -->
+      <div class="toolbar">
+        <div class="tb-group">
+          <a class="tb-btn" id="backDocsBtn" href="/">← Về trang Docs</a>
+          <button class="tb-btn" id="toggleChatBtn" style="display:none">💬 Chat</button>
+          <button class="tb-btn primary" id="drillUpBtn" style="display:none">← Bản đồ tổng (Esc)</button>
+          <button class="tb-btn" id="openFinderBtn">🔍 Tìm <span class="mono" style="opacity:.7">/</span></button>
+        </div>
+
+        <div class="tb-group">
+          <div class="seg-toggle" id="lensToggle" role="group" aria-label="Chế độ ngôn ngữ">
+            <button class="on" data-lens="plain">💬 Tiếng Việt</button>
+            <button data-lens="dev">⌨️ Góc Dev</button>
+          </div>
+          <button class="tb-btn tb-hide-sm" id="presetBtn" title="Đổi giao diện (S)">🎨 Signal Flow</button>
+          <button class="tb-btn tb-hide-sm" id="routeProbeBtn" title="Dò đường A → B (R)">🧭 Dò đường</button>
+          <button class="tb-btn danger" id="healthBtn" title="Chẩn đoán AI Slop (H)">
+            🩺 Health Check <span class="badge-pill" id="healthCount">4</span>
+          </button>
+          <button class="tb-btn tb-hide-sm" id="exportHtmlBtn" title="Xuất 1 file HTML độc lập">⬇ Xuất HTML</button>
+        </div>
+      </div>
+
+      <!-- Guided Flow Playback Bar -->
+      <div class="flow-bar" id="flowBar">
+        <span class="flow-step-tag" id="flowStepTag">Bước 1 / 5</span>
+        <span class="flow-step-title" id="flowStepTitle">...</span>
+        <div style="display:flex;gap:3px">
+          <button class="tb-btn" id="flowPrevBtn" style="height:26px;padding:0 8px">◀</button>
+          <button class="tb-btn" id="flowPlayBtn" style="height:26px;padding:0 8px">⏸</button>
+          <button class="tb-btn" id="flowNextBtn" style="height:26px;padding:0 8px">▶</button>
+          <button class="tb-btn" id="flowExitBtn" style="height:26px;padding:0 8px">✕</button>
+        </div>
+      </div>
+
+      <!-- Route Probe Status Banner -->
+      <div class="route-banner" id="routeBanner">
+        <span id="routeBannerText">🧭 Chọn khối bắt đầu (A) trên bản đồ...</span>
+        <button class="tb-btn" id="routeClearBtn" style="height:24px;padding:0 8px">Thoát</button>
+      </div>
+
+      <!-- SVG Pan/Zoom Spatial Stage -->
+      <svg id="canvasSvg" role="img" aria-label="Bản đồ kiến trúc tương tác Stagecraft">
+        <defs id="svgDefs"></defs>
+        <g id="viewport" class="anim">
+          <g id="layerZones"></g>
+          <g id="layerEdges"></g>
+          <g id="layerNodes"></g>
+          <g id="layerEdgeLabels"></g>
+        </g>
+      </svg>
+
+      <!-- Compact Embed Scenario Strip (shown when ?embed=1 inside Docs) -->
+      <div class="embed-strip" id="embedStrip"></div>
+
+      <!-- Archify Semantic Radar Minimap + Camera Controls -->
+      <div class="radar-dock">
+        <div class="radar-box" id="radarBox">
+          <div class="radar-head">
+            <span>Semantic Radar</span>
+            <span id="zoomPct">100%</span>
+          </div>
+          <svg id="radarSvg" viewBox="0 0 1480 860" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="cam-controls">
+          <button class="cam-btn" id="zoomOutBtn" title="Thu nhỏ (-)">−</button>
+          <button class="cam-btn" id="zoomFitBtn" title="Vừa khung (0)">Fit</button>
+          <button class="cam-btn" id="zoomInBtn" title="Phóng to (+)">+</button>
+        </div>
+      </div>
+
+      <!-- Right Slide-Over Evidence & Health Inspector -->
+      <aside class="inspector" id="inspector" aria-label="Chi tiết bằng chứng và chẩn đoán">
+        <div class="insp-head">
+          <strong id="inspTitle" style="font-size:14px">Chi tiết khối</strong>
+          <button class="tb-btn" id="closeInspBtn" style="height:28px;padding:0 8px">✕</button>
+        </div>
+        <div class="insp-body" id="inspBody"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Quick Finder Modal -->
+  <div class="finder-modal" id="finderModal">
+    <div class="finder-box">
+      <input class="finder-input" id="finderInput" placeholder="Tìm khối kiến trúc, công cụ MCP, bảng SQLite..." />
+      <div class="finder-hits" id="finderHits"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Đã copy!</div>
+
+  <script>
+    window.__STAGECRAFT_IR__ = /*__STAGECRAFT_IR_INJECT__*/ null;
+
+    const ICONS = {
+      chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>',
+      plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v4a6 6 0 0 1-12 0V8z"/>',
+      db: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',
+      layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+      radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="12" x2="18.5" y2="5.5"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+      git: '<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 9v9a3 3 0 0 0 3 3h6"/><path d="M18 9v6"/>',
+    };
+
+    const PRESETS = [
+      { id: "signal", label: "🎨 Signal Flow" },
+      { id: "blueprint", label: "📐 Blueprint" },
+      { id: "light", label: "☀️ Editorial Light" },
+    ];
+
+    const state = {
+      ir: null,
+      embed: new URLSearchParams(location.search).get("embed") === "1",
+      lens: "plain",
+      presetIdx: 0,
+      viewMode: "macro", // "macro" | "drill"
+      drillNodeId: null,
+      selectedNodeId: null,
+      hoveredNodeId: null,
+      healthMode: false,
+      routeProbe: { active: false, from: null, to: null, pathNodes: [], pathEdges: [] },
+      flow: { active: null, stepIdx: 0, playing: false, timer: null },
+      camera: { x: 0, y: 0, scale: 1 },
+      dragging: false,
+      dragStart: { x: 0, y: 0, cx: 0, cy: 0 },
+    };
+
+    const svg = document.getElementById("canvasSvg");
+    const viewport = document.getElementById("viewport");
+    const layerZones = document.getElementById("layerZones");
+    const layerEdges = document.getElementById("layerEdges");
+    const layerNodes = document.getElementById("layerNodes");
+    const layerEdgeLabels = document.getElementById("layerEdgeLabels");
+    const svgDefs = document.getElementById("svgDefs");
+    const radarSvg = document.getElementById("radarSvg");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 1800);
+    }
+
+    function copyText(text, label = "Đã copy prompt!") {
+      navigator.clipboard?.writeText(text).then(() => showToast(label)).catch(() => showToast(label));
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function catColor(cat) {
+      return `var(--c-${cat || "chat"})`;
+    }
+
+    function getNode(id) {
+      return state.ir.nodes.find((n) => n.id === id);
+    }
+
+    function applyCamera(animate = true) {
+      viewport.classList.toggle("anim", animate);
+      viewport.setAttribute("transform", `translate(${state.camera.x.toFixed(1)}, ${state.camera.y.toFixed(1)}) scale(${state.camera.scale.toFixed(3)})`);
+      svg.classList.toggle("lod-low", state.viewMode === "macro" && state.camera.scale < 0.66);
+      document.getElementById("zoomPct").textContent = `${Math.round(state.camera.scale * 100)}%`;
+      renderRadarViewport();
+    }
+
+    function fitToStage(w = 1480, h = 860, animate = true) {
+      const rect = svg.getBoundingClientRect();
+      const padTop = state.flow.active ? 112 : 68;
+      const padBottom = state.embed ? 68 : 26;
+      const inspW = document.body.classList.contains("inspector-open") && window.innerWidth > 860 ? 356 : 0;
+      const availW = Math.max(260, rect.width - inspW - 36);
+      const availH = Math.max(220, rect.height - padTop - padBottom);
+      const scale = Math.min(availW / w, availH / h, 1.08);
+      const x = (rect.width - inspW - w * scale) / 2;
+      const y = padTop + (availH - h * scale) / 2;
+      state.camera = { x, y, scale };
+      applyCamera(animate);
+    }
+
+    function flyToNode(nodeId, targetScale = 1.06) {
+      const n = getNode(nodeId);
+      if (!n || state.viewMode !== "macro") return;
+      const rect = svg.getBoundingClientRect();
+      const scale = Math.min(targetScale, Math.max(0.78, rect.width / 1180));
+      const cx = n.x + n.w / 2;
+      const cy = n.y + n.h / 2;
+      state.camera = {
+        x: rect.width / 2 - cx * scale,
+        y: rect.height / 2 - cy * scale + 18,
+        scale,
+      };
+      applyCamera(true);
+    }
+
+    function buildArrowDefs() {
+      const cats = Object.keys(state.ir.semanticPalette);
+      svgDefs.innerHTML = cats.map((c) => `
+        <marker id="arr-${c}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1 1.5L9 5L1 8.5z" fill="var(--c-${c})" />
+        </marker>
+      `).join("");
+    }
+
+    function edgePathD(from, to) {
+      // Special clean bottom loop from anti-slop-gate back to user-chat
+      if (from.id === "anti-slop-gate" && to.id === "user-chat") {
+        const sx = from.x + from.w / 2;
+        const sy = from.y + from.h;
+        const tx = to.x + to.w / 2;
+        const ty = to.y + to.h;
+        return {
+          d: `M ${sx} ${sy} C ${sx} ${sy + 54}, ${tx} ${ty + 180}, ${tx} ${ty}`,
+          lx: (sx + tx) / 2,
+          ly: Math.max(sy, ty) + 46,
+        };
+      }
+      // Vertical connection inside same column
+      if (Math.abs(from.x - to.x) < 40) {
+        const goingDown = to.y > from.y;
+        const sx = from.x + from.w / 2;
+        const sy = goingDown ? from.y + from.h : from.y;
+        const tx = to.x + to.w / 2;
+        const ty = goingDown ? to.y : to.y + to.h;
+        // If jumping over a middle node (git-repo -> sqlite-vault), route gracefully along left gutter
+        if (Math.abs(from.y - to.y) > 320) {
+          const gx = from.x - 26;
+          return {
+            d: `M ${from.x} ${from.y + from.h / 2} C ${gx - 18} ${from.y + from.h / 2}, ${gx - 18} ${to.y + to.h / 2}, ${to.x} ${to.y + to.h / 2}`,
+            lx: gx - 10,
+            ly: (from.y + to.y + from.h) / 2,
+          };
+        }
+        return {
+          d: `M ${sx} ${sy} C ${sx} ${(sy + ty) / 2}, ${tx} ${(sy + ty) / 2}, ${tx} ${ty}`,
+          lx: sx + 8,
+          ly: (sy + ty) / 2,
+        };
+      }
+      // Left-to-right smooth cubic bezier
+      const sx = from.x + from.w;
+      const sy = from.y + from.h / 2;
+      const tx = to.x;
+      const ty = to.y + to.h / 2;
+      const dx = Math.max(55, Math.abs(tx - sx) * 0.45);
+      return {
+        d: `M ${sx} ${sy} C ${sx + dx} ${sy}, ${tx - dx} ${ty}, ${tx} ${ty}`,
+        lx: (sx + tx) / 2,
+        ly: (sy + ty) / 2 - 8,
+      };
+    }
+
+    function renderMacro() {
+      state.viewMode = "macro";
+      state.drillNodeId = null;
+      document.getElementById("drillUpBtn").style.display = "none";
+
+      // 1. Zones
+      layerZones.innerHTML = state.ir.zones.map((z) => `
+        <g>
+          <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="22"
+            fill="rgba(var(--bg-rgb), 0.34)" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="5 5" />
+          <text x="${z.x + 18}" y="${z.y + 26}" fill="${z.accent}" font-family="var(--mono)" font-size="11" font-weight="700" letter-spacing="0.1em">${z.code} · ${esc(z.title)}</text>
+          <text x="${z.x + 18}" y="${z.y + 42}" fill="var(--dim)" font-family="var(--mono)" font-size="10">${esc(z.subtitle)}</text>
+        </g>
+      `).join("");
+
+      // 2. Edges & Progressive-Disclosure Edge Labels (rendered above nodes when active)
+      const labelItems = [];
+      layerEdges.innerHTML = state.ir.edges.map((e) => {
+        const from = getNode(e.from);
+        const to = getNode(e.to);
+        const { d, lx, ly } = edgePathD(from, to);
+        const lbl = state.lens === "dev" ? e.devLabel : e.plainLabel;
+        const pillW = Math.min(188, Math.max(96, lbl.length * 6.5 + 18));
+        labelItems.push(`
+          <g class="fp-edge-lbl" data-edge-lbl="${e.id}" transform="translate(${lx - pillW / 2}, ${ly - 10})" style="opacity:0;pointer-events:none;transition:opacity .2s">
+            <rect class="edge-pill-bg" width="${pillW}" height="20" rx="10" />
+            <text class="edge-pill-txt" x="${pillW / 2}" y="13.5" text-anchor="middle">${esc(lbl)}</text>
+          </g>
+        `);
+        return `
+          <g class="fp-edge" data-edge-id="${e.id}" data-from="${e.from}" data-to="${e.to}">
+            <path class="edge-path" d="${d}" stroke="var(--c-${e.kind})" stroke-opacity="0.52" marker-end="url(#arr-${e.kind})" />
+            <path class="edge-flow" d="${d}" stroke="var(--c-${e.kind})" style="opacity:0" />
+          </g>
+        `;
+      }).join("");
+      layerEdgeLabels.innerHTML = labelItems.join("");
+
+      // 3. Nodes via <foreignObject>
+      const healthByNode = {};
+      for (const h of state.ir.healthChecks) {
+        healthByNode[h.nodeId] = (healthByNode[h.nodeId] || 0) + 1;
+      }
+      const activeStep = state.flow.active ? state.flow.active.steps[state.flow.stepIdx] : null;
+
+      layerNodes.innerHTML = state.ir.nodes.map((n) => {
+        const pal = state.ir.semanticPalette[n.category];
+        const title = state.lens === "dev" ? n.devTitle : n.plainTitle;
+        const desc = state.lens === "dev" ? n.devDesc : n.plainDesc;
+        const stepNote = activeStep && activeStep.nodeId === n.id
+          ? `<div class="fp-anote">${esc(activeStep.note)}</div>`
+          : "";
+        const hCount = state.healthMode && healthByNode[n.id]
+          ? `<span class="fp-health-flag">🩺 ${healthByNode[n.id]} lỗi</span>`
+          : "";
+        return `
+          <g class="fp-node" data-node-id="${n.id}" style="--nc:var(--c-${n.category})">
+            <foreignObject x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="fp-card">
+                ${hCount}
+                <div class="fp-head">
+                  <div class="fp-ico"><svg viewBox="0 0 24 24">${ICONS[pal.icon] || ICONS.layers}</svg></div>
+                  <div class="fp-title">${esc(title)}</div>
+                </div>
+                <div class="fp-desc">${esc(desc)}</div>
+                ${stepNote}
+                <div class="fp-foot">
+                  <span class="fp-meta">${esc(n.meta)}</span>
+                  ${n.recent ? `<span class="fp-rw">${esc(n.recent)}</span>` : `<span class="fp-drill-hint">Mở bên trong →</span>`}
+                </div>
+              </div>
+            </foreignObject>
+          </g>
+        `;
+      }).join("");
+
+      bindMacroNodeEvents();
+      applyHighlights();
+      renderRadar();
+    }
+
+    function renderDrillDown(nodeId) {
+      const target = getNode(nodeId);
+      if (!target) return;
+      stopFlow(false);
+      state.viewMode = "drill";
+      state.drillNodeId = nodeId;
+      document.getElementById("drillUpBtn").style.display = "inline-flex";
+
+      const incoming = state.ir.edges.filter((e) => e.to === nodeId).map((e) => ({ edge: e, node: getNode(e.from) }));
+      const outgoing = state.ir.edges.filter((e) => e.from === nodeId).map((e) => ({ edge: e, node: getNode(e.to) }));
+
+      const W = 1320, H = 740;
+      const pal = state.ir.semanticPalette[target.category];
+
+      // 3-Column Floorplan Brackets (Used By · Inside This Module · Uses)
+      layerZones.innerHTML = `
+        <g>
+          <text x="52" y="44" fill="var(--c-chat)" font-family="var(--mono)" font-size="11.5" font-weight="700" letter-spacing="0.08em">AI GỌI TỚI KHỐI NÀY (${incoming.length})</text>
+          <path d="M 44 56 L 44 48 L 320 48 L 320 56" fill="none" stroke="var(--border-strong)" stroke-width="1.5" />
+
+          <text x="392" y="44" fill="var(--c-${target.category})" font-family="var(--mono)" font-size="11.5" font-weight="700" letter-spacing="0.08em">BÊN TRONG: ${esc(target.interiorTitle.toUpperCase())}</text>
+          <path d="M 384 56 L 384 48 L 936 48 L 936 56" fill="none" stroke="var(--c-${target.category})" stroke-width="1.8" />
+          <rect x="384" y="68" width="552" height="632" rx="22" fill="rgba(var(--bg-rgb), 0.42)" stroke="var(--c-${target.category})" stroke-opacity="0.38" stroke-width="1.5" stroke-dasharray="6 5" />
+
+          <text x="1008" y="44" fill="var(--c-mcp)" font-family="var(--mono)" font-size="11.5" font-weight="700" letter-spacing="0.08em">KHỐI NÀY GỌI ĐI ĐÂU (${outgoing.length})</text>
+          <path d="M 1000 56 L 1000 48 L 1276 48 L 1276 56" fill="none" stroke="var(--border-strong)" stroke-width="1.5" />
+        </g>
+      `;
+
+      const edgesSvg = [];
+      const nodesSvg = [];
+
+      // Left column: Incoming callers
+      incoming.forEach((item, idx) => {
+        const y = 110 + idx * 180;
+        const p = state.ir.semanticPalette[item.node.category];
+        edgesSvg.push(`<path class="edge-path" d="M 320 ${y + 62} C 352 ${y + 62}, 352 380, 384 380" stroke="var(--c-${item.edge.kind})" stroke-opacity="0.7" marker-end="url(#arr-${item.edge.kind})" />`);
+        edgesSvg.push(`<path class="edge-flow" d="M 320 ${y + 62} C 352 ${y + 62}, 352 380, 384 380" stroke="var(--c-${item.edge.kind})" />`);
+        nodesSvg.push(`
+          <g class="fp-node" data-jump-node="${item.node.id}" style="--nc:var(--c-${item.node.category})">
+            <foreignObject x="44" y="${y}" width="276" height="128">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="fp-card">
+                <div class="fp-head">
+                  <div class="fp-ico"><svg viewBox="0 0 24 24">${ICONS[p.icon] || ICONS.layers}</svg></div>
+                  <div class="fp-title">${esc(state.lens === "dev" ? item.node.devTitle : item.node.plainTitle)}</div>
+                </div>
+                <div class="fp-foot">
+                  <span class="fp-meta">${esc(state.lens === "dev" ? item.edge.devLabel : item.edge.plainLabel)}</span>
+                  <span class="fp-drill-hint">Mở →</span>
+                </div>
+              </div>
+            </foreignObject>
+          </g>
+        `);
+      });
+
+      // Center column: Interior items (2-column grid if >4 items, else stacked)
+      const items = target.interior || [];
+      const twoCol = items.length > 4;
+      items.forEach((it, idx) => {
+        const col = twoCol ? idx % 2 : 0;
+        const row = twoCol ? Math.floor(idx / 2) : idx;
+        const cw = twoCol ? 248 : 504;
+        const ch = twoCol ? 168 : 132;
+        const cx = 408 + col * (cw + 16);
+        const cy = 92 + row * (ch + 16);
+        nodesSvg.push(`
+          <g class="fp-node" style="--nc:var(--c-${target.category})">
+            <foreignObject x="${cx}" y="${cy}" width="${cw}" height="${ch}">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="fp-card">
+                <div class="fp-head">
+                  <div class="fp-ico"><svg viewBox="0 0 24 24">${ICONS[pal.icon] || ICONS.layers}</svg></div>
+                  <div class="fp-title">${esc(it.title)}</div>
+                </div>
+                <div class="fp-desc" style="-webkit-line-clamp:3">${esc(it.desc)}</div>
+                <div class="fp-foot"><span class="fp-meta">${esc(it.dev)}</span></div>
+              </div>
+            </foreignObject>
+          </g>
+        `);
+      });
+
+      // Right column: Outgoing targets
+      outgoing.forEach((item, idx) => {
+        const y = 110 + idx * 180;
+        const p = state.ir.semanticPalette[item.node.category];
+        edgesSvg.push(`<path class="edge-path" d="M 936 380 C 968 380, 968 ${y + 62}, 1000 ${y + 62}" stroke="var(--c-${item.edge.kind})" stroke-opacity="0.7" marker-end="url(#arr-${item.edge.kind})" />`);
+        edgesSvg.push(`<path class="edge-flow" d="M 936 380 C 968 380, 968 ${y + 62}, 1000 ${y + 62}" stroke="var(--c-${item.edge.kind})" />`);
+        nodesSvg.push(`
+          <g class="fp-node" data-jump-node="${item.node.id}" style="--nc:var(--c-${item.node.category})">
+            <foreignObject x="1000" y="${y}" width="276" height="128">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="fp-card">
+                <div class="fp-head">
+                  <div class="fp-ico"><svg viewBox="0 0 24 24">${ICONS[p.icon] || ICONS.layers}</svg></div>
+                  <div class="fp-title">${esc(state.lens === "dev" ? item.node.devTitle : item.node.plainTitle)}</div>
+                </div>
+                <div class="fp-foot">
+                  <span class="fp-meta">${esc(state.lens === "dev" ? item.edge.devLabel : item.edge.plainLabel)}</span>
+                  <span class="fp-drill-hint">Mở →</span>
+                </div>
+              </div>
+            </foreignObject>
+          </g>
+        `);
+      });
+
+      layerEdges.innerHTML = edgesSvg.join("");
+      layerNodes.innerHTML = nodesSvg.join("");
+      layerEdgeLabels.innerHTML = "";
+      svg.classList.remove("dim");
+
+      layerNodes.querySelectorAll("[data-jump-node]").forEach((el) => {
+        el.onclick = () => renderDrillDown(el.dataset.jumpNode);
+      });
+
+      openNodeInspector(nodeId);
+      fitToStage(W, H, true);
+      renderRadar();
+    }
+
+    function bindMacroNodeEvents() {
+      layerNodes.querySelectorAll(".fp-node").forEach((el) => {
+        const id = el.dataset.nodeId;
+        el.addEventListener("mouseenter", () => {
+          if (state.flow.active || state.routeProbe.active) return;
+          state.hoveredNodeId = id;
+          applyHighlights();
+        });
+        el.addEventListener("mouseleave", () => {
+          if (state.hoveredNodeId === id) {
+            state.hoveredNodeId = null;
+            applyHighlights();
+          }
+        });
+        el.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          if (state.routeProbe.active) {
+            handleRoutePick(id);
+            return;
+          }
+          state.selectedNodeId = id;
+          state.healthMode = false;
+          document.getElementById("healthBtn").classList.remove("active");
+          applyHighlights();
+          openNodeInspector(id);
+        });
+        el.addEventListener("dblclick", (ev) => {
+          ev.stopPropagation();
+          renderDrillDown(id);
+        });
+      });
+    }
+
+    function applyHighlights() {
+      if (state.viewMode !== "macro") return;
+      const activeNodes = new Set();
+      const activeEdges = new Set();
+      let dim = false;
+
+      if (state.routeProbe.active && state.routeProbe.pathNodes.length) {
+        dim = true;
+        state.routeProbe.pathNodes.forEach((n) => activeNodes.add(n));
+        state.routeProbe.pathEdges.forEach((e) => activeEdges.add(e));
+      } else if (state.flow.active) {
+        dim = true;
+        const st = state.flow.active.steps[state.flow.stepIdx];
+        activeNodes.add(st.nodeId);
+        if (st.edgeId) {
+          activeEdges.add(st.edgeId);
+          const ed = state.ir.edges.find((x) => x.id === st.edgeId);
+          if (ed) { activeNodes.add(ed.from); activeNodes.add(ed.to); }
+        }
+      } else if (state.selectedNodeId || state.hoveredNodeId) {
+        dim = true;
+        const focusId = state.selectedNodeId || state.hoveredNodeId;
+        activeNodes.add(focusId);
+        for (const e of state.ir.edges) {
+          if (e.from === focusId || e.to === focusId) {
+            activeEdges.add(e.id);
+            activeNodes.add(e.from);
+            activeNodes.add(e.to);
+          }
+        }
+      }
+
+      svg.classList.toggle("dim", dim);
+      layerNodes.querySelectorAll(".fp-node").forEach((el) => {
+        const id = el.dataset.nodeId;
+        el.classList.toggle("hl", !dim || activeNodes.has(id));
+        el.classList.toggle("selected", id === state.selectedNodeId);
+        const st = state.flow.active ? state.flow.active.steps[state.flow.stepIdx] : null;
+        el.classList.toggle("flow-active", Boolean(st && st.nodeId === id));
+      });
+      layerEdges.querySelectorAll(".fp-edge").forEach((el) => {
+        const id = el.dataset.edgeId;
+        const on = !dim || activeEdges.has(id);
+        el.classList.toggle("hl", on);
+        const flowPath = el.querySelector(".edge-flow");
+        if (flowPath) flowPath.style.opacity = dim && activeEdges.has(id) ? "0.95" : "0";
+      });
+      layerEdgeLabels.querySelectorAll(".fp-edge-lbl").forEach((el) => {
+        const id = el.dataset.edgeLbl;
+        el.style.opacity = dim && activeEdges.has(id) ? "1" : "0";
+      });
+    }
+
+    function openNodeInspector(nodeId) {
+      const n = getNode(nodeId);
+      if (!n) return;
+      const pal = state.ir.semanticPalette[n.category];
+      const incoming = state.ir.edges.filter((e) => e.to === nodeId);
+      const outgoing = state.ir.edges.filter((e) => e.from === nodeId);
+
+      document.getElementById("inspTitle").textContent = n.plainTitle;
+      document.getElementById("inspBody").innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="ev-pill" style="color:var(--c-${n.category});border-color:color-mix(in srgb,var(--c-${n.category}) 40%,transparent);background:color-mix(in srgb,var(--c-${n.category}) 14%,transparent)">${esc(pal.label)}</span>
+          <span class="fp-meta">${esc(n.meta)}</span>
+        </div>
+
+        <div>
+          <div class="insp-sec-title">Giải thích dễ hiểu (Team)</div>
+          <div style="font-size:13px;line-height:1.58;color:var(--ink-2)">${esc(n.plainDesc)}</div>
+        </div>
+
+        <div>
+          <div class="insp-sec-title">Đặc tả kỹ thuật (Dev)</div>
+          <div class="mono" style="font-size:11.5px;line-height:1.55;color:var(--muted)">${esc(n.devTitle)}<br/>${esc(n.devDesc)}</div>
+        </div>
+
+        <div>
+          <div class="insp-sec-title">Bằng chứng file thật trong repo</div>
+          <div class="evidence-row">
+            ${n.evidence.map((f) => `<span class="ev-pill">${esc(f)}</span>`).join("")}
+          </div>
+        </div>
+
+        <button class="tb-btn primary" id="inspDrillBtn" style="justify-content:center;height:36px">
+          🔍 Mở xem bên trong (${n.interior.length} thành phần)
+        </button>
+
+        <div>
+          <div class="insp-sec-title">Prompt tiếng Việt mẫu</div>
+          <div class="prompt-box">${esc(n.samplePrompt)}</div>
+          <button class="tb-btn" id="inspCopyPrompt" style="margin-top:6px;border-color:var(--border)">📋 Copy câu mẫu này</button>
+        </div>
+
+        <div>
+          <div class="insp-sec-title">Kết nối đầu vào (${incoming.length}) &amp; đầu ra (${outgoing.length})</div>
+          ${incoming.map((e) => {
+            const src = getNode(e.from);
+            return `<button class="rel-btn" data-focus-jump="${src.id}"><span>← ${esc(src.plainTitle)}</span><span class="mono" style="font-size:10.5px;color:var(--c-chat)">${esc(e.plainLabel)}</span></button>`;
+          }).join("")}
+          ${outgoing.map((e) => {
+            const dst = getNode(e.to);
+            return `<button class="rel-btn" data-focus-jump="${dst.id}"><span>→ ${esc(dst.plainTitle)}</span><span class="mono" style="font-size:10.5px;color:var(--c-mcp)">${esc(e.plainLabel)}</span></button>`;
+          }).join("")}
+        </div>
+      `;
+
+      document.body.classList.add("inspector-open");
+      document.getElementById("inspDrillBtn").onclick = () => renderDrillDown(nodeId);
+      document.getElementById("inspCopyPrompt").onclick = () => copyText(n.samplePrompt);
+      document.querySelectorAll("[data-focus-jump]").forEach((btn) => {
+        btn.onclick = () => {
+          if (state.viewMode !== "macro") renderMacro();
+          state.selectedNodeId = btn.dataset.focusJump;
+          applyHighlights();
+          flyToNode(btn.dataset.focusJump);
+          openNodeInspector(btn.dataset.focusJump);
+        };
+      });
+    }
+
+    function openHealthConsole() {
+      stopFlow(false);
+      if (state.viewMode !== "macro") renderMacro();
+      state.healthMode = true;
+      state.selectedNodeId = null;
+      document.getElementById("healthBtn").classList.add("active");
+      renderMacro();
+
+      document.getElementById("inspTitle").textContent = "🩺 Chẩn đoán AI Slop (Health Check)";
+      document.getElementById("inspBody").innerHTML = `
+        <div style="font-size:12.5px;line-height:1.55;color:var(--muted)">
+          4 lỗi giao diện AI hay mắc nhất khi làm SaaS. Bấm <strong>Xem trên bản đồ</strong> để định vị chốt chặn tương ứng, hoặc copy prompt sửa ngay.
+        </div>
+        ${state.ir.healthChecks.map((h) => `
+          <div class="health-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <span class="sev-chip sev-${h.severityKey}">${esc(h.severity)}</span>
+              <span class="mono" style="font-size:11px;color:var(--muted)">${esc(h.screen)}</span>
+            </div>
+            <div style="font-weight:700;font-size:13px">${esc(h.title)}</div>
+            <div style="font-size:12px;line-height:1.48;color:var(--muted)">${esc(h.symptom)}</div>
+            <div style="font-size:12px;line-height:1.48;color:var(--ok)">✓ ${esc(h.cleanFix)}</div>
+            <div style="display:flex;gap:6px;margin-top:2px">
+              <button class="tb-btn" style="border-color:var(--border);flex:1;justify-content:center" data-show-map="${h.nodeId}">📍 Xem trên bản đồ</button>
+              <button class="tb-btn primary" style="flex:1;justify-content:center" data-copy-fix="${esc(h.fixPrompt)}">📋 Copy Prompt Sửa</button>
+            </div>
+          </div>
+        `).join("")}
+      `;
+      document.body.classList.add("inspector-open");
+
+      document.querySelectorAll("[data-show-map]").forEach((b) => {
+        b.onclick = () => {
+          const nid = b.dataset.showMap;
+          state.selectedNodeId = nid;
+          applyHighlights();
+          flyToNode(nid, 1.05);
+          const el = layerNodes.querySelector(`[data-node-id="${nid}"]`);
+          if (el) {
+            el.classList.remove("flash");
+            void el.offsetWidth;
+            el.classList.add("flash");
+          }
+        };
+      });
+      document.querySelectorAll("[data-copy-fix]").forEach((b) => {
+        b.onclick = () => copyText(b.dataset.copyFix, "Đã copy prompt sửa lỗi AI Slop!");
+      });
+    }
+
+    // Guided Flows
+    function startFlow(flowId) {
+      const f = state.ir.guidedFlows.find((x) => x.id === flowId);
+      if (!f) return;
+      state.healthMode = false;
+      document.getElementById("healthBtn").classList.remove("active");
+      clearRouteProbe();
+      state.selectedNodeId = null;
+      state.flow.active = f;
+      state.flow.stepIdx = 0;
+      state.flow.playing = true;
+      renderFlowStep();
+      scheduleFlowNext();
+    }
+
+    function renderFlowStep() {
+      const f = state.flow.active;
+      if (!f) return;
+      const st = f.steps[state.flow.stepIdx];
+      renderMacro();
+      document.getElementById("flowBar").classList.add("show");
+      document.getElementById("flowStepTag").textContent = `Bước ${state.flow.stepIdx + 1} / ${f.steps.length}`;
+      document.getElementById("flowStepTitle").textContent = st.title;
+      document.getElementById("flowPlayBtn").textContent = state.flow.playing ? "⏸" : "▶";
+      flyToNode(st.nodeId, 0.98);
+      applyHighlights();
+    }
+
+    function scheduleFlowNext() {
+      clearTimeout(state.flow.timer);
+      if (!state.flow.active || !state.flow.playing) return;
+      state.flow.timer = setTimeout(() => {
+        if (!state.flow.active || !state.flow.playing) return;
+        if (state.flow.stepIdx < state.flow.active.steps.length - 1) {
+          state.flow.stepIdx++;
+          renderFlowStep();
+          scheduleFlowNext();
+        } else {
+          state.flow.playing = false;
+          document.getElementById("flowPlayBtn").textContent = "▶";
+        }
+      }, 3200);
+    }
+
+    function stopFlow(refit = true) {
+      clearTimeout(state.flow.timer);
+      state.flow.active = null;
+      state.flow.playing = false;
+      document.getElementById("flowBar").classList.remove("show");
+      if (state.viewMode === "macro") {
+        renderMacro();
+        if (refit) fitToStage(1480, 860, true);
+      }
+    }
+
+    // Route Probe (BFS Shortest Directed Path)
+    function toggleRouteProbe() {
+      if (state.routeProbe.active) {
+        clearRouteProbe();
+        return;
+      }
+      stopFlow(false);
+      if (state.viewMode !== "macro") renderMacro();
+      state.selectedNodeId = null;
+      state.routeProbe = { active: true, from: null, to: null, pathNodes: [], pathEdges: [] };
+      document.getElementById("routeProbeBtn").classList.add("active");
+      document.getElementById("routeBanner").classList.add("show");
+      document.getElementById("routeBannerText").textContent = "🧭 Dò đường: Bấm chọn khối BẮT ĐẦU (A) trên bản đồ...";
+      applyHighlights();
+    }
+
+    function clearRouteProbe() {
+      state.routeProbe = { active: false, from: null, to: null, pathNodes: [], pathEdges: [] };
+      document.getElementById("routeProbeBtn").classList.remove("active");
+      document.getElementById("routeBanner").classList.remove("show");
+      applyHighlights();
+    }
+
+    function handleRoutePick(nodeId) {
+      if (!state.routeProbe.from) {
+        state.routeProbe.from = nodeId;
+        const n = getNode(nodeId);
+        document.getElementById("routeBannerText").textContent = `🧭 Từ "${n.plainTitle}" → Chọn khối ĐÍCH (B)...`;
+        state.routeProbe.pathNodes = [nodeId];
+        state.routeProbe.pathEdges = [];
+        applyHighlights();
+        return;
+      }
+      state.routeProbe.to = nodeId;
+      // BFS
+      const q = [[state.routeProbe.from, []]];
+      const seen = new Set([state.routeProbe.from]);
+      let foundEdges = null;
+      while (q.length) {
+        const [cur, path] = q.shift();
+        if (cur === nodeId) { foundEdges = path; break; }
+        for (const e of state.ir.edges) {
+          if (e.from === cur && !seen.has(e.to)) {
+            seen.add(e.to);
+            q.push([e.to, [...path, e]]);
+          }
+        }
+      }
+      const nA = getNode(state.routeProbe.from);
+      const nB = getNode(nodeId);
+      if (foundEdges && foundEdges.length) {
+        state.routeProbe.pathEdges = foundEdges.map((e) => e.id);
+        state.routeProbe.pathNodes = [state.routeProbe.from, ...foundEdges.map((e) => e.to)];
+        document.getElementById("routeBannerText").textContent = `✓ Lộ trình ${foundEdges.length} chặng: ${nA.plainTitle} → ${nB.plainTitle}`;
+      } else {
+        state.routeProbe.pathNodes = [state.routeProbe.from, nodeId];
+        state.routeProbe.pathEdges = [];
+        document.getElementById("routeBannerText").textContent = `Không có đường đi 1 chiều từ "${nA.plainTitle}" tới "${nB.plainTitle}". Chọn lại A.`;
+        state.routeProbe.from = null;
+      }
+      applyHighlights();
+    }
+
+    // Semantic Radar Minimap
+    function renderRadar() {
+      if (state.viewMode !== "macro") {
+        radarSvg.innerHTML = `<text x="740" y="450" text-anchor="middle" fill="var(--muted)" font-size="92" font-family="var(--mono)">DRILL-DOWN VIEW</text>`;
+        return;
+      }
+      const rects = state.ir.nodes.map((n) => `
+        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="28" fill="var(--c-${n.category})" fill-opacity="0.72" />
+      `).join("");
+      radarSvg.innerHTML = `${rects}<rect id="radarVp" x="0" y="0" width="1480" height="860" fill="none" stroke="var(--ink)" stroke-width="26" rx="20" />`;
+      renderRadarViewport();
+    }
+
+    function renderRadarViewport() {
+      const vp = document.getElementById("radarVp");
+      if (!vp || state.viewMode !== "macro") return;
+      const rect = svg.getBoundingClientRect();
+      const vx = -state.camera.x / state.camera.scale;
+      const vy = -state.camera.y / state.camera.scale;
+      const vw = rect.width / state.camera.scale;
+      const vh = rect.height / state.camera.scale;
+      vp.setAttribute("x", Math.max(-200, vx));
+      vp.setAttribute("y", Math.max(-200, vy));
+      vp.setAttribute("width", Math.min(2000, vw));
+      vp.setAttribute("height", Math.min(1400, vh));
+    }
+
+    // Simulated Team Chat
+    function renderChatHome() {
+      const log = document.getElementById("chatLog");
+      log.innerHTML = `
+        <div class="msg-ai">
+          Chào bạn! Chọn thử <strong>1 tình huống thực tế của team</strong> bên dưới — mình sẽ chạy mô phỏng hội thoại và chiếu trực tiếp đường đi trên bản đồ kiến trúc bên phải.
+        </div>
+        <div class="chips-wrap" id="chatChips"></div>
+      `;
+      appendChatChips();
+    }
+
+    function appendChatChips(activeId = null) {
+      const wrap = document.getElementById("chatChips") || (() => {
+        const d = document.createElement("div");
+        d.className = "chips-wrap";
+        d.id = "chatChips";
+        document.getElementById("chatLog").appendChild(d);
+        return d;
+      })();
+      wrap.innerHTML = state.ir.guidedFlows.map((f) => `
+        <button class="chip-btn ${activeId === f.id ? "active" : ""}" data-run-flow="${f.id}">${esc(f.chip)}</button>
+      `).join("") + `
+        <button class="chip-btn health-chip" id="chatHealthChip">🩺 Xem 4 lỗi AI Slop hay bị bắt nhất (Health Check)</button>
+      `;
+      wrap.querySelectorAll("[data-run-flow]").forEach((b) => {
+        b.onclick = () => runChatScenario(b.dataset.runFlow);
+      });
+      document.getElementById("chatHealthChip").onclick = () => {
+        const log = document.getElementById("chatLog");
+        wrap.remove();
+        log.insertAdjacentHTML("beforeend", `
+          <div class="msg-user">Những lỗi AI Slop nào hệ thống hay bắt nhất?</div>
+          <div class="msg-ai">Đã quét 4 lỗi kinh điển: <strong>màu tím AI</strong>, <strong>lệch style Landing ↔ Admin</strong>, <strong>thiếu 5 trạng thái bảng</strong> và <strong>card lồng card</strong>. Xem chi tiết &amp; copy prompt sửa ở bảng bên phải.</div>
+          <div class="map-note">→ Đã bật chế độ Health Check trên bản đồ</div>
+        `);
+        openHealthConsole();
+        appendChatChips();
+        log.scrollTop = log.scrollHeight;
+      };
+    }
+
+    function runChatScenario(flowId) {
+      const f = state.ir.guidedFlows.find((x) => x.id === flowId);
+      if (!f) return;
+      const log = document.getElementById("chatLog");
+      const oldChips = document.getElementById("chatChips");
+      if (oldChips) oldChips.remove();
+
+      log.insertAdjacentHTML("beforeend", `
+        <div class="msg-user">${esc(f.prompt)}</div>
+        <div class="tool-list">
+          ${f.toolSteps.map(([t, s]) => `<div class="tool-step"><span class="ok-ic">✓</span><span>${esc(t)}</span><span class="sub">${esc(s)}</span></div>`).join("")}
+        </div>
+        <div class="msg-ai">${f.answer.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</div>
+        <div class="map-note">→ Đang chiếu từng bước trên bản đồ (${f.steps.length} bước)</div>
+      `);
+      appendChatChips(flowId);
+      log.scrollTop = log.scrollHeight;
+      startFlow(flowId);
+    }
+
+    // Export 1-file standalone HTML (Floorplan / Archify portability)
+    function exportStandaloneHtml() {
+      const raw = document.documentElement.outerHTML;
+      const blob = new Blob(["<!doctype html>\n" + raw], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "stagecraft-floorplan-interactive.html";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      showToast("Đã xuất 1 file HTML độc lập!");
+    }
+
+    // Pan & Zoom Events
+    svg.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".fp-card")) return;
+      state.dragging = true;
+      svg.classList.add("panning");
+      state.dragStart = { x: e.clientX, y: e.clientY, cx: state.camera.x, cy: state.camera.y };
+      svg.setPointerCapture(e.pointerId);
+    });
+    svg.addEventListener("pointermove", (e) => {
+      if (!state.dragging) return;
+      state.camera.x = state.dragStart.cx + (e.clientX - state.dragStart.x);
+      state.camera.y = state.dragStart.cy + (e.clientY - state.dragStart.y);
+      applyCamera(false);
+    });
+    svg.addEventListener("pointerup", () => {
+      state.dragging = false;
+      svg.classList.remove("panning");
+    });
+    svg.addEventListener("wheel", (e) => {
+      // Prevent scroll-trapping when embedded inside Docs page unless Ctrl/Cmd is held
+      if (state.embed && !e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const rect = svg.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      const nextScale = Math.min(2.1, Math.max(0.38, state.camera.scale * factor));
+      state.camera.x = mx - (mx - state.camera.x) * (nextScale / state.camera.scale);
+      state.camera.y = my - (my - state.camera.y) * (nextScale / state.camera.scale);
+      state.camera.scale = nextScale;
+      applyCamera(false);
+    }, { passive: false });
+
+    svg.addEventListener("click", (e) => {
+      if (e.target === svg && !state.routeProbe.active) {
+        state.selectedNodeId = null;
+        document.body.classList.remove("inspector-open");
+        applyHighlights();
+      }
+    });
+
+    // Radar click-to-pan
+    radarSvg.addEventListener("click", (e) => {
+      if (state.viewMode !== "macro") return;
+      const r = radarSvg.getBoundingClientRect();
+      const wx = ((e.clientX - r.left) / r.width) * 1480;
+      const wy = ((e.clientY - r.top) / r.height) * 860;
+      const srect = svg.getBoundingClientRect();
+      state.camera.x = srect.width / 2 - wx * state.camera.scale;
+      state.camera.y = srect.height / 2 - wy * state.camera.scale;
+      applyCamera(true);
+    });
+
+    // Toolbar controls
+    document.getElementById("zoomInBtn").onclick = () => {
+      const r = svg.getBoundingClientRect();
+      const ns = Math.min(2.1, state.camera.scale * 1.2);
+      state.camera.x = r.width / 2 - (r.width / 2 - state.camera.x) * (ns / state.camera.scale);
+      state.camera.y = r.height / 2 - (r.height / 2 - state.camera.y) * (ns / state.camera.scale);
+      state.camera.scale = ns;
+      applyCamera(true);
+    };
+    document.getElementById("zoomOutBtn").onclick = () => {
+      const r = svg.getBoundingClientRect();
+      const ns = Math.max(0.38, state.camera.scale * 0.82);
+      state.camera.x = r.width / 2 - (r.width / 2 - state.camera.x) * (ns / state.camera.scale);
+      state.camera.y = r.height / 2 - (r.height / 2 - state.camera.y) * (ns / state.camera.scale);
+      state.camera.scale = ns;
+      applyCamera(true);
+    };
+    document.getElementById("zoomFitBtn").onclick = () => fitToStage(state.viewMode === "drill" ? 1320 : 1480, state.viewMode === "drill" ? 740 : 860, true);
+    document.getElementById("drillUpBtn").onclick = () => {
+      renderMacro();
+      fitToStage(1480, 860, true);
+    };
+    document.getElementById("closeInspBtn").onclick = () => {
+      document.body.classList.remove("inspector-open");
+      state.selectedNodeId = null;
+      state.healthMode = false;
+      document.getElementById("healthBtn").classList.remove("active");
+      if (state.viewMode === "macro") renderMacro();
+    };
+    document.getElementById("healthBtn").onclick = () => openHealthConsole();
+    document.getElementById("routeProbeBtn").onclick = () => toggleRouteProbe();
+    document.getElementById("routeClearBtn").onclick = () => clearRouteProbe();
+    document.getElementById("exportHtmlBtn").onclick = () => exportStandaloneHtml();
+
+    document.getElementById("presetBtn").onclick = () => {
+      state.presetIdx = (state.presetIdx + 1) % PRESETS.length;
+      const p = PRESETS[state.presetIdx];
+      document.documentElement.dataset.preset = p.id;
+      document.getElementById("presetBtn").textContent = p.label;
+    };
+
+    document.querySelectorAll("#lensToggle button").forEach((b) => {
+      b.onclick = () => {
+        state.lens = b.dataset.lens;
+        document.body.classList.toggle("dev-lens", state.lens === "dev");
+        document.querySelectorAll("#lensToggle button").forEach((x) => x.classList.toggle("on", x === b));
+        if (state.viewMode === "drill") renderDrillDown(state.drillNodeId);
+        else renderMacro();
+      };
+    });
+
+    document.getElementById("flowPrevBtn").onclick = () => {
+      if (!state.flow.active) return;
+      state.flow.playing = false;
+      state.flow.stepIdx = Math.max(0, state.flow.stepIdx - 1);
+      renderFlowStep();
+    };
+    document.getElementById("flowNextBtn").onclick = () => {
+      if (!state.flow.active) return;
+      state.flow.playing = false;
+      state.flow.stepIdx = Math.min(state.flow.active.steps.length - 1, state.flow.stepIdx + 1);
+      renderFlowStep();
+    };
+    document.getElementById("flowPlayBtn").onclick = () => {
+      if (!state.flow.active) return;
+      state.flow.playing = !state.flow.playing;
+      document.getElementById("flowPlayBtn").textContent = state.flow.playing ? "⏸" : "▶";
+      if (state.flow.playing) scheduleFlowNext();
+    };
+    document.getElementById("flowExitBtn").onclick = () => stopFlow(true);
+
+    document.getElementById("collapseChatBtn").onclick = () => {
+      document.body.classList.add("chat-collapsed");
+      document.getElementById("toggleChatBtn").style.display = "inline-flex";
+      setTimeout(() => fitToStage(state.viewMode === "drill" ? 1320 : 1480, state.viewMode === "drill" ? 740 : 860, true), 260);
+    };
+    document.getElementById("toggleChatBtn").onclick = () => {
+      document.body.classList.remove("chat-collapsed");
+      document.getElementById("toggleChatBtn").style.display = "none";
+      setTimeout(() => fitToStage(state.viewMode === "drill" ? 1320 : 1480, state.viewMode === "drill" ? 740 : 860, true), 260);
+    };
+    document.getElementById("replayChatBtn").onclick = () => {
+      stopFlow(true);
+      renderChatHome();
+    };
+
+    // Quick Finder
+    const finderModal = document.getElementById("finderModal");
+    const finderInput = document.getElementById("finderInput");
+    function renderFinderHits() {
+      const q = (finderInput.value || "").toLowerCase().trim();
+      const hits = state.ir.nodes.filter((n) =>
+        !q || (n.plainTitle + " " + n.devTitle + " " + n.plainDesc + " " + n.evidence.join(" ")).toLowerCase().includes(q)
+      );
+      document.getElementById("finderHits").innerHTML = hits.map((n) => `
+        <div class="finder-hit" data-find-id="${n.id}">
+          <div>
+            <div style="font-weight:600">${esc(n.plainTitle)}</div>
+            <div class="mono" style="font-size:11px;color:var(--muted)">${esc(n.devTitle)}</div>
+          </div>
+          <span class="fp-meta">${esc(n.meta)}</span>
+        </div>
+      `).join("");
+      document.querySelectorAll("[data-find-id]").forEach((el) => {
+        el.onclick = () => {
+          finderModal.classList.remove("open");
+          if (state.viewMode !== "macro") renderMacro();
+          state.selectedNodeId = el.dataset.findId;
+          applyHighlights();
+          flyToNode(el.dataset.findId, 1.05);
+          openNodeInspector(el.dataset.findId);
+        };
+      });
+    }
+    document.getElementById("openFinderBtn").onclick = () => {
+      finderModal.classList.add("open");
+      finderInput.value = "";
+      renderFinderHits();
+      finderInput.focus();
+    };
+    finderModal.onclick = (e) => { if (e.target === finderModal) finderModal.classList.remove("open"); };
+    finderInput.oninput = renderFinderHits;
+
+    // Keyboard Shortcuts (Archify style)
+    window.addEventListener("keydown", (e) => {
+      const tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") {
+        if (e.key === "Escape") finderModal.classList.remove("open");
+        return;
+      }
+      if (e.key === "/") { e.preventDefault(); document.getElementById("openFinderBtn").click(); }
+      else if (e.key === "s" || e.key === "S") { e.preventDefault(); document.getElementById("presetBtn").click(); }
+      else if (e.key === "r" || e.key === "R") { e.preventDefault(); toggleRouteProbe(); }
+      else if (e.key === "h" || e.key === "H") { e.preventDefault(); openHealthConsole(); }
+      else if (e.key === "l" || e.key === "L") {
+        e.preventDefault();
+        const next = state.lens === "plain" ? "dev" : "plain";
+        document.querySelector(`#lensToggle button[data-lens="${next}"]`).click();
+      } else if (e.key === "+" || e.key === "=") { e.preventDefault(); document.getElementById("zoomInBtn").click(); }
+      else if (e.key === "-") { e.preventDefault(); document.getElementById("zoomOutBtn").click(); }
+      else if (e.key === "0") { e.preventDefault(); document.getElementById("zoomFitBtn").click(); }
+      else if (e.key === "ArrowRight" && state.flow.active) { e.preventDefault(); document.getElementById("flowNextBtn").click(); }
+      else if (e.key === "ArrowLeft" && state.flow.active) { e.preventDefault(); document.getElementById("flowPrevBtn").click(); }
+      else if (e.key === "Escape") {
+        if (finderModal.classList.contains("open")) finderModal.classList.remove("open");
+        else if (state.routeProbe.active) clearRouteProbe();
+        else if (state.viewMode === "drill") { renderMacro(); fitToStage(1480, 860, true); }
+        else if (state.flow.active) stopFlow(true);
+        else document.getElementById("closeInspBtn").click();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      fitToStage(state.viewMode === "drill" ? 1320 : 1480, state.viewMode === "drill" ? 740 : 860, false);
+    });
+
+    async function boot() {
+      if (state.embed) {
+        document.body.classList.add("embed-mode");
+        const backBtn = document.getElementById("backDocsBtn");
+        backBtn.textContent = "⤢ Mở Toàn Màn Hình + Chat";
+        backBtn.href = "/floorplan";
+        backBtn.target = "_top";
+        backBtn.classList.add("primary");
+      } else if (window.innerWidth <= 860) {
+        document.body.classList.add("chat-collapsed");
+        document.getElementById("toggleChatBtn").style.display = "inline-flex";
+      }
+
+      state.ir = window.__STAGECRAFT_IR__ || await fetch("/api/floorplan").then((r) => r.json());
+      document.getElementById("chatLiveStats").textContent =
+        `${state.ir.stats.styles} styles · ${state.ir.stats.layouts} layouts · ${state.ir.stats.blueprintsTotal} specs`;
+      document.getElementById("healthCount").textContent = state.ir.healthChecks.length;
+
+      // Embed quick flow strip
+      const strip = document.getElementById("embedStrip");
+      strip.innerHTML = state.ir.guidedFlows.slice(0, 4).map((f) => `
+        <button class="tb-btn" style="height:28px;border-color:var(--border)" data-emb-flow="${f.id}">${esc(f.chip.split("(")[0].trim())}</button>
+      `).join("");
+      strip.querySelectorAll("[data-emb-flow]").forEach((b) => {
+        b.onclick = () => startFlow(b.dataset.embFlow);
+      });
+
+      buildArrowDefs();
+      renderChatHome();
+      renderMacro();
+      fitToStage(1480, 860, false);
+    }
+
+    boot();
+  </script>
+</body>
+</html>

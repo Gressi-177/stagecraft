@@ -420,6 +420,20 @@ test("6. Live SQLite Vault Web Explorer (stagecraft ui) serves HTML + live DB pr
     ).then((r) => r.json());
     assert.equal(composed.style.id, "attio");
     assert.match(composed.specMarkdown, /5-State Contract/);
+
+    const fpIr = await fetch(`${started.url}/api/floorplan`).then((r) => r.json());
+    assert.equal(fpIr.nodes.length, 9);
+    assert.equal(fpIr.edges.length, 11);
+    assert.ok(fpIr.guidedFlows.length >= 5);
+    assert.equal(fpIr.healthChecks.length, 4);
+    assert.ok(fpIr.stats.styles >= 22);
+
+    const fpRes = await fetch(`${started.url}/floorplan`);
+    assert.equal(fpRes.status, 200);
+    const fpHtml = await fpRes.text();
+    assert.match(fpHtml, /Floorplan/);
+    assert.match(fpHtml, /Semantic Radar/);
+    assert.match(fpHtml, /"user-chat"/);
   } finally {
     if (server) await new Promise((resolve) => server.close(resolve));
     if (prevDb === undefined) delete process.env.STAGECRAFT_DB_PATH;
