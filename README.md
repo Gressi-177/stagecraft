@@ -165,6 +165,11 @@ stagecraft/
 
 ---
 
+## Deep-Dive Teardown & Related MCP Infrastructure
+
+- **Interactive Architectural Teardown:** [Stopping AI UI Slop with an Orthogonal SQLite FTS5 Design Vault](https://trvdo.vercel.app/notes/stopping-ai-ui-slop) *(includes a live Style × 5-State layout sandbox)*
+- **Related OSS by Doan Tran (`@trvdo`):** [orca-flow](https://github.com/Gressi-177/orca-flow) (multi-agent worktree guardrails & `git patch-id` CI seals) · [tg-fetch](https://github.com/Gressi-177/tg-fetch) (local-first Telegram SQLite FTS5 & 10-tool MCP) · [trvdo.vercel.app](https://trvdo.vercel.app)
+
 ## Contributing & License
 
 Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request.
