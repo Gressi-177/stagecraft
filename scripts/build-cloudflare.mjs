@@ -41,6 +41,7 @@ function inlineEdgeEngineSource({ compact = false } = {}) {
   const files = [
     path.join(REPO_ROOT, "lib", "wcag-and-color.mjs"),
     path.join(REPO_ROOT, "lib", "token-compiler-core.mjs"),
+    path.join(REPO_ROOT, "lib", "composer-core.mjs"),
     path.join(REPO_ROOT, "lib", "flows-core.mjs"),
     path.join(REPO_ROOT, "lib", "antislop-core.mjs"),
     path.join(REPO_ROOT, "lib", "edge-engine.mjs"),

@@ -1155,7 +1155,7 @@
           <span class="brand-mark">S</span>
           <span>Stagecraft Docs</span>
         </a>
-        <span class="ver-pill mono">v7.0</span>
+        <span class="ver-pill mono">v8.0</span>
       </div>
 
       <div class="top-actions">
@@ -1688,7 +1688,7 @@
 
         <div class="code-win">
           <div class="code-win-head">
-            <span class="mono">Stagecraft v7.0 CLI Cheatsheet</span>
+            <span class="mono">Stagecraft v8.0 CLI Cheatsheet</span>
             <button class="copy-mini" data-copy-text="node bin/stagecraft.mjs init">Copy lệnh init</button>
           </div>
           <pre class="code-win-body mono"># 1 lệnh gắn tự động MCP + Skill cho Antigravity, Cursor, Claude, Codex
@@ -1770,6 +1770,8 @@ npm run build:cf</pre>
             <div class="pg-stage" id="pgPreviewStage"></div>
           </div>
 
+          <div id="pgChoreoStrip" style="display:grid;gap:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:12px 14px;font-size:12px"></div>
+
           <div>
             <div class="diagram-toolbar" style="margin-bottom:8px">
               <div class="pill-row" id="pgExportTabs">
@@ -1791,13 +1793,13 @@ npm run build:cf</pre>
         <div class="pg-shell" id="vaultBrowser">
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
             <strong style="font-size:14px">Tra cứu tức thì toàn bộ Kho SQLite (<span id="vaultCountBadge">458+</span> mục)</strong>
-            <span class="mono" style="font-size:11px;color:var(--muted)" id="vaultStatsInline">22 Styles · 30 Layouts · 6 Flows · 240 Specs/Code · 166 Media</span>
+            <span class="mono" style="font-size:11px;color:var(--muted)" id="vaultStatsInline">22 Styles · 36 Layouts · 6 Flows · 240 Specs/Code · 166 Media</span>
           </div>
           <input class="pg-input" id="vaultSearchInput" placeholder="Gõ từ khóa (vd: linear, hairline, bento, liquid glass, approval, billing, video)..." />
           <div class="pill-row" id="vaultKindTabs">
             <button class="pill-btn active" data-vk="all">Tất cả</button>
             <button class="pill-btn" data-vk="style">Styles (22)</button>
-            <button class="pill-btn" data-vk="layout">Layouts (30)</button>
+            <button class="pill-btn" data-vk="layout">Layouts (36)</button>
             <button class="pill-btn" data-vk="flow">Flows (6)</button>
             <button class="pill-btn" data-vk="spec">Specs &amp; Motion</button>
             <button class="pill-btn" data-vk="component">Components</button>
@@ -3190,6 +3192,42 @@ npm run build:cf</pre>
       }
     }
 
+    function renderPlaygroundChoreography(style, layout) {
+      const box = document.getElementById("pgChoreoStrip");
+      if (!box || !layout) return;
+      const ch = layout.choreography || {};
+      const mp = style?.motionProfile || {};
+      const ux = Array.isArray(layout.uxMechanics) ? layout.uxMechanics : [];
+      const chips = [
+        ...(layout.flagshipSpecId ? [`Spec: ${layout.flagshipSpecId}`] : []),
+        ...(layout.referenceComponentId ? [`Engine: ${layout.referenceComponentId}`] : []),
+        ...(layout.recommendedTechniques || []).slice(0, 2).map((t) => `Motion: ${t.replace(/^tech:\d+-/, "").slice(0, 28)}`),
+        ...(layout.upstreamIds || []).slice(0, 2).map((u) => u),
+      ];
+      box.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+          <strong style="font-size:12.5px">⚡ 3-Layer Motion &amp; UX Blueprint (v8.0)</strong>
+          <span class="mono" style="font-size:11px;color:var(--muted)">tempo: ${esc(mp.tempo || "measured")} · easing: ${esc(mp.easing || "cubic-bezier(0.16,1,0.3,1)")}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px">
+          <div style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--bg)">
+            <div class="mono" style="font-size:10px;color:var(--accent);text-transform:uppercase">Layer 1 · Load Timeline</div>
+            <div style="margin-top:4px;color:var(--text-soft);line-height:1.45">${esc(ch.loadTimeline || mp.loadChoreography || "Staggered entrance")}</div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--bg)">
+            <div class="mono" style="font-size:10px;color:var(--accent);text-transform:uppercase">Layer 2 · Scroll / Spatial</div>
+            <div style="margin-top:4px;color:var(--text-soft);line-height:1.45">${esc(ch.scrollOrSpatial || layout.gridSpec || "")}</div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--bg)">
+            <div class="mono" style="font-size:10px;color:var(--accent);text-transform:uppercase">Layer 3 · Tactile Micro</div>
+            <div style="margin-top:4px;color:var(--text-soft);line-height:1.45">${esc(ch.microInteractions || mp.buttonMicro || "")}</div>
+          </div>
+        </div>
+        ${ux.length ? `<div style="font-size:11.5px;color:var(--muted)"><strong>UX Mechanics:</strong> ${ux.slice(0, 2).map((u) => esc(u)).join(" · ")}</div>` : ""}
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${chips.map((c) => `<span class="mono" style="font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);background:var(--bg)">${esc(c)}</span>`).join("")}</div>
+      `;
+    }
+
     function renderPlayground() {
       if (!vaultCatalog) return;
       syncPlaygroundSelectors();
@@ -3197,6 +3235,7 @@ npm run build:cf</pre>
       const layout = getActiveLayout();
       const flow = getActiveFlow();
       renderPlaygroundPreview(style, layout, flow);
+      renderPlaygroundChoreography(style, layout);
       document.getElementById("pgExportCode").textContent = buildPgExportText(style, layout, flow);
     }
 

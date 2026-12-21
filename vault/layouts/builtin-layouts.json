@@ -5,16 +5,16 @@
     "surface": "landing",
     "slot": "hero",
     "gridSpec": "min-h-screen flex-col justify-between; centered max-w-3xl text stack over full-bleed ambient media or 3D stage; bottom 3-column 1px-bordered stat strip.",
-    "domSkeleton": "<section style=\"background:var(--background);color:var(--foreground)\" class=\"relative min-h-screen flex flex-col justify-between px-6 py-6\">\n  <header class=\"flex items-center justify-between\">Brand · 4 Nav Links · Pill CTA</header>\n  <div class=\"mx-auto max-w-3xl text-center\">Eyebrow Chip -> H1 (clamp 42px..72px) -> Sub (max-w-md) -> Primary + Secondary Pill CTAs</div>\n  <div class=\"grid grid-cols-3 border-t border-[var(--border)] pt-4 font-mono text-xs\">3 Key Metrics</div>\n</section>",
+    "domSkeleton": "<section className=\"relative min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-[var(--background)] text-[var(--foreground)]\">\n  {/* z-0 Ambient Video / Shader Stage */}\n  <div className=\"pointer-events-none absolute inset-0 z-0\">\n    <video autoPlay muted loop playsInline preload=\"metadata\" className=\"h-full w-full object-cover scale-[1.03] transition-transform duration-[1400ms] ease-out\" src=\"{verifiedAssetUrl}\" />\n    <div className=\"absolute inset-0 bg-gradient-to-b from-[var(--background)]/75 via-transparent to-[var(--background)]/95\" />\n  </div>\n  {/* z-50 3-Column Header */}\n  <header className=\"relative z-50 mx-auto grid w-full max-w-7xl grid-cols-3 items-center px-6 py-5\" data-reveal style={{ \"--stagger\": 0 }}>\n    <a href=\"#top\" className=\"inline-flex items-center gap-2 font-semibold tracking-tight\">{BrandMark}<span>{BrandName}</span></a>\n    <nav className=\"hidden md:flex items-center justify-center gap-2\">\n      {navItems.map((item) => (<a key={item.href} href={item.href} className=\"rounded-full px-3.5 py-1.5 text-sm text-[var(--muted-foreground)] transition-colors hover:bg-white/10 hover:text-[var(--foreground)]\">{item.label}</a>))}\n    </nav>\n    <div className=\"justify-self-end\"><a href=\"#start\" className=\"sc-btn-primary inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-medium\">{PrimaryCta}</a></div>\n  </header>\n  {/* z-20 Centered Focal Stage */}\n  <main className=\"relative z-20 mx-auto flex max-w-4xl flex-col items-center px-6 text-center\">\n    <div data-reveal style={{ \"--stagger\": 1 }} className=\"sc-surface mb-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono tracking-wide\">\n      <span className=\"h-1.5 w-1.5 rounded-full bg-[var(--accent)]\" /> {EyebrowTelemetry}\n    </div>\n    <h1 data-reveal style={{ \"--stagger\": 2 }} className=\"text-[clamp(2.6rem,5.8vw,4.75rem)] font-medium leading-[1.03] tracking-[-0.04em]\">\n      {LeadPhrase} <em className=\"font-serif italic font-normal text-[var(--accent)]\">{FocalItalicPhrase}</em>\n    </h1>\n    <p data-reveal style={{ \"--stagger\": 3 }} className=\"mt-6 max-w-xl text-base leading-relaxed text-[var(--muted-foreground)]\">{ValuePropCopy}</p>\n    <div data-reveal style={{ \"--stagger\": 4 }} className=\"mt-8 flex flex-wrap items-center justify-center gap-3\">\n      <button type=\"button\" onClick={onPrimary} className=\"sc-btn-primary h-11 rounded-full px-6 text-sm font-medium\">{PrimaryCta}</button>\n      <button type=\"button\" onClick={onSecondary} className=\"sc-btn-ghost h-11 rounded-full px-6 text-sm font-medium\">{SecondaryCta}</button>\n    </div>\n  </main>\n  {/* z-20 Hairline Proof Strip */}\n  <footer data-reveal style={{ \"--stagger\": 5 }} className=\"relative z-20 mx-auto grid w-full max-w-6xl grid-cols-1 gap-4 border-t border-[var(--border)] px-6 py-5 sm:grid-cols-3\">\n    {metrics.map((m) => (\n      <div key={m.label} className=\"flex items-baseline justify-between sm:block\">\n        <div className=\"font-mono text-lg font-semibold tabular-nums\">{m.value}</div>\n        <div className=\"text-xs text-[var(--muted-foreground)]\">{m.label}</div>\n      </div>\n    ))}\n  </footer>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "staggered-blur-rise-load-choreography",
-      "serif-italic-accent-words",
-      "cinematic-background-video-layer"
+      "tech:1-staggered-blur-rise-load-choreography-settle-zoom-media",
+      "tech:5-serif-italic-accent-words-inside-a-headline",
+      "tech:1-cinematic-background-video-layer-autoplay-hls-off-screen-pause"
     ],
-    "referenceComponentId": "sites:tech-product-pages",
+    "referenceComponentId": "comp:sites:tech-product-pages",
     "summary": "Classic high-craft centered hero with ambient backdrop, serif-italic focal phrase, and 3-column hairline proof footer.",
     "tags": [
       "hero",
@@ -23,6 +23,23 @@
       "video",
       "ai",
       "saas"
+    ],
+    "flagshipSpecId": "spec:agent-wave",
+    "upstreamIds": [
+      "upstream:reactbits/aurora",
+      "upstream:magicui/shimmer-button",
+      "upstream:motion-primitives/text-effect"
+    ],
+    "choreography": {
+      "loadTimeline": "0ms background lock (#000/var(--background)) -> 80ms 3-col header chrome -> 180ms word-by-word blur-rise H1 (blur 10px->0, y 18px->0, 55ms/word, cubic-bezier(0.16,1,0.3,1)) -> 420ms subcopy + dual pill CTAs -> 640ms 3-column hairline metric strip.",
+      "scrollOrSpatial": "Layer stack z-0 full-bleed ambient video/shader (settle scale 1.08->1.0 over 1.4s) -> z-10 top/bottom edge-blend scrims -> z-20 centered focal stack -> z-50 header -> z-100 3.5% film grain.",
+      "microInteractions": "Primary CTA carries diagonal liquid-metal ::after sweep shine (650ms ease) + -1px lift; nav links use frosted pill hover rim; off-screen video pauses automatically via IntersectionObserver; prefers-reduced-motion freezes video on poster frame."
+    },
+    "uxMechanics": [
+      "Anchor headline strictly inside the video asset's dark/open textSpace zone with an explicit top/bottom edge-blend scrim.",
+      "Highlight 1–2 focal words in the H1 using italic display serif (--font-serif / Instrument Serif) for editorial contrast.",
+      "Keep header to a crisp 3-column grid (Brand left · 4 links center · 1 primary CTA right) with burger morph on <900px.",
+      "Close the viewport with a 3-column 1px-hairline proof strip using tabular-nums metrics instead of generic logo clouds."
     ]
   },
   {
@@ -31,15 +48,16 @@
     "surface": "landing",
     "slot": "hero",
     "gridSpec": "grid-cols-12 min-h-screen; left col-span-12 lg:col-span-6 (brand, H1, sub, CTA, 3 mono specs); right col-span-12 lg:col-span-6 (framed live UI mockup, terminal, or product video — zero text over media).",
-    "domSkeleton": "<section style=\"background:var(--background);color:var(--foreground)\" class=\"grid min-h-screen grid-cols-12\">\n  <div class=\"col-span-12 lg:col-span-6 flex flex-col justify-between p-8\">Nav -> H1 + Sub + CTA -> 3 Hairline Proof Specs</div>\n  <div class=\"col-span-12 lg:col-span-6 p-6 bg-[var(--muted)]\">Framed Interactive Demo / Product Video (Zero Text Overlap)</div>\n</section>",
+    "domSkeleton": "<section className=\"min-h-[100dvh] bg-[var(--background)] text-[var(--foreground)]\">\n  <header className=\"mx-auto flex max-w-7xl items-center justify-between border-b border-[var(--border)] px-6 py-4\">\n    <a href=\"#top\" className=\"inline-flex items-center gap-2 font-semibold\">{BrandMark}{BrandName}</a>\n    <nav className=\"hidden md:flex items-center gap-6 text-sm text-[var(--muted-foreground)]\">{NavLinks}</nav>\n    <button type=\"button\" onClick={onStart} className=\"sc-btn-primary h-9 rounded-full px-4 text-sm font-medium\">{PrimaryCta}</button>\n  </header>\n  <div className=\"mx-auto grid max-w-7xl grid-cols-12 items-center gap-8 px-6 py-12 lg:min-h-[calc(100dvh-65px)]\">\n    <div className=\"col-span-12 lg:col-span-6 flex flex-col justify-between gap-8\">\n      <div className=\"space-y-5\">\n        <span data-reveal style={{ \"--stagger\": 0 }} className=\"inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--muted)] px-3 py-1 font-mono text-xs\">{CategoryEyebrow}</span>\n        <h1 data-reveal style={{ \"--stagger\": 1 }} className=\"text-[clamp(2.4rem,4.8vw,4.1rem)] font-medium leading-[1.04] tracking-[-0.035em]\">{Headline}</h1>\n        <p data-reveal style={{ \"--stagger\": 2 }} className=\"max-w-lg text-base leading-relaxed text-[var(--muted-foreground)]\">{Subcopy}</p>\n        <div data-reveal style={{ \"--stagger\": 3 }} className=\"flex flex-wrap items-center gap-3 pt-1\">\n          <button type=\"button\" onClick={onStart} className=\"sc-btn-primary h-11 rounded-full px-6 text-sm font-medium\">{PrimaryCta}</button>\n          <button type=\"button\" onClick={onDemo} className=\"sc-btn-ghost h-11 rounded-full px-6 text-sm font-medium\">{SecondaryCta}</button>\n        </div>\n      </div>\n      <dl data-reveal style={{ \"--stagger\": 4 }} className=\"grid grid-cols-3 gap-4 border-t border-[var(--border)] pt-5\">\n        {proofSpecs.map((s) => (<div key={s.k}><dt className=\"font-mono text-xs text-[var(--muted-foreground)]\">{s.k}</dt><dd className=\"mt-1 font-mono text-sm font-semibold tabular-nums\">{s.v}</dd></div>))}\n      </dl>\n    </div>\n    <div data-reveal style={{ \"--stagger\": 2 }} className=\"col-span-12 lg:col-span-6\">\n      <div className=\"sc-surface-elevated relative overflow-hidden rounded-2xl p-3\">\n        <div className=\"flex items-center justify-between border-b border-[var(--border)] px-3 pb-2.5\">\n          <div className=\"flex gap-1.5\"><span className=\"h-2.5 w-2.5 rounded-full bg-[var(--border)]\" /><span className=\"h-2.5 w-2.5 rounded-full bg-[var(--border)]\" /><span className=\"h-2.5 w-2.5 rounded-full bg-[var(--border)]\" /></div>\n          <div className=\"flex gap-1\">{demoTabs.map((t) => (<button key={t.id} type=\"button\" onClick={() => setTab(t.id)} className=\"rounded-md px-2.5 py-1 text-xs font-mono transition-colors\">{t.label}</button>))}</div>\n        </div>\n        <div className=\"min-h-[380px] p-4\">{ActiveInteractiveProductDemo}</div>\n      </div>\n    </div>\n  </div>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "in-page-product-ui-mockup",
-      "staggered-blur-rise-load-choreography"
+      "tech:8-in-page-product-ui-mockup-app-window-chrome",
+      "tech:1-staggered-blur-rise-load-choreography-settle-zoom-media",
+      "tech:3-premium-button-finishes-liquid-metal-sweep-shine-halo-pill-jew"
     ],
-    "referenceComponentId": "sites:tech-product-pages",
+    "referenceComponentId": "comp:sites:tech-product-pages",
     "summary": "Zero-collision 50/50 split hero pairing crisp copy on the left with a live product mockup, terminal, or clean video frame on the right.",
     "tags": [
       "hero",
@@ -48,6 +66,23 @@
       "devtools",
       "saas",
       "zero-collision"
+    ],
+    "flagshipSpecId": "spec:agent-wave",
+    "upstreamIds": [
+      "upstream:magicui/border-beam",
+      "upstream:magicui/terminal",
+      "upstream:motion-primitives/animated-group"
+    ],
+    "choreography": {
+      "loadTimeline": "0ms instant canvas -> 90ms left eyebrow + masked H1 rise -> 260ms CTA + 3 hairline proof specs -> 340ms right framed live product stage glides in (x 24px->0, opacity 0->1, 720ms cubic-bezier(0.16,1,0.3,1)).",
+      "scrollOrSpatial": "Strict 50/50 12-col split: left column owns 100% of typography & conversion; right column owns an interactive live app/terminal/video frame inside a specular 1px bezel with zero overlapping headline text.",
+      "microInteractions": "Right-side product preview has live clickable scenario tabs (e.g. Live Run · Diff · Audit) with spring indicator underline and animated BorderBeam perimeter pulse on active state."
+    },
+    "uxMechanics": [
+      "Zero text-over-media collision: never float marketing headlines over the right-side product preview.",
+      "Make the right-side product frame genuinely interactive (tab switcher, live filter, or runnable command) instead of a dead grey placeholder box.",
+      "Include a 3-item hairline technical proof strip (latency, compliance, stack) anchored to the bottom of the left column.",
+      "Collapse cleanly to stacked layout at <1024px with the interactive stage capped at 460px height."
     ]
   },
   {
@@ -56,15 +91,16 @@
     "surface": "landing",
     "slot": "hero",
     "gridSpec": "210vh outer runway (NO overflow:hidden on ancestors) -> sticky top-0 h-screen -> monumental split word [LEFT] [expanding pill 350x178 -> 760x340] [RIGHT] + drop-cap footer.",
-    "domSkeleton": "<section class=\"relative h-[210vh]\">\n  <div class=\"sticky top-0 flex h-screen flex-col justify-between px-8 py-6 bg-[var(--background)]\">\n    <nav>Plain Top Links</nav>\n    <div class=\"my-auto flex items-center justify-center gap-5\"><h1>WORD-A</h1><div class=\"rounded-full -> rounded-3xl video-pill\" /><h1>WORD-B</h1></div>\n    <div class=\"flex items-end justify-between gap-6\">Drop-cap blurb + 1px hairline + Pill CTA</div>\n  </div>\n</section>",
+    "domSkeleton": "<section ref={runwayRef} className=\"relative h-[260vh] bg-[var(--background)] text-[var(--foreground)]\">\n  <div className=\"sticky top-0 flex h-[100dvh] w-full flex-col justify-between overflow-hidden px-6 py-6\">\n    {/* Expanding Video Portal driven by scroll progress CSS vars / motion clipPath */}\n    <div className=\"pointer-events-none absolute inset-0 z-10 overflow-hidden\" style={{ clipPath: \"inset(var(--inset-y, 26%) var(--inset-x, 33%) round var(--portal-r, 999px))\" }}>\n      <video autoPlay muted loop playsInline className=\"h-full w-full object-cover scale-[var(--vid-scale,1.2)]\" src=\"{verifiedAssetUrl}\" />\n      <div className=\"absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/75\" />\n    </div>\n    <header className=\"relative z-30 flex items-center justify-between text-xs font-mono uppercase tracking-wider\">\n      <span>{BrandName}</span><nav className=\"hidden md:flex gap-6\">{NavLinks}</nav><span>{ScrollPct}%</span>\n    </header>\n    <div className=\"pointer-events-none relative z-20 my-auto flex flex-col items-center justify-between gap-40 md:flex-row md:gap-0\">\n      <h1 className=\"text-[clamp(2.8rem,8.4vw,7.4rem)] font-bold leading-none tracking-[-0.055em]\" style={{ transform: \"translate3d(var(--left-x,0),0,0)\" }}>{WordLeft}</h1>\n      <span aria-hidden=\"true\" className=\"text-[clamp(2.8rem,8.4vw,7.4rem)] font-bold leading-none tracking-[-0.055em]\" style={{ transform: \"translate3d(var(--right-x,0),0,0)\" }}>{WordRight}</span>\n    </div>\n    <div className=\"relative z-30 mx-auto max-w-xl text-center transition-opacity\" style={{ opacity: \"var(--chapter-opacity, 0)\" }}>\n      <p className=\"text-sm text-white/80\">{InnerChapterSub}</p>\n      <button type=\"button\" onClick={onCta} className=\"sc-btn-primary mt-4 h-11 rounded-full px-6 text-sm font-medium\">{PrimaryCta}</button>\n    </div>\n  </div>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "sticky-cinematic-stage-with-css-variable-choreography",
-      "giant-display-type-as-image"
+      "tech:2-sticky-cinematic-stage-with-css-variable-choreography-scroll-w",
+      "tech:11-giant-display-type-as-image-ghost-word-behind-subject-edge-to",
+      "tech:4-text-roll-button-with-rotating-arrow-chip"
     ],
-    "referenceComponentId": "sites:scroll-flagships",
+    "referenceComponentId": "comp:scroll:scroll-portal-mask",
     "summary": "Monumental split display word that parts on scroll to expand a stadium-shaped video portal into a wide cinema frame.",
     "tags": [
       "hero",
@@ -73,6 +109,22 @@
       "sticky",
       "editorial",
       "video"
+    ],
+    "flagshipSpecId": "spec:wild-pill-hero",
+    "upstreamIds": [
+      "upstream:motion-primitives/magnetic",
+      "upstream:magicui/video-text"
+    ],
+    "choreography": {
+      "loadTimeline": "0ms background paint -> 120ms monumental split words [LEFT] [RIGHT] lock at center flanking the 350x178 stadium pill -> 320ms drop-cap footer & hairline rule fade in.",
+      "scrollOrSpatial": "260vh outer runway (CRITICAL: NEVER set overflow:hidden on any ancestor; use overflow-x:clip on html,body) -> sticky top-0 h-screen stage. Scroll progress 0..0.68 drives clip-path inset(26% 33% round 999px) -> inset(0% 0% round 0px) with spring smoothing (stiffness 110, damping 26) while split words part +/-42vw.",
+      "microInteractions": "Inner cinematic chapter card fades up at scroll 0.48..0.76 with live scroll-percent HUD; primary CTA uses rotating arrow chip; reduced-motion renders expanded frame immediately."
+    },
+    "uxMechanics": [
+      "Enforce the Sticky-Runway Law: zero overflow:hidden on ancestors above the 260vh runway, overflow:hidden ONLY on the sticky h-screen inner stage.",
+      "Keep the split display word short (2 balanced 4–6 letter tokens) so they part symmetrically on desktop and stack vertically on mobile.",
+      "Include a subtle bottom scroll progress hint that fades out by 14% scroll so users immediately feel the scroll affordance.",
+      "Provide a clean static hero fallback under prefers-reduced-motion: reduce."
     ]
   },
   {
@@ -81,15 +133,16 @@
     "surface": "landing",
     "slot": "hero",
     "gridSpec": "250vh sticky runway driving video.currentTime via rAF + lerp; bottom-left anchored headline + live scrub progress bar + 3 scroll-phase callout chips.",
-    "domSkeleton": "<section class=\"relative h-[250vh]\">\n  <div class=\"sticky top-0 flex h-screen flex-col justify-between px-8 py-6 bg-[var(--background)]\">\n    <video class=\"absolute inset-0 h-full w-full object-cover\" />\n    <header class=\"relative z-10 flex justify-between font-mono text-xs\">Brand · Telemetry</header>\n    <div class=\"relative z-10 mt-auto max-w-3xl\">Phase Chip -> H1 -> Sub -> Live Progress Bar (0..100%)</div>\n  </div>\n</section>",
+    "domSkeleton": "<section ref={runwayRef} className=\"relative h-[250vh] bg-[var(--background)] text-[var(--foreground)]\">\n  <div className=\"sticky top-0 flex h-[100dvh] flex-col justify-between overflow-hidden px-6 py-6 md:px-10\">\n    <video ref={videoRef} muted playsInline preload=\"auto\" className=\"pointer-events-none absolute inset-0 z-0 h-full w-full object-cover\" src=\"{verifiedAssetUrl}\" />\n    <div className=\"pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-[var(--background)]/90 via-[var(--background)]/35 to-transparent\" />\n    <header className=\"relative z-20 flex items-center justify-between font-mono text-xs uppercase tracking-widest\">\n      <span>{BrandName}</span>\n      <div className=\"flex items-center gap-4\"><span>PHASE 0{activePhase + 1} / 03</span><span className=\"tabular-nums\">{progressPct}%</span></div>\n    </header>\n    <div className=\"relative z-20 mt-auto max-w-2xl space-y-5 pb-4\">\n      <div className=\"flex flex-wrap gap-2\">\n        {phases.map((p, i) => (\n          <button key={p.id} type=\"button\" onClick={() => jumpToPhase(i)} className=\"rounded-full border border-[var(--border)] px-3 py-1 font-mono text-xs transition-colors\">{p.label}</button>\n        ))}\n      </div>\n      <h1 className=\"text-[clamp(2.4rem,5.4vw,4.5rem)] font-medium leading-[1.03] tracking-[-0.04em]\">{phases[activePhase].headline}</h1>\n      <p className=\"max-w-lg text-sm leading-relaxed text-[var(--muted-foreground)]\">{phases[activePhase].body}</p>\n      <div className=\"h-[2px] w-full overflow-hidden rounded-full bg-white/15\">\n        <div className=\"h-full origin-left bg-[var(--accent)]\" style={{ transform: \"scaleX(var(--scrub-p, 0))\" }} />\n      </div>\n    </div>\n  </div>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "scroll-scrubbed-video-with-canvas-frame-cache",
-      "edge-blend-scrims-and-text-protection"
+      "tech:7-scroll-scrubbed-video-with-canvas-frame-cache",
+      "tech:4-edge-blend-scrims-text-protection-over-video",
+      "tech:13-count-up-statistics-counter-preloader"
     ],
-    "referenceComponentId": "sites:scroll-flagships",
+    "referenceComponentId": "comp:scroll:scroll-video-scrubber",
     "summary": "Scroll-driven cinematic video scrubber synchronizing video frames with phase badges and distance/progress telemetry.",
     "tags": [
       "hero",
@@ -98,6 +151,22 @@
       "video",
       "logistics",
       "hardware"
+    ],
+    "flagshipSpecId": "spec:freight-scroll-hero",
+    "upstreamIds": [
+      "upstream:magicui/number-ticker",
+      "upstream:aceternity/tracing-beam"
+    ],
+    "choreography": {
+      "loadTimeline": "0ms dark frame lock + video metadata preload -> 160ms top telemetry header -> 280ms bottom-left headline + phase 01 chip.",
+      "scrollOrSpatial": "250vh sticky runway mapping scroll progress 0..1 to video.currentTime (or pre-decoded canvas frames) via rAF + lerp(0.12). Three discrete scroll phases (0–33%, 33–66%, 66–100%) swap the active callout badge and telemetry bar.",
+      "microInteractions": "Live hairline scrub bar fills smoothly with scaleX(progress); clicking any phase pill smooth-scrolls directly to that chapter's scroll offset."
+    },
+    "uxMechanics": [
+      "Encode/serve keyframe-dense MP4 or canvas frame cache so scrubbing feels silky instead of jumping on keyframes.",
+      "Anchor copy in bottom-left with a directional bottom-left radial scrim so the scrubbed focal subject stays unobstructed.",
+      "Make the 3 phase chips clickable jump targets, not dead decorative pills.",
+      "Fall back to looping ambient playback if prefers-reduced-motion is enabled."
     ]
   },
   {
@@ -106,15 +175,16 @@
     "surface": "landing",
     "slot": "hero",
     "gridSpec": "240vh sticky runway; centered 16:9 hardware laptop/monitor bezel scaling 1.0x -> 1.5x on scroll with selectable live reel tabs underneath.",
-    "domSkeleton": "<section class=\"relative h-[240vh]\">\n  <div class=\"sticky top-0 flex h-screen flex-col items-center justify-between px-8 py-6 bg-[var(--background)]\">\n    <header class=\"w-full flex justify-between\">Studio · Scale HUD</header>\n    <div class=\"w-full max-w-2xl scale-on-scroll rounded-xl border-6\">16:9 Live Product/Reel Stage</div>\n    <div class=\"flex gap-2\">01 · 02 · 03 Reel Switcher Pills</div>\n  </div>\n</section>",
+    "domSkeleton": "<section ref={runwayRef} className=\"relative h-[240vh] bg-[var(--background)] text-[var(--foreground)]\">\n  <div className=\"sticky top-0 flex h-[100dvh] flex-col items-center justify-between overflow-hidden px-6 py-6\">\n    <header className=\"flex w-full max-w-7xl items-center justify-between font-mono text-xs uppercase tracking-wider\">\n      <span>{BrandName}</span>\n      <span className=\"tabular-nums text-[var(--muted-foreground)]\">ZOOM {zoomScale.toFixed(2)}x</span>\n      <button type=\"button\" onClick={onStart} className=\"sc-btn-primary h-9 rounded-full px-4 text-xs font-medium\">{PrimaryCta}</button>\n    </header>\n    <div className=\"my-auto flex w-full max-w-4xl flex-col items-center gap-6\">\n      <div className=\"text-center\" style={{ opacity: \"var(--title-opacity, 1)\" }}>\n        <h1 className=\"text-[clamp(2.1rem,4.6vw,3.8rem)] font-medium tracking-[-0.035em]\">{Headline}</h1>\n      </div>\n      <div className=\"sc-surface-elevated aspect-video w-full overflow-hidden rounded-2xl border-[6px] border-[var(--border)] shadow-2xl\" style={{ transform: \"scale(var(--bezel-scale, 1))\" }}>\n        {ActiveReelOrInteractiveApp}\n      </div>\n    </div>\n    <div className=\"flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] p-1.5\">\n      {reels.map((r, i) => (\n        <button key={r.id} type=\"button\" onClick={() => setActiveReel(i)} className=\"rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors\">0{i + 1} · {r.label}</button>\n      ))}\n    </div>\n  </div>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "sticky-cinematic-stage-with-css-variable-choreography",
-      "media-card-hover"
+      "tech:2-sticky-cinematic-stage-with-css-variable-choreography-scroll-w",
+      "tech:7-media-card-hover-icon-to-label-pill-zoom-frosted-veil",
+      "tech:8-in-page-product-ui-mockup-app-window-chrome"
     ],
-    "referenceComponentId": "sites:scroll-flagships",
+    "referenceComponentId": "comp:scroll:scroll-zoom-dive",
     "summary": "Camera zooms smoothly into a hardware bezel framing your product or showreel as the user scrolls.",
     "tags": [
       "hero",
@@ -124,6 +194,23 @@
       "laptop",
       "portfolio",
       "saas"
+    ],
+    "flagshipSpecId": "spec:laptop-portfolio",
+    "upstreamIds": [
+      "upstream:aceternity/container-scroll-animation",
+      "upstream:eldoraui/macbook-pro",
+      "upstream:magicui/safari"
+    ],
+    "choreography": {
+      "loadTimeline": "0ms canvas -> 100ms top studio bar + scale HUD -> 220ms 16:9 hardware display bezel settles (y 28px->0, rotateX 10deg->0) -> 420ms bottom 01/02/03 reel switcher pills.",
+      "scrollOrSpatial": "240vh sticky runway: scroll 0..0.85 scales the hardware display bezel from 1.0x -> 1.48x with spring damping so the user dives straight into the live product interface or showreel.",
+      "microInteractions": "Clicking 01 / 02 / 03 switcher pills crossfades the screen content inside the bezel with a 240ms blur transition and updates the top telemetry HUD."
+    },
+    "uxMechanics": [
+      "Frame real product UI or high-contrast showreel video inside the 16:9 bezel — never an empty black rectangle.",
+      "Display live zoom scale readout (1.00x -> 1.48x) in tabular monospace in the top bar for tactile precision.",
+      "Keep switcher pills pinned cleanly below the bezel and fade them out smoothly once scale exceeds 1.25x.",
+      "Clamp mobile scale to 1.15x so edges never clip awkwardly on 390px viewports."
     ]
   },
   {
@@ -132,15 +219,16 @@
     "surface": "landing",
     "slot": "hero",
     "gridSpec": "min-h-screen relative; Layer 0 sky backdrop -> Layer 1 centered headline or foreground transparent cutout -> Layer 2 soft atmospheric fog gradient -> bottom glass mode toggle dock (e.g. Morning/Night).",
-    "domSkeleton": "<section class=\"relative min-h-screen flex flex-col justify-between overflow-hidden px-8 py-6\">\n  <img class=\"z-0 sky-layer\" /><img class=\"z-10 cutout-layer\" /><div class=\"z-10 bottom-fog\" />\n  <header class=\"relative z-20\">Brand · Nav · CTA</header>\n  <h1 class=\"relative z-20 text-center\">2-Line High-Contrast Headline</h1>\n  <div class=\"relative z-20 mx-auto\">Interactive Glass Mode Dock</div>\n</section>",
+    "domSkeleton": "<section ref={sceneRef} className=\"relative flex min-h-[100dvh] flex-col justify-between overflow-hidden bg-[var(--background)] px-6 py-6 text-[var(--foreground)]\">\n  <div className=\"pointer-events-none absolute inset-[-4%] z-0 transition-opacity duration-700\" style={{ transform: \"translate3d(calc(var(--mx,0)*-12px), calc(var(--my,0)*-4px), 0)\" }}>\n    <img src={activeMode === \"night\" ? nightSkyUrl : daySkyUrl} alt=\"\" className=\"h-full w-full object-cover\" />\n  </div>\n  <div className=\"pointer-events-none absolute inset-[-4%] z-10\" style={{ transform: \"translate3d(calc(var(--mx,0)*20px), calc(var(--my,0)*8px), 0)\" }}>\n    <img src={cutoutUrl} alt=\"{SubjectAlt}\" className=\"h-full w-full object-cover object-bottom\" />\n  </div>\n  <div className=\"pointer-events-none absolute inset-x-0 bottom-0 z-10 h-56 bg-gradient-to-t from-[var(--background)] via-[var(--background)]/70 to-transparent\" />\n  <header className=\"relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between\">{BrandName} · {NavLinks} · {PrimaryCta}</header>\n  <div className=\"relative z-20 mx-auto max-w-3xl text-center\">\n    <h1 className=\"text-[clamp(2.6rem,6vw,5rem)] font-medium leading-[1.02] tracking-[-0.04em]\">{TwoLineHeadline}</h1>\n    <p className=\"mx-auto mt-4 max-w-lg text-sm text-[var(--muted-foreground)]\">{Subcopy}</p>\n  </div>\n  <div className=\"relative z-20 mx-auto flex items-center gap-1.5 rounded-full border border-white/20 bg-black/40 p-1.5 backdrop-blur-xl\">\n    {modes.map((m) => (<button key={m.id} type=\"button\" onClick={() => setActiveMode(m.id)} className=\"rounded-full px-4 py-1.5 text-xs font-medium transition-colors\">{m.label}</button>))}\n  </div>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "pointer-parallax-depth-layers",
-      "liquid-glass-surface"
+      "tech:3-pointer-parallax-depth-layers",
+      "tech:1-liquid-glass-surface-gradient-hairline-rim",
+      "tech:5-progressive-bottom-blur-masked-backdrop-filter"
     ],
-    "referenceComponentId": "sites:tech-product-pages",
+    "referenceComponentId": "comp:scroll:scroll-depth-parallax",
     "summary": "Depth-layered hero using transparent foreground cutouts and an interactive environment toggle (Day/Night or Cutout/Video).",
     "tags": [
       "hero",
@@ -150,6 +238,22 @@
       "interactive",
       "climate",
       "hardware"
+    ],
+    "flagshipSpecId": "spec:lumen-roof-hero",
+    "upstreamIds": [
+      "upstream:cultui/dynamic-island",
+      "upstream:motion-primitives/progressive-blur"
+    ],
+    "choreography": {
+      "loadTimeline": "0ms sky backdrop -> 140ms foreground cutout rises (y 22px->0, 900ms expo-out) -> 240ms headline settles -> 480ms bottom frosted glass Day/Night mode dock slides up.",
+      "scrollOrSpatial": "3 parallax layers driven by normalised pointer [-0.5, 0.5] with lerp 0.12: far sky (-12px x / -4px y), headline (0), foreground cutout (+20px x / +8px y), plus masked bottom fog gradient.",
+      "microInteractions": "Bottom glass mode toggle dock crossfades sky lighting, fog tint, and ambient color tokens over 650ms cubic-bezier(0.4,0,0.2,1)."
+    },
+    "uxMechanics": [
+      "Overscan every parallax layer by 4% (inset-[-4%]) so container edges never expose gaps during pointer drift.",
+      "Give the bottom mode toggle dock a real state transition (e.g. Morning / Night or Live / Blueprint) that visibly transforms the scene.",
+      "Place the headline in the clean upper-center sky zone above the cutout silhouette for >7:1 readability.",
+      "Disable pointer parallax gracefully on coarse touch devices and prefers-reduced-motion."
     ]
   },
   {
@@ -158,15 +262,16 @@
     "surface": "landing",
     "slot": "hero",
     "gridSpec": "min-h-screen flex-col justify-between; centered badge + H1 + optional hand-drawn note -> 7 vertical 9:16 cards arranged in a symmetrical height/translateY arch -> dashed-ring pill CTA.",
-    "domSkeleton": "<section class=\"min-h-screen flex flex-col justify-between px-8 py-6 bg-[var(--background)]\">\n  <header>Brand · Links · Auth Pills</header>\n  <div class=\"text-center\">Trust Chip -> H1 -> Sub + Hand-drawn Note</div>\n  <div class=\"flex items-center justify-center gap-2.5\">7 Arched Vertical Video Cards</div>\n  <div class=\"flex justify-center\">Dashed-Ring Pill CTA</div>\n</section>",
+    "domSkeleton": "<section className=\"flex min-h-[100dvh] flex-col justify-between overflow-hidden bg-[var(--background)] px-6 py-6 text-[var(--foreground)]\">\n  <header className=\"mx-auto flex w-full max-w-6xl items-center justify-between\">{BrandName} · {NavLinks} · {AuthPills}</header>\n  <div className=\"mx-auto max-w-2xl text-center\">\n    <div className=\"mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-xs\">{TrustBadge}</div>\n    <h1 className=\"text-[clamp(2.4rem,5.2vw,4.4rem)] font-medium leading-[1.03] tracking-[-0.04em]\">{Headline}</h1>\n    <p className=\"mt-4 text-sm text-[var(--muted-foreground)]\">{Subcopy}</p>\n  </div>\n  <div className=\"mx-auto my-6 flex w-full max-w-7xl items-center justify-center gap-3 overflow-x-auto snap-x py-4\">\n    {cards.map((c, idx) => (\n      <article key={c.id} className=\"group relative aspect-[9/16] w-36 shrink-0 snap-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] transition-transform duration-300 hover:-translate-y-2.5 sm:w-40\" style={{ transform: \"translateY(\" + Math.abs(idx - 3) * 10 + \"px)\" }}>\n        <img src={c.poster} alt={c.title} className=\"h-full w-full object-cover transition-transform duration-500 group-hover:scale-105\" />\n        <div className=\"absolute inset-x-2 bottom-2 rounded-full bg-black/55 px-2.5 py-1 text-[11px] text-white backdrop-blur-md\">{c.label}</div>\n      </article>\n    ))}\n  </div>\n  <div className=\"flex justify-center pb-2\">\n    <button type=\"button\" onClick={onStart} className=\"sc-btn-primary h-12 rounded-full px-8 text-sm font-medium ring-2 ring-[var(--border)] ring-offset-4 ring-offset-[var(--background)]\">{PrimaryCta}</button>\n  </div>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "infinite-looping-card-slider",
-      "floating-pill-navigation"
+      "tech:11-infinite-looping-card-slider-triple-clone-instant-re-centre",
+      "tech:3-floating-pill-navigation",
+      "tech:7-media-card-hover-icon-to-label-pill-zoom-frosted-veil"
     ],
-    "referenceComponentId": "sites:editorial-light-pages",
+    "referenceComponentId": "comp:sites:bespoke-heroes",
     "summary": "High-energy creator & consumer marketplace hero showcasing 7 arched vertical clips beneath a tight centered headline.",
     "tags": [
       "hero",
@@ -175,6 +280,23 @@
       "carousel",
       "video",
       "consumer"
+    ],
+    "flagshipSpecId": "spec:reelmark-v2",
+    "upstreamIds": [
+      "upstream:magicui/marquee",
+      "upstream:aceternity/3d-marquee",
+      "upstream:motion-primitives/magnetic"
+    ],
+    "choreography": {
+      "loadTimeline": "0ms background -> 100ms floating pill header -> 180ms badge + H1 spring rise -> 300ms 7 arched 9:16 cards fan outward from center index 3 (45ms outward stagger).",
+      "scrollOrSpatial": "Symmetrical 7-card vertical arch using stepped height + translateY offsets (edges dipped 24px, center card elevated 0px with focal shadow); mobile collapses into snap-x horizontal reel rail.",
+      "microInteractions": "Hovering any vertical card elevates it -10px, unmutes/plays preview clip, and reveals a frosted pill caption; dashed-ring primary CTA scales 1.03 on hover."
+    },
+    "uxMechanics": [
+      "Maintain strict 9:16 vertical aspect ratio across all 7 cards with symmetrical arch offsets so the silhouette reads instantly.",
+      "Include an interactive hover/click preview state on every reel card (play indicator + creator/category pill).",
+      "Pair the arched fan with a crisp single-line trust cluster badge above the H1.",
+      "Switch to horizontal scroll-snap rail on mobile (<768px) instead of squeezing 7 narrow columns."
     ]
   },
   {
@@ -183,15 +305,16 @@
     "surface": "landing",
     "slot": "hero",
     "gridSpec": "grid-cols-12 min-h-screen; centered masked studio portrait (z-0) + frosted center brand plate (z-20); left col-span-5 (pill nav, condensed display H1, 2-card stat frame); right col-span-7 (contact CTA, bottom-right featured work card).",
-    "domSkeleton": "<section class=\"relative grid min-h-screen grid-cols-12 bg-[var(--background)] px-8 py-6\">\n  <img class=\"pointer-events-none absolute inset-0 mx-auto h-full object-cover\" />\n  <div class=\"col-span-5 z-10 flex flex-col justify-between\">Pill Nav -> Condensed H1 + CTA -> 2 Stat Cards</div>\n  <div class=\"col-span-7 z-10 flex flex-col items-end justify-between\">Top CTA -> Featured Work Card</div>\n</section>",
+    "domSkeleton": "<section className=\"relative grid min-h-[100dvh] grid-cols-12 overflow-hidden bg-[var(--background)] px-6 py-6 text-[var(--foreground)] md:px-10\">\n  <img src=\"{PortraitUrl}\" alt=\"\" className=\"pointer-events-none absolute inset-y-0 left-1/2 z-0 hidden h-full -translate-x-1/2 object-cover grayscale opacity-90 md:block\" />\n  <div className=\"relative z-10 col-span-12 flex flex-col justify-between gap-10 md:col-span-5\">\n    <nav className=\"flex flex-wrap gap-2\">{PillNavLinks}</nav>\n    <div className=\"space-y-5\">\n      <h1 className=\"text-[clamp(2.8rem,5.6vw,5.2rem)] font-semibold uppercase leading-[0.94] tracking-[-0.045em]\">{CondensedHeadline}</h1>\n      <button type=\"button\" onClick={onContact} className=\"sc-btn-primary h-11 rounded-full px-6 text-sm font-medium\">{PrimaryCta}</button>\n    </div>\n    <div className=\"grid grid-cols-2 gap-3\">\n      {stats.map((s) => (<div key={s.k} className=\"sc-surface rounded-xl p-4\"><div className=\"font-mono text-xl font-semibold tabular-nums\">{s.v}</div><div className=\"mt-1 text-xs text-[var(--muted-foreground)]\">{s.k}</div></div>))}\n    </div>\n  </div>\n  <div className=\"relative z-10 col-span-12 flex flex-col items-end justify-between gap-8 md:col-span-7\">\n    <button type=\"button\" onClick={onContact} className=\"sc-btn-ghost h-10 rounded-full px-5 text-xs font-mono uppercase\">{TopAction}</button>\n    <article onClick={onOpenCase} className=\"sc-surface-elevated group w-full max-w-xs cursor-pointer overflow-hidden rounded-2xl p-3 transition-transform duration-300 hover:-translate-y-1\">\n      <div className=\"aspect-[16/10] overflow-hidden rounded-xl bg-[var(--muted)]\"><img src=\"{CaseThumb}\" alt=\"{CaseTitle}\" className=\"h-full w-full object-cover transition-transform duration-500 group-hover:scale-105\" /></div>\n      <div className=\"mt-3 flex items-center justify-between text-xs font-medium\"><span>{CaseTitle}</span><span className=\"font-mono text-[var(--muted-foreground)]\">↗</span></div>\n    </article>\n  </div>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "giant-display-type-as-image",
-      "frosted-glass-ui-kit"
+      "tech:11-giant-display-type-as-image-ghost-word-behind-subject-edge-to",
+      "tech:2-frosted-glass-ui-kit-over-video-chips-accent-badge-numbered-pa",
+      "tech:4-split-text-headline-entrances-masked-line-word-pull-up-soft-wo"
     ],
-    "referenceComponentId": "sites:editorial-light-pages",
+    "referenceComponentId": "comp:sites:editorial-light-pages",
     "summary": "Strict monochrome agency composition anchoring copy and proof modules around a centered masked portrait.",
     "tags": [
       "hero",
@@ -199,6 +322,22 @@
       "monochrome",
       "editorial",
       "portrait"
+    ],
+    "flagshipSpecId": "spec:orvante-agency",
+    "upstreamIds": [
+      "upstream:motion-primitives/magnetic",
+      "upstream:reactbits/glare-hover"
+    ],
+    "choreography": {
+      "loadTimeline": "0ms alabaster/monochrome canvas -> 100ms centered masked portrait fades in (scale 1.04->1) -> 220ms left condensed H1 masked-line pull-up -> 400ms bottom-left 2 stat cards + bottom-right featured case card.",
+      "scrollOrSpatial": "3-zone editorial grid around a centered z-0 grayscale/masked subject portrait; left col-span-5 carries nav + H1 + proof stats; right col-span-7 carries top CTA + bottom-right interactive featured case preview.",
+      "microInteractions": "Hovering the featured work card shifts its internal thumbnail scale(1.05) and rotates the corner arrow chip 45deg; magnetic pull on primary contact CTA."
+    },
+    "uxMechanics": [
+      "Maintain strict monochrome ink discipline with at most one hairline accent indicator.",
+      "Ensure centered subject portrait uses pointer-events-none and soft radial mask so left/right columns stay 100% legible.",
+      "Make the bottom-right featured work card clickable to open a case preview or jump to work showcase.",
+      "Stack portrait cleanly above copy on mobile (<768px) with zero overlapping text."
     ]
   },
   {
@@ -207,15 +346,16 @@
     "surface": "landing",
     "slot": "hero",
     "gridSpec": "min-h-screen dynamic background color per slide; giant 140–170px white display word centered behind cropped transparent product & floating accent pieces; dot switcher + prev/next arrows.",
-    "domSkeleton": "<section class=\"relative min-h-screen flex flex-col justify-between px-8 py-6 transition-colors\">\n  <header>Brand · Links · Colour Dot Switcher</header>\n  <div class=\"relative my-auto flex justify-center\"><h1 class=\"z-0 text-[152px]\">PRODUCT</h1><div class=\"z-10 product-cutout\" /></div>\n  <div class=\"flex items-center justify-between\">Prev Arrow · Action Label · Next Arrow</div>\n</section>",
+    "domSkeleton": "<section className=\"relative flex min-h-[100dvh] flex-col justify-between overflow-hidden px-6 py-6 text-white transition-colors duration-[650ms]\" style={{ backgroundColor: activeSku.bg }}>\n  <header className=\"relative z-30 flex items-center justify-between\">\n    <span className=\"font-bold tracking-tight\">{BrandName}</span>\n    <div className=\"flex items-center gap-2\">\n      {skus.map((s, i) => (<button key={s.id} type=\"button\" aria-label={s.name} onClick={() => setIndex(i)} className=\"h-4 w-4 rounded-full border-2 border-white transition-transform hover:scale-125\" style={{ backgroundColor: s.swatch }} />))}\n    </div>\n  </header>\n  <div className=\"relative my-auto flex h-[60vh] items-center justify-center\">\n    <h1 className=\"pointer-events-none absolute z-10 select-none text-[clamp(4rem,15vw,10.5rem)] font-black uppercase leading-none tracking-[-0.05em] text-white/25\">{activeSku.ghostWord}</h1>\n    <img src={activeSku.cutoutUrl} alt={activeSku.name} className=\"relative z-20 max-h-[82%] object-contain drop-shadow-2xl transition-all duration-[650ms]\" />\n  </div>\n  <footer className=\"relative z-30 flex items-center justify-between\">\n    <button type=\"button\" onClick={prev} aria-label=\"Previous\" className=\"grid h-12 w-12 place-items-center rounded-full border-2 border-white/80 transition-transform hover:scale-105\">←</button>\n    <div className=\"text-center\"><div className=\"font-semibold\">{activeSku.name}</div><div className=\"text-xs text-white/80\">{activeSku.tagline}</div></div>\n    <button type=\"button\" onClick={next} aria-label=\"Next\" className=\"grid h-12 w-12 place-items-center rounded-full border-2 border-white/80 transition-transform hover:scale-105\">→</button>\n  </footer>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "depth-carousel-with-role-slots-and-colour-crossfade",
-      "giant-display-type-as-image"
+      "tech:1-depth-carousel-with-role-slots-and-background-colour-crossfade",
+      "tech:11-giant-display-type-as-image-ghost-word-behind-subject-edge-to",
+      "tech:2-magnetic-hover-element-drifts-toward-the-cursor"
     ],
-    "referenceComponentId": "sites:editorial-light-pages",
+    "referenceComponentId": "comp:sites:bespoke-heroes",
     "summary": "Playful multi-SKU product showcase where switching items crossfades the entire page palette behind a cropped hero object.",
     "tags": [
       "hero",
@@ -224,6 +364,22 @@
       "pastel",
       "product",
       "interactive"
+    ],
+    "flagshipSpecId": "spec:smoothie-slider",
+    "upstreamIds": [
+      "upstream:motion-primitives/magnetic",
+      "upstream:reactbits/tilted-card"
+    ],
+    "choreography": {
+      "loadTimeline": "0ms active SKU color fill -> 100ms giant ghost wordmark fades in behind subject -> 220ms center product cutout springs up (scale 0.85->1, 650ms cubic-bezier(0.4,0,0.2,1)).",
+      "scrollOrSpatial": "Role-slot depth stage: active item center (scale 1.15, sharp, z-20), prev/next items flank at 30%/70% with blur(2px) opacity 0.85 (z-10); giant 150px ghost word sits at z-5.",
+      "microInteractions": "Switching SKU crossfades the entire viewport background color over 650ms while rotating items through depth roles with an animation lock + keyboard ArrowLeft/ArrowRight + touch swipe support."
+    },
+    "uxMechanics": [
+      "Wire Prev/Next circular arrows, top color dots, keyboard arrows, AND touch swipe to the same state transition.",
+      "Add a 650ms transition lock so rapid clicks never desync the depth role slots.",
+      "Preload all SKU images on mount so slide transitions never flicker.",
+      "Scale ghost word cleanly with clamp(4rem, 15vw, 10.5rem) so mobile viewports stay balanced."
     ]
   },
   {
@@ -232,16 +388,16 @@
     "surface": "landing",
     "slot": "hero",
     "gridSpec": "fixed/h-screen black canvas (z-0) + pointer-events-none HUD overlay (z-10): top-left mark & tag chips, left scrollable study card rail, right justified manifesto column, top-right circular index counter.",
-    "domSkeleton": "<section class=\"relative h-screen overflow-hidden bg-black text-[var(--foreground)]\">\n  <canvas class=\"absolute inset-0 z-0\" />\n  <div class=\"relative z-10 grid h-full grid-cols-12 p-6\">Left 320px Study Rail + Tag Chips · Right 380px Manifesto</div>\n</section>",
+    "domSkeleton": "<section className=\"relative h-[100dvh] overflow-hidden bg-[#050608] text-[var(--foreground)]\">\n  <canvas ref={canvasRef} aria-hidden=\"true\" className=\"absolute inset-0 z-0 h-full w-full\" />\n  <div className=\"pointer-events-none relative z-10 grid h-full grid-cols-12 p-6 md:p-8\">\n    <div className=\"pointer-events-auto col-span-12 flex flex-col justify-between md:col-span-4\">\n      <div>\n        <div className=\"font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]\">{LabMark}</div>\n        <div className=\"mt-3 flex flex-wrap gap-1.5\">{tags.map((t) => (<span key={t} className=\"rounded-full border border-white/15 bg-black/50 px-2.5 py-0.5 font-mono text-[11px] backdrop-blur-md\">{t}</span>))}</div>\n      </div>\n      <div className=\"mt-6 space-y-2 overflow-y-auto pr-2\">\n        {studies.map((s, i) => (\n          <button key={s.id} type=\"button\" onMouseEnter={() => setActive(i)} onClick={() => setActive(i)} className=\"sc-surface flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-left font-mono text-xs transition-colors hover:border-[var(--accent)]\">\n            <span>0{i + 1} · {s.title}</span><span className=\"text-[var(--muted-foreground)]\">↗</span>\n          </button>\n        ))}\n      </div>\n    </div>\n    <div className=\"pointer-events-auto col-span-12 hidden flex-col items-end justify-between text-right md:col-span-8 md:flex\">\n      <div className=\"grid h-12 w-12 place-items-center rounded-full border border-white/20 font-mono text-xs tabular-nums\">0{active + 1}</div>\n      <div className=\"max-w-sm space-y-4\">\n        <h1 className=\"text-3xl font-medium leading-tight tracking-tight\">{studies[active].headline}</h1>\n        <p className=\"text-sm leading-relaxed text-[var(--muted-foreground)]\">{studies[active].manifesto}</p>\n        <button type=\"button\" onClick={onExplore} className=\"sc-btn-primary h-10 rounded-full px-5 font-mono text-xs\">{PrimaryCta}</button>\n      </div>\n    </div>\n  </div>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "real-3d-model-hero",
-      "animated-shader-backdrop",
-      "scramble-decode-text"
+      "tech:2-animated-shader-backdrop-swirl-pointer-chroma-blob-fluted-glas",
+      "tech:7-scramble-decode-text-entrance-hover",
+      "tech:1-real-3d-model-hero-three-js-glb"
     ],
-    "referenceComponentId": "spec:axon",
+    "referenceComponentId": "comp:shader-backdrop",
     "summary": "Deep-tech AI research lab hero driven by a cursor-reactive particle/shader canvas framed by minimal monospace HUD chrome.",
     "tags": [
       "hero",
@@ -250,6 +406,23 @@
       "particles",
       "research",
       "ai-lab"
+    ],
+    "flagshipSpecId": "spec:axon",
+    "upstreamIds": [
+      "upstream:reactbits/particles",
+      "upstream:reactbits/silk",
+      "upstream:motion-primitives/text-scramble"
+    ],
+    "choreography": {
+      "loadTimeline": "0ms black WebGL canvas init (DPR capped <=1.5) -> 120ms monospace HUD rails fade in -> 200ms scramble-decode title & telemetry indices over 650ms.",
+      "scrollOrSpatial": "Fixed full-viewport WebGL canvas (z-0) stirred by normalised pointer velocity; pointer-events-none HUD overlay (z-10) frames a 320px left study rail and a 380px right manifesto column.",
+      "microInteractions": "Hovering study cards in the left rail shifts shader color uniforms and triggers scramble-decode on the card label; IntersectionObserver pauses the rAF loop when scrolled off-screen."
+    },
+    "uxMechanics": [
+      "Cap WebGL DPR at 1.5 and pause rendering via IntersectionObserver when off-screen.",
+      "Always provide a crisp CSS gradient/static fallback when WebGL is unavailable or prefers-reduced-motion is active.",
+      "Keep HUD text strictly monospace with tabular indices (01 / 06) and zero heavy opaque boxes blocking the canvas.",
+      "Enable pointer-events-auto only on interactive HUD controls so cursor movement reaches the fluid/particle stage."
     ]
   },
   {
@@ -258,15 +431,16 @@
     "surface": "landing",
     "slot": "section",
     "gridSpec": "grid-cols-12 gap-4; Row 1: 7-col flagship live widget + 5-col metric/terminal cell; Row 2: 4-col + 4-col + 4-col distinct proof cells (each card has 1 interactive or visual primitive — zero dead text cards).",
-    "domSkeleton": "<section class=\"mx-auto max-w-6xl px-6 py-20\">\n  <header class=\"max-w-2xl\">Eyebrow -> Section H2 -> Sub</header>\n  <div class=\"mt-10 grid grid-cols-12 gap-4\">\n    <div class=\"col-span-12 lg:col-span-7\">Live Interactive Preview Cell</div>\n    <div class=\"col-span-12 lg:col-span-5\">Animated Telemetry / Code Cell</div>\n    <div class=\"col-span-12 md:col-span-4\">Cell 3</div><div class=\"col-span-12 md:col-span-4\">Cell 4</div><div class=\"col-span-12 md:col-span-4\">Cell 5</div>\n  </div>\n</section>",
+    "domSkeleton": "<section className=\"mx-auto max-w-6xl px-6 py-24 text-[var(--foreground)]\">\n  <header className=\"max-w-2xl space-y-3\" data-reveal style={{ \"--stagger\": 0 }}>\n    <span className=\"font-mono text-xs uppercase tracking-widest text-[var(--accent)]\">{SectionEyebrow}</span>\n    <h2 className=\"text-[clamp(1.9rem,3.6vw,3rem)] font-medium leading-[1.08] tracking-[-0.03em]\">{SectionTitle}</h2>\n    <p className=\"text-sm leading-relaxed text-[var(--muted-foreground)]\">{SectionSub}</p>\n  </header>\n  <div className=\"mt-12 grid grid-cols-12 gap-4\">\n    <article data-reveal style={{ \"--stagger\": 1 }} className=\"sc-surface-elevated col-span-12 flex flex-col justify-between rounded-2xl p-6 lg:col-span-7\">\n      <div className=\"flex items-center justify-between\"><h3 className=\"text-base font-semibold\">{Cell1Title}</h3><span className=\"rounded-full border border-[var(--border)] px-2.5 py-0.5 font-mono text-[11px]\">LIVE</span></div>\n      <p className=\"mt-1.5 text-sm text-[var(--muted-foreground)]\">{Cell1Desc}</p>\n      <div className=\"mt-5 min-h-[210px] rounded-xl border border-[var(--border)] bg-[var(--muted)] p-4\">{InteractiveFlagshipWidget}</div>\n    </article>\n    <article data-reveal style={{ \"--stagger\": 2 }} className=\"sc-surface col-span-12 flex flex-col justify-between rounded-2xl p-6 lg:col-span-5\">\n      <div><h3 className=\"text-base font-semibold\">{Cell2Title}</h3><p className=\"mt-1.5 text-sm text-[var(--muted-foreground)]\">{Cell2Desc}</p></div>\n      <div className=\"mt-5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 font-mono text-xs\">{AnimatedTelemetryOrCode}</div>\n    </article>\n    {[cell3, cell4, cell5].map((c, idx) => (\n      <article key={c.id} data-reveal style={{ \"--stagger\": idx + 3 }} className=\"sc-surface col-span-12 flex flex-col justify-between rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-0.5 md:col-span-4\">\n        <div><h3 className=\"text-sm font-semibold\">{c.title}</h3><p className=\"mt-1 text-xs leading-relaxed text-[var(--muted-foreground)]\">{c.desc}</p></div>\n        <div className=\"mt-5 flex items-center justify-between border-t border-[var(--border)] pt-4 font-mono text-xs tabular-nums\">{c.liveVisualOrControl}</div>\n      </article>\n    ))}\n  </div>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "viewport-triggered-staggered-reveal",
-      "in-page-product-ui-mockup"
+      "tech:1-viewport-triggered-staggered-reveal-directional-corner-decor",
+      "tech:8-in-page-product-ui-mockup-app-window-chrome",
+      "tech:13-count-up-statistics-counter-preloader"
     ],
-    "referenceComponentId": "bento-scenes",
+    "referenceComponentId": "comp:bento-scenes",
     "summary": "Balanced 12-column asymmetric bento showcasing real interactive product mechanics instead of static icon-and-text cards.",
     "tags": [
       "bento",
@@ -275,6 +449,23 @@
       "landing",
       "saas",
       "grid"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:reactbits/spotlight-card",
+      "upstream:magicui/border-beam",
+      "upstream:magicui/animated-beam"
+    ],
+    "choreography": {
+      "loadTimeline": "Viewport IntersectionObserver (threshold 0.15) reveals header -> Row 1 flagship 7-col + 5-col cells (70ms stagger) -> Row 2 3x 4-col cells (60ms stagger, translateY 20px->0, 560ms expo-out).",
+      "scrollOrSpatial": "Asymmetric 12-col rhythm (7+5 over 4+4+4) breaks uniform AI-slop grids; every single cell mounts a live interactive widget, animated SVG beam/sparkline, or tabular metric ticker.",
+      "microInteractions": "Pointer spotlight tracks cursor radially across card borders (1px radial highlight); hovering cells activates live sub-preview transitions."
+    },
+    "uxMechanics": [
+      "ZERO dead text-only cards: every one of the 5 cells MUST contain an interactive toggle, live preview widget, SVG diagram, terminal snippet, or tabular metric.",
+      "Reserve the 7-column flagship cell for the product's signature live mechanic.",
+      "Maintain consistent internal padding (p-6) and uniform border-radius token across all 5 cells.",
+      "Stack cleanly to 1-column on mobile (<768px) with interactive widgets remaining operable."
     ]
   },
   {
@@ -283,15 +474,16 @@
     "surface": "landing",
     "slot": "section",
     "gridSpec": "grid-cols-12 gap-8; left col-span-5 clickable 3–4 numbered steps with active border highlight; right col-span-7 sticky visual/code/JSON inspector updating per active step.",
-    "domSkeleton": "<section class=\"mx-auto max-w-6xl px-6 py-20 grid grid-cols-12 gap-8\">\n  <div class=\"col-span-12 lg:col-span-5 space-y-2.5\">01..04 Interactive Step Buttons</div>\n  <div class=\"col-span-12 lg:col-span-7 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-7\">Live Visual / Code / Diff Panel</div>\n</section>",
+    "domSkeleton": "<section className=\"mx-auto max-w-6xl px-6 py-24 text-[var(--foreground)]\">\n  <div className=\"grid grid-cols-12 items-start gap-8\">\n    <div className=\"col-span-12 space-y-3 lg:col-span-5\">\n      <span className=\"font-mono text-xs uppercase tracking-widest text-[var(--accent)]\">{Eyebrow}</span>\n      <h2 className=\"text-[clamp(1.8rem,3.4vw,2.8rem)] font-medium tracking-[-0.03em]\">{SectionTitle}</h2>\n      <div className=\"mt-6 space-y-2.5\">\n        {steps.map((s, i) => (\n          <button key={s.id} type=\"button\" onClick={() => setStep(i)} className={\"w-full rounded-xl border p-4 text-left transition-all \" + (step === i ? \"border-[var(--accent)] bg-[var(--card)] shadow-sm\" : \"border-[var(--border)] bg-transparent hover:bg-[var(--muted)]\")}>\n            <div className=\"flex items-center gap-3 font-mono text-xs text-[var(--accent)]\"><span>0{i + 1}</span><span>{s.kicker}</span></div>\n            <div className=\"mt-1 text-sm font-semibold\">{s.title}</div>\n            <p className=\"mt-1 text-xs leading-relaxed text-[var(--muted-foreground)]\">{s.desc}</p>\n          </button>\n        ))}\n      </div>\n    </div>\n    <div className=\"col-span-12 lg:sticky lg:top-24 lg:col-span-7\">\n      <div className=\"sc-surface-elevated min-h-[420px] overflow-hidden rounded-2xl p-6 transition-all duration-300\">\n        <div className=\"flex items-center justify-between border-b border-[var(--border)] pb-3 font-mono text-xs\">\n          <span>STEP 0{step + 1} · {steps[step].panelTitle}</span>\n          <span className=\"text-[var(--accent)]\">{steps[step].badge}</span>\n        </div>\n        <div className=\"mt-5\">{steps[step].renderLiveVisual()}</div>\n      </div>\n    </div>\n  </div>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "viewport-triggered-staggered-reveal",
-      "sticky-stacking-cards-that-scale-down"
+      "tech:1-viewport-triggered-staggered-reveal-directional-corner-decor",
+      "tech:5-sticky-stacking-cards-that-scale-down",
+      "tech:8-in-page-product-ui-mockup-app-window-chrome"
     ],
-    "referenceComponentId": "sites:scroll-flagships",
+    "referenceComponentId": "comp:sites:scroll-flagships",
     "summary": "Two-column interactive architecture/workflow walkthrough pairing selectable steps on the left with a live inspector on the right.",
     "tags": [
       "walkthrough",
@@ -299,6 +491,22 @@
       "section",
       "interactive",
       "saas"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:motion-primitives/transition-panel",
+      "upstream:magicui/border-beam"
+    ],
+    "choreography": {
+      "loadTimeline": "Viewport reveal mounts left 01..04 step rail + right sticky live inspector panel.",
+      "scrollOrSpatial": "Left col-span-5 hosts 4 selectable numbered workflow steps with active left accent rail; right col-span-7 stays sticky (lg:sticky lg:top-24) and crossfades/morphs the live visual/code/diff panel per active step.",
+      "microInteractions": "Active step shows a 2px accent progress bar; switching steps animates panel content with 260ms blur+translateY(8px->0) transition."
+    },
+    "uxMechanics": [
+      "Support both click selection and keyboard Up/Down switching across the 01..04 step buttons.",
+      "Display concrete product state/code/diff inside the right panel for each step rather than generic stock illustrations.",
+      "Highlight the active step with a crisp left accent border and subtle surface elevation.",
+      "Collapse into an accordion/tabbed card on mobile (<1024px) so users never scroll past detached panels."
     ]
   },
   {
@@ -307,15 +515,16 @@
     "surface": "landing",
     "slot": "section",
     "gridSpec": "grid-cols-12 gap-8; left col-span-5 4-stage execution trace checklist; right col-span-7 tabbed code viewer (TypeScript / Policy / CLI) with 1-click Copy.",
-    "domSkeleton": "<section class=\"mx-auto max-w-6xl px-6 py-20 grid grid-cols-12 gap-8\">\n  <div class=\"col-span-12 lg:col-span-5\">Eyebrow -> H2 -> 4-Line Trace</div>\n  <div class=\"col-span-12 lg:col-span-7 rounded-3xl border border-[var(--border)]\">Tab Bar (TS / YAML / CLI) + Preformatted Code + Copy</div>\n</section>",
+    "domSkeleton": "<section className=\"mx-auto max-w-6xl px-6 py-24 text-[var(--foreground)]\">\n  <div className=\"grid grid-cols-12 items-center gap-8\">\n    <div className=\"col-span-12 space-y-5 lg:col-span-5\">\n      <span className=\"font-mono text-xs uppercase tracking-widest text-[var(--accent)]\">{Eyebrow}</span>\n      <h2 className=\"text-[clamp(1.8rem,3.4vw,2.75rem)] font-medium tracking-[-0.03em]\">{SectionTitle}</h2>\n      <ol className=\"space-y-2.5 pt-2\">\n        {traces.map((t, i) => (\n          <li key={t.id} className=\"sc-surface flex items-center justify-between rounded-xl px-4 py-3 font-mono text-xs\">\n            <span><strong className=\"text-[var(--accent)]\">0{i + 1}</strong> {t.label}</span>\n            <span className=\"tabular-nums text-[var(--muted-foreground)]\">{t.ms}</span>\n          </li>\n        ))}\n      </ol>\n    </div>\n    <div className=\"col-span-12 lg:col-span-7\">\n      <div className=\"sc-surface-elevated overflow-hidden rounded-2xl\">\n        <div className=\"flex items-center justify-between border-b border-[var(--border)] bg-[var(--muted)] px-4 py-2.5\">\n          <div className=\"flex gap-1.5\">{tabs.map((tab) => (<button key={tab.id} type=\"button\" onClick={() => setActiveTab(tab.id)} className=\"rounded-lg px-3 py-1 font-mono text-xs transition-colors\">{tab.label}</button>))}</div>\n          <button type=\"button\" onClick={handleCopy} className=\"rounded-lg border border-[var(--border)] px-3 py-1 font-mono text-xs transition-colors hover:bg-[var(--card)]\">{copied ? \"Copied\" : \"Copy\"}</button>\n        </div>\n        <pre className=\"overflow-x-auto p-5 font-mono text-xs leading-relaxed\"><code>{activeCode}</code></pre>\n      </div>\n    </div>\n  </div>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "scramble-decode-text",
-      "viewport-triggered-staggered-reveal"
+      "tech:7-scramble-decode-text-entrance-hover",
+      "tech:1-viewport-triggered-staggered-reveal-directional-corner-decor",
+      "tech:8-in-page-product-ui-mockup-app-window-chrome"
     ],
-    "referenceComponentId": "sites:tech-product-pages",
+    "referenceComponentId": "comp:sites:tech-product-pages",
     "summary": "Developer credibility section combining a step-by-step execution trace with switchable copyable SDK/CLI tabs.",
     "tags": [
       "code",
@@ -324,6 +533,22 @@
       "devtools",
       "ai",
       "section"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:magicui/terminal",
+      "upstream:motion-primitives/transition-panel"
+    ],
+    "choreography": {
+      "loadTimeline": "Viewport reveal staggers the 4 execution trace stages on the left (80ms intervals) while the right tabbed terminal fades in.",
+      "scrollOrSpatial": "5/7 asymmetric developer split: left column shows real-time execution milestones with monospace timing badges; right column mounts a copyable TypeScript / Policy / CLI tabbed code frame.",
+      "microInteractions": "1-click Copy button swaps label to 'Copied' with checkmark for 1600ms; switching tabs animates active tab pill and highlights execution line numbers."
+    },
+    "uxMechanics": [
+      "Provide 3 authentic switchable tabs (e.g. TypeScript SDK · CLI · Policy/MCP) with real runnable syntax.",
+      "Wire the Copy button to navigator.clipboard.writeText with visible confirmation feedback.",
+      "Pair code lines with concrete p95 latency or verification output in a compact bottom console bar.",
+      "Keep code blocks horizontally scrollable (overflow-x-auto) so mobile viewports never break layout."
     ]
   },
   {
@@ -332,15 +557,16 @@
     "surface": "landing",
     "slot": "section",
     "gridSpec": "Single-column hairline table or 3-column metric comparison (Our Product vs Legacy Baseline vs Net Advantage) with tabular monospace numbers and interactive scale selector.",
-    "domSkeleton": "<section class=\"mx-auto max-w-6xl px-6 py-20\">\n  <div class=\"flex justify-between\">H2 + Interactive Scale Selector Pills</div>\n  <div class=\"mt-8 grid gap-6 md:grid-cols-3\">Product Metric · Legacy Baseline · Highlighted Net Delta</div>\n</section>",
+    "domSkeleton": "<section className=\"mx-auto max-w-6xl px-6 py-24 text-[var(--foreground)]\">\n  <div className=\"flex flex-wrap items-end justify-between gap-4\">\n    <div><span className=\"font-mono text-xs uppercase text-[var(--accent)]\">{Eyebrow}</span><h2 className=\"mt-2 text-[clamp(1.8rem,3.4vw,2.8rem)] font-medium tracking-[-0.03em]\">{SectionTitle}</h2></div>\n    <div className=\"inline-flex rounded-full border border-[var(--border)] bg-[var(--muted)] p-1\">\n      {scales.map((s) => (<button key={s.id} type=\"button\" onClick={() => setScale(s.id)} className=\"rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors\">{s.label}</button>))}\n    </div>\n  </div>\n  <div className=\"mt-8 grid gap-4 md:grid-cols-3\">\n    <div className=\"sc-surface rounded-2xl p-6\"><div className=\"font-mono text-xs text-[var(--muted-foreground)]\">LEGACY BASELINE</div><div className=\"mt-3 font-mono text-3xl font-semibold tabular-nums\">{current.legacy}</div><p className=\"mt-2 text-xs text-[var(--muted-foreground)]\">{current.legacyNote}</p></div>\n    <div className=\"sc-surface rounded-2xl p-6\"><div className=\"font-mono text-xs text-[var(--muted-foreground)]\">OUR PLATFORM</div><div className=\"mt-3 font-mono text-3xl font-semibold tabular-nums\">{current.ours}</div><p className=\"mt-2 text-xs text-[var(--muted-foreground)]\">{current.oursNote}</p></div>\n    <div className=\"sc-surface-elevated rounded-2xl border-[var(--accent)] p-6\"><div className=\"font-mono text-xs text-[var(--accent)]\">NET ADVANTAGE</div><div className=\"mt-3 font-mono text-3xl font-semibold tabular-nums text-[var(--accent)]\">{current.delta}</div><p className=\"mt-2 text-xs text-[var(--muted-foreground)]\">{current.deltaNote}</p></div>\n  </div>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "count-up-stats-and-counter-preloader",
-      "viewport-triggered-staggered-reveal"
+      "tech:13-count-up-statistics-counter-preloader",
+      "tech:1-viewport-triggered-staggered-reveal-directional-corner-decor",
+      "tech:7-selectable-chip-group-with-spring-check-and-auto-height-summar"
     ],
-    "referenceComponentId": "sites:tech-product-pages",
+    "referenceComponentId": "comp:sites:tech-product-pages",
     "summary": "Quantitative ROI/benchmark comparison section with interactive scale pills and zero vague marketing claims.",
     "tags": [
       "comparison",
@@ -349,6 +575,21 @@
       "fintech",
       "roi",
       "section"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:magicui/number-ticker"
+    ],
+    "choreography": {
+      "loadTimeline": "Viewport reveal animates header + scale pills -> 3 benchmark columns stagger in with live count-up tabular numerals.",
+      "scrollOrSpatial": "Interactive workload/scale selector pills recalculate all 3 columns (Our Platform · Legacy Baseline · Net Advantage) in place with zero layout shift.",
+      "microInteractions": "Selected scale pill transitions cleanly with 180ms spring highlight; Net Advantage column gets a 1px accent rim."
+    },
+    "uxMechanics": [
+      "Use tabular-nums monospace on every benchmark number so digits never jitter when toggling scale pills.",
+      "Make scale pills (e.g. 10K · 100K · 1M req/day) actually recompute the numbers live.",
+      "Avoid vague marketing adjectives; show concrete latency, cost, or error-rate deltas.",
+      "Ensure mobile view stacks the 3 columns cleanly with clear comparison labels."
     ]
   },
   {
@@ -357,14 +598,16 @@
     "surface": "landing",
     "slot": "section",
     "gridSpec": "Top billing cadence toggle (Monthly / Annual) + interactive seat slider with live total math; 3-column tier grid (middle tier highlighted with single accent border) + consistent CTA wording.",
-    "domSkeleton": "<section class=\"mx-auto max-w-6xl px-6 py-20\">\n  <div class=\"flex justify-between\">Seat Estimator Slider + Monthly/Annual Toggle</div>\n  <div class=\"mt-8 grid gap-5 md:grid-cols-3\">Starter · Growth (Accent Border) · Enterprise</div>\n</section>",
+    "domSkeleton": "<section className=\"mx-auto max-w-6xl px-6 py-24 text-[var(--foreground)]\">\n  <div className=\"sc-surface flex flex-wrap items-center justify-between gap-6 rounded-2xl p-6\">\n    <div className=\"min-w-[240px] flex-1\">\n      <div className=\"flex items-center justify-between text-xs font-mono\"><span>TEAM SEATS</span><strong className=\"tabular-nums text-[var(--accent)]\">{seats} seats</strong></div>\n      <input type=\"range\" min={1} max={100} value={seats} onChange={(e) => setSeats(Number(e.target.value))} className=\"mt-3 w-full accent-[var(--accent)]\" />\n    </div>\n    <div className=\"inline-flex rounded-full border border-[var(--border)] bg-[var(--muted)] p-1\">\n      <button type=\"button\" onClick={() => setAnnual(false)} className=\"rounded-full px-4 py-1.5 text-xs font-medium\">Monthly</button>\n      <button type=\"button\" onClick={() => setAnnual(true)} className=\"rounded-full px-4 py-1.5 text-xs font-medium\">Annual (-20%)</button>\n    </div>\n  </div>\n  <div className=\"mt-8 grid gap-5 md:grid-cols-3\">\n    {tiers.map((t) => (\n      <article key={t.id} className={\"flex flex-col justify-between rounded-2xl p-6 \" + (t.featured ? \"sc-surface-elevated border-[var(--accent)]\" : \"sc-surface\")}>\n        <div>\n          <div className=\"flex items-center justify-between\"><h3 className=\"text-base font-semibold\">{t.name}</h3>{t.featured && <span className=\"rounded-full bg-[var(--accent)]/15 px-2.5 py-0.5 font-mono text-[11px] text-[var(--accent)]\">RECOMMENDED</span>}</div>\n          <div className=\"mt-4 font-mono text-3xl font-semibold tabular-nums\">{t.priceLabel}</div>\n          <ul className=\"mt-5 space-y-2 text-xs text-[var(--muted-foreground)]\">{t.features.map((f) => (<li key={f}>• {f}</li>))}</ul>\n        </div>\n        <button type=\"button\" onClick={() => onSelect(t.id)} className={(t.featured ? \"sc-btn-primary\" : \"sc-btn-ghost\") + \" mt-6 h-10 w-full rounded-full text-sm font-medium\"}>Select {t.name}</button>\n      </article>\n    ))}\n  </div>\n</section>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "desktop-grid-to-mobile-scroll-snap-rail"
+      "tech:9-desktop-grid-that-becomes-a-mobile-scroll-snap-rail",
+      "tech:13-count-up-statistics-counter-preloader",
+      "tech:7-selectable-chip-group-with-spring-check-and-auto-height-summar"
     ],
-    "referenceComponentId": "funnel:funnel-pages",
+    "referenceComponentId": "comp:funnel:funnel-pages",
     "summary": "High-converting pricing section with live seat/usage calculation, 3 balanced tiers, and disciplined single-CTA labels.",
     "tags": [
       "pricing",
@@ -373,6 +616,22 @@
       "saas",
       "conversion",
       "section"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:magicui/number-ticker",
+      "upstream:magicui/border-beam"
+    ],
+    "choreography": {
+      "loadTimeline": "Viewport reveal mounts seat slider + cadence toggle -> 3 balanced plan tiers stagger up (60ms intervals) with highlighted Growth tier.",
+      "scrollOrSpatial": "Interactive estimation bar sits directly above a 3-column tier grid; dragging the seat slider or toggling Annual/Monthly updates exact per-tier math live.",
+      "microInteractions": "Middle Growth tier carries a crisp 1px accent rim (or subtle BorderBeam) and consistent CTA verb across all 3 tiers."
+    },
+    "uxMechanics": [
+      "Use ONE consistent CTA wording across tiers (never mix 'Get Started', 'Start Free', and 'Sign Up Now' on the same row).",
+      "Compute transparent monthly/annual totals live from the interactive seat/usage range slider.",
+      "Display tabular-nums pricing so figures stay aligned during slider drag.",
+      "Keep feature checklists concrete and scannable (4–6 bullets max per tier)."
     ]
   },
   {
@@ -381,15 +640,15 @@
     "surface": "landing",
     "slot": "footer",
     "gridSpec": "Full-bleed inverse-ink contrast band (py-16) with mono eyebrow, bold 1-line closing manifesto, single pill CTA, and 1-row location/copyright colophon.",
-    "domSkeleton": "<footer class=\"border-t border-[var(--border)] bg-[var(--foreground)] text-[var(--background)] px-6 py-16\">\n  <div class=\"mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-6\">\n    <div>Mono Eyebrow -> Closing Manifesto H2</div>\n    <button class=\"rounded-full px-6 py-3\">Single Primary CTA</button>\n  </div>\n</footer>",
+    "domSkeleton": "<footer className=\"border-t border-[var(--border)] bg-[var(--foreground)] px-6 py-20 text-[var(--background)]\">\n  <div className=\"mx-auto flex max-w-6xl flex-col gap-12\">\n    <div className=\"flex flex-wrap items-end justify-between gap-6\">\n      <div className=\"max-w-2xl space-y-3\">\n        <div className=\"font-mono text-xs uppercase tracking-widest opacity-65\">{ClosingEyebrow}</div>\n        <h2 className=\"text-[clamp(2rem,4.4vw,3.6rem)] font-medium leading-[1.04] tracking-[-0.035em]\">{ClosingManifesto}</h2>\n      </div>\n      <button type=\"button\" onClick={onPrimary} className=\"inline-flex h-12 items-center gap-3 rounded-full bg-[var(--background)] px-6 text-sm font-medium text-[var(--foreground)] transition-transform duration-200 hover:-translate-y-0.5\">\n        <span>{PrimaryCta}</span><span className=\"grid h-6 w-6 place-items-center rounded-full bg-[var(--foreground)] text-xs text-[var(--background)]\">↗</span>\n      </button>\n    </div>\n    <div className=\"flex flex-wrap items-center justify-between gap-4 border-t border-current/15 pt-6 font-mono text-xs opacity-70\">\n      <span>© {year} {BrandName}</span>\n      <div className=\"flex gap-5\">{RealFooterLinks}</div>\n    </div>\n  </div>\n</footer>",
     "requiredStates": [
       "default"
     ],
     "recommendedTechniques": [
-      "magnetic-hover",
-      "text-roll-button-with-rotating-arrow-chip"
+      "tech:2-magnetic-hover-element-drifts-toward-the-cursor",
+      "tech:4-text-roll-button-with-rotating-arrow-chip"
     ],
-    "referenceComponentId": "sites:editorial-light-pages",
+    "referenceComponentId": "comp:sites:editorial-light-pages",
     "summary": "Clean high-contrast closing band and minimal colophon footer that avoids bloated 5-column dead link farms.",
     "tags": [
       "footer",
@@ -397,6 +656,21 @@
       "colophon",
       "editorial",
       "landing"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:motion-primitives/magnetic"
+    ],
+    "choreography": {
+      "loadTimeline": "Viewport reveal lifts closing manifesto headline (y 20px->0) and fades in single magnetic pill CTA + 1-row colophon.",
+      "scrollOrSpatial": "High-contrast inverse-ink band (bg-[var(--foreground)] text-[var(--background)]) creates an unmistakable visual full-stop without bloated 5-column dead link farms.",
+      "microInteractions": "Magnetic pull + rotating 45deg arrow chip on the closing CTA."
+    },
+    "uxMechanics": [
+      "Limit closing section to 1 sharp manifesto sentence, 1 primary CTA, and a clean 1-row colophon with real working links.",
+      "Invert background/foreground ink tokens so the closing band feels architectural and final.",
+      "Never include placeholder href='#' links in footer navigation.",
+      "Keep mobile padding generous (py-16 px-6) with clean vertical stacking."
     ]
   },
   {
@@ -405,7 +679,7 @@
     "surface": "app",
     "slot": "app-shell",
     "gridSpec": "flex min-h-screen; left collapsible 220px/64px rail (workspace switcher, Cmd+K trigger, grouped nav, user footer); right flex-1 header breadcrumb + scrollable content canvas.",
-    "domSkeleton": "<div class=\"flex min-h-screen bg-[var(--background)] text-[var(--foreground)]\">\n  <aside class=\"w-56 border-r border-[var(--border)] bg-[var(--muted)] p-3\">Brand · Cmd+K · Nav Groups</aside>\n  <div class=\"flex-1 flex flex-col\"><header class=\"h-12 border-b border-[var(--border)] px-5\">Breadcrumb + Primary Action</header><main class=\"flex-1 p-6\">{children}</main></div>\n</div>",
+    "domSkeleton": "<div className=\"flex min-h-[100dvh] bg-[var(--background)] text-[var(--foreground)]\">\n  <aside className={(collapsed ? \"w-16\" : \"w-56\") + \" hidden shrink-0 flex-col justify-between border-r border-[var(--border)] bg-[var(--muted)] p-3 transition-[width] duration-200 md:flex\"}>\n    <div className=\"space-y-3\">\n      <div className=\"flex items-center justify-between px-1.5\"><span className=\"text-sm font-semibold\">{WorkspaceName}</span><button type=\"button\" onClick={toggleCollapse} aria-label=\"Toggle sidebar\" className=\"rounded-md p-1 text-xs hover:bg-[var(--card)]\">⇄</button></div>\n      <button type=\"button\" onClick={openCmdK} className=\"flex w-full items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-xs text-[var(--muted-foreground)] transition-colors hover:border-[var(--accent)]\">\n        <span>Search…</span><kbd className=\"font-mono text-[10px]\">⌘K</kbd>\n      </button>\n      <nav className=\"space-y-1\">{navGroups.map((g) => (<button key={g.id} type=\"button\" onClick={() => onNavigate(g.id)} className=\"flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors hover:bg-[var(--card)]\">{g.icon}{!collapsed && <span>{g.label}</span>}</button>))}</nav>\n    </div>\n    <div className=\"border-t border-[var(--border)] pt-3 text-xs text-[var(--muted-foreground)]\">{UserProfileCompact}</div>\n  </aside>\n  <div className=\"flex min-w-0 flex-1 flex-col\">\n    <header className=\"sticky top-0 z-20 flex h-12 items-center justify-between border-b border-[var(--border)] bg-[var(--background)]/90 px-5 backdrop-blur-md\">\n      <div className=\"flex items-center gap-2 text-xs font-medium\">{Breadcrumb}</div>\n      <button type=\"button\" onClick={onPrimaryAction} className=\"sc-btn-primary h-8 rounded-lg px-3.5 text-xs font-medium\">{PrimaryAction}</button>\n    </header>\n    <main className=\"flex-1 p-6\">{children}</main>\n  </div>\n</div>",
     "requiredStates": [
       "default",
       "loading",
@@ -413,8 +687,11 @@
       "error",
       "success"
     ],
-    "recommendedTechniques": [],
-    "referenceComponentId": "admin:admin-shells",
+    "recommendedTechniques": [
+      "tech:4-expanding-glass-capsule-menu",
+      "tech:5-mobile-menu-burger-morph-staggered-overlay-drawer-bottom-sheet"
+    ],
+    "referenceComponentId": "comp:admin:admin-shells",
     "summary": "Linear/Attio-grade primary SaaS shell with collapsible sidebar, Cmd+K quick-jump modal, and quiet 1px chrome.",
     "tags": [
       "shell",
@@ -424,6 +701,22 @@
       "saas",
       "dashboard",
       "navigation"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:motion-primitives/animated-background",
+      "upstream:motion-primitives/transition-panel"
+    ],
+    "choreography": {
+      "loadTimeline": "Instant 0..220ms shell mount — zero decorative bounce on daily-use workspaces.",
+      "scrollOrSpatial": "Fixed left collapsible rail (220px <-> 64px, width transition 200ms cubic-bezier(0.16,1,0.3,1)) + sticky 48px breadcrumb header + scrollable main canvas.",
+      "microInteractions": "Global Cmd+K / Ctrl+K opens fuzzy command palette modal (scale 0.97->1, opacity 0->1, 160ms); active nav item uses subtle 1px inset highlight; mobile uses slide-out drawer with scrim."
+    },
+    "uxMechanics": [
+      "Bind real Cmd+K / Ctrl+K keyboard listener to open the quick-jump command palette.",
+      "Persist sidebar collapsed state cleanly and show icon tooltips when collapsed to 64px.",
+      "Keep top header to 48px height with breadcrumb on left and 1 primary action button on right.",
+      "Include an explicit workspace switcher and responsive mobile drawer button (<768px)."
     ]
   },
   {
@@ -432,7 +725,7 @@
     "surface": "app",
     "slot": "app-shell",
     "gridSpec": "Sticky 2-row header (Row 1: org/project breadcrumb + status + avatar; Row 2: horizontal tab underline bar) over centered max-w-6xl workspace container.",
-    "domSkeleton": "<div class=\"min-h-screen bg-[var(--background)] text-[var(--foreground)]\">\n  <header class=\"border-b border-[var(--border)] px-6\"><div class=\"h-12 flex justify-between\">Org / Project · Actions</div><nav class=\"flex gap-5 text-xs\">Overview · Deployments · Logs · Settings</nav></header>\n  <main class=\"mx-auto max-w-6xl px-6 py-8\">{children}</main>\n</div>",
+    "domSkeleton": "<div className=\"min-h-[100dvh] bg-[var(--background)] text-[var(--foreground)]\">\n  <header className=\"sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/92 backdrop-blur-md\">\n    <div className=\"mx-auto flex h-12 max-w-6xl items-center justify-between px-6\">\n      <div className=\"flex items-center gap-2 text-sm font-medium\"><span>{OrgName}</span><span className=\"text-[var(--muted-foreground)]\">/</span><span>{ProjectName}</span><span className=\"ml-2 rounded-full border border-[var(--border)] px-2 py-0.5 font-mono text-[11px]\">{EnvBadge}</span></div>\n      <div className=\"flex items-center gap-2\"><button type=\"button\" onClick={onDeploy} className=\"sc-btn-primary h-8 rounded-lg px-3 text-xs font-medium\">{PrimaryAction}</button></div>\n    </div>\n    <nav className=\"mx-auto flex max-w-6xl gap-5 overflow-x-auto px-6 text-xs\">\n      {tabs.map((t) => (<button key={t.id} type=\"button\" onClick={() => onTab(t.id)} className={\"relative py-2.5 font-medium transition-colors \" + (activeTab === t.id ? \"text-[var(--foreground)] border-b-2 border-[var(--accent)]\" : \"text-[var(--muted-foreground)] hover:text-[var(--foreground)]\")}>{t.label}</button>))}\n    </nav>\n  </header>\n  <main className=\"mx-auto max-w-6xl px-6 py-8\">{children}</main>\n</div>",
     "requiredStates": [
       "default",
       "loading",
@@ -440,8 +733,11 @@
       "error",
       "success"
     ],
-    "recommendedTechniques": [],
-    "referenceComponentId": "admin:admin-shells",
+    "recommendedTechniques": [
+      "tech:3-floating-pill-navigation",
+      "tech:7-selectable-chip-group-with-spring-check-and-auto-height-summar"
+    ],
+    "referenceComponentId": "comp:admin:admin-shells",
     "summary": "Vercel/Stripe-style top-navigation shell ideal for developer consoles, project settings, and focused single-resource views.",
     "tags": [
       "shell",
@@ -450,6 +746,21 @@
       "vercel",
       "devtools",
       "app"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:motion-primitives/animated-background"
+    ],
+    "choreography": {
+      "loadTimeline": "Instant 0..180ms sticky 2-row header paint + clean centered max-w-6xl content fade.",
+      "scrollOrSpatial": "Row 1 (48px): Org / Project breadcrumb switcher + live status dot + avatar; Row 2 (40px): horizontal tab bar with sliding bottom underline indicator.",
+      "microInteractions": "Hovering tabs highlights soft pill backdrop in 140ms; active tab locks crisp 2px bottom accent underline."
+    },
+    "uxMechanics": [
+      "Keep all chrome hairline-bordered (1px) with zero heavy drop shadows.",
+      "Allow horizontal scroll on the Row 2 tab bar on mobile (<640px) without wrapping into 2 messy lines.",
+      "Show live environment/deployment status badge in tabular monospace.",
+      "Anchor primary workspace container at max-w-6xl with generous breathing room."
     ]
   },
   {
@@ -458,7 +769,7 @@
     "surface": "app",
     "slot": "app-shell",
     "gridSpec": "grid-cols-12 h-screen; left col-span-5 conversation + collapsible MCP tool-call trace + composer; right col-span-7 live artifact preview / code diff / approval toolbar.",
-    "domSkeleton": "<div class=\"grid h-screen grid-cols-12 bg-[var(--background)] text-[var(--foreground)]\">\n  <section class=\"col-span-12 lg:col-span-5 flex flex-col border-r border-[var(--border)]\">Thread + Tool Traces + Prompt Input</section>\n  <section class=\"col-span-12 lg:col-span-7 flex flex-col\">Artifact Header (Preview/Diff/Code) + Canvas + Approve CTA</section>\n</div>",
+    "domSkeleton": "<div className=\"grid h-[100dvh] grid-cols-12 bg-[var(--background)] text-[var(--foreground)]\">\n  <section className=\"col-span-12 flex flex-col border-r border-[var(--border)] lg:col-span-5\">\n    <header className=\"flex h-12 items-center justify-between border-b border-[var(--border)] px-4 text-xs font-medium\"><span>{AgentSessionTitle}</span><span className=\"font-mono text-[var(--accent)]\">{ModelBadge}</span></header>\n    <div className=\"flex-1 space-y-3 overflow-y-auto p-4\">{StreamingMessagesAndToolTraces}</div>\n    <form onSubmit={onSend} className=\"border-t border-[var(--border)] p-3\">\n      <div className=\"sc-surface flex items-center gap-2 rounded-xl p-2\"><input value={prompt} onChange={onChange} placeholder=\"Ask agent to inspect or update…\" className=\"flex-1 bg-transparent px-2 text-sm outline-none\" /><button type=\"submit\" className=\"sc-btn-primary h-8 rounded-lg px-3 text-xs font-medium\">Run</button></div>\n    </form>\n  </section>\n  <section className=\"col-span-12 flex flex-col lg:col-span-7\">\n    <header className=\"flex h-12 items-center justify-between border-b border-[var(--border)] px-4\">\n      <div className=\"flex gap-1\">{[\"Preview\", \"Diff\", \"Code\"].map((m) => (<button key={m} type=\"button\" onClick={() => setMode(m)} className=\"rounded-md px-2.5 py-1 font-mono text-xs\">{m}</button>))}</div>\n      <div className=\"flex gap-2\"><button type=\"button\" onClick={onReject} className=\"sc-btn-ghost h-8 rounded-lg px-3 text-xs\">Reject</button><button type=\"button\" onClick={onApprove} className=\"sc-btn-primary h-8 rounded-lg px-3 text-xs font-medium\">Approve</button></div>\n    </header>\n    <div className=\"flex-1 overflow-auto p-5\">{ActiveArtifactCanvas}</div>\n  </section>\n</div>",
     "requiredStates": [
       "default",
       "loading",
@@ -466,8 +777,11 @@
       "error",
       "success"
     ],
-    "recommendedTechniques": [],
-    "referenceComponentId": "admin:ai-agent-ops",
+    "recommendedTechniques": [
+      "tech:8-typewriter-with-zero-reflow-caret-two-tone-text-and-a-depth-of",
+      "tech:8-in-page-product-ui-mockup-app-window-chrome"
+    ],
+    "referenceComponentId": "comp:admin:ai-agent-ops",
     "summary": "Claude/Cursor-grade split AI workspace pairing streaming agent reasoning & tool calls on the left with a live artifact/diff on the right.",
     "tags": [
       "shell",
@@ -477,6 +791,22 @@
       "artifact",
       "split",
       "app"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:motion-primitives/transition-panel",
+      "upstream:magicui/terminal"
+    ],
+    "choreography": {
+      "loadTimeline": "Instant 0..220ms 5/7 split canvas mount with live composer focus.",
+      "scrollOrSpatial": "Left col-span-5 (independent scroll) streams user/assistant turns + collapsible tool-call trace accordions; right col-span-7 renders live Artifact Preview / Diff / Code tabs with sticky Approve bar.",
+      "microInteractions": "Streaming tokens animate smoothly without vertical layout thrash; collapsible tool calls expand with 180ms height/opacity transition; Approve/Reject buttons provide immediate optimistic feedback."
+    },
+    "uxMechanics": [
+      "Keep prompt composer pinned at bottom of left column with Enter-to-send and Shift+Enter newline.",
+      "Group tool calls into compact expandable rows showing tool name, duration (ms), and status.",
+      "Provide explicit Preview / Diff / Code mode switcher on the right artifact header.",
+      "Handle all 5 states (default, streaming/loading, empty prompt suggestions, tool error with retry, approved success)."
     ]
   },
   {
@@ -485,7 +815,7 @@
     "surface": "app",
     "slot": "app-screen",
     "gridSpec": "grid-cols-12; left 220px Saved Views rail + bottom summary card; right toolbar (filter input, sort) + 1px hairline table with tabular numerals & inline row action.",
-    "domSkeleton": "<div class=\"grid grid-cols-12 gap-5 min-h-[540px]\">\n  <aside class=\"col-span-12 md:col-span-3 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4\">Saved Views + Commit Summary</aside>\n  <section class=\"col-span-12 md:col-span-9\">Search Toolbar + 1px Hairline Table (Default / Loading / Empty / Error / Success)</section>\n</div>",
+    "domSkeleton": "<div className=\"grid min-h-[540px] grid-cols-12 gap-5 text-[var(--foreground)]\">\n  <aside className=\"sc-surface col-span-12 flex flex-col justify-between rounded-xl p-4 md:col-span-3\">\n    <div className=\"space-y-1\">\n      <div className=\"mb-2 font-mono text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]\">Saved Views</div>\n      {views.map((v) => (<button key={v.id} type=\"button\" onClick={() => setView(v.id)} className=\"flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors hover:bg-[var(--muted)]\"><span>{v.label}</span><span className=\"font-mono text-[11px] tabular-nums\">{v.count}</span></button>))}\n    </div>\n    <div className=\"mt-6 border-t border-[var(--border)] pt-3\"><div className=\"text-[11px] text-[var(--muted-foreground)]\">At-Risk ARR</div><div className=\"mt-0.5 font-mono text-lg font-semibold tabular-nums\">{totalArr}</div></div>\n  </aside>\n  <section className=\"sc-surface col-span-12 overflow-hidden rounded-xl md:col-span-9\">\n    <div className=\"flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-3\">\n      <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder=\"Filter accounts…\" className=\"h-8 w-60 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-xs outline-none focus:border-[var(--accent)]\" />\n      <div className=\"flex items-center gap-2 text-xs\">{SortAndStateControls}</div>\n    </div>\n    {/* Render explicit default | loading | empty | error | success states */}\n    <div className=\"overflow-x-auto\">\n      <table className=\"w-full border-collapse text-left text-xs\">\n        <thead className=\"border-b border-[var(--border)] bg-[var(--muted)] font-mono text-[11px] text-[var(--muted-foreground)]\"><tr><th className=\"px-4 py-2.5\">Account</th><th className=\"px-4 py-2.5\">Owner</th><th className=\"px-4 py-2.5 text-right\">ARR</th><th className=\"px-4 py-2.5\">Renewal</th><th className=\"px-4 py-2.5 text-right\">Action</th></tr></thead>\n        <tbody className=\"divide-y divide-[var(--border)]\">{rows.map((r) => (<tr key={r.id} className=\"sc-row-interactive group\"><td className=\"px-4 py-3 font-medium\">{r.name}</td><td className=\"px-4 py-3 text-[var(--muted-foreground)]\">{r.owner}</td><td className=\"px-4 py-3 text-right font-mono tabular-nums\">{r.arr}</td><td className=\"px-4 py-3 font-mono\">{r.renewal}</td><td className=\"px-4 py-3 text-right\"><button type=\"button\" onClick={() => onFollowUp(r.id)} className=\"rounded-md border border-[var(--border)] px-2.5 py-1 text-[11px] hover:border-[var(--accent)]\">Follow up</button></td></tr>))}</tbody>\n      </table>\n    </div>\n  </section>\n</div>",
     "requiredStates": [
       "default",
       "loading",
@@ -493,8 +823,11 @@
       "error",
       "success"
     ],
-    "recommendedTechniques": [],
-    "referenceComponentId": "blueprint:task-blueprints",
+    "recommendedTechniques": [
+      "tech:7-selectable-chip-group-with-spring-check-and-auto-height-summar",
+      "tech:1-viewport-triggered-staggered-reveal-directional-corner-decor"
+    ],
+    "referenceComponentId": "comp:blueprints:task-blueprints",
     "summary": "Attio-style relational data table prioritizing immediate row action, saved filter views, and zero decorative card bloat.",
     "tags": [
       "crm",
@@ -504,6 +837,21 @@
       "b2b",
       "app",
       "screen"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:motion-primitives/animated-background"
+    ],
+    "choreography": {
+      "loadTimeline": "Instant 0..200ms Views rail + 1px hairline table mount; loading state uses synchronized subtle pulse skeleton rows matching exact 44px row height.",
+      "scrollOrSpatial": "Left 220px Saved Views rail + bottom commit summary; right compact filter/sort bar directly over a 1px hairline relational table with zero nested card bloat.",
+      "microInteractions": "Hovering any row reveals inline quick-action buttons (Log Follow-up / Open) in 120ms; clicking a saved view filters rows immediately with animated result count."
+    },
+    "uxMechanics": [
+      "Use 1px hairline row dividers — never wrap each CRM record in a separate shadowed card.",
+      "Right-align ARR / currency columns with font-mono tabular-nums for instant vertical scanning.",
+      "Render explicit, reachable default, loading (skeleton), empty (with 1-click Reset filters), error (with Retry), and success feedback states.",
+      "Keep search input, saved-view filter, and sort selector on one compact 44px toolbar."
     ]
   },
   {
@@ -512,7 +860,7 @@
     "surface": "app",
     "slot": "app-screen",
     "gridSpec": "grid-cols-12 gap-5; left col-span-8 urgent unassigned exception list with 1-click owner assignment; right col-span-4 live SLA utilization bars & escalation policy.",
-    "domSkeleton": "<div class=\"grid grid-cols-12 gap-5 min-h-[540px]\">\n  <section class=\"col-span-12 lg:col-span-8\">Urgent Queue Rows + 1-Click Assign</section>\n  <aside class=\"col-span-12 lg:col-span-4\">Corridor SLA Bars + Escalation Rule</aside>\n</div>",
+    "domSkeleton": "<div className=\"grid min-h-[540px] grid-cols-12 gap-5 text-[var(--foreground)]\">\n  <section className=\"sc-surface col-span-12 overflow-hidden rounded-xl lg:col-span-8\">\n    <header className=\"flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5\">\n      <div><h2 className=\"text-sm font-semibold\">Urgent Exception Queue</h2><p className=\"text-xs text-[var(--muted-foreground)]\">Sorted by SLA breach risk</p></div>\n      <span className=\"rounded-full bg-[var(--accent)]/15 px-2.5 py-0.5 font-mono text-xs tabular-nums text-[var(--accent)]\">{items.length} open</span>\n    </header>\n    <div className=\"divide-y divide-[var(--border)]\">\n      {items.map((item) => (\n        <div key={item.id} className=\"sc-row-interactive flex flex-wrap items-center justify-between gap-3 px-5 py-3.5\">\n          <div><div className=\"font-mono text-xs font-semibold\">{item.code} · {item.corridor}</div><div className=\"mt-0.5 text-xs text-[var(--muted-foreground)]\">{item.reason}</div></div>\n          <div className=\"flex items-center gap-3\"><span className=\"font-mono text-xs tabular-nums text-[var(--accent)]\">{item.slaDelta}</span><button type=\"button\" onClick={() => onAssign(item.id)} className=\"sc-btn-primary h-8 rounded-lg px-3 text-xs font-medium\">Assign me</button></div>\n        </div>\n      ))}\n    </div>\n  </section>\n  <aside className=\"sc-surface col-span-12 space-y-4 rounded-xl p-5 lg:col-span-4\">\n    <h3 className=\"font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)]\">Corridor SLA Health</h3>\n    {corridors.map((c) => (\n      <div key={c.name} className=\"space-y-1.5\">\n        <div className=\"flex justify-between text-xs\"><span>{c.name}</span><span className=\"font-mono tabular-nums\">{c.pct}%</span></div>\n        <div className=\"h-1.5 overflow-hidden rounded-full bg-[var(--muted)]\"><div className=\"h-full rounded-full bg-[var(--accent)] transition-all duration-300\" style={{ width: c.pct + \"%\" }} /></div>\n      </div>\n    ))}\n  </aside>\n</div>",
     "requiredStates": [
       "default",
       "loading",
@@ -520,8 +868,11 @@
       "error",
       "success"
     ],
-    "recommendedTechniques": [],
-    "referenceComponentId": "blueprint:task-blueprints",
+    "recommendedTechniques": [
+      "tech:1-viewport-triggered-staggered-reveal-directional-corner-decor",
+      "tech:13-count-up-statistics-counter-preloader"
+    ],
+    "referenceComponentId": "comp:blueprints:task-blueprints",
     "summary": "Task-first operations dispatch workspace putting unassigned exceptions above aggregate KPIs with 1-click resolution.",
     "tags": [
       "ops",
@@ -531,6 +882,21 @@
       "sla",
       "app",
       "screen"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:magicui/number-ticker"
+    ],
+    "choreography": {
+      "loadTimeline": "Instant mount putting urgent unassigned exceptions at top-left above aggregate metrics.",
+      "scrollOrSpatial": "8/4 triage split: left col-span-8 actionable exception rows with SLA countdown + 1-click Assign Owner; right col-span-4 live corridor SLA utilization bars.",
+      "microInteractions": "Assigning an owner triggers an immediate 180ms optimistic success pill & smooth row transition; empty queue shows crisp Inbox-Zero verification."
+    },
+    "uxMechanics": [
+      "Put urgent unassigned exceptions FIRST above any summary KPIs.",
+      "Keep SLA delay delta, route/entity ID, and 1-click Assign button on a single scannable row.",
+      "Distinguish an empty queue ('0 urgent exceptions') from a telemetry fetch error (with Retry button).",
+      "Use tabular-nums monospace for all countdown timers and SLA percentages."
     ]
   },
   {
@@ -539,7 +905,7 @@
     "surface": "app",
     "slot": "app-screen",
     "gridSpec": "grid-cols-12 gap-5; left col-span-4 pending agent runs queue; right col-span-8 exact JSON/SQL diff block, blast-radius summary, and Approve/Reject action bar.",
-    "domSkeleton": "<div class=\"grid grid-cols-12 gap-5 min-h-[540px]\">\n  <aside class=\"col-span-12 lg:col-span-4\">Pending Agent Runs</aside>\n  <section class=\"col-span-12 lg:col-span-8\">Exact Diff Block + Blast Radius + Approve / Reject</section>\n</div>",
+    "domSkeleton": "<div className=\"grid min-h-[540px] grid-cols-12 gap-5 text-[var(--foreground)]\">\n  <aside className=\"sc-surface col-span-12 overflow-hidden rounded-xl lg:col-span-4\">\n    <div className=\"border-b border-[var(--border)] px-4 py-3 font-mono text-xs uppercase text-[var(--muted-foreground)]\">Paused Agent Runs ({runs.length})</div>\n    <div className=\"divide-y divide-[var(--border)]\">\n      {runs.map((r) => (<button key={r.id} type=\"button\" onClick={() => setSelected(r.id)} className=\"sc-row-interactive flex w-full flex-col gap-1 px-4 py-3 text-left\"><div className=\"flex items-center justify-between text-xs font-semibold\"><span>{r.tool}</span><span className=\"font-mono text-[11px] text-[var(--accent)]\">{r.risk}</span></div><div className=\"font-mono text-[11px] text-[var(--muted-foreground)]\">{r.scope}</div></button>))}\n    </div>\n  </aside>\n  <section className=\"sc-surface-elevated col-span-12 flex flex-col justify-between rounded-xl p-5 lg:col-span-8\">\n    <div className=\"space-y-4\">\n      <div className=\"flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3\">\n        <div><h2 className=\"text-sm font-semibold\">{activeRun.title}</h2><p className=\"font-mono text-xs text-[var(--muted-foreground)]\">Blast radius: {activeRun.blastRadius}</p></div>\n        <span className=\"rounded-full border border-[var(--border)] px-2.5 py-1 font-mono text-xs\">{activeRun.agentId}</span>\n      </div>\n      <pre className=\"overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 font-mono text-xs leading-relaxed\"><code>{activeRun.diffPayload}</code></pre>\n    </div>\n    <div className=\"mt-5 flex items-center justify-end gap-3 border-t border-[var(--border)] pt-4\">\n      <button type=\"button\" onClick={() => onReject(activeRun.id)} className=\"sc-btn-ghost h-9 rounded-lg px-4 text-xs font-medium\">Reject Mutation</button>\n      <button type=\"button\" onClick={() => onApprove(activeRun.id)} className=\"sc-btn-primary h-9 rounded-lg px-4 text-xs font-medium\">Approve & Execute</button>\n    </div>\n  </section>\n</div>",
     "requiredStates": [
       "default",
       "loading",
@@ -547,8 +913,11 @@
       "error",
       "success"
     ],
-    "recommendedTechniques": [],
-    "referenceComponentId": "blueprint:task-blueprints",
+    "recommendedTechniques": [
+      "tech:8-in-page-product-ui-mockup-app-window-chrome",
+      "tech:7-selectable-chip-group-with-spring-check-and-auto-height-summar"
+    ],
+    "referenceComponentId": "comp:blueprints:task-blueprints",
     "summary": "Governance screen for autonomous agents displaying exact mutation diffs, cost/blast radius, and explicit human sign-off.",
     "tags": [
       "ai",
@@ -558,6 +927,22 @@
       "diff",
       "inbox",
       "app"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:motion-primitives/transition-panel",
+      "upstream:magicui/terminal"
+    ],
+    "choreography": {
+      "loadTimeline": "Instant 4/8 governance split mount focusing the first paused agent mutation.",
+      "scrollOrSpatial": "Left col-span-4 paused agent run queue with risk badges; right col-span-8 exact JSON/SQL diff block, blast-radius summary, and sticky Approve / Reject action bar.",
+      "microInteractions": "Approving or rejecting logs an immediate audit toast/banner and smoothly advances focus to the next paused run; keyboard shortcuts 'A' / 'R' optional."
+    },
+    "uxMechanics": [
+      "Always show exact tool name, target tenant/blast radius, and verbatim payload diff BEFORE the Approve/Reject buttons.",
+      "Keep Approve and Reject visually unambiguous with explicit action verbs.",
+      "Provide an unmistakable Inbox-Zero empty state when 0 agent runs are waiting.",
+      "Surface network/policy validation errors inline above the decision bar with Retry."
     ]
   },
   {
@@ -566,85 +951,7 @@
     "surface": "app",
     "slot": "app-screen",
     "gridSpec": "Top usage burn progress bar + inline hard monthly spend-cap editor (with declined-card retry banner in error state) above a 1px hairline tabular invoice ledger.",
-    "domSkeleton": "<div class=\"space-y-5 min-h-[540px]\">\n  <section class=\"rounded-xl border border-[var(--border)] bg-[var(--card)] p-5\">Usage Burn Bar + Hard Spend Cap Input + Save</section>\n  <section class=\"rounded-xl border border-[var(--border)] bg-[var(--card)]\">Tabular Invoice Ledger (ID · Date · Amount · Status)</section>\n</div>",
-    "requiredStates": [
-      "default",
-      "loading",
-      "empty",
-      "error",
-      "success"
-    ],
-    "recommendedTechniques": [],
-    "referenceComponentId": "blueprint:task-blueprints",
-    "summary": "Stripe/Polar-caliber billing & usage screen combining live spend-limit guardrails with a crisp invoice history table.",
-    "tags": [
-      "billing",
-      "invoices",
-      "spend",
-      "fintech",
-      "saas",
-      "app"
-    ]
-  },
-  {
-    "id": "screen-kanban-pipeline",
-    "title": "Multi-Column Issue/Deal Kanban Pipeline",
-    "surface": "app",
-    "slot": "app-screen",
-    "gridSpec": "Horizontal scrollable 4-column board (Backlog / In Progress / Review / Done) with count badges, quick-add trigger, and slide-over detail drawer.",
-    "domSkeleton": "<div class=\"flex gap-4 overflow-x-auto pb-4 min-h-[540px]\">\n  <div class=\"w-72 shrink-0 rounded-xl border border-[var(--border)] bg-[var(--muted)] p-3\">Column Header + Count -> Task Cards</div>\n</div>",
-    "requiredStates": [
-      "default",
-      "loading",
-      "empty",
-      "error",
-      "success"
-    ],
-    "recommendedTechniques": [],
-    "referenceComponentId": "admin:power-data-table",
-    "summary": "Keyboard-friendly multi-column Kanban pipeline with crisp density, priority indicators, and zero visual clutter.",
-    "tags": [
-      "kanban",
-      "pipeline",
-      "issues",
-      "crm",
-      "board",
-      "app"
-    ]
-  },
-  {
-    "id": "screen-llm-trace-inspector",
-    "title": "LLM / API Trace Table + Slide-Over Payload Inspector",
-    "surface": "app",
-    "slot": "app-screen",
-    "gridSpec": "Top latency/token filter bar -> dense monospace trace table (Trace ID, Model, Latency p95, Tokens, Cost, Status) -> right slide-over JSON prompt/response viewer.",
-    "domSkeleton": "<div class=\"grid grid-cols-12 gap-4 min-h-[540px]\">\n  <section class=\"col-span-12 lg:col-span-8\">Filter Toolbar + Monospace Trace Rows</section>\n  <aside class=\"col-span-12 lg:col-span-4\">Selected Trace JSON Payload & Timing Waterfall</aside>\n</div>",
-    "requiredStates": [
-      "default",
-      "loading",
-      "empty",
-      "error",
-      "success"
-    ],
-    "recommendedTechniques": [],
-    "referenceComponentId": "admin:ai-agent-ops",
-    "summary": "Observability screen for AI & API teams inspecting request latency, token burn, tool calls, and raw JSON payloads.",
-    "tags": [
-      "logs",
-      "traces",
-      "llm",
-      "observability",
-      "devtools",
-      "app"
-    ]
-  },
-  {
-    "id": "screen-onboarding-live-preview",
-    "title": "4-Step Guided Onboarding + Live Workspace Preview",
-    "surface": "app",
-    "slot": "flow",
-    "gridSpec": "grid-cols-12; left col-span-6 step progress bar + focused 1-question-per-step form; right col-span-6 live miniature workspace preview updating on every keystroke.",
-    "domSkeleton": "<div class=\"grid grid-cols-12 gap-6 min-h-[540px]\">\n  <section class=\"col-span-12 lg:col-span-6\">Step 1..4 Progress + Focused Form Inputs</section>\n  <aside class=\"col-span-12 lg:col-span-6\">Live Interactive Preview Mirroring User Input</aside>\n</div>",
+    "domSkeleton": "<div className=\"min-h-[540px] space-y-5 text-[var(--foreground)]\">\n  <section className=\"sc-surface rounded-xl p-5\">\n    <div className=\"flex flex-wrap items-end justify-between gap-4\">\n      <div><div className=\"font-mono text-xs uppercase text-[var(--muted-foreground)]\">Monthly Spend Guardrail</div><div className=\"mt-1 font-mono text-2xl font-semibold tabular-nums\">{currentSpend} <span className=\"text-sm font-normal text-[var(--muted-foreground)]\">/ {hardCap} cap</span></div></div>\n      <form onSubmit={onSaveCap} className=\"flex items-center gap-2\">\n        <input type=\"number\" value={capInput} onChange={(e) => setCapInput(e.target.value)} className=\"h-9 w-32 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 font-mono text-xs tabular-nums\" />\n        <button type=\"submit\" className=\"sc-btn-primary h-9 rounded-lg px-4 text-xs font-medium\">Save cap</button>\n      </form>\n    </div>\n    <div className=\"mt-4 h-2 overflow-hidden rounded-full bg-[var(--muted)]\"><div className=\"h-full rounded-full bg-[var(--accent)] transition-all duration-400\" style={{ width: burnPct + \"%\" }} /></div>\n  </section>\n  <section className=\"sc-surface overflow-hidden rounded-xl\">\n    <header className=\"border-b border-[var(--border)] px-5 py-3 text-xs font-semibold\">Invoice Ledger</header>\n    <table className=\"w-full border-collapse text-left text-xs\">\n      <thead className=\"border-b border-[var(--border)] bg-[var(--muted)] font-mono text-[11px] text-[var(--muted-foreground)]\"><tr><th className=\"px-5 py-2.5\">Invoice</th><th className=\"px-5 py-2.5\">Date</th><th className=\"px-5 py-2.5 text-right\">Amount</th><th className=\"px-5 py-2.5\">Status</th></tr></thead>\n      <tbody className=\"divide-y divide-[var(--border)]\">{invoices.map((inv) => (<tr key={inv.id} className=\"sc-row-interactive\"><td className=\"px-5 py-3 font-mono\">{inv.id}</td><td className=\"px-5 py-3 text-[var(--muted-foreground)]\">{inv.date}</td><td className=\"px-5 py-3 text-right font-mono tabular-nums\">{inv.amount}</td><td className=\"px-5 py-3 font-mono\">{inv.status}</td></tr>))}</tbody>\n    </table>\n  </section>\n</div>",
     "requiredStates": [
       "default",
       "loading",
@@ -653,9 +960,142 @@
       "success"
     ],
     "recommendedTechniques": [
-      "selectable-chip-group-with-spring-check"
+      "tech:13-count-up-statistics-counter-preloader",
+      "tech:1-viewport-triggered-staggered-reveal-directional-corner-decor"
     ],
-    "referenceComponentId": "funnel:onboarding-flow",
+    "referenceComponentId": "comp:blueprints:task-blueprints",
+    "summary": "Stripe/Polar-caliber billing & usage screen combining live spend-limit guardrails with a crisp invoice history table.",
+    "tags": [
+      "billing",
+      "invoices",
+      "spend",
+      "fintech",
+      "saas",
+      "app"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:magicui/number-ticker"
+    ],
+    "choreography": {
+      "loadTimeline": "Instant mount with smooth 400ms width transition on the monthly burn progress bar.",
+      "scrollOrSpatial": "Top hard spend-cap guardrail card (current burn vs cap + inline input & Save + declined-card recovery banner) stacked over a 1px hairline tabular invoice ledger.",
+      "microInteractions": "Inline validation clears immediately on valid input; Save shows optimistic 'Saved' confirmation; declined invoice retry operates inline without burying errors in a fleeting toast."
+    },
+    "uxMechanics": [
+      "Place current spend and hard monthly cap side-by-side with tabular-nums currency formatting.",
+      "Render inline payment-recovery banner with a direct Retry Payment button in error state.",
+      "Keep invoice rows hairline-divided with monospace Invoice ID, date, right-aligned amount, status pill, and download link.",
+      "Support all 5 states cleanly (default, loading, empty first-month ledger, declined-card error, cap-saved success)."
+    ]
+  },
+  {
+    "id": "screen-kanban-pipeline",
+    "title": "Multi-Column Issue/Deal Kanban Pipeline",
+    "surface": "app",
+    "slot": "app-screen",
+    "gridSpec": "Horizontal scrollable 4-column board (Backlog / In Progress / Review / Done) with count badges, quick-add trigger, and slide-over detail drawer.",
+    "domSkeleton": "<div className=\"flex min-h-[540px] gap-4 overflow-x-auto snap-x pb-4 text-[var(--foreground)]\">\n  {columns.map((col) => (\n    <section key={col.id} className=\"flex w-72 shrink-0 snap-start flex-col rounded-xl border border-[var(--border)] bg-[var(--muted)] p-3\">\n      <header className=\"mb-3 flex items-center justify-between px-1\">\n        <span className=\"text-xs font-semibold\">{col.title}</span>\n        <span className=\"rounded-full bg-[var(--card)] px-2 py-0.5 font-mono text-[11px] tabular-nums\">{col.items.length}</span>\n      </header>\n      <div className=\"flex-1 space-y-2.5\">\n        {col.items.map((card) => (\n          <article key={card.id} onClick={() => onInspect(card.id)} className=\"sc-surface cursor-pointer rounded-xl p-3.5 transition-transform duration-150 hover:-translate-y-0.5 hover:border-[var(--accent)]\">\n            <div className=\"flex items-center justify-between font-mono text-[11px] text-[var(--muted-foreground)]\"><span>{card.code}</span><span className=\"tabular-nums\">{card.value}</span></div>\n            <div className=\"mt-1.5 text-xs font-medium leading-snug\">{card.title}</div>\n          </article>\n        ))}\n      </div>\n      <button type=\"button\" onClick={() => onQuickAdd(col.id)} className=\"mt-3 rounded-lg border border-dashed border-[var(--border)] py-2 text-xs text-[var(--muted-foreground)] hover:border-[var(--accent)] hover:text-[var(--foreground)]\">+ Add item</button>\n    </section>\n  ))}\n</div>",
+    "requiredStates": [
+      "default",
+      "loading",
+      "empty",
+      "error",
+      "success"
+    ],
+    "recommendedTechniques": [
+      "tech:9-desktop-grid-that-becomes-a-mobile-scroll-snap-rail",
+      "tech:7-selectable-chip-group-with-spring-check-and-auto-height-summar"
+    ],
+    "referenceComponentId": "comp:admin:power-data-table",
+    "summary": "Keyboard-friendly multi-column Kanban pipeline with crisp density, priority indicators, and zero visual clutter.",
+    "tags": [
+      "kanban",
+      "pipeline",
+      "issues",
+      "crm",
+      "board",
+      "app"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:motion-primitives/animated-group"
+    ],
+    "choreography": {
+      "loadTimeline": "Fast 0..240ms 4-column board mount with crisp count pills.",
+      "scrollOrSpatial": "Horizontal scrollable 4-column pipeline (Backlog · In Progress · Review · Done) with snap-x on mobile and a slide-over detail drawer when clicking any card.",
+      "microInteractions": "Advancing a card stage smoothly updates column count badges and highlights the moved card for 400ms; quick-add inline input appears cleanly at column bottom."
+    },
+    "uxMechanics": [
+      "Keep each card compact (ID, title, priority dot, owner/amount, 1-click stage advance) to prevent bloated vertical sprawl.",
+      "Display live item count and tabular stage total value in each column header.",
+      "Provide explicit keyboard/button stage transition in addition to drag-and-drop for accessibility.",
+      "Handle empty columns cleanly with a quiet dashed drop target."
+    ]
+  },
+  {
+    "id": "screen-llm-trace-inspector",
+    "title": "LLM / API Trace Table + Slide-Over Payload Inspector",
+    "surface": "app",
+    "slot": "app-screen",
+    "gridSpec": "Top latency/token filter bar -> dense monospace trace table (Trace ID, Model, Latency p95, Tokens, Cost, Status) -> right slide-over JSON prompt/response viewer.",
+    "domSkeleton": "<div className=\"grid min-h-[540px] grid-cols-12 gap-4 text-[var(--foreground)]\">\n  <section className=\"sc-surface col-span-12 overflow-hidden rounded-xl lg:col-span-8\">\n    <div className=\"flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3\">\n      <div className=\"flex gap-1.5\">{[\"All\", \"Errors\", \"Slow >1s\"].map((f) => (<button key={f} type=\"button\" onClick={() => setFilter(f)} className=\"rounded-md border border-[var(--border)] px-2.5 py-1 font-mono text-xs\">{f}</button>))}</div>\n      <span className=\"font-mono text-xs tabular-nums text-[var(--muted-foreground)]\">p95: {p95Ms}ms</span>\n    </div>\n    <table className=\"w-full border-collapse text-left font-mono text-xs\">\n      <thead className=\"border-b border-[var(--border)] bg-[var(--muted)] text-[11px] text-[var(--muted-foreground)]\"><tr><th className=\"px-4 py-2\">Trace</th><th className=\"px-4 py-2\">Model</th><th className=\"px-4 py-2 text-right\">Latency</th><th className=\"px-4 py-2 text-right\">Tokens</th><th className=\"px-4 py-2\">Status</th></tr></thead>\n      <tbody className=\"divide-y divide-[var(--border)]\">{traces.map((t) => (<tr key={t.id} onClick={() => setSelected(t.id)} className=\"sc-row-interactive cursor-pointer\"><td className=\"px-4 py-2.5\">{t.id}</td><td className=\"px-4 py-2.5\">{t.model}</td><td className=\"px-4 py-2.5 text-right tabular-nums\">{t.ms}ms</td><td className=\"px-4 py-2.5 text-right tabular-nums\">{t.tokens}</td><td className=\"px-4 py-2.5\">{t.status}</td></tr>))}</tbody>\n    </table>\n  </section>\n  <aside className=\"sc-surface-elevated col-span-12 flex flex-col rounded-xl p-4 lg:col-span-4\">\n    <div className=\"flex items-center justify-between border-b border-[var(--border)] pb-2.5 font-mono text-xs\"><span>{activeTrace.id}</span><button type=\"button\" onClick={copyJson} className=\"rounded border border-[var(--border)] px-2 py-0.5 text-[11px]\">Copy JSON</button></div>\n    <div className=\"my-3 space-y-2\">{activeTrace.spans.map((s) => (<div key={s.name} className=\"space-y-1 font-mono text-[11px]\"><div className=\"flex justify-between\"><span>{s.name}</span><span className=\"tabular-nums\">{s.ms}ms</span></div><div className=\"h-1.5 rounded-full bg-[var(--muted)]\"><div className=\"h-full rounded-full bg-[var(--accent)]\" style={{ width: s.pct + \"%\" }} /></div></div>))}</div>\n    <pre className=\"flex-1 overflow-auto rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 font-mono text-[11px]\"><code>{activeTrace.json}</code></pre>\n  </aside>\n</div>",
+    "requiredStates": [
+      "default",
+      "loading",
+      "empty",
+      "error",
+      "success"
+    ],
+    "recommendedTechniques": [
+      "tech:8-in-page-product-ui-mockup-app-window-chrome",
+      "tech:13-count-up-statistics-counter-preloader"
+    ],
+    "referenceComponentId": "comp:admin:ai-agent-ops",
+    "summary": "Observability screen for AI & API teams inspecting request latency, token burn, tool calls, and raw JSON payloads.",
+    "tags": [
+      "logs",
+      "traces",
+      "llm",
+      "observability",
+      "devtools",
+      "app"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:magicui/terminal"
+    ],
+    "choreography": {
+      "loadTimeline": "Instant 8/4 observability split mount with monospace trace rows and active timing waterfall.",
+      "scrollOrSpatial": "Left col-span-8 filter bar + dense monospace trace table (Trace ID · Model · Latency · Tokens · Cost · Status); right col-span-4 live span waterfall + raw JSON payload inspector.",
+      "microInteractions": "Selecting a trace row immediately highlights its active border and animates the right timing waterfall bars (220ms ease-out)."
+    },
+    "uxMechanics": [
+      "Render every Trace ID, latency (ms), token count, and dollar cost in tabular-nums monospace.",
+      "Include status/latency filter chips (All · Errors · Slow >1s) above the table.",
+      "Show a visual span timing waterfall above the raw JSON prompt/response tabs.",
+      "Include a 1-click Copy JSON button in the inspector header."
+    ]
+  },
+  {
+    "id": "screen-onboarding-live-preview",
+    "title": "4-Step Guided Onboarding + Live Workspace Preview",
+    "surface": "app",
+    "slot": "flow",
+    "gridSpec": "grid-cols-12; left col-span-6 step progress bar + focused 1-question-per-step form; right col-span-6 live miniature workspace preview updating on every keystroke.",
+    "domSkeleton": "<div className=\"grid min-h-[540px] grid-cols-12 gap-6 text-[var(--foreground)]\">\n  <section className=\"sc-surface col-span-12 flex flex-col justify-between rounded-2xl p-6 lg:col-span-6\">\n    <div>\n      <div className=\"flex items-center justify-between font-mono text-xs text-[var(--muted-foreground)]\"><span>STEP {step + 1} OF 4</span><span>{Math.round(((step + 1) / 4) * 100)}%</span></div>\n      <div className=\"mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--muted)]\"><div className=\"h-full rounded-full bg-[var(--accent)] transition-all duration-300\" style={{ width: ((step + 1) * 25) + \"%\" }} /></div>\n      <h1 className=\"mt-6 text-xl font-semibold tracking-tight\">{steps[step].title}</h1>\n      <div className=\"mt-5 space-y-4\">{ActiveStepInputsAndSpringChips}</div>\n    </div>\n    <div className=\"mt-8 flex items-center justify-between border-t border-[var(--border)] pt-4\">\n      <button type=\"button\" onClick={prev} disabled={step === 0} className=\"sc-btn-ghost h-9 rounded-lg px-4 text-xs\">Back</button>\n      <button type=\"button\" onClick={next} className=\"sc-btn-primary h-9 rounded-lg px-5 text-xs font-medium\">{step === 3 ? \"Create workspace\" : \"Continue\"}</button>\n    </div>\n  </section>\n  <aside className=\"sc-surface-elevated col-span-12 flex flex-col rounded-2xl p-6 lg:col-span-6\">\n    <div className=\"font-mono text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]\">Live Workspace Preview</div>\n    <div className=\"mt-4 flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4\">{LiveMirroredWorkspacePreview}</div>\n  </aside>\n</div>",
+    "requiredStates": [
+      "default",
+      "loading",
+      "empty",
+      "error",
+      "success"
+    ],
+    "recommendedTechniques": [
+      "tech:7-selectable-chip-group-with-spring-check-and-auto-height-summar",
+      "tech:8-in-page-product-ui-mockup-app-window-chrome"
+    ],
+    "referenceComponentId": "comp:funnel:onboarding-flow",
     "summary": "High-activation SaaS setup wizard showing the user's configured workspace come alive in real time as they type.",
     "tags": [
       "onboarding",
@@ -664,6 +1104,21 @@
       "activation",
       "flow",
       "app"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:motion-primitives/transition-panel"
+    ],
+    "choreography": {
+      "loadTimeline": "Fast 0..240ms split wizard mount with smooth top progress bar.",
+      "scrollOrSpatial": "6/6 split: left col-span-6 focused 1-question-per-step form with spring chip selectors; right col-span-6 live miniature workspace preview updating instantaneously on every keystroke.",
+      "microInteractions": "Advancing steps slides form content horizontally (220ms expo-out) while the right preview highlights the newly configured region with a 1px accent pulse."
+    },
+    "uxMechanics": [
+      "Mirror workspace name, accent color, and selected role/modules live in the right-hand miniature workspace preview.",
+      "Keep each step to 1–2 focused inputs so activation feels effortless.",
+      "Allow Back navigation without losing previously entered form state.",
+      "Validate inputs inline before enabling the final Create Workspace submit."
     ]
   },
   {
@@ -672,15 +1127,18 @@
     "surface": "app",
     "slot": "flow",
     "gridSpec": "grid-cols-12 min-h-[560px]; left col-span-6 ambient visual + customer quote + uptime badge; right col-span-6 OAuth buttons + email + interactive 6-digit OTP auto-advance inputs.",
-    "domSkeleton": "<div class=\"grid grid-cols-12 min-h-[560px] rounded-3xl border border-[var(--border)] overflow-hidden\">\n  <aside class=\"col-span-12 lg:col-span-6\">Brand + Uptime + Customer Quote</aside>\n  <section class=\"col-span-12 lg:col-span-6\">OAuth SSO -> Email -> 6-Digit OTP Verification</section>\n</div>",
+    "domSkeleton": "<div className=\"grid min-h-[560px] grid-cols-12 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]\">\n  <aside className=\"hidden flex-col justify-between border-r border-[var(--border)] bg-[var(--muted)] p-8 md:col-span-6 md:flex\">\n    <div className=\"flex items-center justify-between font-mono text-xs\"><span>{BrandName}</span><span className=\"text-[var(--accent)]\">99.99% UPTIME</span></div>\n    <blockquote className=\"space-y-3\"><p className=\"text-lg font-medium leading-snug\">“{CustomerQuote}”</p><footer className=\"font-mono text-xs text-[var(--muted-foreground)]\">{QuoteAuthor}</footer></blockquote>\n  </aside>\n  <section className=\"col-span-12 flex flex-col justify-center p-8 md:col-span-6\">\n    <div className=\"mx-auto w-full max-w-sm space-y-5\">\n      <div><h1 className=\"text-xl font-semibold tracking-tight\">Sign in to {BrandName}</h1><p className=\"mt-1 text-xs text-[var(--muted-foreground)]\">Continue with SSO or 6-digit verification code.</p></div>\n      <div className=\"grid grid-cols-2 gap-2.5\"><button type=\"button\" onClick={onGoogle} className=\"sc-btn-ghost h-10 rounded-lg text-xs font-medium\">Google</button><button type=\"button\" onClick={onGithub} className=\"sc-btn-ghost h-10 rounded-lg text-xs font-medium\">GitHub</button></div>\n      <div className=\"grid grid-cols-6 gap-2\">{otp.map((d, i) => (<input key={i} maxLength={1} value={d} onChange={(e) => onOtpChange(i, e.target.value)} className=\"h-12 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center font-mono text-base font-semibold outline-none focus:border-[var(--accent)]\" />))}</div>\n      <button type=\"button\" onClick={onVerify} className=\"sc-btn-primary h-10 w-full rounded-lg text-xs font-medium\">Verify & Continue</button>\n    </div>\n  </section>\n</div>",
     "requiredStates": [
       "default",
       "loading",
       "error",
       "success"
     ],
-    "recommendedTechniques": [],
-    "referenceComponentId": "funnel:auth-screens",
+    "recommendedTechniques": [
+      "tech:2-frosted-glass-ui-kit-over-video-chips-accent-badge-numbered-pa",
+      "tech:1-staggered-blur-rise-load-choreography-settle-zoom-media"
+    ],
+    "referenceComponentId": "comp:funnel:auth-screens",
     "summary": "Conversion-tested split authentication screen with OAuth, passwordless email, and 6-digit OTP verification.",
     "tags": [
       "auth",
@@ -689,6 +1147,22 @@
       "oauth",
       "flow",
       "app"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:eldoraui/clerk-otp",
+      "upstream:magicui/border-beam"
+    ],
+    "choreography": {
+      "loadTimeline": "0ms balanced split card -> 120ms left ambient proof panel -> 180ms right OAuth/email/OTP form focus.",
+      "scrollOrSpatial": "Left col-span-6 ambient proof column (brand mark, uptime telemetry, customer quote); right col-span-6 OAuth SSO + email + auto-advancing 6-digit monospace OTP inputs.",
+      "microInteractions": "OTP cells auto-advance on keystroke, support paste of full 6-digit code, and shake subtly (260ms) with inline recovery message on invalid code."
+    },
+    "uxMechanics": [
+      "Support full 6-digit clipboard paste into the first OTP input cell.",
+      "Auto-focus next cell on digit entry and previous cell on Backspace.",
+      "Display explicit loading spinner on submit and clear inline invalid/expired code recovery with Resend timer.",
+      "Hide left ambient column gracefully on narrow mobile viewports (<768px) to keep auth above the fold."
     ]
   },
   {
@@ -697,15 +1171,18 @@
     "surface": "app",
     "slot": "flow",
     "gridSpec": "Centered max-w-md card on calm canvas; email input auto-detecting enterprise SSO domains (@acme.com) + WebAuthn Passkey / Touch ID button.",
-    "domSkeleton": "<div class=\"grid min-h-[560px] place-items-center p-6\">\n  <div class=\"w-full max-w-md rounded-3xl border border-[var(--border)] bg-[var(--card)] p-8\">Mark -> Email (SAML Auto-Detect) -> Passkey Button</div>\n</div>",
+    "domSkeleton": "<div className=\"grid min-h-[560px] place-items-center bg-[var(--background)] p-6 text-[var(--foreground)]\">\n  <div className=\"sc-surface-elevated w-full max-w-md space-y-5 rounded-2xl p-8\">\n    <div><div className=\"font-mono text-xs text-[var(--accent)]\">{BrandName}</div><h1 className=\"mt-2 text-xl font-semibold tracking-tight\">Enterprise Sign In</h1></div>\n    <form onSubmit={onSubmit} className=\"space-y-3\">\n      <label className=\"block text-xs font-medium\">Work email<input type=\"email\" value={email} onChange={onEmailChange} placeholder=\"name@company.com\" className=\"mt-1.5 h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-sm outline-none focus:border-[var(--accent)]\" /></label>\n      {ssoDomain && <div className=\"rounded-lg border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-3 py-2 font-mono text-xs text-[var(--accent)]\">SAML SSO detected for {ssoDomain}</div>}\n      <button type=\"submit\" className=\"sc-btn-primary h-10 w-full rounded-lg text-xs font-medium\">{ssoDomain ? \"Continue with SAML SSO\" : \"Continue with Email\"}</button>\n    </form>\n    <div className=\"border-t border-[var(--border)] pt-4\"><button type=\"button\" onClick={onPasskey} className=\"sc-btn-ghost h-10 w-full rounded-lg text-xs font-medium\">Sign in with Passkey / Touch ID</button></div>\n  </div>\n</div>",
     "requiredStates": [
       "default",
       "loading",
       "error",
       "success"
     ],
-    "recommendedTechniques": [],
-    "referenceComponentId": "funnel:auth-screens",
+    "recommendedTechniques": [
+      "tech:1-staggered-blur-rise-load-choreography-settle-zoom-media",
+      "tech:3-premium-button-finishes-liquid-metal-sweep-shine-halo-pill-jew"
+    ],
+    "referenceComponentId": "comp:funnel:auth-screens",
     "summary": "Clean Clerk-style enterprise sign-in card supporting automatic SAML SSO routing and hardware Passkeys.",
     "tags": [
       "auth",
@@ -715,6 +1192,21 @@
       "enterprise",
       "flow",
       "app"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:eldoraui/clerk-otp"
+    ],
+    "choreography": {
+      "loadTimeline": "Fast 0..220ms centered enterprise card fade-up (y 10px->0) with email auto-focus.",
+      "scrollOrSpatial": "Calm centered max-w-md card with inline SAML domain detection badge that smoothly reveals enterprise SSO button when a corporate email domain is entered.",
+      "microInteractions": "Inline SAML detection pill animates open in 180ms; Passkey / Touch ID button sits cleanly below with clear hardware icon."
+    },
+    "uxMechanics": [
+      "Auto-detect corporate domains inline without forcing extra page reloads.",
+      "Offer WebAuthn Passkey / Touch ID as a first-class passwordless action.",
+      "Keep error messages inline directly beneath the email input with accessible aria-live.",
+      "Use one primary CTA style so the user's eye lands immediately on the next step."
     ]
   },
   {
@@ -723,7 +1215,7 @@
     "surface": "app",
     "slot": "app-screen",
     "gridSpec": "Compact in-app plan upgrade header with live seat count slider and transparent proration math over 3 calm plan cards.",
-    "domSkeleton": "<div class=\"space-y-6 min-h-[540px]\">\n  <header class=\"flex justify-between\">Current Plan + Seat Slider + Monthly Math</header>\n  <div class=\"grid gap-4 md:grid-cols-3\">3 Plan Cards with Consistent Upgrade CTA</div>\n</div>",
+    "domSkeleton": "<div className=\"min-h-[540px] space-y-6 text-[var(--foreground)]\">\n  <header className=\"sc-surface flex flex-wrap items-center justify-between gap-4 rounded-xl p-5\">\n    <div><div className=\"font-mono text-xs text-[var(--muted-foreground)]\">CURRENT PLAN: {currentPlan}</div><h2 className=\"mt-1 text-base font-semibold\">Estimate seats & proration</h2></div>\n    <div className=\"flex items-center gap-4\"><input type=\"range\" min={1} max={100} value={seats} onChange={(e) => setSeats(Number(e.target.value))} className=\"w-44 accent-[var(--accent)]\" /><span className=\"font-mono text-sm font-semibold tabular-nums\">{seats} seats</span></div>\n  </header>\n  <div className=\"grid gap-4 md:grid-cols-3\">\n    {plans.map((p) => (\n      <article key={p.id} className={\"flex flex-col justify-between rounded-xl p-5 \" + (p.recommended ? \"sc-surface-elevated border-[var(--accent)]\" : \"sc-surface\")}>\n        <div><h3 className=\"text-sm font-semibold\">{p.name}</h3><div className=\"mt-3 font-mono text-2xl font-semibold tabular-nums\">{p.total}</div><ul className=\"mt-4 space-y-1.5 text-xs text-[var(--muted-foreground)]\">{p.perks.map((x) => (<li key={x}>• {x}</li>))}</ul></div>\n        <button type=\"button\" onClick={() => onUpgrade(p.id)} className={(p.recommended ? \"sc-btn-primary\" : \"sc-btn-ghost\") + \" mt-5 h-9 w-full rounded-lg text-xs font-medium\"}>Upgrade to {p.name}</button>\n      </article>\n    ))}\n  </div>\n</div>",
     "requiredStates": [
       "default",
       "loading",
@@ -731,8 +1223,11 @@
       "error",
       "success"
     ],
-    "recommendedTechniques": [],
-    "referenceComponentId": "blueprint:task-blueprints",
+    "recommendedTechniques": [
+      "tech:13-count-up-statistics-counter-preloader",
+      "tech:7-selectable-chip-group-with-spring-check-and-auto-height-summar"
+    ],
+    "referenceComponentId": "comp:blueprints:task-blueprints",
     "summary": "In-app billing upgrade screen with live seat calculation and clear feature deltas.",
     "tags": [
       "pricing",
@@ -741,6 +1236,21 @@
       "billing",
       "saas",
       "app"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:magicui/number-ticker"
+    ],
+    "choreography": {
+      "loadTimeline": "Instant in-app billing upgrade header + 3 calm plan cards with live proration bar.",
+      "scrollOrSpatial": "Compact seat slider header showing real-time prorated charge today over 3 balanced plan cards.",
+      "microInteractions": "Dragging seat slider smoothly updates monthly total and proration delta in tabular monospace."
+    },
+    "uxMechanics": [
+      "Show exact current plan badge and transparent proration math before confirming upgrade.",
+      "Keep CTA wording consistent across all upgradeable plans.",
+      "Provide inline billing-error recovery and upgrade-confirmed success banner.",
+      "Use tabular-nums on all seat counts and dollar figures."
     ]
   },
   {
@@ -749,7 +1259,7 @@
     "surface": "app",
     "slot": "app-screen",
     "gridSpec": "grid-cols-12 gap-5; left col-span-7 copyable curl/SDK trigger + 3 activation milestones; right col-span-5 live incoming webhook JSON event inspector.",
-    "domSkeleton": "<div class=\"grid grid-cols-12 gap-5 min-h-[540px]\">\n  <section class=\"col-span-12 lg:col-span-7\">Copyable curl Command + 3 Milestones + Simulate Button</section>\n  <aside class=\"col-span-12 lg:col-span-5\">Live Incoming Webhook JSON Payload Inspector</aside>\n</div>",
+    "domSkeleton": "<div className=\"grid min-h-[540px] grid-cols-12 gap-5 text-[var(--foreground)]\">\n  <section className=\"sc-surface col-span-12 space-y-5 rounded-xl p-5 lg:col-span-7\">\n    <div className=\"flex items-center justify-between\"><h2 className=\"text-sm font-semibold\">Send Your First Event</h2><button type=\"button\" onClick={onCopyCurl} className=\"rounded-md border border-[var(--border)] px-2.5 py-1 font-mono text-xs\">Copy curl</button></div>\n    <pre className=\"overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 font-mono text-xs\"><code>{curlCommand}</code></pre>\n    <div className=\"space-y-2\">{milestones.map((m) => (<div key={m.id} className=\"flex items-center justify-between rounded-lg border border-[var(--border)] px-3.5 py-2.5 text-xs\"><span>{m.label}</span><span className=\"font-mono text-[var(--accent)]\">{m.done ? \"VERIFIED\" : \"WAITING\"}</span></div>))}</div>\n    <button type=\"button\" onClick={onSimulate} className=\"sc-btn-primary h-9 rounded-lg px-4 text-xs font-medium\">Send Test Event</button>\n  </section>\n  <aside className=\"sc-surface-elevated col-span-12 flex flex-col rounded-xl p-5 lg:col-span-5\">\n    <div className=\"flex items-center justify-between border-b border-[var(--border)] pb-3 font-mono text-xs\"><span>Live Event Stream</span><span className=\"text-[var(--accent)]\">{status}</span></div>\n    <pre className=\"mt-4 flex-1 overflow-auto rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 font-mono text-xs\"><code>{incomingPayload}</code></pre>\n  </aside>\n</div>",
     "requiredStates": [
       "default",
       "loading",
@@ -757,8 +1267,11 @@
       "error",
       "success"
     ],
-    "recommendedTechniques": [],
-    "referenceComponentId": "blueprint:task-blueprints",
+    "recommendedTechniques": [
+      "tech:8-in-page-product-ui-mockup-app-window-chrome",
+      "tech:7-scramble-decode-text-entrance-hover"
+    ],
+    "referenceComponentId": "comp:blueprints:task-blueprints",
     "summary": "Developer activation console verifying first API/webhook event delivery with real-time JSON inspection.",
     "tags": [
       "webhooks",
@@ -767,6 +1280,283 @@
       "onboarding",
       "console",
       "app"
+    ],
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:magicui/terminal"
+    ],
+    "choreography": {
+      "loadTimeline": "Instant 7/5 developer activation split with blinking live-listener pulse indicator.",
+      "scrollOrSpatial": "Left col-span-7 copyable curl/SDK trigger + 3 activation milestones; right col-span-5 live incoming webhook JSON event stream.",
+      "microInteractions": "Clicking 'Send Test Event' animates milestone completion checkmarks (200ms spring) and streams formatted JSON payload into the right inspector."
+    },
+    "uxMechanics": [
+      "Display exact workspace webhook endpoint URL and 1-click copyable curl snippet immediately.",
+      "Distinguish 'Listening for first event' from connection timeout/error with explicit Retry.",
+      "Highlight received HTTP 200 status, latency ms, and JSON payload metadata upon arrival.",
+      "Advance onboarding cleanly once all 3 milestones are verified."
+    ]
+  },
+  {
+    "id": "hero-3d-perspective-product-stage",
+    "title": "3D Perspective-Tilted Product Stage + Specular Border Beam Hero",
+    "surface": "landing",
+    "slot": "hero",
+    "gridSpec": "min-h-screen flex-col items-center; centered sharp H1 + dual CTAs over a 3D perspective-tilted (rotateX 14deg -> 0deg on scroll/hover) live product UI stage wrapped in a specular border beam.",
+    "domSkeleton": "<section className=\"relative min-h-[100dvh] overflow-x-clip bg-[var(--background)] px-6 py-6 text-[var(--foreground)]\">\n  <header className=\"mx-auto flex max-w-7xl items-center justify-between\">{BrandName} · {NavLinks} · {PrimaryCta}</header>\n  <div className=\"mx-auto mt-14 max-w-4xl text-center\">\n    <span data-reveal style={{ \"--stagger\": 0 }} className=\"sc-surface inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-xs\">{Eyebrow}</span>\n    <h1 data-reveal style={{ \"--stagger\": 1 }} className=\"mt-5 text-[clamp(2.5rem,5.6vw,4.6rem)] font-medium leading-[1.03] tracking-[-0.04em]\">{Headline}</h1>\n    <p data-reveal style={{ \"--stagger\": 2 }} className=\"mx-auto mt-4 max-w-xl text-base text-[var(--muted-foreground)]\">{Subcopy}</p>\n    <div data-reveal style={{ \"--stagger\": 3 }} className=\"mt-7 flex justify-center gap-3\">\n      <button type=\"button\" onClick={onStart} className=\"sc-btn-primary h-11 rounded-full px-6 text-sm font-medium\">{PrimaryCta}</button>\n      <button type=\"button\" onClick={onDemo} className=\"sc-btn-ghost h-11 rounded-full px-6 text-sm font-medium\">{SecondaryCta}</button>\n    </div>\n  </div>\n  <div className=\"mx-auto mt-14 max-w-5xl [perspective:1400px]\">\n    <div className=\"sc-surface-elevated relative overflow-hidden rounded-2xl border border-[var(--border)] p-3 transition-transform duration-700 [transform:rotateX(var(--tilt-x,12deg))_scale(var(--stage-scale,0.96))] hover:[transform:rotateX(0deg)_scale(1)]\">\n      <div className=\"flex items-center justify-between border-b border-[var(--border)] px-3 pb-2.5 font-mono text-xs text-[var(--muted-foreground)]\"><span>{AppWindowTitle}</span><span>LIVE STAGE</span></div>\n      <div className=\"min-h-[380px] p-4\">{LiveInteractiveAppCanvas}</div>\n    </div>\n  </div>\n</section>",
+    "requiredStates": [
+      "default"
+    ],
+    "recommendedTechniques": [
+      "tech:1-liquid-glass-surface-gradient-hairline-rim",
+      "tech:8-in-page-product-ui-mockup-app-window-chrome",
+      "tech:1-staggered-blur-rise-load-choreography-settle-zoom-media"
+    ],
+    "referenceComponentId": "comp:perspective-stage",
+    "flagshipSpecId": "spec:facet-glass-hero",
+    "upstreamIds": [
+      "upstream:aceternity/container-scroll-animation",
+      "upstream:magicui/border-beam",
+      "upstream:aceternity/3d-card"
+    ],
+    "choreography": {
+      "loadTimeline": "0ms canvas -> 90ms header -> 170ms centered H1 blur-rise -> 360ms 3D perspective product stage rises from rotateX(18deg) scale(0.92) -> rotateX(12deg) scale(0.96).",
+      "scrollOrSpatial": "Scroll progress 0..0.35 flattens the 3D stage smoothly from rotateX(12deg) -> rotateX(0deg) and scale(0.96 -> 1.0) inside perspective(1400px).",
+      "microInteractions": "Specular border beam orbits the product frame; pointer tilt subtly responds (+/-3deg) on fine pointers; reduced-motion renders flat 0deg stage."
+    },
+    "uxMechanics": [
+      "Keep the 3D product stage genuinely interactive (clickable sidebar/tabs/metrics inside the frame).",
+      "Use subtle top specular rim lighting instead of heavy neon glow orbs.",
+      "Ensure perspective transform settles to crisp 0deg at scroll so body text inside the stage stays razor sharp.",
+      "Flatten 3D tilt automatically on mobile (<768px) for clean vertical scrolling."
+    ],
+    "summary": "SaaS flagship hero presenting a live interactive product stage tilted in 3D perspective that flattens into full focus on scroll.",
+    "tags": [
+      "hero",
+      "3d",
+      "perspective",
+      "stage",
+      "saas",
+      "ai",
+      "border-beam",
+      "landing"
+    ]
+  },
+  {
+    "id": "section-horizontal-scroll-gallery",
+    "title": "300vh Sticky Horizontal Scroll Showcase Track",
+    "surface": "landing",
+    "slot": "section",
+    "gridSpec": "300vh outer sticky runway (NO overflow:hidden on ancestors) -> sticky top-0 h-screen overflow-hidden flex-col -> horizontal translating showcase rail of 4–6 rich interactive/media case cards + bottom progress HUD.",
+    "domSkeleton": "<section ref={runwayRef} className=\"relative h-[300vh] bg-[var(--background)] text-[var(--foreground)]\">\n  <div className=\"sticky top-0 flex h-[100dvh] flex-col justify-between overflow-hidden px-6 py-10 md:px-10\">\n    <header className=\"flex items-end justify-between gap-4\">\n      <div><span className=\"font-mono text-xs uppercase text-[var(--accent)]\">{Eyebrow}</span><h2 className=\"mt-1 text-[clamp(1.8rem,3.6vw,3rem)] font-medium tracking-[-0.03em]\">{SectionTitle}</h2></div>\n      <div className=\"font-mono text-xs tabular-nums text-[var(--muted-foreground)]\">{activeIndex + 1} / {items.length}</div>\n    </header>\n    <div className=\"my-auto flex gap-6 will-change-transform\" style={{ transform: \"translate3d(calc(var(--track-p, 0) * -62%), 0, 0)\" }}>\n      {items.map((item, i) => (\n        <article key={item.id} className=\"sc-surface-elevated flex w-[78vw] max-w-[460px] shrink-0 flex-col justify-between rounded-2xl p-6\">\n          <div className=\"aspect-[16/10] overflow-hidden rounded-xl bg-[var(--muted)]\">{item.visual}</div>\n          <div className=\"mt-5\"><div className=\"font-mono text-xs text-[var(--accent)]\">0{i + 1} · {item.kicker}</div><h3 className=\"mt-1 text-lg font-semibold\">{item.title}</h3><p className=\"mt-1.5 text-xs leading-relaxed text-[var(--muted-foreground)]\">{item.desc}</p></div>\n        </article>\n      ))}\n    </div>\n    <div className=\"h-[2px] w-full overflow-hidden rounded-full bg-[var(--border)]\"><div className=\"h-full origin-left bg-[var(--accent)]\" style={{ transform: \"scaleX(var(--track-p, 0))\" }} /></div>\n  </div>\n</section>",
+    "requiredStates": [
+      "default"
+    ],
+    "recommendedTechniques": [
+      "tech:2-sticky-cinematic-stage-with-css-variable-choreography-scroll-w",
+      "tech:7-media-card-hover-icon-to-label-pill-zoom-frosted-veil",
+      "tech:9-desktop-grid-that-becomes-a-mobile-scroll-snap-rail"
+    ],
+    "referenceComponentId": "comp:scroll:scroll-horizontal-track",
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:motion-primitives/tilt"
+    ],
+    "choreography": {
+      "loadTimeline": "Sticky section locks smoothly as viewport enters; header counter updates in real time.",
+      "scrollOrSpatial": "300vh runway translates the horizontal card rail smoothly via spring-smoothed scrollYProgress with subtle counter-parallax on card imagery.",
+      "microInteractions": "Hovering any showcase card scales its visual 1.04x and highlights the top specular rim; bottom progress hairline tracks 0..100%."
+    },
+    "uxMechanics": [
+      "Never place overflow:hidden on ancestors of the 300vh sticky runway.",
+      "Include an explicit numeric progress indicator (01 / 05) + hairline bar so users know how far through the rail they are.",
+      "Fall back to a native horizontal scroll-snap rail on mobile (<768px) or prefers-reduced-motion.",
+      "Give every showcase card a real visual/interactive preview instead of text-only bullets."
+    ],
+    "summary": "Cinematic 300vh sticky horizontal scroll gallery translating vertical scroll into a smooth showcase rail with live progress HUD.",
+    "tags": [
+      "scroll",
+      "horizontal",
+      "gallery",
+      "showcase",
+      "sticky",
+      "landing",
+      "section"
+    ]
+  },
+  {
+    "id": "section-stacking-cards-story",
+    "title": "Sticky Depth-Scaling Stacking Story Cards",
+    "surface": "landing",
+    "slot": "section",
+    "gridSpec": "Centered max-w-5xl vertical narrative stack; each chapter card is sticky (top: calc(88px + i * 24px)) and smoothly scales 1.0 -> 0.92 with subtle depth dimming as the next card overlaps it.",
+    "domSkeleton": "<section className=\"mx-auto max-w-5xl px-6 py-24 text-[var(--foreground)]\">\n  <header className=\"mb-12 max-w-2xl space-y-2\"><span className=\"font-mono text-xs uppercase text-[var(--accent)]\">{Eyebrow}</span><h2 className=\"text-[clamp(1.9rem,3.6vw,3rem)] font-medium tracking-[-0.03em]\">{SectionTitle}</h2></header>\n  <div className=\"space-y-8\">\n    {chapters.map((ch, i) => (\n      <article key={ch.id} className=\"sc-surface-elevated sticky grid grid-cols-12 gap-6 rounded-2xl p-6 shadow-xl transition-transform duration-300 md:p-8\" style={{ top: (88 + i * 22) + \"px\", transform: \"scale(var(--card-scale-\" + i + \", 1))\" }}>\n        <div className=\"col-span-12 flex flex-col justify-between gap-4 md:col-span-5\">\n          <div><span className=\"font-mono text-xs text-[var(--accent)]\">CHAPTER 0{i + 1}</span><h3 className=\"mt-2 text-2xl font-medium tracking-tight\">{ch.title}</h3><p className=\"mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]\">{ch.desc}</p></div>\n          <div className=\"font-mono text-xs text-[var(--muted-foreground)]\">{ch.metric}</div>\n        </div>\n        <div className=\"col-span-12 min-h-[240px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--muted)] p-4 md:col-span-7\">{ch.visual}</div>\n      </article>\n    ))}\n  </div>\n</section>",
+    "requiredStates": [
+      "default"
+    ],
+    "recommendedTechniques": [
+      "tech:5-sticky-stacking-cards-that-scale-down",
+      "tech:1-viewport-triggered-staggered-reveal-directional-corner-decor"
+    ],
+    "referenceComponentId": "comp:scroll:scroll-stacking-cards",
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:reactbits/spotlight-card"
+    ],
+    "choreography": {
+      "loadTimeline": "Cards mount cleanly with stepped sticky top offsets (88px + index * 22px).",
+      "scrollOrSpatial": "As each subsequent chapter card enters, underlying cards scale progressively from 1.0 -> 0.92 and dim slightly to create physical Z-depth.",
+      "microInteractions": "Each card carries a 1px top specular bevel and live visual/diagram inside its 7-column right pane."
+    },
+    "uxMechanics": [
+      "Limit stack to 3–5 focused chapter cards so total scroll length stays punchy.",
+      "Keep sticky top offset staggered by 20–24px so previous chapter headers stay visible like physical index tabs.",
+      "Never put overflow:hidden on parent wrappers above sticky cards.",
+      "Ensure each card has a real visual/product diagram in its right column."
+    ],
+    "summary": "Physical depth-stacking narrative cards that stick and scale down cleanly as each new product chapter slides over.",
+    "tags": [
+      "scroll",
+      "stacking",
+      "cards",
+      "story",
+      "sticky",
+      "landing",
+      "section"
+    ]
+  },
+  {
+    "id": "section-scroll-word-manifesto",
+    "title": "Scroll-Scrubbed Word-by-Word Lit Manifesto",
+    "surface": "landing",
+    "slot": "section",
+    "gridSpec": "200vh sticky runway centering a large editorial manifesto statement (clamp 28px..54px); scrolling illuminates each word sequentially from opacity 0.18 -> 1.0 with an accent focal phrase.",
+    "domSkeleton": "<section ref={runwayRef} className=\"relative h-[200vh] bg-[var(--background)] text-[var(--foreground)]\">\n  <div className=\"sticky top-0 flex h-[100dvh] flex-col items-center justify-center px-6\">\n    <div className=\"mx-auto max-w-4xl\">\n      <div className=\"mb-6 font-mono text-xs uppercase tracking-widest text-[var(--accent)]\">{ManifestoEyebrow}</div>\n      <p className=\"flex flex-wrap gap-x-[0.28em] gap-y-2 text-[clamp(1.75rem,4vw,3.4rem)] font-medium leading-[1.15] tracking-[-0.03em]\">\n        {words.map((w, i) => (<span key={i} className=\"transition-opacity duration-150\" style={{ opacity: progress >= i / words.length ? 1 : 0.18 }}>{w}</span>))}\n      </p>\n    </div>\n  </div>\n</section>",
+    "requiredStates": [
+      "default"
+    ],
+    "recommendedTechniques": [
+      "tech:10-scroll-linked-word-by-word-or-char-by-char-opacity-reveal",
+      "tech:5-serif-italic-accent-words-inside-a-headline"
+    ],
+    "referenceComponentId": "comp:scroll:scroll-word-reveal",
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:reactbits/blur-text"
+    ],
+    "choreography": {
+      "loadTimeline": "First 3 words begin lit at opacity 1.0 so the section never looks blank on arrival.",
+      "scrollOrSpatial": "200vh sticky runway scrubs word opacity 0.18 -> 1.0 across scroll progress 0.1..0.85.",
+      "microInteractions": "Accent focal words shift to var(--accent) when illuminated; reduced-motion renders 100% lit immediately."
+    },
+    "uxMechanics": [
+      "Keep manifesto statement tight (18–32 words max) so it reads in one comfortable scroll sweep.",
+      "Give Vietnamese diacritics generous line-height (1.18) so stacked accents never clip.",
+      "Never start with 0% opacity; keep unlit words at 0.18–0.22 so hierarchy is legible.",
+      "Pair with a clean CTA or next-section anchor right at the bottom of the runway."
+    ],
+    "summary": "Editorial sticky manifesto band where scrolling illuminates each word sequentially from quiet ink to crisp full contrast.",
+    "tags": [
+      "scroll",
+      "manifesto",
+      "typography",
+      "word-reveal",
+      "editorial",
+      "landing",
+      "section"
+    ]
+  },
+  {
+    "id": "screen-slideover-record-inspector",
+    "title": "Dense Hairline Table + Spring 480px Slide-Over Inspector Drawer",
+    "surface": "app",
+    "slot": "app-screen",
+    "gridSpec": "Full-width 1px hairline relational table with toolbar; clicking any row opens a spring-animated 480px right slide-over drawer with inline field editing, status toggle, and chronological activity timeline.",
+    "domSkeleton": "<div className=\"relative min-h-[540px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]\">\n  <header className=\"flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3.5\">\n    <input value={q} onChange={(e) => setQ(e.target.value)} placeholder=\"Search records…\" className=\"h-8 w-64 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-xs outline-none focus:border-[var(--accent)]\" />\n    <div className=\"flex items-center gap-2\"><span className=\"font-mono text-xs text-[var(--muted-foreground)]\">{rows.length} records</span><button type=\"button\" onClick={onCreate} className=\"sc-btn-primary h-8 rounded-lg px-3 text-xs font-medium\">New record</button></div>\n  </header>\n  <table className=\"w-full border-collapse text-left text-xs\">\n    <thead className=\"border-b border-[var(--border)] bg-[var(--muted)] font-mono text-[11px] text-[var(--muted-foreground)]\"><tr><th className=\"px-5 py-2.5\">Record</th><th className=\"px-5 py-2.5\">Status</th><th className=\"px-5 py-2.5 text-right\">Amount</th><th className=\"px-5 py-2.5\">Updated</th></tr></thead>\n    <tbody className=\"divide-y divide-[var(--border)]\">{rows.map((r) => (<tr key={r.id} onClick={() => setActive(r)} className=\"sc-row-interactive cursor-pointer\"><td className=\"px-5 py-3 font-medium\">{r.name}</td><td className=\"px-5 py-3 font-mono\">{r.status}</td><td className=\"px-5 py-3 text-right font-mono tabular-nums\">{r.amount}</td><td className=\"px-5 py-3 text-[var(--muted-foreground)]\">{r.updated}</td></tr>))}</tbody>\n  </table>\n  {active && (\n    <aside className=\"sc-surface-elevated absolute inset-y-0 right-0 z-30 flex w-full max-w-[480px] flex-col border-l border-[var(--border)] p-5 transition-transform duration-200\">\n      <div className=\"flex items-center justify-between border-b border-[var(--border)] pb-3\"><div><div className=\"font-mono text-[11px] text-[var(--accent)]\">{active.id}</div><h3 className=\"text-sm font-semibold\">{active.name}</h3></div><button type=\"button\" onClick={() => setActive(null)} className=\"rounded-md border border-[var(--border)] px-2 py-1 font-mono text-xs\">Esc</button></div>\n      <div className=\"flex-1 space-y-4 overflow-y-auto py-4\">{InlineFieldsAndActivityTimeline}</div>\n      <div className=\"flex justify-end gap-2 border-t border-[var(--border)] pt-3\"><button type=\"button\" onClick={() => setActive(null)} className=\"sc-btn-ghost h-8 rounded-lg px-3 text-xs\">Close</button><button type=\"button\" onClick={onSave} className=\"sc-btn-primary h-8 rounded-lg px-4 text-xs font-medium\">Save changes</button></div>\n    </aside>\n  )}\n</div>",
+    "requiredStates": [
+      "default",
+      "loading",
+      "empty",
+      "error",
+      "success"
+    ],
+    "recommendedTechniques": [
+      "tech:5-mobile-menu-burger-morph-staggered-overlay-drawer-bottom-sheet",
+      "tech:7-selectable-chip-group-with-spring-check-and-auto-height-summar"
+    ],
+    "referenceComponentId": "comp:admin:power-data-table",
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:motion-primitives/transition-panel"
+    ],
+    "choreography": {
+      "loadTimeline": "Instant 0..180ms table paint; drawer slides smoothly from translateX(100% -> 0) in 220ms cubic-bezier(0.16,1,0.3,1).",
+      "scrollOrSpatial": "Master table stays visible beneath a 480px docked right inspector drawer so users keep full list context while editing.",
+      "microInteractions": "Pressing Escape closes the drawer; Up/Down keys step through adjacent records without closing the drawer; Save triggers inline optimistic confirmation."
+    },
+    "uxMechanics": [
+      "Bind Escape to close the slide-over drawer and j/k or Up/Down to inspect adjacent rows.",
+      "Keep the master table visible on desktop rather than navigating away to a separate page.",
+      "Display chronological activity timeline below editable fields inside the drawer.",
+      "Support all 5 states cleanly (default, loading skeleton, empty with CTA, save error with retry, saved success)."
+    ],
+    "summary": "Linear/Attio-grade master hairline table paired with a spring-animated 480px slide-over record inspector and activity timeline.",
+    "tags": [
+      "drawer",
+      "inspector",
+      "table",
+      "slideover",
+      "crm",
+      "admin",
+      "app",
+      "screen"
+    ]
+  },
+  {
+    "id": "screen-command-palette-workflow",
+    "title": "Keyboard-First Workspace + Fuzzy Cmd+K Command Palette & Preview",
+    "surface": "app",
+    "slot": "app-screen",
+    "gridSpec": "Focused task canvas paired with an elevated 640px Cmd+K command modal featuring grouped fuzzy results on left, live action preview on right, and keyboard shortcut hints.",
+    "domSkeleton": "<div className=\"relative min-h-[540px] rounded-xl border border-[var(--border)] bg-[var(--background)] p-6 text-[var(--foreground)]\">\n  <div className=\"flex items-center justify-between border-b border-[var(--border)] pb-4\">\n    <div><h2 className=\"text-sm font-semibold\">Quick Actions Workspace</h2><p className=\"text-xs text-[var(--muted-foreground)]\">Press ⌘K anywhere to jump, filter, or trigger mutations.</p></div>\n    <button type=\"button\" onClick={() => setOpen(true)} className=\"sc-surface inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs\"><span>Command Palette</span><kbd className=\"rounded border border-[var(--border)] px-1.5 py-0.5 font-mono text-[10px]\">⌘K</kbd></button>\n  </div>\n  {open && (\n    <div className=\"fixed inset-0 z-50 grid place-items-start bg-black/50 pt-24 backdrop-blur-sm\">\n      <div className=\"sc-surface-elevated mx-auto w-full max-w-2xl overflow-hidden rounded-2xl\">\n        <div className=\"flex items-center border-b border-[var(--border)] px-4 py-3\"><input autoFocus value={cmd} onChange={(e) => setCmd(e.target.value)} placeholder=\"Type a command or search…\" className=\"flex-1 bg-transparent text-sm outline-none\" /><kbd className=\"font-mono text-[10px] text-[var(--muted-foreground)]\">ESC</kbd></div>\n        <div className=\"grid grid-cols-12\">\n          <div className=\"col-span-7 max-h-72 overflow-y-auto border-r border-[var(--border)] p-2\">{filteredCommands.map((c, i) => (<button key={c.id} type=\"button\" onClick={() => runCommand(c)} className=\"flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs hover:bg-[var(--muted)]\"><span>{c.label}</span><kbd className=\"font-mono text-[10px] text-[var(--muted-foreground)]\">{c.shortcut}</kbd></button>))}</div>\n          <div className=\"col-span-5 bg-[var(--muted)] p-4 text-xs\">{ActiveCommandPreview}</div>\n        </div>\n      </div>\n    </div>\n  )}\n</div>",
+    "requiredStates": [
+      "default",
+      "loading",
+      "empty",
+      "error",
+      "success"
+    ],
+    "recommendedTechniques": [
+      "tech:4-expanding-glass-capsule-menu",
+      "tech:7-selectable-chip-group-with-spring-check-and-auto-height-summar"
+    ],
+    "referenceComponentId": "comp:admin:admin-shells",
+    "flagshipSpecId": null,
+    "upstreamIds": [
+      "upstream:motion-primitives/animated-background",
+      "upstream:cultui/dynamic-island"
+    ],
+    "choreography": {
+      "loadTimeline": "Cmd+K modal springs open (scale 0.97 -> 1.0, opacity 0 -> 1, 160ms cubic-bezier(0.16,1,0.3,1)) with soft backdrop blur.",
+      "scrollOrSpatial": "Split 7/5 command palette: left grouped fuzzy action list with shortcut kbd badges; right live contextual preview pane.",
+      "microInteractions": "ArrowUp/ArrowDown moves active selection highlight instantaneously; Enter executes action with immediate confirmation pill."
+    },
+    "uxMechanics": [
+      "Wire real Cmd+K / Ctrl+K toggle, Escape close, ArrowUp/ArrowDown navigation, and Enter execution.",
+      "Show explicit empty-search fallback ('No matching commands — Reset') when fuzzy query returns 0 hits.",
+      "Display keyboard shortcut keycaps (<kbd>) right-aligned in monospace.",
+      "Render live contextual preview on the right pane for the currently highlighted command."
+    ],
+    "summary": "Raycast/Linear-caliber keyboard-first command palette workflow with grouped fuzzy search, live preview pane, and instant action feedback.",
+    "tags": [
+      "cmdk",
+      "command",
+      "palette",
+      "keyboard",
+      "raycast",
+      "linear",
+      "app",
+      "screen"
     ]
   }
 ]

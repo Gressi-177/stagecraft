@@ -27,7 +27,7 @@
       12,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 150ms; --dur-choreo: 520ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(20,22,26,0.03); }\n.sc-surface-elevated { background: var(--card); border: 1px solid var(--border); box-shadow: 0 8px 24px -8px rgba(20,22,26,0.08), 0 1px 2px rgba(20,22,26,0.04); }\n.sc-btn-primary { background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow var(--dur-fast) ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(20,22,26,0.16); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }\n.sc-row-interactive { transition: background-color 120ms ease; }\n.sc-row-interactive:hover { background: var(--muted); }",
     "antiSlopRules": [
       "Use 1px hairline dividers instead of drop-shadow cards on data tables.",
       "Keep one cobalt selection accent; never mix emerald and sky buttons on the same toolbar.",
@@ -42,7 +42,19 @@
       "hairline",
       "table",
       "warm-paper"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "crisp-keyboard-150ms",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 320,
+        "damping": 32,
+        "mass": 0.7
+      },
+      "loadChoreography": "Instant 0..240ms table row & views-rail paint with zero distracting bounce.",
+      "signatureEffect": "1px warm-alabaster hairlines, cobalt selection ring, and instant inline hover row actions.",
+      "buttonMicro": "-1px crisp lift on hover, 0.985 press detent, 2px cobalt focus ring."
+    }
   },
   {
     "id": "linear",
@@ -72,7 +84,7 @@
       12,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 150ms; --dur-choreo: 600ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }\n.sc-surface-elevated { background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01)), var(--card); border: 1px solid rgba(255,255,255,0.1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 16px 40px -12px rgba(0,0,0,0.55); }\n.sc-btn-primary { position: relative; overflow: hidden; background: var(--primary); color: var(--primary-foreground); border: 1px solid rgba(255,255,255,0.2); box-shadow: inset 0 1px 0 rgba(255,255,255,0.65); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow var(--dur-fast) ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 #fff, 0 0 20px rgba(94,106,210,0.28); }\n.sc-btn-ghost { background: rgba(255,255,255,0.03); border: 1px solid var(--border); transition: background 140ms ease, border-color 140ms ease; }\n.sc-btn-ghost:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.18); }",
     "antiSlopRules": [
       "No neon glow orbs behind cards; depth comes from 1px top specular hairlines.",
       "Every primary workflow supports Cmd+K / keyboard navigation.",
@@ -87,7 +99,19 @@
       "cmdk",
       "graphite",
       "workspace"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "crisp-keyboard-160ms",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 300,
+        "damping": 30,
+        "mass": 0.65
+      },
+      "loadChoreography": "Fast 0..320ms specular bevel reveal + Cmd+K modal spring scale (0.97 -> 1.0).",
+      "signatureEffect": "1px top specular light rim on graphite surfaces with keyboard-first row focus.",
+      "buttonMicro": "Subtle periwinkle outer halo + inset specular top edge on hover."
+    }
   },
   {
     "id": "stripe",
@@ -117,7 +141,7 @@
       12,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(10,37,64,0.04); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 170ms; --dur-choreo: 680ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 2px 5px -1px rgba(10,37,64,0.04), 0 1px 2px rgba(10,37,64,0.03); }\n.sc-surface-elevated { background: var(--card); border: 1px solid var(--border); box-shadow: 0 18px 36px -16px rgba(10,37,64,0.16), 0 4px 12px -4px rgba(10,37,64,0.06); }\n.sc-btn-primary { background: var(--primary); color: var(--primary-foreground); border: 1px solid rgba(255,255,255,0.16); box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 2px 6px rgba(99,91,255,0.28); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow var(--dur-fast) ease, filter 160ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 20px rgba(99,91,255,0.34); }",
     "antiSlopRules": [
       "Always apply font-variant-numeric: tabular-nums on amounts, dates, and percentages.",
       "Surface failed payments and recovery CTAs at the top of billing screens.",
@@ -132,7 +156,19 @@
       "stripe",
       "treasury",
       "ledger"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "precision-fintech-170ms",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 260,
+        "damping": 28,
+        "mass": 0.7
+      },
+      "loadChoreography": "Staggered 0..680ms card & tabular metric count-up with crisp navy elevation.",
+      "signatureEffect": "Crisp multi-layered navy micro-shadows, tabular currency tickers, and smooth arrow-nudge CTAs.",
+      "buttonMicro": "-1px lift + subtle blurple ambient shadow + sliding chevron affordance."
+    }
   },
   {
     "id": "vercel",
@@ -162,7 +198,7 @@
       12,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 180ms; --dur-choreo: 740ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(15,23,42,0.03); }\n.sc-surface-elevated { background: var(--card); border: 1px solid var(--border); box-shadow: 0 14px 32px -14px rgba(15,23,42,0.12), 0 2px 6px rgba(15,23,42,0.04); }\n.sc-btn-primary { background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 200ms ease, filter 160ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 6px 16px -4px rgba(15,23,42,0.18); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }",
     "antiSlopRules": [
       "Keep 95% of pixels strictly achromatic (#fff / #fafafa / #0a0a0a).",
       "Reserve #0070f3 strictly for active links and focus rings.",
@@ -176,7 +212,19 @@
       "swiss",
       "light",
       "minimal"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "tactile-editorial",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 160,
+        "damping": 24,
+        "mass": 0.55
+      },
+      "loadChoreography": "0..740ms masked-line headline rise + hairline border reveal + interactive stage mount.",
+      "signatureEffect": "Editorial typographic contrast, structured hairline bento cells, and smooth interactive controls.",
+      "buttonMicro": "-1px tactile lift + clean elevation shadow on hover, 0.985 press feedback."
+    }
   },
   {
     "id": "claude",
@@ -207,7 +255,7 @@
       24,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 150ms; --dur-choreo: 460ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(15,23,42,0.03); }\n.sc-surface-elevated { background: var(--card); border: 1px solid var(--border); box-shadow: 0 14px 32px -14px rgba(15,23,42,0.12), 0 2px 6px rgba(15,23,42,0.04); }\n.sc-btn-primary { background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 200ms ease, filter 160ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 6px 16px -4px rgba(15,23,42,0.18); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }",
     "antiSlopRules": [
       "Never use glowing neon gradients on AI interfaces; keep AI governance calm and readable.",
       "Show exact tool diffs and blast radius before human Approve/Reject buttons.",
@@ -222,7 +270,19 @@
       "editorial",
       "light",
       "chat"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "crisp-keyboard-150ms",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 310,
+        "damping": 32,
+        "mass": 0.7
+      },
+      "loadChoreography": "Calm 0..260ms workspace mount with skeleton shimmer and instant hover affordances.",
+      "signatureEffect": "Crisp 1px hairlines, quiet neutral surfaces, and tactile hover/focus row states.",
+      "buttonMicro": "-1px tactile lift + clean elevation shadow on hover, 0.985 press feedback."
+    }
   },
   {
     "id": "cursor",
@@ -252,7 +312,7 @@
       12,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 155ms; --dur-choreo: 480ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }\n.sc-surface-elevated { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)), var(--card); border: 1px solid rgba(255,255,255,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 18px 42px -16px rgba(0,0,0,0.65); }\n.sc-btn-primary { position: relative; overflow: hidden; background: var(--primary); color: var(--primary-foreground); border: 1px solid rgba(255,255,255,0.18); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 220ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 32%, transparent); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }",
     "antiSlopRules": [
       "Keep diff lines crisp and scannable with monospace alignment.",
       "Never use decorative emoji or sparkle icons on developer tools.",
@@ -266,7 +326,19 @@
       "code",
       "ai",
       "terminal"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "crisp-keyboard-155ms",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 300,
+        "damping": 30,
+        "mass": 0.65
+      },
+      "loadChoreography": "Fast 0..300ms panel settle with 1px top specular bevel and zero layout shift.",
+      "signatureEffect": "Specular 1px top bevels, subtle accent focus ring, and crisp keyboard-first micro-transitions.",
+      "buttonMicro": "-1px lift + subtle accent halo on hover, 0.985 tactile detent on press."
+    }
   },
   {
     "id": "raycast",
@@ -296,7 +368,7 @@
       12,
       9999
     ],
-    "materialCss": ".sc-surface { background: rgba(21,23,29,0.86); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.1); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 155ms; --dur-choreo: 480ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }\n.sc-surface-elevated { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)), var(--card); border: 1px solid rgba(255,255,255,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 18px 42px -16px rgba(0,0,0,0.65); }\n.sc-btn-primary { position: relative; overflow: hidden; background: var(--primary); color: var(--primary-foreground); border: 1px solid rgba(255,255,255,0.18); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 220ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 32%, transparent); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }",
     "antiSlopRules": [
       "Keep command palettes fast and keyboard-navigable.",
       "Limit coral-red #ff6363 to primary CTA and active selection.",
@@ -309,7 +381,19 @@
       "glass",
       "dark",
       "productivity"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "crisp-keyboard-155ms",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 300,
+        "damping": 30,
+        "mass": 0.65
+      },
+      "loadChoreography": "Fast 0..300ms panel settle with 1px top specular bevel and zero layout shift.",
+      "signatureEffect": "Specular 1px top bevels, subtle accent focus ring, and crisp keyboard-first micro-transitions.",
+      "buttonMicro": "-1px lift + subtle accent halo on hover, 0.985 tactile detent on press."
+    }
   },
   {
     "id": "fey",
@@ -339,7 +423,7 @@
       12,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 155ms; --dur-choreo: 480ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }\n.sc-surface-elevated { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)), var(--card); border: 1px solid rgba(255,255,255,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 18px 42px -16px rgba(0,0,0,0.65); }\n.sc-btn-primary { position: relative; overflow: hidden; background: var(--primary); color: var(--primary-foreground); border: 1px solid rgba(255,255,255,0.18); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 220ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 32%, transparent); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }",
     "antiSlopRules": [
       "True #000000 canvas with subtle 1px #1f2027 hairlines.",
       "Use #d4ff33 strictly for live telemetry deltas and primary actions.",
@@ -353,7 +437,19 @@
       "telemetry",
       "dark",
       "black"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "crisp-keyboard-155ms",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 300,
+        "damping": 30,
+        "mass": 0.65
+      },
+      "loadChoreography": "Fast 0..300ms panel settle with 1px top specular bevel and zero layout shift.",
+      "signatureEffect": "Specular 1px top bevels, subtle accent focus ring, and crisp keyboard-first micro-transitions.",
+      "buttonMicro": "-1px lift + subtle accent halo on hover, 0.985 tactile detent on press."
+    }
   },
   {
     "id": "notion",
@@ -383,7 +479,7 @@
       12,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 150ms; --dur-choreo: 460ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(15,23,42,0.03); }\n.sc-surface-elevated { background: var(--card); border: 1px solid var(--border); box-shadow: 0 14px 32px -14px rgba(15,23,42,0.12), 0 2px 6px rgba(15,23,42,0.04); }\n.sc-btn-primary { background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 200ms ease, filter 160ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 6px 16px -4px rgba(15,23,42,0.18); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }",
     "antiSlopRules": [
       "Keep document canvases uncluttered with generous reading whitespace.",
       "Use quiet #f7f6f3 wells instead of heavy box shadows.",
@@ -397,7 +493,19 @@
       "light",
       "calm",
       "saas"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "crisp-keyboard-150ms",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 310,
+        "damping": 32,
+        "mass": 0.7
+      },
+      "loadChoreography": "Calm 0..260ms workspace mount with skeleton shimmer and instant hover affordances.",
+      "signatureEffect": "Crisp 1px hairlines, quiet neutral surfaces, and tactile hover/focus row states.",
+      "buttonMicro": "-1px tactile lift + clean elevation shadow on hover, 0.985 press feedback."
+    }
   },
   {
     "id": "clerk",
@@ -427,7 +535,7 @@
       12,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 8px 28px -12px rgba(19,19,22,0.12); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 150ms; --dur-choreo: 460ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(15,23,42,0.03); }\n.sc-surface-elevated { background: var(--card); border: 1px solid var(--border); box-shadow: 0 14px 32px -14px rgba(15,23,42,0.12), 0 2px 6px rgba(15,23,42,0.04); }\n.sc-btn-primary { background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 200ms ease, filter 160ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 6px 16px -4px rgba(15,23,42,0.18); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }",
     "antiSlopRules": [
       "Surface SSO / Passkey / OTP cleanly with zero marketing fluff on auth screens.",
       "Show clear inline validation and domain-detected SAML states.",
@@ -441,7 +549,19 @@
       "passkey",
       "identity",
       "light"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "crisp-keyboard-150ms",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 310,
+        "damping": 32,
+        "mass": 0.7
+      },
+      "loadChoreography": "Calm 0..260ms workspace mount with skeleton shimmer and instant hover affordances.",
+      "signatureEffect": "Crisp 1px hairlines, quiet neutral surfaces, and tactile hover/focus row states.",
+      "buttonMicro": "-1px tactile lift + clean elevation shadow on hover, 0.985 press feedback."
+    }
   },
   {
     "id": "supabase",
@@ -471,7 +591,7 @@
       12,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 155ms; --dur-choreo: 480ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }\n.sc-surface-elevated { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)), var(--card); border: 1px solid rgba(255,255,255,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 18px 42px -16px rgba(0,0,0,0.65); }\n.sc-btn-primary { position: relative; overflow: hidden; background: var(--primary); color: var(--primary-foreground); border: 1px solid rgba(255,255,255,0.18); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 220ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 32%, transparent); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }",
     "antiSlopRules": [
       "Keep database/API tables dense and horizontally scannable.",
       "Reserve #3ecf8e strictly for primary execution CTA and healthy status dots.",
@@ -485,7 +605,19 @@
       "sql",
       "dark",
       "emerald"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "crisp-keyboard-155ms",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 300,
+        "damping": 30,
+        "mass": 0.65
+      },
+      "loadChoreography": "Fast 0..300ms panel settle with 1px top specular bevel and zero layout shift.",
+      "signatureEffect": "Specular 1px top bevels, subtle accent focus ring, and crisp keyboard-first micro-transitions.",
+      "buttonMicro": "-1px lift + subtle accent halo on hover, 0.985 tactile detent on press."
+    }
   },
   {
     "id": "polar",
@@ -516,7 +648,7 @@
       24,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 180ms; --dur-choreo: 740ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(15,23,42,0.03); }\n.sc-surface-elevated { background: var(--card); border: 1px solid var(--border); box-shadow: 0 14px 32px -14px rgba(15,23,42,0.12), 0 2px 6px rgba(15,23,42,0.04); }\n.sc-btn-primary { background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 200ms ease, filter 160ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 6px 16px -4px rgba(15,23,42,0.18); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }",
     "antiSlopRules": [
       "Keep CTA wording consistent across tiers (no mixing 'Start free' and 'Get started').",
       "Show transparent seat/usage math live above the fold.",
@@ -529,7 +661,19 @@
       "saas",
       "monetization",
       "light"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "tactile-editorial",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 160,
+        "damping": 24,
+        "mass": 0.55
+      },
+      "loadChoreography": "0..740ms masked-line headline rise + hairline border reveal + interactive stage mount.",
+      "signatureEffect": "Editorial typographic contrast, structured hairline bento cells, and smooth interactive controls.",
+      "buttonMicro": "-1px tactile lift + clean elevation shadow on hover, 0.985 press feedback."
+    }
   },
   {
     "id": "flighty",
@@ -559,7 +703,7 @@
       12,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 155ms; --dur-choreo: 480ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }\n.sc-surface-elevated { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)), var(--card); border: 1px solid rgba(255,255,255,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 18px 42px -16px rgba(0,0,0,0.65); }\n.sc-btn-primary { position: relative; overflow: hidden; background: var(--primary); color: var(--primary-foreground); border: 1px solid rgba(255,255,255,0.18); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 220ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 32%, transparent); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }",
     "antiSlopRules": [
       "Put urgent exceptions and 1-click owner assignment at top-left above aggregate stats.",
       "Use amber #f59e0b strictly for delay/SLA warnings.",
@@ -573,7 +717,19 @@
       "queue",
       "dark",
       "amber"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "crisp-keyboard-155ms",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 300,
+        "damping": 30,
+        "mass": 0.65
+      },
+      "loadChoreography": "Fast 0..300ms panel settle with 1px top specular bevel and zero layout shift.",
+      "signatureEffect": "Specular 1px top bevels, subtle accent focus ring, and crisp keyboard-first micro-transitions.",
+      "buttonMicro": "-1px lift + subtle accent halo on hover, 0.985 tactile detent on press."
+    }
   },
   {
     "id": "a24",
@@ -604,7 +760,7 @@
       24,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 180ms; --dur-choreo: 740ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(15,23,42,0.03); }\n.sc-surface-elevated { background: var(--card); border: 1px solid var(--border); box-shadow: 0 14px 32px -14px rgba(15,23,42,0.12), 0 2px 6px rgba(15,23,42,0.04); }\n.sc-btn-primary { background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 200ms ease, filter 160ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 6px 16px -4px rgba(15,23,42,0.18); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }",
     "antiSlopRules": [
       "Let typography, photography, and negative space carry 90% of visual weight.",
       "Keep color palette strictly monochrome paper + ink.",
@@ -618,7 +774,19 @@
       "serif",
       "light",
       "paper"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "tactile-editorial",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 160,
+        "damping": 24,
+        "mass": 0.55
+      },
+      "loadChoreography": "0..740ms masked-line headline rise + hairline border reveal + interactive stage mount.",
+      "signatureEffect": "Editorial typographic contrast, structured hairline bento cells, and smooth interactive controls.",
+      "buttonMicro": "-1px tactile lift + clean elevation shadow on hover, 0.985 press feedback."
+    }
   },
   {
     "id": "teenage-eng",
@@ -648,7 +816,7 @@
       12,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 180ms; --dur-choreo: 740ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(15,23,42,0.03); }\n.sc-surface-elevated { background: var(--card); border: 1px solid var(--border); box-shadow: 0 14px 32px -14px rgba(15,23,42,0.12), 0 2px 6px rgba(15,23,42,0.04); }\n.sc-btn-primary { background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 200ms ease, filter 160ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 6px 16px -4px rgba(15,23,42,0.18); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }",
     "antiSlopRules": [
       "Use safety-orange #ff4d00 strictly on primary hardware actuators / CTAs.",
       "Every technical spec uses aligned monospace key-value grids.",
@@ -662,7 +830,19 @@
       "orange",
       "light",
       "spec"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "tactile-editorial",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 160,
+        "damping": 24,
+        "mass": 0.55
+      },
+      "loadChoreography": "0..740ms masked-line headline rise + hairline border reveal + interactive stage mount.",
+      "signatureEffect": "Editorial typographic contrast, structured hairline bento cells, and smooth interactive controls.",
+      "buttonMicro": "-1px tactile lift + clean elevation shadow on hover, 0.985 press feedback."
+    }
   },
   {
     "id": "motionsites",
@@ -693,7 +873,7 @@
       24,
       9999
     ],
-    "materialCss": ".sc-glass { background: rgba(255,255,255,0.06); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.14); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 210ms; --dur-choreo: 860ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }\n.sc-surface-elevated { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)), var(--card); border: 1px solid rgba(255,255,255,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 18px 42px -16px rgba(0,0,0,0.65); }\n.sc-btn-primary { position: relative; overflow: hidden; background: var(--primary); color: var(--primary-foreground); border: 1px solid rgba(255,255,255,0.18); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 220ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 32%, transparent); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.985); }",
     "antiSlopRules": [
       "Reserve sticky scroll runways strictly for marketing routes, never inside daily-use /app screens.",
       "Never place overflow:hidden on an ancestor of position:sticky.",
@@ -707,7 +887,19 @@
       "scroll",
       "video",
       "dark"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "cinematic-measured",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 120,
+        "damping": 24,
+        "mass": 0.55
+      },
+      "loadChoreography": "0..860ms staggered blur-rise headline + smooth ambient stage settle.",
+      "signatureEffect": "High-contrast dark stage with edge-blend scrims, subtle film grain, and specular rim hover.",
+      "buttonMicro": "-1px lift + subtle accent halo on hover, 0.985 tactile detent on press."
+    }
   },
   {
     "id": "dark-cinematic-ai",
@@ -738,7 +930,7 @@
       24,
       9999
     ],
-    "materialCss": ".sc-glass { background: rgba(255,255,255,0.07); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.15); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 220ms; --dur-choreo: 920ms; }\n.sc-surface { background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015)), var(--card); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09); backdrop-filter: blur(16px); }\n.sc-surface-elevated { background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(0,0,0,0.55) 55%, rgba(255,255,255,0.03)); border: 1px solid rgba(255,255,255,0.16); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 24px 60px -20px rgba(0,0,0,0.85); }\n.sc-btn-primary { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #e7e7e7 52%, #cfcfcf 100%); color: #0a0a0c; border: 1px solid #ffffff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.95); transition: transform var(--dur-fast) var(--ease-out-expo), box-shadow 320ms ease; }\n.sc-btn-primary::after { content: \"\"; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 22%, rgba(255,255,255,0.55) 48%, transparent 74%); transform: translateX(-130%); transition: transform 650ms ease; pointer-events: none; }\n.sc-btn-primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 #fff, 0 0 26px rgba(186,208,255,0.34), 0 10px 24px rgba(0,0,0,0.45); }\n.sc-btn-primary:hover::after { transform: translateX(130%); }",
     "antiSlopRules": [
       "Edge-match #000000 background to black-edge ambient video; no heavy grey boxes.",
       "Apply subtle SVG grain (opacity 0.05) to kill video banding.",
@@ -753,7 +945,19 @@
       "black",
       "serif-italic",
       "video"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "cinematic-measured",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 110,
+        "damping": 24,
+        "mass": 0.6
+      },
+      "loadChoreography": "0ms pure black lock -> 80ms header chrome -> 180ms word-by-word blur-rise H1 with serif-italic accent -> 420ms CTA + stat strip settle.",
+      "signatureEffect": "Full-bleed dark ambient video/shader stage + edge-blend scrim + liquid-metal sweep-shine buttons + 4% film grain.",
+      "buttonMicro": "Diagonal specular sweep-shine ::after across brushed metallic fill on hover."
+    }
   },
   {
     "id": "gpu-research-futuristic",
@@ -783,7 +987,7 @@
       12,
       9999
     ],
-    "materialCss": ".sc-hud { background: rgba(10,10,12,0.72); border: 1px solid #2a2a2a; }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 150ms; --dur-choreo: 820ms; }\n.sc-surface { background: rgba(8,10,14,0.82); border: 1px solid rgba(255,255,255,0.13); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }\n.sc-surface-elevated { background: rgba(12,15,22,0.92); border: 1px solid rgba(255,255,255,0.22); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 20px 50px rgba(0,0,0,0.8); }\n.sc-btn-primary { background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); font-family: var(--font-mono); letter-spacing: 0.04em; transition: transform 160ms var(--ease-out-expo), box-shadow 200ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 42%, transparent); }",
     "antiSlopRules": [
       "Cap DPR at 2 and reduce particle count on mobile viewports.",
       "Keep UI chrome thin and monospace so WebGL scene carries the visual.",
@@ -797,7 +1001,19 @@
       "ai-lab",
       "dark",
       "monospace"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "kinetic-telemetry",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 180,
+        "damping": 24,
+        "mass": 0.5
+      },
+      "loadChoreography": "Full-viewport WebGL canvas boots at 0ms while monospace HUD labels scramble-decode over 650ms.",
+      "signatureEffect": "Cursor-reactive WebGL particle/shader field + thin monospace telemetry HUD + scramble-decode hover labels.",
+      "buttonMicro": "Instant 150ms accent rim lock + character scramble-decode on hover."
+    }
   },
   {
     "id": "sculptural-liquid-glass",
@@ -827,7 +1043,7 @@
       24,
       9999
     ],
-    "materialCss": ".sc-liquid-glass { background: rgba(255,255,255,0.07); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.18); box-shadow: inset 0 1px 0 rgba(255,255,255,0.28); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 200ms; --dur-choreo: 880ms; }\n.sc-surface { background: linear-gradient(135deg, rgba(255,255,255,0.11), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(22px) saturate(135%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.26), 0 16px 40px -16px rgba(0,0,0,0.65); }\n.sc-surface-elevated { background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04)); border: 1px solid rgba(255,255,255,0.28); backdrop-filter: blur(28px) saturate(150%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.36), 0 24px 60px -18px rgba(0,0,0,0.75); }\n.sc-btn-primary { position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(226,232,240,0.88)); color: #090b10; border: 1px solid rgba(255,255,255,0.9); box-shadow: inset 0 1px 0 #fff, 0 8px 24px rgba(255,255,255,0.16); transition: transform 220ms var(--ease-out-expo), box-shadow 260ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 #fff, 0 0 28px rgba(255,255,255,0.3); }",
     "antiSlopRules": [
       "Define ONE glass material class and reuse it everywhere; never stack conflicting borders.",
       "Allow at most one refractive 3D object per viewport.",
@@ -841,7 +1057,19 @@
       "flagship",
       "marketing",
       "dark"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "cinematic-measured",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 120,
+        "damping": 22,
+        "mass": 0.55
+      },
+      "loadChoreography": "Refractive frosted glass planes slide into focus (blur 14px -> 0px, scale 0.97 -> 1) over 850ms.",
+      "signatureEffect": "Gradient hairline glass rims, pointer specular highlights, and 3D perspective product framing.",
+      "buttonMicro": "Specular glass edge brighten + smooth hover glow without neon bloat."
+    }
   },
   {
     "id": "editorial-monochrome-light",
@@ -872,7 +1100,7 @@
       24,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 180ms; --dur-choreo: 780ms; }\n.sc-surface { background: var(--card); border: 1px solid var(--border); }\n.sc-surface-elevated { background: var(--card); border: 1px solid var(--foreground); box-shadow: 0 20px 44px -24px rgba(17,17,17,0.18); }\n.sc-btn-primary { position: relative; overflow: hidden; background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); transition: transform var(--dur-fast) var(--ease-out-expo), background 240ms ease, color 240ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(17,17,17,0.35); }\n.sc-btn-ghost { background: transparent; color: var(--foreground); border: 1px solid var(--border); transition: border-color 180ms ease, background 180ms ease; }\n.sc-btn-ghost:hover { border-color: var(--foreground); background: var(--muted); }",
     "antiSlopRules": [
       "Match studio media edge color directly to #f5f4ef/#ffffff so zero overlay box is needed.",
       "Never inject purple/blue gradients onto light editorial pages.",
@@ -886,7 +1114,19 @@
       "monochrome",
       "saas",
       "marketing"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "tactile-editorial",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 140,
+        "damping": 26,
+        "mass": 0.5
+      },
+      "loadChoreography": "0ms warm alabaster paint -> 120ms masked-line display H1 pull-up (overflow-hidden inner translateY(108% -> 0)) -> 360ms hairline rule draw -> 520ms visual stage.",
+      "signatureEffect": "Monumental display typography, crisp 1px architectural hairlines, and magnetic pill CTAs with rotating arrow chips.",
+      "buttonMicro": "Text-roll label swap + 45deg rotating circular arrow chip on hover."
+    }
   },
   {
     "id": "atmospheric-scroll-story",
@@ -917,7 +1157,7 @@
       24,
       9999
     ],
-    "materialCss": ".sc-dock { background: rgba(11,20,38,0.65); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.22); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 200ms; --dur-choreo: 960ms; }\n.sc-surface { background: rgba(14,17,22,0.68); border: 1px solid rgba(255,255,255,0.14); backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); }\n.sc-surface-elevated { background: rgba(14,17,22,0.82); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(24px); box-shadow: 0 28px 64px -20px rgba(0,0,0,0.75); }\n.sc-btn-primary { position: relative; overflow: hidden; background: var(--primary); color: var(--primary-foreground); border: 1px solid rgba(255,255,255,0.25); transition: transform 220ms var(--ease-out-expo), box-shadow 260ms ease; }\n.sc-btn-primary:hover { transform: translateY(-1px) scale(1.015); box-shadow: 0 12px 28px rgba(0,0,0,0.45); }",
     "antiSlopRules": [
       "Always keep text in the open sky/scrim zone so it never collides with foreground cutouts.",
       "Provide immediate static fallback for prefers-reduced-motion.",
@@ -932,7 +1172,19 @@
       "climate",
       "hardware",
       "marketing"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "fluid-scroll-spring",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 100,
+        "damping": 26,
+        "mass": 0.45
+      },
+      "loadChoreography": "Immediate sky/video frame settle (scale 1.08 -> 1.0 over 1.2s) + bottom-left telemetry HUD + phase-synced scroll chapters.",
+      "signatureEffect": "250vh sticky runway with rAF+lerp scrubbed video or multi-layer depth parallax & bottom atmospheric fog.",
+      "buttonMicro": "Frosted glass mode dock & tactile scale(1.015) magnetic pull."
+    }
   },
   {
     "id": "playful-interactive-3d",
@@ -963,7 +1215,7 @@
       24,
       9999
     ],
-    "materialCss": ".sc-surface { background: var(--card); border: 1px solid var(--border); }",
+    "materialCss": ":root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); --dur-fast: 180ms; --dur-choreo: 760ms; }\n.sc-surface { background: var(--card); border: 1.5px solid var(--border); box-shadow: 0 10px 28px -12px rgba(0,0,0,0.12); }\n.sc-surface-elevated { background: var(--card); border: 1.5px solid var(--foreground); box-shadow: 0 22px 46px -18px rgba(0,0,0,0.22); }\n.sc-btn-primary { background: var(--primary); color: var(--primary-foreground); border: 1.5px solid var(--primary); transition: transform 220ms var(--ease-spring), box-shadow 220ms ease; }\n.sc-btn-primary:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 24px -8px rgba(0,0,0,0.28); }\n.sc-btn-primary:active { transform: translateY(0) scale(0.97); }",
     "antiSlopRules": [
       "Keep pastel palettes flat and deliberate (1 flavour hue per viewport).",
       "Limit playful hand-drawn notes to 1 micro-annotation near the hero headline.",
@@ -978,6 +1230,18 @@
       "reels",
       "light",
       "marketing"
-    ]
+    ],
+    "motionProfile": {
+      "tempo": "spring-playful",
+      "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "spring": {
+        "stiffness": 220,
+        "damping": 18,
+        "mass": 0.6
+      },
+      "loadChoreography": "Bouncy spring stagger on arched cards / 3D focal cutouts (scale 0.88 -> 1, y 28px -> 0) over 720ms.",
+      "signatureEffect": "Interactive depth carousel, magnetic cursor pull, and palette crossfade on slide switch.",
+      "buttonMicro": "Springy scale(1.03) + -2px bounce on hover, tactile 0.97 press squash."
+    }
   }
 ]

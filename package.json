@@ -1,7 +1,7 @@
 {
   "name": "stagecraft-ui",
-  "version": "7.0.0",
-  "description": "Stagecraft v7.0 — Git-synced SQLite FTS5 UI Vault, 8-Tool Local & Remote HTTP MCP Server, Closed-Loop Design Token Compiler (Tailwind v4 / shadcn / DTCG), 6 Multi-Screen Product Flows, 4-Channel Harvester, Anti-Slop Gate v2 (WCAG + Drift), and Live Visual Playground.",
+  "version": "8.0.0",
+  "description": "Stagecraft v8.0 — Deep Layout Architecture, 3-Layer Motion Choreography, Executable Effect Recipes, Git-synced SQLite FTS5 UI Vault, 8-Tool Local & Remote HTTP MCP Server, Design Token Compiler, 6 Multi-Screen Product Flows, and Anti-Slop Gate v2.",
   "license": "MIT",
   "type": "module",
   "homepage": "https://stagecraft.vietdoan.workers.dev",

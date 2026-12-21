@@ -33,9 +33,9 @@ test("1. SQLite FTS5 Vault auto-bootstraps with 22+ styles, 30+ layouts, 200+ bl
     assert.equal(statsRes.status, 0, statsRes.stderr);
     const stats = JSON.parse(statsRes.stdout);
     assert.ok(stats.styles >= 22, `Expected >=22 styles, got ${stats.styles}`);
-    assert.ok(stats.layouts >= 30, `Expected >=30 layouts, got ${stats.layouts}`);
-    assert.ok(stats.layoutsLanding >= 16);
-    assert.ok(stats.layoutsApp >= 14);
+    assert.ok(stats.layouts >= 36, `Expected >=36 layouts, got ${stats.layouts}`);
+    assert.ok(stats.layoutsLanding >= 20);
+    assert.ok(stats.layoutsApp >= 16);
     assert.ok(stats.specs >= 16, `Expected >=16 full specs, got ${stats.specs}`);
     assert.ok(stats.techniques >= 50, `Expected >=50 technique recipes, got ${stats.techniques}`);
     assert.ok(stats.components >= 150, `Expected >=150 verbatim components, got ${stats.components}`);
@@ -305,7 +305,7 @@ test("4. 6-Tool MCP Server over stdio JSON-RPC 2.0", () => {
     assert.equal(res.status, 0, res.stderr);
     const replies = res.stdout.trim().split("\n").map((l) => JSON.parse(l));
     assert.equal(replies.length, 8);
-    assert.equal(replies[0].result.serverInfo.version, "7.0.0");
+    assert.equal(replies[0].result.serverInfo.version, "8.0.0");
     assert.equal(replies[1].result.tools.length, 8);
 
     const lockOut = JSON.parse(replies[2].result.content[0].text);
@@ -689,5 +689,91 @@ test("11. Remote Streamable HTTP MCP (POST /mcp) works on both Local Server and 
     assert.equal(cat.flows.length, 6);
   } finally {
     fs.rmSync(tmpOut, { recursive: true, force: true });
+  }
+});
+
+test("12. Stagecraft v8.0 Deep Layouts (0 broken refs), Narrative Arc Composer, Executable Motion Recipes & Anti-Flat UI Gate", async () => {
+  const { env, cleanup } = makeIsolatedEnv();
+  const prevDb = process.env.STAGECRAFT_DB_PATH;
+  const prevCustom = process.env.STAGECRAFT_CUSTOM_DIR;
+  process.env.STAGECRAFT_DB_PATH = env.STAGECRAFT_DB_PATH;
+  process.env.STAGECRAFT_CUSTOM_DIR = env.STAGECRAFT_CUSTOM_DIR;
+  try {
+    const { openVaultDb, getVaultItem } = await import("../lib/vault-db.mjs");
+    const { composeUiSpec } = await import("../lib/composer.mjs");
+    const { analyzeSource } = await import("../lib/antislop-core.mjs");
+    const db = openVaultDb({ autoSync: true });
+
+    // 1. Every single one of the 36 builtin layouts must have 0 broken links + rich choreography & uxMechanics
+    const layoutRows = db.prepare("SELECT id FROM layouts").all();
+    assert.ok(layoutRows.length >= 36, `Expected >=36 layouts, got ${layoutRows.length}`);
+    for (const row of layoutRows) {
+      const { item: l } = getVaultItem(db, row.id);
+      assert.ok(l.choreography?.loadTimeline, `Missing loadTimeline on ${l.id}`);
+      assert.ok(Array.isArray(l.uxMechanics) && l.uxMechanics.length >= 3, `Missing uxMechanics on ${l.id}`);
+      assert.ok(l.recommendedTechniques.length >= 2, `Missing recommendedTechniques on ${l.id}`);
+      for (const tid of l.recommendedTechniques) {
+        const hit = getVaultItem(db, tid);
+        assert.ok(hit && hit.kind === "technique", `Broken technique ref ${tid} on ${l.id}`);
+      }
+      if (l.referenceComponentId) {
+        const hit = getVaultItem(db, l.referenceComponentId);
+        assert.ok(hit, `Broken referenceComponentId ${l.referenceComponentId} on ${l.id}`);
+      }
+      if (l.flagshipSpecId) {
+        const hit = getVaultItem(db, l.flagshipSpecId);
+        assert.ok(hit && hit.kind === "spec", `Broken flagshipSpecId ${l.flagshipSpecId} on ${l.id}`);
+      }
+      for (const uid of l.upstreamIds || []) {
+        const hit = getVaultItem(db, uid);
+        assert.ok(hit, `Broken upstreamId ${uid} on ${l.id}`);
+      }
+    }
+
+    // 2. Auto narrative arc on landing produces 1 hero + supporting sections/footer, executable techniques, & verbatim code by default
+    const landingSpec = composeUiSpec(db, {
+      surface: "landing",
+      styleId: "dark-cinematic-ai",
+      goal: "AI agent infrastructure platform",
+    });
+    const heroCount = landingSpec.layouts.filter((l) => l.slot === "hero").length;
+    assert.equal(heroCount, 1, `Expected exactly 1 hero in auto landing arc, got ${heroCount}`);
+    assert.ok(landingSpec.layouts.length >= 4, `Expected >=4 slots in landing arc, got ${landingSpec.layouts.length}`);
+    assert.ok(landingSpec.techniques.length >= 2, `Expected >=2 executable techniques, got ${landingSpec.techniques.length}`);
+    assert.ok(landingSpec.techniques[0].recipe.length > 200, "Expected executable recipe code, not 1-line summary");
+    assert.ok(landingSpec.referenceSnippet?.excerpt?.length > 200, "Expected default verbatim referenceSnippet");
+    assert.match(landingSpec.specMarkdown, /@keyframes sc-blur-rise/);
+    assert.match(landingSpec.specMarkdown, /Layer 1 — Load Choreography/);
+
+    // 3. Anti-Flat / Anti-Dead-Grid Gate catches boring static hero & text-only feature cards
+    const boringPage = `export function BoringLanding() {
+      return (
+        <main className="min-h-screen bg-white text-black p-10">
+          <section className="py-20">
+            <h1>Welcome to our AI SaaS platform</h1>
+            <p>We help teams move faster with modern cloud software and easy workflows for everyone in the enterprise organization today.</p>
+            <p>Sign up now to experience a simple dashboard with clean layouts and fast integrations across all your departments and regions.</p>
+            <p>Built for scale, reliability, and security with 99.9% uptime guarantees for startups and global companies alike around the world.</p>
+          </section>
+          <section className="grid grid-cols-3 gap-6">
+            <div className="p-6 border"><h3>Fast Setup</h3><p>Launch in minutes with zero config.</p></div>
+            <div className="p-6 border"><h3>Team Sync</h3><p>Collaborate with your whole team easily.</p></div>
+            <div className="p-6 border"><h3>Secure Cloud</h3><p>Enterprise encryption out of the box.</p></div>
+          </section>
+        </main>
+      );
+    }`;
+    const audit = analyzeSource("BoringLanding.tsx", boringPage);
+    const rules = new Set(audit.findings.map((f) => f.rule));
+    assert.ok(rules.has("flat-static-hero"), `Expected flat-static-hero, got ${[...rules]}`);
+    assert.ok(rules.has("dead-feature-grid"), `Expected dead-feature-grid, got ${[...rules]}`);
+
+    db.close();
+  } finally {
+    if (prevDb === undefined) delete process.env.STAGECRAFT_DB_PATH;
+    else process.env.STAGECRAFT_DB_PATH = prevDb;
+    if (prevCustom === undefined) delete process.env.STAGECRAFT_CUSTOM_DIR;
+    else process.env.STAGECRAFT_CUSTOM_DIR = prevCustom;
+    cleanup();
   }
 });

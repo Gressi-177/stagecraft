@@ -1,11 +1,11 @@
-# Stagecraft v7.0 — SQLite FTS5 UI Vault, 8-Tool Local & Remote HTTP MCP, Token Compiler & Live Playground
+# Stagecraft v8.0 — Deep Layout, 3-Layer Motion Choreography, SQLite FTS5 UI Vault & 8-Tool MCP
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](./LICENSE)
 [![Node.js >= 22.5](https://img.shields.io/badge/Node.js-%3E%3D22.5%20%7C%2024%20built--in%20SQLite-34d399.svg)](https://nodejs.org)
 [![MCP JSON-RPC 2.0](https://img.shields.io/badge/MCP-8%20Tools%20stdio%20%2B%20Remote%20HTTP-a78bfa.svg)](#mcp-tools)
 [![Live Playground & Remote MCP](https://img.shields.io/badge/Live%20Playground%20%26%20%2Fmcp-Cloudflare%20Workers-fbbf24.svg)](https://stagecraft.vietdoan.workers.dev/)
 
-**Stagecraft v7.0** is a zero-C++-dependency, Git-synced **SQLite FTS5 UI Knowledge Vault + Closed-Loop Design Token Compiler + 6 Multi-Screen Product Flows + 8-Tool Local & Remote HTTP MCP Server + Anti-Slop Gate v2** for **Antigravity, Cursor, Claude Code, and Codex**.
+**Stagecraft v8.0** is a zero-C++-dependency, Git-synced **SQLite FTS5 UI Knowledge Vault + 3-Layer Motion Choreography & Executable Effect Engine + Closed-Loop Design Token Compiler + 6 Multi-Screen Product Flows + 8-Tool Local & Remote HTTP MCP Server + Anti-Slop Gate v2** for **Antigravity, Cursor, Claude Code, and Codex**.
 
 - **Live Docs, Interactive Floorplan & `Style × Layout × 5-State` Playground:** https://stagecraft.vietdoan.workers.dev/
 - **Zero-Install Remote Streamable HTTP MCP Endpoint:** `https://stagecraft.vietdoan.workers.dev/mcp`
@@ -29,6 +29,11 @@ flowchart LR
   H --> GIT["Git JSON Seed\nvault/custom/*.json"]
   GIT -->|"mtime auto-sync <80ms"| DB
 ```
+
+### What's New in v8.0
+- **36 Deep Architectural Layouts (20 Landing + 16 SaaS App):** Every layout now ships a 25–45 line production JSX blueprint, explicit **3-Layer Choreography** (`Load Timeline`, `Scroll / Spatial Physics`, `Tactile Micro-Interactions`), **UX Mechanics checklist**, verified **`recommendedTechniques`**, matched **2,000-word Flagship MotionSites Specs (`spec:*`)**, and curated **134 Upstream WebGL/Motion Primitives (`upstream:*`)** — with **0 broken vault links**.
+- **Executable Motion & Tactile Material Engine:** `compose_ui_spec` now auto-composes a coherent **4-slot landing narrative arc** (`Hero -> Scroll/Story -> Interactive Proof -> Conversion + Footer`) instead of random FTS hits, embeds ready-to-run **CSS/JS technique recipes** + **tactile `materialCss`** (1px specular bevels, sweep-shine CTAs, `@keyframes sc-blur-rise`) + **focused verbatim `.tsx` code by default**.
+- **Anti-Flat / Anti-Dead-Grid Gate:** `verify_ui_consistency` now flags `flat-static-hero` (zero-motion full-viewport heroes) and `dead-feature-grid` (3+ text-only feature cards with zero interactive/visual primitives) alongside WCAG 2.1 AA contrast and locked-accent hue drift.
 
 ### What's New in v7.0
 - **Live Vault Explorer & `Style × Layout × 5-State` Playground on Edge:** Browse all 458+ vault items, mix any of the **22 Styles × 30 Layouts × 6 Multi-Screen Flows**, toggle all **5 SaaS data states**, and export **Tailwind v4 `@theme` / `shadcn globals.css` / W3C DTCG JSON** directly at https://stagecraft.vietdoan.workers.dev/#bang-tra-cuu.
